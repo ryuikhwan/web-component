@@ -1,0 +1,130 @@
+:root {
+  /* Element Size */
+  --el-size-2xs: 20px;
+  --el-size-xs:  24px;
+  --el-size-sm:  32px;
+  --el-size-md:  40px;
+  --el-size-lg:  48px;
+  --el-size-xl:  56px;
+
+  /* Spacing */
+  --space-0:    0px;
+  --space-50:   2px;
+  --space-100:  4px;
+  --space-150:  6px;
+  --space-200:  8px;
+  --space-250:  10px;
+  --space-300:  12px;
+  --space-350:  14px;
+  --space-400:  16px;
+  --space-500:  20px;
+  --space-600:  24px;
+  --space-700:  28px;
+  --space-800:  32px;
+  --space-900:  36px;
+  --space-1000: 40px;
+  --space-1200: 48px;
+  --space-1400: 56px;
+  --space-1600: 64px;
+  --space-2000: 80px;
+
+  /* Radius */
+  --radius-none: 0px;
+  --radius-2xs:  2px;
+  --radius-xs:   4px;
+  --radius-sm:   6px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-2xl:  24px;
+  --radius-full: 9999px;
+
+  /* Border Width */
+  --border-width-none: 0px;
+  --border-width-sm:   1px;
+  --border-width-md:   1.5px;
+  --border-width-lg:   2px;
+
+  /* Typography - Primitive */
+  --font-family-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --font-size-2xs: 11px;
+  --font-size-xs:  12px;
+  --font-size-sm:  14px;
+  --font-size-md:  16px;
+  --font-size-lg:  18px;
+  --font-size-xl:  20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 32px;
+  --font-size-4xl: 40px;
+
+  --font-weight-100: 100;
+  --font-weight-200: 200;
+  --font-weight-300: 300;
+  --font-weight-400: 400;
+  --font-weight-500: 500;
+  --font-weight-600: 600;
+  --font-weight-700: 700;
+  --font-weight-800: 800;
+  --font-weight-900: 900;
+
+  --line-height-tight:   1.25;
+  --line-height-normal:  1.5;
+  --line-height-relaxed: 1.65;
+
+  /* Typography - Semantic */
+  --typo-display-lg: var(--font-weight-700) var(--font-size-4xl)/var(--line-height-tight) var(--font-family-sans);
+  --typo-display-md: var(--font-weight-700) var(--font-size-3xl)/var(--line-height-tight) var(--font-family-sans);
+
+  --typo-heading-lg: var(--font-weight-700) var(--font-size-2xl)/var(--line-height-tight) var(--font-family-sans);
+  --typo-heading-md: var(--font-weight-600) var(--font-size-xl)/var(--line-height-tight) var(--font-family-sans);
+  --typo-heading-sm: var(--font-weight-600) var(--font-size-lg)/var(--line-height-tight) var(--font-family-sans);
+
+  --typo-body-lg:    var(--font-weight-400) var(--font-size-lg)/var(--line-height-normal) var(--font-family-sans);
+  --typo-body-md:    var(--font-weight-400) var(--font-size-md)/var(--line-height-normal) var(--font-family-sans);
+  --typo-body-sm:    var(--font-weight-400) var(--font-size-sm)/var(--line-height-normal) var(--font-family-sans);
+
+  --typo-label-md:   var(--font-weight-500) var(--font-size-md)/var(--line-height-tight) var(--font-family-sans);
+  --typo-label-sm:   var(--font-weight-500) var(--font-size-sm)/var(--line-height-tight) var(--font-family-sans);
+  --typo-label-xs:   var(--font-weight-500) var(--font-size-xs)/var(--line-height-tight) var(--font-family-sans);
+
+  --typo-caption-md: var(--font-weight-400) var(--font-size-xs)/var(--line-height-normal) var(--font-family-sans);
+  --typo-caption-sm: var(--font-weight-400) var(--font-size-2xs)/var(--line-height-normal) var(--font-family-sans);
+
+  /* Shadow */
+  --shadow-none: none;
+  --shadow-xs: 0 0 0 1px var(--color-shadow-ring), 0 1px 2px var(--color-shadow-ambient);
+  --shadow-sm: 0 0 0 1px var(--color-shadow-ring), 0 1px 3px var(--color-shadow-key), 0 1px 2px var(--color-shadow-ambient);
+  --shadow-md: 0 0 0 1px var(--color-shadow-ring), 0 4px 6px -1px var(--color-shadow-key), 0 2px 4px -2px var(--color-shadow-ambient);
+  --shadow-lg: 0 0 0 1px var(--color-shadow-ring), 0 10px 15px -3px var(--color-shadow-key), 0 4px 6px -4px var(--color-shadow-ambient);
+  --shadow-xl: 0 0 0 1px var(--color-shadow-ring), 0 20px 25px -5px var(--color-shadow-key), 0 8px 10px -6px var(--color-shadow-ambient);
+
+  /* Z-index */
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-popover: 500;
+  --z-toast: 600;
+  --z-tooltip: 700;
+
+  /* Motion */
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --duration-slower: 450ms;
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Focus Ring */
+  --focus-ring-width:  2px;
+  --focus-ring-offset: 2px;
+
+  /* Opacity */
+  --opacity-disabled: 0.45;
+}
