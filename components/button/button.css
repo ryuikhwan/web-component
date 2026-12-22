@@ -23,9 +23,9 @@
   align-items: center;
   justify-content: center;
   gap: var(--el-button-gap);
-  width: auto;
-  min-width: var(--el-button-size);
-  height: var(--el-button-size);
+  inline-size: auto;
+  min-inline-size: var(--el-button-size);
+  block-size: var(--el-button-size);
   margin: 0;
   padding: 0 var(--el-button-padding-inline);
   border: var(--border-width-sm) solid transparent;
@@ -56,14 +56,14 @@
   .el-icon {
     display: inline-flex;
     flex-shrink: 0;
-    width: var(--el-button-icon-size);
-    height: var(--el-button-icon-size);
+    inline-size: var(--el-button-icon-size);
+    block-size: var(--el-button-icon-size);
     color: inherit;
 
     svg {
       display: block;
-      width: 100%;
-      height: 100%;
+      inline-size: 100%;
+      block-size: 100%;
     }
   }
 
@@ -201,7 +201,7 @@
 
   &[data-shape="icon-square"],
   &[data-shape="icon-circle"] {
-    width: var(--el-button-size);
+    inline-size: var(--el-button-size);
     padding: 0;
 
     .label {
@@ -214,7 +214,7 @@
   }
 
   &[data-full-width]:not([data-shape="icon-square"]):not([data-shape="icon-circle"]) {
-    width: 100%;
+    inline-size: 100%;
   }
 
   &:disabled:not([data-loading]),
@@ -239,8 +239,8 @@
       content: "";
       position: absolute;
       inset: 0;
-      width: var(--el-button-icon-size);
-      height: var(--el-button-icon-size);
+      inline-size: var(--el-button-icon-size);
+      block-size: var(--el-button-icon-size);
       margin: auto;
       border: var(--border-width-lg) solid var(--el-button-spinner);
       border-right-color: transparent;

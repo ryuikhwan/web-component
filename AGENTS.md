@@ -31,6 +31,7 @@
 - `disabled`처럼 표준 HTML 속성이 있으면 그대로 사용합니다.
 - 색은 `--palette-*`가 아니라 시맨틱 토큰만 사용합니다. 테마는 `[data-theme="dark"]`로 전환됩니다.
 - 크기·간격·반경·타이포·모션은 `styles/token.css` 토큰을 사용합니다.
+- 가로·세로 크기는 `inline-size`와 `block-size`를 사용합니다. 최솟값·최댓값은 `min-inline-size`, `max-inline-size`, `min-block-size`, `max-block-size`를 사용합니다.
 - 컴포넌트 CSS는 해당 루트와 그 안쪽에만 적용합니다. Shadow DOM 전환을 위해 `box-sizing: border-box` 등 초기화를 컴포넌트 CSS에 직접 둡니다.
 - CSS는 네스팅으로 작성하고, 들여쓰기는 스페이스 2칸입니다.
 - 주석은 코드만으로 의도가 드러나지 않을 때만 남깁니다.
