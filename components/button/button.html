@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Button</title>
+  <link rel="stylesheet" href="../../styles/color.css">
+  <link rel="stylesheet" href="../../styles/token.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="./button.css">
+  <style>
+    html,
+    body {
+      margin: 0;
+      background: var(--color-bg-canvas);
+      color: var(--color-fg-100);
+      font: var(--typo-body-md);
+    }
+
+    .preview {
+      display: grid;
+      gap: var(--space-800);
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: var(--space-800) var(--space-600) var(--space-1200);
+    }
+
+    .preview h1,
+    .preview h2,
+    .preview h3,
+    .preview p {
+      margin: 0;
+    }
+
+    .preview h1 {
+      font: var(--typo-heading-lg);
+    }
+
+    .preview h2 {
+      font: var(--typo-heading-sm);
+    }
+
+    .preview h3,
+    .preview p {
+      color: var(--color-fg-200);
+      font: var(--typo-body-sm);
+    }
+
+    .theme {
+      display: grid;
+      gap: var(--space-600);
+      padding: var(--space-600);
+      border: var(--border-width-sm) solid var(--color-stroke-100);
+      border-radius: var(--radius-lg);
+      background: var(--color-surface-100);
+      color: var(--color-fg-100);
+    }
+
+    .stack,
+    .row,
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-300);
+      align-items: center;
+    }
+
+    .stack {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .block {
+      display: grid;
+      gap: var(--space-300);
+    }
+
+    .full {
+      width: min(100%, 320px);
+    }
+  </style>
+</head>
+<body>
+  <main class="preview">
+    <header class="block">
+      <h1>Button</h1>
+      <p>HTML 버튼 미리보기입니다. 라이트와 다크 테마를 함께 확인합니다.</p>
+    </header>
+
+    <section class="theme">
+      <h2>Light</h2>
+
+      <div class="block">
+        <h3>Variant / Color</h3>
+        <div class="row">
+          <button type="button" class="el-button"><span class="label">Primary</span></button>
+          <button type="button" class="el-button" data-color="neutral"><span class="label">Neutral</span></button>
+          <button type="button" class="el-button" data-color="positive"><span class="label">Positive</span></button>
+          <button type="button" class="el-button" data-color="negative"><span class="label">Negative</span></button>
+          <button type="button" class="el-button" data-color="warning"><span class="label">Warning</span></button>
+        </div>
+        <div class="row">
+          <button type="button" class="el-button" data-variant="outline"><span class="label">Primary</span></button>
+          <button type="button" class="el-button" data-variant="outline" data-color="neutral"><span class="label">Neutral</span></button>
+          <button type="button" class="el-button" data-variant="outline" data-color="positive"><span class="label">Positive</span></button>
+          <button type="button" class="el-button" data-variant="outline" data-color="negative"><span class="label">Negative</span></button>
+          <button type="button" class="el-button" data-variant="outline" data-color="warning"><span class="label">Warning</span></button>
+        </div>
+        <div class="row">
+          <button type="button" class="el-button" data-variant="ghost"><span class="label">Primary</span></button>
+          <button type="button" class="el-button" data-variant="ghost" data-color="neutral"><span class="label">Neutral</span></button>
+          <button type="button" class="el-button" data-variant="ghost" data-color="positive"><span class="label">Positive</span></button>
+          <button type="button" class="el-button" data-variant="ghost" data-color="negative"><span class="label">Negative</span></button>
+          <button type="button" class="el-button" data-variant="ghost" data-color="warning"><span class="label">Warning</span></button>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>Size</h3>
+        <div class="row">
+          <button type="button" class="el-button" data-size="2xs"><span class="label">2xs</span></button>
+          <button type="button" class="el-button" data-size="xs"><span class="label">xs</span></button>
+          <button type="button" class="el-button" data-size="sm"><span class="label">sm</span></button>
+          <button type="button" class="el-button" data-size="md"><span class="label">md</span></button>
+          <button type="button" class="el-button" data-size="lg"><span class="label">lg</span></button>
+          <button type="button" class="el-button" data-size="xl"><span class="label">xl</span></button>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>Icon</h3>
+        <div class="row">
+          <button type="button" class="el-button" data-icon="start">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="label">추가</span>
+          </button>
+          <button type="button" class="el-button" data-variant="outline" data-color="neutral" data-icon="end">
+            <span class="label">다음</span>
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </button>
+          <button type="button" class="el-button" data-variant="ghost" data-color="primary" data-shape="pill" data-icon="start">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="7" cy="7" r="3.25" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M9.5 9.5 13 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="label">검색</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>Icon only</h3>
+        <div class="row">
+          <button type="button" class="el-button" data-size="2xs" data-shape="icon-square" aria-label="추가">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </button>
+          <button type="button" class="el-button" data-variant="outline" data-color="neutral" data-size="sm" data-shape="icon-square" aria-label="검색">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="7" cy="7" r="3.25" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M9.5 9.5 13 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </button>
+          <button type="button" class="el-button" data-variant="ghost" data-color="negative" data-size="md" data-shape="icon-circle" aria-label="닫기">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </button>
+          <button type="button" class="el-button" data-color="positive" data-size="lg" data-shape="icon-circle" aria-label="완료">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>Full width</h3>
+        <div class="full">
+          <button type="button" class="el-button" data-full-width>
+            <span class="label">전체 너비</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>Disabled</h3>
+        <div class="row">
+          <button type="button" class="el-button" disabled><span class="label">Disabled</span></button>
+          <button type="button" class="el-button" data-variant="outline" data-color="neutral" disabled>
+            <span class="label">Disabled</span>
+          </button>
+          <a class="el-button" href="#disabled-link" aria-disabled="true" tabindex="-1">
+            <span class="label">Disabled link</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>Loading</h3>
+        <div class="row">
+          <button type="button" class="el-button" data-loading aria-busy="true" disabled>
+            <span class="label">저장 중</span>
+          </button>
+          <button type="button" class="el-button" data-variant="outline" data-color="neutral" data-icon="start" data-loading aria-busy="true" disabled>
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="label">추가 중</span>
+          </button>
+          <button type="button" class="el-button" data-variant="ghost" data-color="primary" data-shape="icon-circle" data-loading aria-busy="true" disabled aria-label="불러오는 중">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>Link</h3>
+        <div class="row">
+          <a class="el-button" href="#link-solid"><span class="label">이동</span></a>
+          <a class="el-button" href="#link-outline" data-variant="outline" data-color="neutral">
+            <span class="label">문서</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="theme" data-theme="dark">
+      <h2>Dark</h2>
+
+      <div class="block">
+        <h3>Variant / Color</h3>
+        <div class="row">
+          <button type="button" class="el-button"><span class="label">Primary</span></button>
+          <button type="button" class="el-button" data-color="neutral"><span class="label">Neutral</span></button>
+          <button type="button" class="el-button" data-color="positive"><span class="label">Positive</span></button>
+          <button type="button" class="el-button" data-color="negative"><span class="label">Negative</span></button>
+          <button type="button" class="el-button" data-color="warning"><span class="label">Warning</span></button>
+        </div>
+        <div class="row">
+          <button type="button" class="el-button" data-variant="outline"><span class="label">Primary</span></button>
+          <button type="button" class="el-button" data-variant="outline" data-color="neutral"><span class="label">Neutral</span></button>
+          <button type="button" class="el-button" data-variant="outline" data-color="positive"><span class="label">Positive</span></button>
+          <button type="button" class="el-button" data-variant="outline" data-color="negative"><span class="label">Negative</span></button>
+          <button type="button" class="el-button" data-variant="outline" data-color="warning"><span class="label">Warning</span></button>
+        </div>
+        <div class="row">
+          <button type="button" class="el-button" data-variant="ghost"><span class="label">Primary</span></button>
+          <button type="button" class="el-button" data-variant="ghost" data-color="neutral"><span class="label">Neutral</span></button>
+          <button type="button" class="el-button" data-variant="ghost" data-color="positive"><span class="label">Positive</span></button>
+          <button type="button" class="el-button" data-variant="ghost" data-color="negative"><span class="label">Negative</span></button>
+          <button type="button" class="el-button" data-variant="ghost" data-color="warning"><span class="label">Warning</span></button>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>Size / Icon / Loading</h3>
+        <div class="row">
+          <button type="button" class="el-button" data-size="sm" data-icon="start">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="label">추가</span>
+          </button>
+          <button type="button" class="el-button" data-variant="outline" data-color="warning" data-shape="icon-square" aria-label="검색">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="7" cy="7" r="3.25" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M9.5 9.5 13 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </button>
+          <button type="button" class="el-button" data-loading aria-busy="true" disabled>
+            <span class="label">저장 중</span>
+          </button>
+          <button type="button" class="el-button" data-color="neutral" data-shape="icon-circle" data-loading aria-busy="true" disabled aria-label="불러오는 중">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

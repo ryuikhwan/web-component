@@ -2,41 +2,49 @@
 
 순수 HTML/CSS/vanilla JS로 시작해 추후 네이티브 Custom Elements로 전환하는 웹 컴포넌트 프로젝트입니다.
 
+공통 작업 규칙은 `AGENTS.md`, 버튼 명세는 `components/button/button.md`를 참고합니다.
+
 ## 폴더 구조
 
 ```text
 .
-├── index.html                          # (빈 파일)
+├── AGENTS.md
+├── index.html
 ├── README.md
 ├── assets/
-│   ├── fonts/.gitkeep                  # (빈 파일)
-│   ├── icons/.gitkeep                  # (빈 파일)
-│   └── images/.gitkeep                 # (빈 파일)
+│   ├── fonts/.gitkeep
+│   ├── icons/.gitkeep
+│   └── images/.gitkeep
 ├── components/
 │   └── button/
-│       ├── button.html                 # (빈 파일)
-│       ├── button.css                  # (빈 파일)
-│       └── button.js                   # (빈 파일)
+│       ├── button.md
+│       ├── button.html
+│       ├── button.css
+│       └── button.js
 ├── docs/
-│   ├── index.html                      # (빈 파일)
+│   ├── index.html
 │   ├── components/
-│   │   └── button.html                 # (빈 파일)
+│   │   └── button.html
 │   ├── scripts/
-│   │   ├── code-view.js                # (빈 파일)
-│   │   └── docs.js                     # (빈 파일)
+│   │   ├── code-view.js
+│   │   └── docs.js
 │   └── styles/
-│       ├── code-view.css               # (빈 파일)
-│       └── docs.css                    # (빈 파일)
+│       ├── code-view.css
+│       └── docs.css
 └── styles/
-    ├── color.css                       # 디자인 컬러 토큰
-    ├── token.css                       # 사이즈·타이포·모션 등 토큰
-    └── base.css                        # (빈 파일)
+    ├── color.css
+    ├── token.css
+    └── base.css
 ```
 
-## CSS 로드 순서 (예정)
+## CSS 로드 순서
 
 1. `styles/color.css`
 2. `styles/token.css`
 3. `styles/base.css`
 4. 컴포넌트 CSS
 5. docs 스타일
+
+## 미리보기
+
+로컬 서버에서 루트 `index.html` 또는 `components/button/button.html`을 엽니다.
