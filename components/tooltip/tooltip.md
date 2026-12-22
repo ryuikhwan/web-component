@@ -31,7 +31,7 @@ HTML 단계의 툴팁 명세입니다. 이후 Shadow DOM Custom Element로 옮�
 
 ### data-position
 
-선호 위치입니다. 화면 끝에 닿으면 반대편으로 넘어갑니다.
+선호 위치입니다. 화면 끝에 닿으면 반대편으로 넘어갑니다. 그래도 남으면 화면 안쪽으로 밀어 넣습니다.
 
 - `top`
 - `bottom`
@@ -105,6 +105,8 @@ HTML 단계의 툴팁 명세입니다. 이후 Shadow DOM Custom Element로 옮�
 
 - `box-sizing: border-box`
 - 말풍선 배경은 `--color-neutral-solid`, 글자는 `--color-neutral-on-solid`
+- 긴 문구와 공백 없는 문자열은 말풍선 너비 안에서 줄바꿈합니다
 - 위치는 `position-area`와 `position-try-fallbacks`
+- 화면 가장자리에서는 말풍선이 잘리지 않게 안쪽으로 옮깁니다
 
 미리보기 페이지 레이아웃은 `tooltip.html`의 페이지 스타일에 두고, 컴포넌트 CSS에 넣지 않습니다.

@@ -33,10 +33,13 @@
 
     const pad = 8;
     const rect = bubble.getBoundingClientRect();
-    let shift = 0;
-    if (rect.left < pad) shift = pad - rect.left;
-    else if (rect.right > window.innerWidth - pad) shift = window.innerWidth - pad - rect.right;
-    if (shift) bubble.style.setProperty("translate", `${shift}px 0`);
+    let shiftX = 0;
+    let shiftY = 0;
+    if (rect.left < pad) shiftX = pad - rect.left;
+    else if (rect.right > window.innerWidth - pad) shiftX = window.innerWidth - pad - rect.right;
+    if (rect.top < pad) shiftY = pad - rect.top;
+    else if (rect.bottom > window.innerHeight - pad) shiftY = window.innerHeight - pad - rect.bottom;
+    if (shiftX || shiftY) bubble.style.setProperty("translate", `${shiftX}px ${shiftY}px`);
 
     const bubbleRect = bubble.getBoundingClientRect();
     const triggerRect = trigger.getBoundingClientRect();
