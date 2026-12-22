@@ -43,3 +43,7 @@
 ## 버튼
 
 버튼 속성, 마크업, 상태 규칙은 `components/button/button.md`를 따릅니다.
+
+## 아이콘
+
+아이콘 속성, 마크업, 접근성 규칙은 `components/icon/icon.md`를 따릅니다.

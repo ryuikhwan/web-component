@@ -1,0 +1,114 @@
+# Icon
+
+HTML 단계의 아이콘 명세입니다. 이후 Shadow DOM Custom Element로 옮길 때도 이 속성 의미와 시각 규칙을 유지합니다.
+
+미리보기: `components/icon/icon.html`  
+스타일: `components/icon/icon.css`  
+동작 스크립트: `components/icon/icon.js` (현재 비어 있음)
+
+## 파일
+
+- 구현과 미리보기는 `components/icon/`에 둡니다.
+- `docs/`는 이 컴포넌트를 불러와 설명합니다.
+- SVG 원본이 생기면 `assets/icons/`에 둡니다.
+
+## 요소
+
+기본은 `<span class="el-icon">`입니다. 아이콘은 이동이나 동작을 실행하지 않습니다.
+
+SVG는 루트 안에 인라인으로 둡니다. `viewBox`는 `0 0 16 16`을 기준으로 하고, 선과 면은 `currentColor`를 사용합니다.
+
+## 기본값
+
+속성을 생략하면 아래와 같습니다.
+
+- `data-size`: `md`
+- 색: 부모의 `color`를 따름
+- 접근성: 장식으로 보고 `aria-hidden="true"`
+
+## 속성
+
+### data-size
+
+이름은 버튼 `data-size`와 같고, 값은 버튼 안 아이콘 크기와 맞춥니다. 토큰은 `--el-icon-size-*`입니다. `--el-size-*`는 컨트롤 높이라서 아이콘 한 변에 쓰지 않습니다.
+
+- `2xs`: 12px
+- `xs`: 12px
+- `sm`: 14px
+- `md`: 16px
+- `lg`: 20px
+- `xl`: 20px
+
+버튼 안에 넣을 때는 버튼 `data-size`와 같은 이름을 씁니다.
+
+### 색
+
+`data-color`는 두지 않습니다. `.el-icon`은 `color: inherit`이고, SVG는 `currentColor`를 따릅니다. 의미 색이 필요하면 감싸는 요소의 `color`에 시맨틱 토큰을 지정합니다.
+
+## 마크업
+
+장식:
+
+```html
+<span class="el-icon" data-size="md" aria-hidden="true">
+  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>
+</span>
+```
+
+텍스트와 함께:
+
+```html
+<p>
+  <span class="el-icon" data-size="sm" aria-hidden="true">
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <circle cx="7" cy="7" r="3.25" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M9.5 9.5 13 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  </span>
+  검색
+</p>
+```
+
+아이콘만으로 의미가 있을 때:
+
+```html
+<span class="el-icon" data-size="md" role="img" aria-label="경고">
+  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <path d="M8 3.5 14 13.5H2L8 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M8 7v3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="8" cy="12" r="0.75" fill="currentColor"/>
+  </svg>
+</span>
+```
+
+버튼 안:
+
+```html
+<button type="button" class="el-button" data-shape="icon-square" data-size="md" aria-label="닫기">
+  <span class="el-icon" data-size="md" aria-hidden="true">
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  </span>
+</button>
+```
+
+## 접근성
+
+- 텍스트나 컨트롤 이름과 함께 쓰는 장식 아이콘은 `.el-icon`과 SVG에 `aria-hidden="true"`를 둡니다.
+- 아이콘만으로 의미를 전달하면 `role="img"`와 `aria-label`을 둡니다.
+- 아이콘 전용 버튼·링크의 이름은 컨트롤의 `aria-label`에 두고, 안쪽 아이콘은 장식으로 숨깁니다.
+- 아이콘은 포커스를 받지 않습니다.
+
+## 스타일 범위
+
+`icon.css`는 `.el-icon`과 그 안쪽만 다룹니다. 초기화는 이 파일에 포함합니다.
+
+- `box-sizing: border-box`
+- `margin: 0`
+- 크기는 `--el-icon-size-*`
+- 색은 `inherit`, SVG는 부모 크기를 채움
+
+미리보기 페이지 레이아웃은 `icon.html`의 페이지 스타일에 두고, 컴포넌트 CSS에 넣지 않습니다.

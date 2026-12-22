@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Icon</title>
+  <link rel="stylesheet" href="../../styles/color.css">
+  <link rel="stylesheet" href="../../styles/token.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="./icon.css">
+  <link rel="stylesheet" href="../button/button.css">
+  <style>
+    html,
+    body {
+      margin: 0;
+      background: var(--color-bg-canvas);
+      color: var(--color-fg-100);
+      font: var(--typo-body-md);
+    }
+
+    .preview {
+      display: grid;
+      gap: var(--space-800);
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: var(--space-800) var(--space-600) var(--space-1200);
+    }
+
+    .preview h1,
+    .preview h2,
+    .preview h3,
+    .preview p {
+      margin: 0;
+    }
+
+    .preview h1 {
+      font: var(--typo-heading-lg);
+    }
+
+    .preview h2 {
+      font: var(--typo-heading-sm);
+    }
+
+    .preview h3,
+    .preview p {
+      color: var(--color-fg-200);
+      font: var(--typo-body-sm);
+    }
+
+    .theme {
+      display: grid;
+      gap: var(--space-600);
+      padding: var(--space-600);
+      border: var(--border-width-sm) solid var(--color-stroke-100);
+      border-radius: var(--radius-lg);
+      background: var(--color-surface-100);
+      color: var(--color-fg-100);
+    }
+
+    .stack,
+    .row,
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-300);
+      align-items: center;
+    }
+
+    .stack {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .block {
+      display: grid;
+      gap: var(--space-300);
+    }
+
+    .size-item,
+    .with-text,
+    .tone {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-200);
+    }
+
+    .size-item {
+      flex-direction: column;
+      gap: var(--space-150);
+      min-width: 48px;
+      color: var(--color-fg-200);
+      font: var(--typo-caption-md);
+    }
+
+    .size-item .el-icon {
+      color: var(--color-fg-100);
+    }
+
+    .tone-primary {
+      color: var(--color-primary-fg);
+    }
+
+    .tone-neutral {
+      color: var(--color-fg-100);
+    }
+
+    .tone-positive {
+      color: var(--color-positive-fg);
+    }
+
+    .tone-negative {
+      color: var(--color-negative-fg);
+    }
+
+    .tone-warning {
+      color: var(--color-warning-fg);
+    }
+  </style>
+</head>
+<body>
+  <main class="preview">
+    <header class="block">
+      <h1>Icon</h1>
+      <p>HTML 아이콘 미리보기입니다. 라이트와 다크 테마를 함께 확인합니다.</p>
+    </header>
+
+    <section class="theme">
+      <h2>Light</h2>
+
+      <div class="block">
+        <h3>Size</h3>
+        <div class="row">
+          <div class="size-item">
+            <span class="el-icon" data-size="2xs" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            2xs
+          </div>
+          <div class="size-item">
+            <span class="el-icon" data-size="xs" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            xs
+          </div>
+          <div class="size-item">
+            <span class="el-icon" data-size="sm" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            sm
+          </div>
+          <div class="size-item">
+            <span class="el-icon" data-size="md" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            md
+          </div>
+          <div class="size-item">
+            <span class="el-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            default
+          </div>
+          <div class="size-item">
+            <span class="el-icon" data-size="lg" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            lg
+          </div>
+          <div class="size-item">
+            <span class="el-icon" data-size="xl" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            xl
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>Color</h3>
+        <div class="row">
+          <span class="tone tone-primary">
+            <span class="el-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            Primary
+          </span>
+          <span class="tone tone-neutral">
+            <span class="el-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="7" cy="7" r="3.25" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M9.5 9.5 13 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            Neutral
+          </span>
+          <span class="tone tone-positive">
+            <span class="el-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            Positive
+          </span>
+          <span class="tone tone-negative">
+            <span class="el-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            Negative
+          </span>
+          <span class="tone tone-warning">
+            <span class="el-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 3.5 14 13.5H2L8 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M8 7v3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="8" cy="12" r="0.75" fill="currentColor"/>
+              </svg>
+            </span>
+            Warning
+          </span>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>With text</h3>
+        <div class="stack">
+          <p class="with-text">
+            <span class="el-icon" data-size="sm" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="7" cy="7" r="3.25" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M9.5 9.5 13 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            검색 결과가 없습니다.
+          </p>
+          <p class="with-text">
+            <span class="el-icon" data-size="md" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            저장했습니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>Standalone meaning</h3>
+        <div class="row">
+          <span class="el-icon tone-warning" data-size="lg" role="img" aria-label="경고">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 3.5 14 13.5H2L8 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M8 7v3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="8" cy="12" r="0.75" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="el-icon tone-positive" data-size="lg" role="img" aria-label="완료">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>In button</h3>
+        <div class="row">
+          <button type="button" class="el-button" data-size="sm" data-icon="start">
+            <span class="el-icon" data-size="sm" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="label">추가</span>
+          </button>
+          <button type="button" class="el-button" data-variant="outline" data-color="neutral" data-icon="end">
+            <span class="label">다음</span>
+            <span class="el-icon" data-size="md" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </button>
+          <button type="button" class="el-button" data-variant="ghost" data-color="negative" data-shape="icon-circle" aria-label="닫기">
+            <span class="el-icon" data-size="md" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="theme" data-theme="dark">
+      <h2>Dark</h2>
+
+      <div class="block">
+        <h3>Size / Color / Button</h3>
+        <div class="row">
+          <span class="el-icon" data-size="sm" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="el-icon" data-size="md" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="7" cy="7" r="3.25" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M9.5 9.5 13 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="el-icon" data-size="lg" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="tone tone-primary">
+            <span class="el-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            Primary
+          </span>
+          <span class="tone tone-warning">
+            <span class="el-icon" role="img" aria-label="경고">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 3.5 14 13.5H2L8 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M8 7v3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="8" cy="12" r="0.75" fill="currentColor"/>
+              </svg>
+            </span>
+            Warning
+          </span>
+          <button type="button" class="el-button" data-variant="outline" data-color="warning" data-shape="icon-square" aria-label="검색">
+            <span class="el-icon" data-size="md" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="7" cy="7" r="3.25" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M9.5 9.5 13 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

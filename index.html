@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="refresh" content="0; url=./components/button/button.html">
   <title>Web Components</title>
   <link rel="stylesheet" href="./styles/color.css">
   <link rel="stylesheet" href="./styles/token.css">
@@ -18,12 +17,20 @@
       font: var(--typo-body-md);
     }
 
+    nav {
+      display: grid;
+      gap: var(--space-300);
+    }
+
     a {
       color: var(--color-primary-fg);
     }
   </style>
 </head>
 <body>
-  <p><a href="./components/button/button.html">Button 미리보기</a></p>
+  <nav>
+    <a href="./components/button/button.html">Button 미리보기</a>
+    <a href="./components/icon/icon.html">Icon 미리보기</a>
+  </nav>
 </body>
 </html>

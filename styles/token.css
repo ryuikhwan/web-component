@@ -7,6 +7,14 @@
   --el-size-lg:  48px;
   --el-size-xl:  56px;
 
+  /* Icon Size */
+  --el-icon-size-2xs: 12px;
+  --el-icon-size-xs:  12px;
+  --el-icon-size-sm:  14px;
+  --el-icon-size-md:  16px;
+  --el-icon-size-lg:  20px;
+  --el-icon-size-xl:  20px;
+
   /* Spacing */
   --space-0:    0px;
   --space-50:   2px;

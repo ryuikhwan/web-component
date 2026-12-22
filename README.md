@@ -2,7 +2,7 @@
 
 순수 HTML/CSS/vanilla JS로 시작해 추후 네이티브 Custom Elements로 전환하는 웹 컴포넌트 프로젝트입니다.
 
-공통 작업 규칙은 `AGENTS.md`, 버튼 명세는 `components/button/button.md`를 참고합니다.
+공통 작업 규칙은 `AGENTS.md`, 버튼 명세는 `components/button/button.md`, 아이콘 명세는 `components/icon/icon.md`를 참고합니다.
 
 ## 폴더 구조
 
@@ -16,15 +16,21 @@
 │   ├── icons/.gitkeep
 │   └── images/.gitkeep
 ├── components/
-│   └── button/
-│       ├── button.md
-│       ├── button.html
-│       ├── button.css
-│       └── button.js
+│   ├── button/
+│   │   ├── button.md
+│   │   ├── button.html
+│   │   ├── button.css
+│   │   └── button.js
+│   └── icon/
+│       ├── icon.md
+│       ├── icon.html
+│       ├── icon.css
+│       └── icon.js
 ├── docs/
 │   ├── index.html
 │   ├── components/
-│   │   └── button.html
+│   │   ├── button.html
+│   │   └── icon.html
 │   ├── scripts/
 │   │   ├── code-view.js
 │   │   └── docs.js
@@ -47,4 +53,4 @@
 
 ## 미리보기
 
-로컬 서버에서 루트 `index.html` 또는 `components/button/button.html`을 엽니다.
+로컬 서버에서 루트 `index.html`, `components/button/button.html`, `components/icon/icon.html`을 엽니다.

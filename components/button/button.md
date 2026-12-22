@@ -100,7 +100,7 @@ HTML 단계의 버튼 명세입니다. 이후 Shadow DOM Custom Element로 옮�
 
 ```html
 <button type="button" class="el-button" data-variant="solid" data-color="primary" data-size="md" data-icon="start">
-  <span class="icon" aria-hidden="true">
+  <span class="el-icon" data-size="md" aria-hidden="true">
     <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
       <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
     </svg>
@@ -113,7 +113,7 @@ HTML 단계의 버튼 명세입니다. 이후 Shadow DOM Custom Element로 옮�
 
 ```html
 <button type="button" class="el-button" data-variant="ghost" data-color="neutral" data-size="md" data-shape="icon-square" aria-label="닫기">
-  <span class="icon" aria-hidden="true">
+  <span class="el-icon" data-size="md" aria-hidden="true">
     <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
       <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
     </svg>
@@ -153,7 +153,7 @@ JS가 생기면 그때 `aria-busy`와 로딩 상태를 토글합니다.
 ## 접근성
 
 - 아이콘 전용 버튼과 아이콘 전용 링크에는 `aria-label`을 둡니다.
-- 장식 SVG와 `.icon`은 `aria-hidden="true"`입니다.
+- 장식 SVG와 `.icon`, `.el-icon`은 `aria-hidden="true"`입니다.
 - `:focus-visible`에 `--color-stroke-focus`, `--focus-ring-width`, `--focus-ring-offset`을 사용합니다.
 - 로딩 중에는 클릭과 키보드 실행이 되지 않아야 합니다.
 - 스피너 애니메이션은 `prefers-reduced-motion: reduce`에서 멈춥니다.
