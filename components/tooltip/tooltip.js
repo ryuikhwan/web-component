@@ -25,8 +25,10 @@
     return (clone.textContent ?? "").replace(/\s+/g, " ").trim();
   };
 
-  const keepInView = (bubble) => {
+  const keepInView = (bubble, trigger) => {
     bubble.style.removeProperty("translate");
+    bubble.style.removeProperty("--el-tooltip-arrow-x");
+    bubble.style.removeProperty("--el-tooltip-arrow-y");
     if (!bubble.matches(":popover-open")) return;
 
     const pad = 8;
@@ -35,6 +37,20 @@
     if (rect.left < pad) shift = pad - rect.left;
     else if (rect.right > window.innerWidth - pad) shift = window.innerWidth - pad - rect.right;
     if (shift) bubble.style.setProperty("translate", `${shift}px 0`);
+
+    const bubbleRect = bubble.getBoundingClientRect();
+    const triggerRect = trigger.getBoundingClientRect();
+    const arrow = 6;
+    const arrowX = Math.min(
+      bubbleRect.width - arrow,
+      Math.max(arrow, triggerRect.left + triggerRect.width / 2 - bubbleRect.left)
+    );
+    const arrowY = Math.min(
+      bubbleRect.height - arrow,
+      Math.max(arrow, triggerRect.top + triggerRect.height / 2 - bubbleRect.top)
+    );
+    bubble.style.setProperty("--el-tooltip-arrow-x", `${arrowX}px`);
+    bubble.style.setProperty("--el-tooltip-arrow-y", `${arrowY}px`);
   };
 
   roots.forEach((root) => {
@@ -49,7 +65,7 @@
     trigger.style.setProperty("anchor-name", anchorName);
     bubble.style.setProperty("position-anchor", anchorName);
     bubble.addEventListener("toggle", () => {
-      window.setTimeout(() => keepInView(bubble), 140);
+      window.setTimeout(() => keepInView(bubble, trigger), 140);
     });
 
     const clickMode = root.hasAttribute("data-trigger") && root.getAttribute("data-trigger") === "click";
@@ -106,7 +122,7 @@
       clearTimers();
       hideTimer = window.setTimeout(() => {
         if (bubble.matches(":popover-open")) bubble.hidePopover();
-      }, 300);
+      }, 450);
     };
 
     trigger.addEventListener("pointerenter", open);

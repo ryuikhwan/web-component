@@ -145,7 +145,7 @@
       background: var(--el-tooltip-bg);
       rotate: 45deg;
       inset-block-start: calc(100% - (var(--el-tooltip-arrow) / 2));
-      inset-inline-start: calc(50% - (var(--el-tooltip-arrow) / 2));
+      inset-inline-start: calc(var(--el-tooltip-arrow-x, 50%) - (var(--el-tooltip-arrow) / 2));
     }
   }
 
@@ -154,12 +154,12 @@
   }
 
   &[data-arrow][data-position="left"] .bubble::after {
-    inset-block-start: calc(50% - (var(--el-tooltip-arrow) / 2));
+    inset-block-start: calc(var(--el-tooltip-arrow-y, 50%) - (var(--el-tooltip-arrow) / 2));
     inset-inline-start: calc(100% - (var(--el-tooltip-arrow) / 2));
   }
 
   &[data-arrow][data-position="right"] .bubble::after {
-    inset-block-start: calc(50% - (var(--el-tooltip-arrow) / 2));
+    inset-block-start: calc(var(--el-tooltip-arrow-y, 50%) - (var(--el-tooltip-arrow) / 2));
     inset-inline-start: calc(var(--el-tooltip-arrow) / -2);
   }
 
@@ -206,6 +206,22 @@
 
   .el-tooltip[data-arrow][data-position="right"] .bubble::after {
     inset-inline-start: calc(100% - (var(--el-tooltip-arrow) / 2));
+  }
+}
+
+@container anchored(fallback: block-start) {
+  .el-tooltip[data-arrow][data-position="left"] .bubble::after,
+  .el-tooltip[data-arrow][data-position="right"] .bubble::after {
+    inset-block-start: calc(100% - (var(--el-tooltip-arrow) / 2));
+    inset-inline-start: calc(var(--el-tooltip-arrow-x, 50%) - (var(--el-tooltip-arrow) / 2));
+  }
+}
+
+@container anchored(fallback: block-end) {
+  .el-tooltip[data-arrow][data-position="left"] .bubble::after,
+  .el-tooltip[data-arrow][data-position="right"] .bubble::after {
+    inset-block-start: calc(var(--el-tooltip-arrow) / -2);
+    inset-inline-start: calc(var(--el-tooltip-arrow-x, 50%) - (var(--el-tooltip-arrow) / 2));
   }
 }
 
