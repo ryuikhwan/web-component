@@ -41,6 +41,7 @@
 - 포커스 표시는 `:focus-visible`과 포커스 링 토큰을 사용합니다.
 - 이동은 `<a>`, 동작 실행은 `<button>`을 사용합니다.
 - Custom Element 전환 전까지 컴포넌트 JS는 필요한 동작이 생기기 전까지 비워 둘 수 있습니다.
+- `display`가 바뀌며 나타나고 사라지는 전환은 `transition-behavior: allow-discrete`와 `@starting-style`을 해당 컴포넌트에 둡니다.
 
 ## 버튼
 
@@ -53,4 +54,3 @@
 ## 툴팁
 
 툴팁 속성, 마크업, 접근성 규칙은 `components/tooltip/tooltip.md`를 따릅니다.
-- `display`가 바뀌며 나타나고 사라지는 전환은 `transition-behavior: allow-discrete`와 `@starting-style`을 해당 컴포넌트에 둡니다.
