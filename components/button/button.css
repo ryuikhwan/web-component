@@ -216,8 +216,8 @@
     width: 100%;
   }
 
-  &:disabled,
-  &[aria-disabled="true"] {
+  &:disabled:not([data-loading]),
+  &[aria-disabled="true"]:not([data-loading]) {
     opacity: var(--opacity-disabled);
     cursor: not-allowed;
     pointer-events: none;

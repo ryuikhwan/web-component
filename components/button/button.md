@@ -146,7 +146,7 @@ neutral의 outline/ghost 글자색은 `--color-fg-100`을 사용합니다.
 - 텍스트 버튼: 라벨과 아이콘을 숨기고 스피너를 가운데 표시합니다. 너비는 유지합니다.
 - 아이콘 전용: 아이콘을 숨기고 스피너만 표시합니다. 정사각·원 크기는 유지합니다.
 
-로딩 예시에는 `data-loading`, `aria-busy="true"`, 버튼이면 `disabled`를 함께 둡니다. 링크 로딩은 `aria-busy="true"`, `aria-disabled="true"`, `tabindex="-1"`을 둡니다.
+로딩 예시에는 `data-loading`, `aria-busy="true"`, 버튼이면 `disabled`를 함께 둡니다. 링크 로딩은 `aria-busy="true"`, `aria-disabled="true"`, `tabindex="-1"`을 둡니다. 로딩 중에는 입력을 막고, 비활성 투명도는 적용하지 않습니다.
 
 JS가 생기면 그때 `aria-busy`와 로딩 상태를 토글합니다.
 
