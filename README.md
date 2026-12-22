@@ -47,4 +47,4 @@
 
 ## 미리보기
 
-로컬 서버에서 `components/button/button.html`을 엽니다.
+로컬 서버에서 루트 `index.html` 또는 `components/button/button.html`을 엽니다.
