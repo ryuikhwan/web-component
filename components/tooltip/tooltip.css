@@ -20,7 +20,7 @@
     position: fixed;
     inset: auto;
     inline-size: max-content;
-    max-inline-size: min(240px, calc(100vw - var(--space-600)));
+    max-inline-size: min(240px, calc(100vw - var(--space-800)));
     margin: 0;
     padding: var(--space-150) var(--space-200);
     border: 0;
@@ -43,7 +43,7 @@
       overlay var(--duration-fast) allow-discrete,
       display var(--duration-fast) allow-discrete;
     position-area: block-start;
-    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline, block-start, block-end;
     margin-block-end: var(--el-tooltip-gap);
     container-type: anchored;
 
@@ -55,16 +55,18 @@
     .content {
       display: grid;
       gap: var(--space-150);
+      color: inherit;
+      font: inherit;
     }
 
     p,
     ul,
-    ol {
+    ol,
+    a,
+    li {
       margin: 0;
-    }
-
-    a {
       color: inherit;
+      font: inherit;
     }
 
     .close {
@@ -162,7 +164,7 @@
   }
 
   &[data-trigger="click"] .bubble {
-    max-inline-size: min(280px, calc(100vw - var(--space-600)));
+    max-inline-size: min(280px, calc(100vw - var(--space-800)));
     padding: var(--space-300);
     padding-inline-end: var(--space-700);
   }

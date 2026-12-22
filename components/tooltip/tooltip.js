@@ -25,6 +25,18 @@
     return (clone.textContent ?? "").replace(/\s+/g, " ").trim();
   };
 
+  const keepInView = (bubble) => {
+    bubble.style.removeProperty("translate");
+    if (!bubble.matches(":popover-open")) return;
+
+    const pad = 8;
+    const rect = bubble.getBoundingClientRect();
+    let shift = 0;
+    if (rect.left < pad) shift = pad - rect.left;
+    else if (rect.right > window.innerWidth - pad) shift = window.innerWidth - pad - rect.right;
+    if (shift) bubble.style.setProperty("translate", `${shift}px 0`);
+  };
+
   roots.forEach((root) => {
     const trigger = root.querySelector(":scope > button, :scope > a");
     const bubble = root.querySelector(":scope > .bubble");
@@ -36,6 +48,9 @@
     const anchorName = `--${bubble.id}`;
     trigger.style.setProperty("anchor-name", anchorName);
     bubble.style.setProperty("position-anchor", anchorName);
+    bubble.addEventListener("toggle", () => {
+      window.setTimeout(() => keepInView(bubble), 140);
+    });
 
     const clickMode = root.hasAttribute("data-trigger") && root.getAttribute("data-trigger") === "click";
 
@@ -91,7 +106,7 @@
       clearTimers();
       hideTimer = window.setTimeout(() => {
         if (bubble.matches(":popover-open")) bubble.hidePopover();
-      }, 120);
+      }, 300);
     };
 
     trigger.addEventListener("pointerenter", open);
