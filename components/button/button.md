@@ -1,0 +1,172 @@
+# Button
+
+HTML 단계의 버튼 명세입니다. 이후 Shadow DOM Custom Element로 옮길 때도 이 속성 의미와 시각 규칙을 유지합니다.
+
+미리보기: `components/button/button.html`  
+스타일: `components/button/button.css`  
+동작 스크립트: `components/button/button.js` (현재 비어 있음)
+
+## 파일
+
+- 구현과 미리보기는 `components/button/`에 둡니다.
+- `docs/`는 이 컴포넌트를 불러와 설명합니다.
+
+## 요소
+
+기본은 `<button class="el-button">`입니다. 폼 안 기본 `type`이 `submit`이므로, 일반 동작 버튼에는 `type="button"`을 적습니다.
+
+페이지 이동을 버튼처럼 보이게 할 때만 `<a class="el-button" href="...">`를 사용합니다. 링크는 링크 의미와 Enter 동작을 유지합니다.
+
+## 기본값
+
+속성을 생략하면 아래와 같습니다.
+
+- `data-variant`: `solid`
+- `data-color`: `primary`
+- `data-size`: `md`
+- `data-shape`: 없음. 기본 라운드
+- `data-icon`: 없음. 아이콘이 있으면 마크업 순서를 따름
+
+## 속성
+
+### data-variant
+
+- `solid`
+- `outline`
+- `ghost`
+
+### data-color
+
+- `primary`
+- `neutral`
+- `positive`
+- `negative`
+- `warning`
+
+`secondary`는 사용하지 않습니다.
+
+### data-size
+
+토큰 `--el-size-*`와 같은 이름을 사용합니다.
+
+- `2xs`: 20px
+- `xs`: 24px
+- `sm`: 32px
+- `md`: 40px
+- `lg`: 48px
+- `xl`: 56px
+
+`2xs`는 짧은 라벨과 아이콘 전용에 적합합니다.
+
+### data-shape
+
+- 없음: 기본 라운드
+- `pill`: 텍스트 버튼의 알약형
+- `icon-square`: 아이콘 전용, 둥근 사각
+- `icon-circle`: 아이콘 전용, 원형
+
+아이콘 전용은 `.label`을 넣지 않고, `aria-label`로 이름을 줍니다.
+
+### data-icon
+
+텍스트와 아이콘을 함께 쓸 때 아이콘 위치입니다.
+
+- `start`: `.icon` 다음 `.label`
+- `end`: `.label` 다음 `.icon`
+
+`both`는 사용하지 않습니다. 아이콘 전용에는 `data-icon`을 쓰지 않습니다.
+
+### boolean
+
+- `data-full-width`: 텍스트 버튼 너비를 100%로 늘립니다. 아이콘 전용에는 적용하지 않습니다.
+- `data-loading`: 로딩 상태입니다.
+
+### 표준 속성
+
+- `disabled`: `<button>` 비활성
+- `<a>` 비활성: `aria-disabled="true"`와 `tabindex="-1"`
+
+## 마크업
+
+텍스트:
+
+```html
+<button type="button" class="el-button">
+  <span class="label">저장</span>
+</button>
+```
+
+아이콘 + 텍스트:
+
+```html
+<button type="button" class="el-button" data-variant="solid" data-color="primary" data-size="md" data-icon="start">
+  <span class="icon" aria-hidden="true">
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  </span>
+  <span class="label">추가</span>
+</button>
+```
+
+아이콘 전용:
+
+```html
+<button type="button" class="el-button" data-variant="ghost" data-color="neutral" data-size="md" data-shape="icon-square" aria-label="닫기">
+  <span class="icon" aria-hidden="true">
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  </span>
+</button>
+```
+
+링크:
+
+```html
+<a class="el-button" href="/docs" data-variant="outline" data-color="neutral">
+  <span class="label">문서</span>
+</a>
+```
+
+## 색
+
+라벨, 아이콘, 스피너, 테두리는 `data-variant`와 `data-color` 조합의 시맨틱 토큰을 사용합니다.
+
+- `solid`: `--color-*-solid`, `--color-*-on-solid`, hover/active는 `--color-*-solid-hover`, `--color-*-solid-active`
+- `outline`: 배경 투명, 글자·아이콘은 강조색, 테두리는 `--color-*-stroke` 또는 neutral의 `--color-neutral-stroke`
+- `ghost`: 배경 투명, hover/active는 `--color-*-ghost-hover`, `--color-*-ghost-active`
+
+neutral의 outline/ghost 글자색은 `--color-fg-100`을 사용합니다.
+
+## 로딩
+
+기본 마크업에는 스피너 노드를 넣지 않습니다. `[data-loading]`일 때 CSS가 스피너를 그립니다.
+
+- 텍스트 버튼: 라벨과 아이콘을 숨기고 스피너를 가운데 표시합니다. 너비는 유지합니다.
+- 아이콘 전용: 아이콘을 숨기고 스피너만 표시합니다. 정사각·원 크기는 유지합니다.
+
+로딩 예시에는 `data-loading`, `aria-busy="true"`, 버튼이면 `disabled`를 함께 둡니다. 링크 로딩은 `aria-busy="true"`, `aria-disabled="true"`, `tabindex="-1"`을 둡니다.
+
+JS가 생기면 그때 `aria-busy`와 로딩 상태를 토글합니다.
+
+## 접근성
+
+- 아이콘 전용 버튼과 아이콘 전용 링크에는 `aria-label`을 둡니다.
+- 장식 SVG와 `.icon`은 `aria-hidden="true"`입니다.
+- `:focus-visible`에 `--color-stroke-focus`, `--focus-ring-width`, `--focus-ring-offset`을 사용합니다.
+- 로딩 중에는 클릭과 키보드 실행이 되지 않아야 합니다.
+- 스피너 애니메이션은 `prefers-reduced-motion: reduce`에서 멈춥니다.
+
+## 스타일 범위
+
+`button.css`는 `.el-button`과 그 안쪽만 다룹니다. 초기화는 이 파일에 포함합니다.
+
+- `box-sizing: border-box`
+- `margin: 0`
+- `appearance: none`
+- 기본 테두리·배경 제거
+- 글꼴은 토큰으로 지정
+- `<a>`는 밑줄 제거
+
+미리보기 페이지 레이아웃은 `button.html`의 페이지 스타일에 두고, 컴포넌트 CSS에 넣지 않습니다.
