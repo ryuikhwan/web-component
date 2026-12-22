@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tooltip</title>
+  <link rel="stylesheet" href="../../styles/color.css">
+  <link rel="stylesheet" href="../../styles/token.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../button/button.css">
+  <link rel="stylesheet" href="../icon/icon.css">
+  <link rel="stylesheet" href="./tooltip.css">
+  <style>
+    html,
+    body {
+      margin: 0;
+      background: var(--color-bg-canvas);
+      color: var(--color-fg-100);
+      font: var(--typo-body-md);
+    }
+
+    .preview {
+      display: grid;
+      gap: var(--space-800);
+      max-inline-size: 1080px;
+      margin: 0 auto;
+      padding: var(--space-800) var(--space-600) var(--space-1200);
+    }
+
+    .preview h1,
+    .preview h2,
+    .preview h3,
+    .preview p {
+      margin: 0;
+    }
+
+    .preview h1 {
+      font: var(--typo-heading-lg);
+    }
+
+    .preview h2 {
+      font: var(--typo-heading-sm);
+    }
+
+    .preview h3,
+    .preview p {
+      color: var(--color-fg-200);
+      font: var(--typo-body-sm);
+    }
+
+    .theme {
+      display: grid;
+      gap: var(--space-600);
+      padding: var(--space-600);
+      border: var(--border-width-sm) solid var(--color-stroke-100);
+      border-radius: var(--radius-lg);
+      background: var(--color-surface-100);
+      color: var(--color-fg-100);
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-300);
+      align-items: center;
+    }
+
+    .block {
+      display: grid;
+      gap: var(--space-300);
+    }
+
+    .edge {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-300);
+    }
+  </style>
+</head>
+<body>
+  <main class="preview">
+    <header class="block">
+      <h1>Tooltip</h1>
+      <p>HTML 툴팁 미리보기입니다. 호버가 기본이고, 클릭 팝오버와 화살표를 함께 확인합니다.</p>
+    </header>
+
+    <section class="theme">
+      <h2>Light</h2>
+
+      <div class="block">
+        <h3>Hover</h3>
+        <div class="row">
+          <span class="el-tooltip">
+            <button type="button" class="el-button" data-variant="outline" data-color="neutral">
+              <span class="label">저장</span>
+            </button>
+            <span class="bubble" popover="hint" role="tooltip">변경 내용을 저장합니다</span>
+          </span>
+          <span class="el-tooltip" data-arrow>
+            <button type="button" class="el-button" data-shape="icon-square" aria-label="검색">
+              <span class="el-icon" data-size="md" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="7" cy="7" r="3.25" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M9.5 9.5 13 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </button>
+            <span class="bubble" popover="hint" role="tooltip">검색</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>Position</h3>
+        <div class="row">
+          <span class="el-tooltip" data-position="top" data-arrow>
+            <button type="button" class="el-button" data-variant="ghost" data-color="neutral">
+              <span class="label">Top</span>
+            </button>
+            <span class="bubble" popover="hint" role="tooltip">위쪽</span>
+          </span>
+          <span class="el-tooltip" data-position="bottom" data-arrow>
+            <button type="button" class="el-button" data-variant="ghost" data-color="neutral">
+              <span class="label">Bottom</span>
+            </button>
+            <span class="bubble" popover="hint" role="tooltip">아래쪽</span>
+          </span>
+          <span class="el-tooltip" data-position="left" data-arrow>
+            <button type="button" class="el-button" data-variant="ghost" data-color="neutral">
+              <span class="label">Left</span>
+            </button>
+            <span class="bubble" popover="hint" role="tooltip">왼쪽</span>
+          </span>
+          <span class="el-tooltip" data-position="right" data-arrow>
+            <button type="button" class="el-button" data-variant="ghost" data-color="neutral">
+              <span class="label">Right</span>
+            </button>
+            <span class="bubble" popover="hint" role="tooltip">오른쪽</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>Click</h3>
+        <div class="row">
+          <span class="el-tooltip" data-trigger="click" data-position="bottom" data-arrow>
+            <button type="button" class="el-button">
+              <span class="label">도움말</span>
+            </button>
+            <div class="bubble" popover="auto">
+              <div class="content">
+                <p>저장하면 변경 내용이 반영됩니다.</p>
+                <p><a href="#tooltip-details">자세히 보기</a></p>
+              </div>
+              <button type="button" class="close" aria-label="닫기">
+                <span class="el-icon" data-size="2xs" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </span>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>Edge</h3>
+        <div class="edge">
+          <span class="el-tooltip" data-position="left" data-arrow>
+            <button type="button" class="el-button" data-variant="outline" data-color="neutral">
+              <span class="label">왼쪽 가장자리</span>
+            </button>
+            <span class="bubble" popover="hint" role="tooltip">공간이 없으면 반대편으로 넘어갑니다</span>
+          </span>
+          <span class="el-tooltip" data-position="right" data-arrow>
+            <button type="button" class="el-button" data-variant="outline" data-color="neutral">
+              <span class="label">오른쪽 가장자리</span>
+            </button>
+            <span class="bubble" popover="hint" role="tooltip">공간이 없으면 반대편으로 넘어갑니다</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="theme" data-theme="dark">
+      <h2>Dark</h2>
+      <div class="block">
+        <h3>Hover / Click</h3>
+        <div class="row">
+          <span class="el-tooltip" data-arrow>
+            <button type="button" class="el-button" data-variant="outline" data-color="neutral">
+              <span class="label">저장</span>
+            </button>
+            <span class="bubble" popover="hint" role="tooltip">변경 내용을 저장합니다</span>
+          </span>
+          <span class="el-tooltip" data-trigger="click" data-arrow>
+            <button type="button" class="el-button" data-color="neutral">
+              <span class="label">안내</span>
+            </button>
+            <div class="bubble" popover="auto">
+              <div class="content">
+                <p>다크 테마에서도 닫기 버튼으로 닫을 수 있습니다.</p>
+              </div>
+              <button type="button" class="close" aria-label="닫기">
+                <span class="el-icon" data-size="2xs" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="./tooltip.js"></script>
+</body>
+</html>

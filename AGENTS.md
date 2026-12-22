@@ -49,3 +49,8 @@
 ## 아이콘
 
 아이콘 속성, 마크업, 접근성 규칙은 `components/icon/icon.md`를 따릅니다.
+
+## 툴팁
+
+툴팁 속성, 마크업, 접근성 규칙은 `components/tooltip/tooltip.md`를 따릅니다.
+- `display`가 바뀌며 나타나고 사라지는 전환은 `transition-behavior: allow-discrete`와 `@starting-style`을 해당 컴포넌트에 둡니다.
