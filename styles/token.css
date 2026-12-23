@@ -1,3 +1,6 @@
+@import url("../assets/fonts/pretendard/variable/pretendardvariable.css");
+@import url("../assets/fonts/pretendard/static/pretendard.css");
+
 :root {
   /* Element Size */
   --el-size-2xs: 20px;
@@ -54,7 +57,7 @@
   --border-width-lg:   2px;
 
   /* Typography - Primitive */
-  --font-family-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --font-size-2xs: 11px;
