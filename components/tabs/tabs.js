@@ -13,9 +13,32 @@
     return node.id = id;
   }
 
-  function mount(root, list) {
-    const header = list.parentElement;
-    header.querySelectorAll(":scope > [data-tabs-control]").forEach(node => node.remove());
+  const owners = new Map();
+  const key = tab => tab.value || tab.getAttribute("aria-controls");
+
+  function mount(list) {
+    const ids = new Set();
+    let header = list;
+    const group = () => list.getAttribute("role") === "group";
+
+    function release() {
+      for (const id of ids) {
+        if (owners.get(id) === list) owners.delete(id);
+      }
+      ids.clear();
+    }
+
+    function removeControls() {
+      prev?.remove();
+      next?.remove();
+      if (header !== list && header.hasAttribute("data-tabs-generated")) {
+        if (list.parentElement === header) header.replaceWith(list);
+        else if (!header.children.length) header.remove();
+      }
+      prev = next = null;
+      header = list;
+    }
+
     const events = new AbortController();
     const { signal } = events;
     let tabs = [];
@@ -44,7 +67,7 @@
       if (!header.clientWidth) return;
       if (prev) {
         // 버튼이 차지한 공간 때문에 넘침이 계속된다고 오판하지 않도록 전체 폭과 비교합니다.
-        const hide = root.hasAttribute("data-wrap") || list.scrollWidth <= header.clientWidth;
+        const hide = list.hasAttribute("data-wrap") || list.scrollWidth <= header.clientWidth;
         prev.hidden = next.hidden = hide;
       }
       const style = list.style;
@@ -54,12 +77,12 @@
       edges();
     }
 
-    const manual = () => root.dataset.activation === "manual";
+    const manual = () => !group() && list.dataset.activation === "manual";
     const focusTarget = () => manual() && tabs.includes(document.activeElement) &&
       enabled(document.activeElement) ? document.activeElement : selected;
 
     function reveal(tab = focusTarget()) {
-      if (!tab || root.hasAttribute("data-wrap")) return;
+      if (!tab || list.hasAttribute("data-wrap")) return;
       const rect = tab.getBoundingClientRect();
       const view = list.getBoundingClientRect();
       const pad = Math.min(view.width * 0.15, 24);
@@ -89,34 +112,61 @@
     function sync(user = false) {
       const previous = selected;
       const restoreFocus = previous && document.activeElement === previous;
-      const panels = [...root.querySelectorAll(':scope > [role="tabpanel"]')];
-      const byValue = new Map(panels.map(panel => [panel.dataset.panel, panel]));
-      tabs = [...list.querySelectorAll(':scope > button[role="tab"]')];
-      selected = tabs.find(tab => enabled(tab) && tab.value === root.dataset.value) ||
-        tabs.find(tab => enabled(tab) && tab.getAttribute("aria-selected") === "true") || tabs.find(enabled);
-      if (selected && root.dataset.value !== selected.value) root.dataset.value = selected.value;
+      const state = group() ? "aria-pressed" : "aria-selected";
+      tabs = [...list.querySelectorAll(":scope > button")];
+      selected = tabs.find(tab => enabled(tab) && key(tab) === list.dataset.value) ||
+        tabs.find(tab => enabled(tab) && tab.getAttribute(state) === "true") || tabs.find(enabled);
+      if (selected && key(selected) && list.dataset.value !== key(selected)) {
+        list.dataset.value = key(selected);
+      }
 
       const stop = focusTarget();
+      const oldIds = new Set(ids);
+      release();
       for (const tab of tabs) {
-        const panel = byValue.get(tab.value);
-        tab.setAttribute("aria-selected", String(tab === selected));
+        tab.setAttribute(state, String(tab === selected));
+        if (group()) continue;
         tab.tabIndex = tab === stop ? 0 : -1;
-        if (panel) {
-          tab.setAttribute("aria-controls", identify(panel));
-          panel.setAttribute("aria-labelledby", identify(tab));
-        } else tab.removeAttribute("aria-controls");
+        const id = tab.getAttribute("aria-controls");
+        if (!id || owners.has(id)) continue;
+        owners.set(id, list);
+        ids.add(id);
+        const panel = document.getElementById(id);
+        if (!panel?.matches('[role="tabpanel"]')) continue;
+        panel.setAttribute("aria-labelledby", identify(tab));
+        panel.hidden = tab !== selected;
       }
-      for (const panel of panels) panel.hidden = !selected || panel.dataset.panel !== selected.value;
+      for (const id of oldIds) {
+        if (owners.has(id)) continue;
+        const panel = document.getElementById(id);
+        if (panel?.matches('[role="tabpanel"]')) {
+          panel.hidden = true;
+          panel.removeAttribute("aria-labelledby");
+        }
+      }
 
-      if (root.hasAttribute("data-scroll-buttons") && !prev) {
+      if (prev && (!list.hasAttribute("data-scroll-buttons") || header !== list.parentElement)) {
+        removeControls();
+      }
+      if (list.hasAttribute("data-scroll-buttons") && !prev) {
+        if (list.parentElement.matches(".el-tabs-scroll")) {
+          header = list.parentElement;
+        } else {
+          header = document.createElement("div");
+          header.className = "el-tabs-scroll";
+          header.dataset.tabsGenerated = "";
+          list.before(header);
+          header.append(list);
+        }
         prev = control("prev", "이전 탭 보기", -1);
         next = control("next", "다음 탭 보기", 1);
         list.before(prev);
         list.after(next);
-      } else if (!root.hasAttribute("data-scroll-buttons") && prev) {
-        prev.remove();
-        next.remove();
-        prev = next = null;
+      }
+      if (prev) {
+        const style = getComputedStyle(list);
+        header.style.setProperty("--control-size", style.getPropertyValue("--tabs-size"));
+        header.style.setProperty("--control-radius", style.getPropertyValue("--tabs-radius"));
       }
       if (!user) {
         resize.disconnect();
@@ -134,11 +184,11 @@
 
     function activate(tab) {
       if (!enabled(tab) || tab === selected) return;
-      const previous = selected?.value;
-      root.dataset.value = tab.value;
+      const previous = selected && key(selected);
+      list.dataset.value = key(tab);
       sync(true);
-      root.dispatchEvent(new CustomEvent("tabchange", {
-        bubbles: true, composed: true, detail: { value: tab.value, previous },
+      list.dispatchEvent(new CustomEvent("tabchange", {
+        bubbles: true, composed: true, detail: { value: key(tab), previous },
       }));
     }
 
@@ -149,11 +199,11 @@
     }, { signal });
 
     list.addEventListener("click", event => {
-      const tab = event.target.closest('[role="tab"]');
+      const tab = event.target.closest("button");
       if (tab?.parentElement === list) activate(tab);
     }, { signal });
     list.addEventListener("keydown", event => {
-      if (event.altKey || event.metaKey || event.ctrlKey) return;
+      if (group() || event.altKey || event.metaKey || event.ctrlKey) return;
       const options = tabs.filter(enabled);
       const index = options.indexOf(event.target);
       if (index < 0) return;
@@ -175,7 +225,7 @@
     }, { signal });
     list.addEventListener("wheel", event => {
       if (event.defaultPrevented || event.ctrlKey || event.shiftKey || event.deltaX || !event.deltaY || !limit() ||
-          root.hasAttribute("data-wrap") || !event.cancelable) return;
+          list.hasAttribute("data-wrap") || !event.cancelable) return;
       const unit = event.deltaMode === 1 ? list.clientHeight : event.deltaMode === 2 ? list.clientWidth : 1;
       const before = list.scrollLeft;
       list.scrollLeft += event.deltaY * unit * (rtl() ? -1 : 1);
@@ -191,47 +241,51 @@
         events.abort();
         resize.disconnect();
         cancelAnimationFrame(frame);
-        prev?.remove();
-        next?.remove();
+        release();
+        removeControls();
       },
     };
   }
 
-  function update(root) {
-    const list = root.querySelector(':scope > .header > [role="tablist"]');
-    let instance = instances.get(root);
-    if (instance && (!root.isConnected || list !== instance.list)) {
-      instance.destroy();
-      instances.delete(root);
-      instance = null;
+  function update(list) {
+    let instance = instances.get(list);
+    if (!list.isConnected) {
+      instance?.destroy();
+      instances.delete(list);
+      return;
     }
-    if (!root.isConnected || !list) return;
+    if (!list.hasAttribute("role")) list.setAttribute("role", "group");
     if (!instance) {
-      instance = mount(root, list);
-      instances.set(root, instance);
+      instance = mount(list);
+      instances.set(list, instance);
     }
     instance.sync();
   }
 
   document.querySelectorAll(".el-tabs").forEach(update);
   new MutationObserver(records => {
-    const roots = new Set();
-    for (const { target, addedNodes, removedNodes, attributeName } of records) {
-      if (attributeName === "hidden" && !target.matches('[role="tab"]')) continue;
-      const root = target.closest?.(".el-tabs");
-      if (root && (target === root || target === instances.get(root)?.list ||
-          target.parentElement === root && target.matches(".header, [role=tabpanel]") ||
-          target.matches('[role="tab"]'))) roots.add(root);
+    const lists = new Set();
+    function collect(node) {
+      if (node.matches(".el-tabs")) lists.add(node);
+      if (owners.has(node.id)) lists.add(owners.get(node.id));
+    }
+    for (const { target, addedNodes, removedNodes, attributeName, oldValue } of records) {
+      if (attributeName === "id" && owners.has(oldValue)) lists.add(owners.get(oldValue));
+      if (attributeName === "id" || attributeName === "role") collect(target);
+      if (target.matches(".el-tabs")) lists.add(target);
+      if (target.matches(".el-tabs > button")) lists.add(target.parentElement);
       for (const node of [...addedNodes, ...removedNodes]) {
         if (node.nodeType !== 1) continue;
-        if (node.matches(".el-tabs")) roots.add(node);
-        node.querySelectorAll(".el-tabs").forEach(child => roots.add(child));
+        collect(node);
+        node.querySelectorAll('.el-tabs, [role="tabpanel"][id]').forEach(collect);
       }
     }
-    roots.forEach(update);
+    // 같은 ID를 재사용하는 렌더링에서는 이전 목록의 연결을 먼저 해제합니다.
+    for (const list of lists) if (!list.isConnected) update(list);
+    for (const list of lists) if (list.isConnected) update(list);
   }).observe(document.documentElement, {
-    subtree: true, childList: true,
-    attributeFilter: ["data-activation", "data-value", "value", "data-panel", "data-scroll-buttons", "data-wrap",
-      "data-size", "data-variant", "aria-disabled", "disabled", "hidden", "dir"],
+    subtree: true, childList: true, attributeOldValue: true,
+    attributeFilter: ["data-activation", "data-value", "value", "aria-controls", "id", "role",
+      "data-scroll-buttons", "data-wrap", "data-size", "data-variant", "aria-disabled", "disabled", "hidden", "dir"],
   });
 })();
