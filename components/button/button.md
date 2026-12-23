@@ -48,6 +48,8 @@ HTML 단계의 버튼 명세입니다. 이후 Shadow DOM Custom Element로 옮�
 
 ### data-size
 
+`min-inline-size`는 해당 크기의 높이와 같습니다. 데이터 로딩 중 라벨이 비어도 이 너비를 유지합니다. 텍스트가 없을 때도 버튼의 접근 가능한 이름을 제공합니다.
+
 토큰 `--el-size-*`와 같은 이름을 사용합니다.
 
 - `2xs`: 20px

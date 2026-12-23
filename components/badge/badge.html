@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Badge · Web Components</title>
+  <link rel="stylesheet" href="../../styles/color.css">
+  <link rel="stylesheet" href="../../styles/token.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../button/button.css">
+  <link rel="stylesheet" href="./badge.css">
+  <link rel="stylesheet" href="../../styles/preview.css">
+  <style>
+    .preview .theme, .preview { grid-template-columns: minmax(0, 1fr); }
+    .preview .anchors { gap: var(--space-800); padding: var(--space-400); }
+  </style>
+</head>
+<body>
+  <main class="preview">
+    <div class="block">
+      <h1>Badge</h1>
+      <p>상태와 개수를 짧게 표시합니다. 배지 자체는 클릭하거나 선택할 수 없습니다.</p>
+    </div>
+    <section class="theme">
+      <h2>라이트 · 색상과 표현 방식</h2>
+      <div class="block">
+        <h3>soft</h3>
+        <div class="row">
+          <span class="el-badge" data-variant="soft" data-color="neutral">대기</span>
+          <span class="el-badge" data-variant="soft" data-color="primary">신규</span>
+          <span class="el-badge" data-variant="soft" data-color="positive">완료</span>
+          <span class="el-badge" data-variant="soft" data-color="negative">오류</span>
+          <span class="el-badge" data-variant="soft" data-color="warning">주의</span>
+        </div>
+      </div>
+      <div class="block">
+        <h3>solid</h3>
+        <div class="row">
+          <span class="el-badge" data-variant="solid" data-color="neutral">대기</span>
+          <span class="el-badge" data-variant="solid" data-color="primary">신규</span>
+          <span class="el-badge" data-variant="solid" data-color="positive">완료</span>
+          <span class="el-badge" data-variant="solid" data-color="negative">오류</span>
+          <span class="el-badge" data-variant="solid" data-color="warning">주의</span>
+        </div>
+      </div>
+      <div class="block">
+        <h3>outline</h3>
+        <div class="row">
+          <span class="el-badge" data-variant="outline" data-color="neutral">대기</span>
+          <span class="el-badge" data-variant="outline" data-color="primary">신규</span>
+          <span class="el-badge" data-variant="outline" data-color="positive">완료</span>
+          <span class="el-badge" data-variant="outline" data-color="negative">오류</span>
+          <span class="el-badge" data-variant="outline" data-color="warning">주의</span>
+        </div>
+      </div>
+      <div class="block">
+        <h3>text</h3>
+        <div class="row">
+          <span class="el-badge" data-variant="text" data-color="neutral">대기</span>
+          <span class="el-badge" data-variant="text" data-color="primary">신규</span>
+          <span class="el-badge" data-variant="text" data-color="positive">완료</span>
+          <span class="el-badge" data-variant="text" data-color="negative">오류</span>
+          <span class="el-badge" data-variant="text" data-color="warning">주의</span>
+        </div>
+      </div>
+    </section>
+    <section class="theme" data-theme="dark">
+      <h2>다크 · 색상과 표현 방식</h2>
+      <div class="block">
+        <h3>soft</h3>
+        <div class="row">
+          <span class="el-badge" data-variant="soft" data-color="neutral">대기</span>
+          <span class="el-badge" data-variant="soft" data-color="primary">신규</span>
+          <span class="el-badge" data-variant="soft" data-color="positive">완료</span>
+          <span class="el-badge" data-variant="soft" data-color="negative">오류</span>
+          <span class="el-badge" data-variant="soft" data-color="warning">주의</span>
+        </div>
+      </div>
+      <div class="block">
+        <h3>solid</h3>
+        <div class="row">
+          <span class="el-badge" data-variant="solid" data-color="neutral">대기</span>
+          <span class="el-badge" data-variant="solid" data-color="primary">신규</span>
+          <span class="el-badge" data-variant="solid" data-color="positive">완료</span>
+          <span class="el-badge" data-variant="solid" data-color="negative">오류</span>
+          <span class="el-badge" data-variant="solid" data-color="warning">주의</span>
+        </div>
+      </div>
+      <div class="block">
+        <h3>outline</h3>
+        <div class="row">
+          <span class="el-badge" data-variant="outline" data-color="neutral">대기</span>
+          <span class="el-badge" data-variant="outline" data-color="primary">신규</span>
+          <span class="el-badge" data-variant="outline" data-color="positive">완료</span>
+          <span class="el-badge" data-variant="outline" data-color="negative">오류</span>
+          <span class="el-badge" data-variant="outline" data-color="warning">주의</span>
+        </div>
+      </div>
+      <div class="block">
+        <h3>text</h3>
+        <div class="row">
+          <span class="el-badge" data-variant="text" data-color="neutral">대기</span>
+          <span class="el-badge" data-variant="text" data-color="primary">신규</span>
+          <span class="el-badge" data-variant="text" data-color="positive">완료</span>
+          <span class="el-badge" data-variant="text" data-color="negative">오류</span>
+          <span class="el-badge" data-variant="text" data-color="warning">주의</span>
+        </div>
+      </div>
+    </section>
+    <section class="theme">
+      <h2>모양과 아이콘</h2>
+      <div class="row">
+        <span class="el-badge">기본</span>
+        <span class="el-badge" data-shape="pill" data-color="primary">신규</span>
+        <span class="el-badge" data-color="positive">
+          <span class="el-icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 8l3 3 7-7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="label">완료</span>
+        </span>
+        <span class="el-badge" data-color="positive" role="img" aria-label="승인됨">
+          <span class="el-icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 8l3 3 7-7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </span>
+        <span class="el-badge" data-variant="text" data-color="positive">
+          <span class="el-icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 8l3 3 7-7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="label">확인</span>
+        </span>
+      </div>
+      <h2>상태와 알림 수</h2>
+      <div class="row">
+        <span class="el-badge" data-type="dot" data-color="positive" role="img" aria-label="접속 중"></span>
+        <span class="el-badge" data-color="positive" data-variant="text" data-dot>온라인</span>
+        <span class="el-badge" data-color="warning" data-shape="pill" data-dot>처리 중</span>
+        <span class="el-badge" data-color="negative" data-type="count">3</span>
+        <span class="el-badge" data-type="count" data-shape="rounded">12</span>
+        <span class="el-badge" data-color="primary" data-type="count">99+</span>
+        <span class="el-badge" data-type="count" data-variant="text">120</span>
+      </div>
+      <h2>컨트롤 위에 겹쳐 표시</h2>
+      <div class="row anchors">
+        <span class="el-badge-anchor">
+          <button type="button" class="el-button" data-variant="outline" data-color="neutral" aria-describedby="unread">
+            <span class="label">받은 편지함</span>
+          </button>
+          <span class="el-badge" data-type="count" data-color="negative" aria-hidden="true">3</span>
+        </span>
+        <span id="unread" hidden>읽지 않은 편지 3개</span>
+        <span class="el-badge-anchor">
+          <button type="button" class="el-button" data-variant="outline" aria-label="알림, 새 소식 있음">
+            <span class="label">알림</span>
+          </button>
+          <span class="el-badge" data-type="dot" data-color="negative" aria-hidden="true"></span>
+        </span>
+      </div>
+    </section>
+    <section class="theme">
+      <h2>크기</h2>
+      <div class="row">
+        <span class="el-badge" data-size="2xs" data-color="positive">
+          <span class="el-icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 8l3 3 7-7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="label">2xs</span>
+        </span>
+        <span class="el-badge" data-size="2xs" data-type="count">5</span>
+        <span class="el-badge" data-size="2xs" data-type="dot" data-color="primary" aria-hidden="true"></span>
+      </div>
+      <div class="row">
+        <span class="el-badge" data-size="xs" data-color="positive">
+          <span class="el-icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 8l3 3 7-7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="label">xs</span>
+        </span>
+        <span class="el-badge" data-size="xs" data-type="count">5</span>
+        <span class="el-badge" data-size="xs" data-type="dot" data-color="primary" aria-hidden="true"></span>
+      </div>
+      <div class="row">
+        <span class="el-badge" data-size="sm" data-color="positive">
+          <span class="el-icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 8l3 3 7-7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="label">sm</span>
+        </span>
+        <span class="el-badge" data-size="sm" data-type="count">5</span>
+        <span class="el-badge" data-size="sm" data-type="dot" data-color="primary" aria-hidden="true"></span>
+      </div>
+      <div class="row">
+        <span class="el-badge" data-size="md" data-color="positive">
+          <span class="el-icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 8l3 3 7-7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="label">md</span>
+        </span>
+        <span class="el-badge" data-size="md" data-type="count">5</span>
+        <span class="el-badge" data-size="md" data-type="dot" data-color="primary" aria-hidden="true"></span>
+      </div>
+      <div class="row">
+        <span class="el-badge" data-size="lg" data-color="positive">
+          <span class="el-icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 8l3 3 7-7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="label">lg</span>
+        </span>
+        <span class="el-badge" data-size="lg" data-type="count">5</span>
+        <span class="el-badge" data-size="lg" data-type="dot" data-color="primary" aria-hidden="true"></span>
+      </div>
+      <div class="row">
+        <span class="el-badge" data-size="xl" data-color="positive">
+          <span class="el-icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 8l3 3 7-7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="label">xl</span>
+        </span>
+        <span class="el-badge" data-size="xl" data-type="count">5</span>
+        <span class="el-badge" data-size="xl" data-type="dot" data-color="primary" aria-hidden="true"></span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

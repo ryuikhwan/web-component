@@ -2,7 +2,7 @@
 
 순수 HTML/CSS/vanilla JS로 시작해 추후 네이티브 Custom Elements로 전환하는 웹 컴포넌트 프로젝트입니다.
 
-[공통 작업 규칙](AGENTS.md) · [Button 명세](components/button/button.md) · [Icon 명세](components/icon/icon.md) · [Tooltip 명세](components/tooltip/tooltip.md) · [Tabs 명세](components/tabs/tabs.md) · [Segmented 명세](components/segmented/segmented.md)
+[공통 작업 규칙](AGENTS.md) · [Button 명세](components/button/button.md) · [Icon 명세](components/icon/icon.md) · [Tooltip 명세](components/tooltip/tooltip.md) · [Tabs 명세](components/tabs/tabs.md) · [Segmented 명세](components/segmented/segmented.md) · [Badge 명세](components/badge/badge.md)
 
 ## 폴더 구조
 
@@ -16,6 +16,11 @@
 │   ├── icons/.gitkeep
 │   └── images/.gitkeep
 ├── components/
+│   ├── badge/
+│   │   ├── badge.md
+│   │   ├── badge.html
+│   │   ├── badge.css
+│   │   └── badge.js
 │   ├── button/
 │   │   ├── button.md
 │   │   ├── button.html
@@ -70,7 +75,7 @@
 
 ## 미리보기
 
-로컬 서버에서 루트 `index.html`, `components/button/button.html`, `components/icon/icon.html`, `components/tooltip/tooltip.html`, `components/tabs/tabs.html`, `components/segmented/segmented.html`을 엽니다.
+로컬 서버에서 루트 `index.html`, `components/button/button.html`, `components/icon/icon.html`, `components/tooltip/tooltip.html`, `components/tabs/tabs.html`, `components/segmented/segmented.html`, `components/badge/badge.html`을 엽니다.
 
 ## 브라우저 회귀 테스트
 
