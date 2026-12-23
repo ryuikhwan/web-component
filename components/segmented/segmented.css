@@ -1,5 +1,13 @@
 .el-segmented {
   --seg-size: var(--el-size-md);
+  --seg-accent: var(--color-fg-100);
+  --seg-solid: var(--color-neutral-solid);
+  --seg-on-solid: var(--color-neutral-on-solid);
+  --seg-soft: var(--color-neutral-soft);
+  --seg-stroke: var(--color-neutral-stroke);
+  --seg-track: var(--color-neutral-soft);
+  --seg-selected: var(--color-surface-elevated);
+  --seg-shadow: var(--shadow-sm);
   --seg-font: var(--font-size-sm);
   --seg-pad: var(--space-300);
   --seg-inset: var(--space-100);
@@ -16,7 +24,7 @@
   block-size: var(--seg-size);
   padding: var(--seg-inset);
   border-radius: var(--seg-radius);
-  background: var(--color-neutral-soft);
+  background: var(--seg-track);
   font: var(--font-weight-500) var(--seg-font)/1 var(--font-family-sans);
 
   &[data-size="2xs"] {
@@ -53,6 +61,33 @@
     --seg-font: var(--font-size-md);
     --seg-pad: var(--space-500);
     --seg-corner: var(--radius-lg);
+  }
+
+  &[data-color="primary"] {
+    --seg-accent: var(--color-primary-fg);
+    --seg-solid: var(--color-primary-solid);
+    --seg-on-solid: var(--color-primary-on-solid);
+    --seg-soft: var(--color-primary-soft);
+    --seg-stroke: var(--color-primary-stroke);
+  }
+
+  &[data-variant="soft"] {
+    --seg-track: var(--color-surface-200);
+    --seg-selected: var(--seg-soft);
+    --seg-shadow: none;
+  }
+
+  &[data-variant="solid"] {
+    --seg-accent: var(--seg-on-solid);
+    --seg-selected: var(--seg-solid);
+    --seg-shadow: none;
+  }
+
+  &[data-variant="outline"] {
+    --seg-track: transparent;
+    --seg-selected: var(--color-surface-100);
+    --seg-shadow: inset 0 0 0 var(--border-width-sm) var(--seg-stroke);
+    box-shadow: inset 0 0 0 var(--border-width-sm) var(--color-stroke-100);
   }
 
   &[data-shape="rounded"] { --seg-radius: var(--seg-corner); }
@@ -98,8 +133,8 @@
       cursor: inherit;
 
       &:checked {
-        background: var(--color-surface-elevated);
-        box-shadow: var(--shadow-sm);
+        background: var(--seg-selected);
+        box-shadow: var(--seg-shadow);
       }
 
       &:focus-visible {
@@ -111,7 +146,7 @@
     &:hover { color: var(--color-fg-100); }
 
     &:has(> input:checked) {
-      color: var(--color-fg-100);
+      color: var(--seg-accent);
       font-weight: var(--font-weight-700);
     }
 

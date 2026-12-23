@@ -33,6 +33,8 @@
 
 | 루트 속성 | 기본값 | 동작 |
 |---|---|---|
+| `data-variant` | `surface` | `surface`는 표면과 그림자, `soft`는 연한 배경, `solid`는 채운 배경, `outline`은 테두리로 선택 표시 |
+| `data-color` | `neutral` | `neutral`, `primary`. 표면형은 선택 글자, 나머지는 선택 배경 또는 테두리와 글자에 적용 |
 | `data-shape` | `pill` | `rounded`는 버튼 크기에 대응하는 모서리 반경 사용 |
 | `data-size` | `md` | 2xs, xs, sm, md, lg, xl 순으로 바깥 높이 20, 24, 32, 40, 48, 56px |
 | `data-full-width` | 없음 | 컨테이너 전체 너비 사용 |
@@ -58,7 +60,7 @@ const value = group.querySelector("input:checked")?.value ?? null;
 
 ## 스타일과 검증
 
-- 그룹 배경은 `--color-neutral-soft`, 선택 배경은 `--color-surface-elevated`와 `--shadow-sm`을 사용합니다. 크기는 Button과 같은 `--el-size-*` 토큰을 사용합니다.
+- 기본 그룹 배경은 `--color-neutral-soft`, 선택 배경은 `--color-surface-elevated`와 `--shadow-sm`을 사용합니다. 크기는 Button과 같은 `--el-size-*` 토큰을 사용합니다.
 - Tab으로 진입하고 방향키로 선택하거나 Space로 현재 항목을 선택합니다. 비활성 항목은 건너뛰어야 합니다. 포인터와 터치로 레이블 전체를 누를 수 있습니다.
 - 선택 배경은 CSS `:checked`로 표시합니다. JS는 입력 직전과 직후의 위치 차이만 애니메이션으로 보완합니다. 모션 감소, JS 미사용, 외부 데이터 갱신 시 즉시 표시합니다.
 - 선택값 제출, 필수 검증, 폼 초기화, 동적 삽입, 다크 테마, 탭 내부 표시 및 형제 그룹 독립성을 확인합니다.

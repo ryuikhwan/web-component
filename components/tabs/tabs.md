@@ -33,17 +33,23 @@
 |---|---|---|
 | `data-value` | 선택 가능한 첫 탭 | 유효한 값 우선, 없으면 기존 선택, 그다음 첫 활성 탭 |
 | `data-activation` | `auto` | `manual`은 키보드 탐색과 선택을 분리합니다. |
-| `data-variant` | `line` | 하단 이동선. `text`는 글자 강조, `button`은 뉴트럴 배경, `pill`은 둥근 뉴트럴 배경 |
+| `data-variant` | `line` | 하단 이동선. `text`는 글자, `soft`는 연한 배경, `solid`는 채운 배경으로 선택 표시 |
+| `data-color` | 생략 | `neutral`, `primary`. 생략하면 기본 밑줄은 primary, 글자와 배경은 neutral |
+| `data-shape` | `rounded` | `rounded`, `pill`. 항목 배경의 모서리를 지정하며 이동선은 유지 |
+| `data-full-width` | 없음 | 항목이 남은 공간을 나눠 채움. 긴 라벨은 기존 넘침 처리 유지 |
+| `data-equal` | 없음 | 한 줄에서 균등 분할. 전체 너비와 조합 가능. 공간이 부족하면 라벨의 최소 필요 너비를 보존하며, 줄바꿈 옵션이 우선 |
 | `data-size` | `md` | Button과 동일한 최소 높이. 2xs 20px, xs 24px, sm 32px, md 40px, lg 48px, xl 56px |
 | `data-wrap` | 없음 | 여러 줄 허용. 스크롤 버튼보다 우선 |
 | `data-scroll-buttons` | 없음 | 한 줄 목록이 넘칠 때 이전·다음 버튼 표시 |
 
 불리언 속성은 존재하면 켜집니다. 해제할 때 속성을 제거합니다. 선택 가능한 탭이 하나도 없으면 모든 패널을 숨깁니다. 로딩 중에도 탭과 패널의 키를 유지하고 패널 본문만 갱신하는 방식을 권장합니다.
 
+기존 `data-variant="button"`은 `soft`와 `rounded`, `data-variant="pill"`은 `soft`와 `pill`로 해석합니다. 명시적인 `data-shape`가 우선합니다. 새 마크업은 모양과 표현 방식을 분리합니다.
+
 ## 패널 없는 필터
 
 ```html
-<div class="el-tabs" role="group" aria-label="작업 상태" data-variant="pill">
+<div class="el-tabs" role="group" aria-label="작업 상태" data-variant="soft" data-shape="pill">
   <button type="button" value="all">전체</button>
   <button type="button" value="active">진행 중</button>
   <button type="button" value="done">완료</button>
