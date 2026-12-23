@@ -1,0 +1,127 @@
+.el-segmented {
+  --seg-size: var(--el-size-md);
+  --seg-font: var(--font-size-sm);
+  --seg-pad: var(--space-300);
+  --seg-inset: var(--space-100);
+  --seg-radius: var(--radius-full);
+  --seg-corner: var(--radius-md);
+
+  box-sizing: border-box;
+  display: inline-flex;
+  isolation: isolate;
+  vertical-align: middle;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  block-size: var(--seg-size);
+  padding: var(--seg-inset);
+  border-radius: var(--seg-radius);
+  background: var(--color-neutral-soft);
+  font: var(--font-weight-500) var(--seg-font)/1 var(--font-family-sans);
+
+  &[data-size="2xs"] {
+    --seg-size: var(--el-size-2xs);
+    --seg-font: var(--font-size-2xs);
+    --seg-pad: var(--space-150);
+    --seg-inset: var(--space-50);
+    --seg-corner: var(--radius-xs);
+  }
+
+  &[data-size="xs"] {
+    --seg-size: var(--el-size-xs);
+    --seg-font: var(--font-size-xs);
+    --seg-pad: var(--space-200);
+    --seg-inset: var(--space-50);
+    --seg-corner: var(--radius-xs);
+  }
+
+  &[data-size="sm"] {
+    --seg-size: var(--el-size-sm);
+    --seg-pad: var(--space-250);
+    --seg-inset: var(--space-50);
+    --seg-corner: var(--radius-sm);
+  }
+
+  &[data-size="lg"] {
+    --seg-size: var(--el-size-lg);
+    --seg-font: var(--font-size-md);
+    --seg-pad: var(--space-400);
+  }
+
+  &[data-size="xl"] {
+    --seg-size: var(--el-size-xl);
+    --seg-font: var(--font-size-md);
+    --seg-pad: var(--space-500);
+    --seg-corner: var(--radius-lg);
+  }
+
+  &[data-shape="rounded"] { --seg-radius: var(--seg-corner); }
+  &[data-full-width] { inline-size: 100%; }
+
+  &[data-equal] {
+    display: inline-grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+
+  > label {
+    box-sizing: border-box;
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-100);
+    padding-inline: var(--seg-pad);
+    border-radius: calc(var(--seg-radius) - var(--seg-inset));
+    color: var(--color-fg-200);
+    cursor: pointer;
+
+    > .label {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    > input[type="radio"] {
+      box-sizing: border-box;
+      appearance: none;
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      border: 0;
+      border-radius: inherit;
+      margin: 0;
+      cursor: inherit;
+
+      &:checked {
+        background: var(--color-surface-elevated);
+        box-shadow: var(--shadow-sm);
+      }
+
+      &:focus-visible {
+        outline: var(--focus-ring-width) solid var(--color-stroke-focus);
+        outline-offset: var(--focus-ring-offset);
+      }
+    }
+
+    &:hover { color: var(--color-fg-100); }
+
+    &:has(> input:checked) {
+      color: var(--color-fg-100);
+      font-weight: var(--font-weight-700);
+    }
+
+    &:has(> input:disabled) {
+      cursor: not-allowed;
+      opacity: var(--opacity-disabled);
+    }
+  }
+
+  @media (forced-colors: active) {
+    > label > input:checked { border: var(--border-width-lg) solid Highlight; }
+  }
+}

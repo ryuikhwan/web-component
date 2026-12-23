@@ -113,10 +113,10 @@ def check_tabs(page, url):
         expect(target).to_be_focused()
         expect(sales).to_have_attribute("aria-selected", "true")
         expect(reports).to_have_attribute("data-value", "sales")
-        expect(reports.get_by_role("tabpanel")).to_have_text("이번 달 매출 320만 원")
+        expect(page.locator("#tabs-3-sales")).to_have_text("이번 달 매출 320만 원")
     assert page.evaluate("window.selections") == []
     page.keyboard.press("Tab")
-    expect(reports.get_by_role("tabpanel")).to_be_focused()
+    expect(page.locator("#tabs-3-sales")).to_be_focused()
     page.keyboard.press("Shift+Tab")
     expect(sales).to_be_focused()
     page.keyboard.press("ArrowRight")
@@ -145,7 +145,7 @@ def check_tabs(page, url):
     page.get_by_role("button", name="이전 탭 보기").click()
     expect(arrows.get_by_role("tab").first).to_have_attribute("aria-selected", "true")
     arrows.evaluate("el => el.replaceChildren(el.firstElementChild)")
-    expect(page.locator(".el-tabs > .header > .next").first).to_be_hidden()
+    expect(page.locator(".el-tabs-scroll > .next").first).to_be_hidden()
     assert arrows.get_attribute("data-right") is None
     wrap = page.get_by_role("tablist", name="자동 줄바꿈")
     assert wrap.evaluate("el => el.scrollWidth <= el.clientWidth && el.clientHeight > 40")
@@ -167,25 +167,85 @@ def check_tabs(page, url):
     dialog.locator(".el-tabs").evaluate('el => el.dataset.value = "account"')
     expect(dialog.get_by_text("내 계정 정보")).to_be_visible()
     dialog.get_by_text("닫기").click()
+    group = page.get_by_role("group", name="진행 상태")
+    group.get_by_role("button", name="진행 중").click()
+    expect(group).to_have_attribute("data-value", "active")
+    expect(group.get_by_text("진행 중")).to_have_attribute("aria-pressed", "true")
+    expect(group.get_by_text("전체")).to_have_attribute("aria-pressed", "false")
+    expect(group.get_by_role("tab")).to_have_count(0)
+    group.evaluate('el => el.toggleAttribute("data-scroll-buttons", true)')
+    expect(page.locator(".el-tabs-scroll > [role=group]")).to_have_count(1)
+    group.evaluate('el => el.removeAttribute("data-scroll-buttons")')
+    expect(page.locator(".el-tabs-scroll > [role=group]")).to_have_count(0)
+    expect(group).to_have_attribute("data-value", "active")
     page.evaluate("""() => {
-      const root = document.querySelector('.el-tabs');
-      root.insertAdjacentHTML('afterend', root.outerHTML);
-      const clone = root.nextElementSibling;
-      clone.id = 'clone';
-      clone.addEventListener('tabchange', () => window.changes = (window.changes || 0) + 1);
-      clone.querySelector('[role=tablist]').innerHTML =
-        '<button type="button" role="tab" value="overview">첫째</button>' +
-        '<button type="button" role="tab" value="members">둘째</button>';
+      document.body.insertAdjacentHTML('beforeend', `
+        <div class="el-tabs" role="tablist" id="clone" aria-label="별도 목록">
+          <button type="button" role="tab" aria-controls="one">첫째</button>
+          <button type="button" role="tab" aria-controls="two">둘째</button>
+        </div>
+        <aside><section id="one" role="tabpanel">첫 내용</section></aside>`);
+      document.querySelector('#clone').addEventListener('tabchange',
+        () => window.changes = (window.changes || 0) + 1);
     }""")
     clone = page.locator("#clone")
     clone.get_by_text("둘째").click()
-    expect(clone.get_by_text("참여자 5명")).to_be_visible()
-    assert page.evaluate("window.changes") == 1
+    expect(clone).to_have_attribute("data-value", "two")
+    expect(page.locator("#one")).to_be_hidden()
+    page.evaluate("""document.body.insertAdjacentHTML('afterbegin',
+        '<section id="two" role="tabpanel" hidden>늦은 응답</section>')""")
+    expect(page.locator("#two")).to_be_visible()
+    expect(page.locator("#two")).to_have_accessible_name("둘째")
     expect(first).to_have_attribute("aria-selected", "true")
+    clone.evaluate("el => el.outerHTML = el.outerHTML")
+    expect(page.locator("#two")).to_be_visible()
     clone.get_by_text("둘째").evaluate("el => el.disabled = true")
     expect(clone.get_by_text("첫째")).to_have_attribute("aria-selected", "true")
+    expect(page.locator("#two")).to_be_hidden()
     assert page.evaluate("window.changes") == 1
     clone.evaluate("el => el.remove()")
+    assert not errors, errors
+
+
+def check_segmented(page, url):
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto(url)
+    page.get_by_text("Segmented 미리보기").click()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    group = page.get_by_role("radiogroup", name="조회 기간")
+    daily, weekly, monthly = group.get_by_role("radio").all()
+    expect(daily).to_be_checked()
+    daily.focus()
+    page.keyboard.press("ArrowRight")
+    expect(weekly).to_be_checked()
+    expect(weekly).to_be_focused()
+    assert page.locator("form").evaluate("form => new FormData(form).get('period')") == "주간"
+    page.get_by_text("초기화", exact=True).click()
+    expect(daily).to_be_checked()
+    monthly.evaluate("el => el.checked = true")
+    expect(monthly).to_be_checked()
+    assert monthly.evaluate("el => getComputedStyle(el).boxShadow !== 'none'")
+    expect(page.get_by_role("radio", name="보류")).to_be_disabled()
+    required = page.locator("input[required]")
+    assert not required.evaluate("el => el.checkValidity()")
+    page.get_by_text("빠른배송", exact=True).click()
+    assert required.evaluate("el => el.checkValidity()")
+    widths = page.get_by_role("radiogroup", name="조회 범위").locator("label").evaluate_all(
+        "els => els.map(el => el.offsetWidth)")
+    assert max(widths) - min(widths) <= 1
+    sizes = page.locator(".el-segmented[data-size]").evaluate_all("els => els.map(el => el.offsetHeight)")
+    assert sizes == [20, 24, 32, 40, 48, 56]
+    expect(page.get_by_role("radio", name="목록")).to_be_checked()
+    page.get_by_role("tab", name="상세").click()
+    page.get_by_text("주별", exact=True).click()
+    expect(page.get_by_role("radio", name="주별")).to_be_checked()
+    group.evaluate("""el => el.insertAdjacentHTML('beforeend',
+      '<label><input type="radio" name="period" value="year"><span class="label">연간</span></label>')""")
+    page.emulate_media(reduced_motion="reduce")
+    group.get_by_text("연간").click()
+    expect(group.get_by_role("radio", name="연간")).to_be_checked()
+    assert group.evaluate("el => !el.getAnimations({subtree:true}).length")
     assert not errors, errors
 
 
@@ -198,6 +258,7 @@ if __name__ == "__main__":
                 tab = browser.new_page(viewport={"width": width, "height": 600})
                 check(tab, f"http://127.0.0.1:{server.server_port}/")
                 check_tabs(tab, f"http://127.0.0.1:{server.server_port}/")
+                check_segmented(tab, f"http://127.0.0.1:{server.server_port}/")
                 tab.close()
                 print(f"PASS {width}px")
         finally:
