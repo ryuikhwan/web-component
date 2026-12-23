@@ -1,4 +1,6 @@
 (() => {
+  if (!HTMLElement.prototype.showPopover) return;
+
   const SHOW_DELAY = 200;
   const HIDE_DELAY = 450;
   const VIEWPORT_PADDING = 8;
@@ -28,138 +30,238 @@
   };
 
   // 나타나는 전환 중에도 최종 위치를 얻도록 transform 이동량을 뺍니다.
-  const settledRect = (bubble) => {
-    const { m41, m42 } = new DOMMatrix(getComputedStyle(bubble).transform);
-    const { left, top, width, height } = bubble.getBoundingClientRect();
+  const settledRect = (content) => {
+    const { m41, m42 } = new DOMMatrix(getComputedStyle(content).transform);
+    const { left, top, width, height } = content.getBoundingClientRect();
     return new DOMRect(left - m41, top - m42, width, height);
   };
 
   // 말풍선이 트리거의 어느 쪽에 놓였는지 구합니다.
-  const sideOf = (bubbleRect, triggerRect) => {
+  const sideOf = (contentRect, triggerRect) => {
     const gaps = {
-      top: triggerRect.top - bubbleRect.bottom,
-      bottom: bubbleRect.top - triggerRect.bottom,
-      left: triggerRect.left - bubbleRect.right,
-      right: bubbleRect.left - triggerRect.right,
+      top: triggerRect.top - contentRect.bottom,
+      bottom: contentRect.top - triggerRect.bottom,
+      left: triggerRect.left - contentRect.right,
+      right: contentRect.left - triggerRect.right,
     };
     return Object.keys(gaps).reduce((best, side) => (gaps[side] > gaps[best] ? side : best));
   };
 
-  const place = (bubble, trigger) => {
-    bubble.style.removeProperty("translate");
+  const place = (content, trigger) => {
+    content.style.removeProperty("translate");
 
-    const rect = settledRect(bubble);
     const triggerRect = trigger.getBoundingClientRect();
+    if (triggerRect.bottom <= 0 || triggerRect.top >= window.innerHeight ||
+        triggerRect.right <= 0 || triggerRect.left >= window.innerWidth) {
+      content.hidePopover();
+      return;
+    }
+    const rect = settledRect(content);
     const shiftX = overflowShift(rect.left, rect.right, window.innerWidth);
     const shiftY = overflowShift(rect.top, rect.bottom, window.innerHeight);
-    if (shiftX || shiftY) bubble.style.setProperty("translate", `${shiftX}px ${shiftY}px`);
+    if (shiftX || shiftY) content.style.setProperty("translate", `${shiftX}px ${shiftY}px`);
 
-    const arrow = parseFloat(getComputedStyle(bubble).getPropertyValue("--el-tooltip-arrow"));
+    const arrow = parseFloat(getComputedStyle(content).getPropertyValue("--el-tooltip-arrow"));
     const centerX = triggerRect.left + triggerRect.width / 2 - rect.left - shiftX;
     const centerY = triggerRect.top + triggerRect.height / 2 - rect.top - shiftY;
-    bubble.dataset.side = sideOf(rect, triggerRect);
-    bubble.style.setProperty("--el-tooltip-arrow-x", `${clamp(centerX, arrow, rect.width - arrow)}px`);
-    bubble.style.setProperty("--el-tooltip-arrow-y", `${clamp(centerY, arrow, rect.height - arrow)}px`);
+    content.dataset.side = sideOf(rect, triggerRect);
+    content.style.setProperty("--el-tooltip-arrow-x", `${clamp(centerX, arrow, rect.width - arrow)}px`);
+    content.style.setProperty("--el-tooltip-arrow-y", `${clamp(centerY, arrow, rect.height - arrow)}px`);
   };
 
-  const anchor = (bubble, trigger) => {
-    serial += 1;
-    if (!bubble.id) bubble.id = `el-tooltip-${serial}`;
+  const disabled = (trigger) => trigger.matches(':disabled, [aria-disabled="true"], [data-loading]');
+  const opened = new Map();
+  const instances = new WeakMap();
+  const resize = new ResizeObserver(() => schedule());
+  let frame = 0;
 
-    const anchorName = `--${bubble.id}`;
-    trigger.style.setProperty("anchor-name", anchorName);
-    bubble.style.setProperty("position-anchor", anchorName);
+  function schedule() {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      opened.forEach((trigger, content) => place(content, trigger));
+    });
+  }
 
-    let frame = 0;
-    const update = () => {
-      window.cancelAnimationFrame(frame);
-      frame = window.requestAnimationFrame(() => place(bubble, trigger));
-    };
-
-    bubble.addEventListener("toggle", (event) => {
-      if (event.newState === "open") {
-        place(bubble, trigger);
-        window.addEventListener("scroll", update, { capture: true, passive: true });
-        window.addEventListener("resize", update);
-      } else {
-        window.cancelAnimationFrame(frame);
-        window.removeEventListener("scroll", update, { capture: true });
-        window.removeEventListener("resize", update);
+  const track = (content, trigger) => {
+    if (trigger) {
+      opened.set(content, trigger);
+      resize.observe(content);
+      resize.observe(trigger);
+      window.addEventListener("scroll", schedule, { capture: true, passive: true });
+      window.addEventListener("resize", schedule);
+      place(content, trigger);
+    } else if (opened.has(content)) {
+      resize.unobserve(opened.get(content));
+      resize.unobserve(content);
+      opened.delete(content);
+      if (!opened.size) {
+        window.removeEventListener("scroll", schedule, true);
+        window.removeEventListener("resize", schedule);
       }
-    });
+    }
   };
 
-  const setupClick = (bubble, trigger) => {
-    bubble.setAttribute("popover", "auto");
-    bubble.removeAttribute("role");
-    trigger.setAttribute("popovertarget", bubble.id);
-    trigger.setAttribute("aria-expanded", String(bubble.matches(":popover-open")));
-    trigger.removeAttribute("aria-describedby");
-
-    const close = bubble.querySelector(".close");
-    if (close) {
-      close.setAttribute("popovertarget", bubble.id);
-      close.setAttribute("popovertargetaction", "hide");
+  let active;
+  let timer;
+  const dismiss = (item) => {
+    if (active === item) {
+      clearTimeout(timer);
+      item.pending = false;
+      active = null;
     }
-
-    bubble.addEventListener("toggle", (event) => {
-      trigger.setAttribute("aria-expanded", String(event.newState === "open"));
-    });
+    if (item.content.matches(":popover-open")) item.content.hidePopover();
   };
 
-  const setupHover = (bubble, trigger) => {
-    bubble.setAttribute("popover", "hint");
-    bubble.setAttribute("role", "tooltip");
-    trigger.removeAttribute("popovertarget");
-    trigger.removeAttribute("aria-expanded");
+  const available = ({ trigger, content }) =>
+    trigger.isConnected && !disabled(trigger) && !!normalize(content.textContent);
 
-    const text = normalize(bubble.textContent);
-    if (text && text !== accessibleName(trigger)) {
-      trigger.setAttribute("aria-describedby", bubble.id);
-    } else {
-      trigger.removeAttribute("aria-describedby");
-    }
+  const show = (item) => {
+    if (active === item && item.pending) return;
+    if (active && active !== item) dismiss(active);
+    active = item;
+    clearTimeout(timer);
+    if (item.content.matches(":popover-open")) return;
+    item.pending = true;
+    timer = setTimeout(() => {
+      item.pending = false;
+      if (available(item) && item.trigger.matches(":focus, :hover")) item.content.showPopover();
+    }, SHOW_DELAY);
+  };
 
-    let showTimer = 0;
-    let hideTimer = 0;
-
-    const clearTimers = () => {
-      window.clearTimeout(showTimer);
-      window.clearTimeout(hideTimer);
-    };
-
-    const open = () => {
-      if (trigger.matches(":disabled, [aria-disabled='true']")) return;
-      clearTimers();
-      showTimer = window.setTimeout(() => {
-        if (!bubble.matches(":popover-open")) bubble.showPopover();
-      }, SHOW_DELAY);
-    };
-
-    const close = () => {
-      clearTimers();
-      hideTimer = window.setTimeout(() => {
-        if (bubble.matches(":popover-open")) bubble.hidePopover();
+  const onInteraction = (event) => {
+    if (event.pointerType === "touch") return;
+    const item = instances.get(event.target.closest?.(".el-tooltip"));
+    if (!item || item.click) return;
+    const { trigger, content } = item;
+    const target = trigger.contains(event.target) ? trigger : content;
+    if (!target.contains(event.target) || target.contains(event.relatedTarget)) return;
+    if (event.type === "focusin" || event.type === "pointerover") {
+      if (target === trigger && !disabled(trigger)) show(item);
+      else if (active === item) clearTimeout(timer);
+    } else if (active === item) {
+      clearTimeout(timer);
+      item.pending = false;
+      timer = setTimeout(() => {
+        if (!trigger.matches(":focus, :hover") && !content.matches(":hover")) dismiss(item);
+        else if (!content.matches(":popover-open")) show(item);
       }, HIDE_DELAY);
-    };
-
-    trigger.addEventListener("pointerenter", open);
-    trigger.addEventListener("focus", open);
-    trigger.addEventListener("pointerleave", close);
-    trigger.addEventListener("blur", close);
-    bubble.addEventListener("pointerenter", () => {
-      window.clearTimeout(hideTimer);
-    });
-    bubble.addEventListener("pointerleave", close);
+    }
   };
 
-  document.querySelectorAll(".el-tooltip").forEach((root) => {
-    const trigger = root.querySelector(":scope > button, :scope > a");
-    const bubble = root.querySelector(":scope > .bubble");
-    if (!trigger || !bubble || typeof bubble.showPopover !== "function") return;
+  for (const type of ["pointerover", "pointerout", "focusin", "focusout"]) {
+    document.addEventListener(type, onInteraction);
+  }
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !active) return;
+    if (active.content.matches(":popover-open")) event.preventDefault();
+    dismiss(active);
+  });
 
-    anchor(bubble, trigger);
-    if (root.dataset.trigger === "click") setupClick(bubble, trigger);
-    else setupHover(bubble, trigger);
+  // 기존 설명 ID는 유지하고 이 컴포넌트가 추가한 ID만 제거합니다.
+  const describe = (item, needed) => {
+    const { trigger, content } = item;
+    const ids = new Set(normalize(trigger.getAttribute("aria-describedby")).split(" ").filter(Boolean));
+    if (item.description) ids.delete(item.description);
+    item.description = needed && !ids.has(content.id) ? content.id : null;
+    if (item.description) ids.add(item.description);
+    if (ids.size) trigger.setAttribute("aria-describedby", [...ids].join(" "));
+    else trigger.removeAttribute("aria-describedby");
+  };
+
+  const sync = (root) => {
+    const trigger = root.querySelector(":scope > button, :scope > a");
+    const content = root.querySelector(":scope > .content");
+    const click = root.dataset.trigger === "click";
+    let item = instances.get(root);
+    if (item && (!root.isConnected || item.trigger !== trigger || item.content !== content || item.click !== click)) {
+      dismiss(item);
+      track(item.content);
+      describe(item, false);
+      if (item.click) {
+        item.trigger.removeAttribute("popovertarget");
+        item.trigger.removeAttribute("aria-expanded");
+      }
+      instances.delete(root);
+      item = null;
+    }
+    if (!root.isConnected || !trigger || !content) return;
+    if (!item) {
+      item = { trigger, content, click };
+      instances.set(root, item);
+      if (!content.id || document.getElementById(content.id) !== content) {
+        let id;
+        do {
+          id = `el-tooltip-${++serial}`;
+        } while (document.getElementById(id));
+        content.id = id;
+      }
+      const name = `--el-anchor-${++serial}`;
+      trigger.style.setProperty("anchor-name", name);
+      content.style.setProperty("position-anchor", name);
+      content.popover = click ? "auto" : "hint";
+      if (!click && trigger.matches(":focus")) show(item);
+    }
+    if (disabled(trigger)) dismiss(item);
+    else if (!normalize(content.textContent)) {
+      if (content.matches(":popover-open")) content.hidePopover();
+    } else if (active === item && !content.matches(":popover-open") && trigger.matches(":focus, :hover")) {
+      show(item);
+    }
+    if (click) {
+      content.removeAttribute("role");
+      trigger.setAttribute("popovertarget", content.id);
+      trigger.setAttribute("aria-expanded", String(content.matches(":popover-open")));
+      const close = content.querySelector(":scope > .close");
+      if (close) {
+        close.setAttribute("popovertarget", content.id);
+        close.setAttribute("popovertargetaction", "hide");
+      }
+    } else {
+      content.setAttribute("role", "tooltip");
+      const text = normalize(content.textContent);
+      describe(item, text && text !== accessibleName(trigger));
+    }
+    if (opened.has(content)) schedule();
+  };
+
+  document.addEventListener("beforetoggle", (event) => {
+    const item = instances.get(event.target.parentElement);
+    if (item?.content === event.target && event.newState === "open" && !available(item)) {
+      event.preventDefault();
+    }
+  }, true);
+
+  document.addEventListener("toggle", (event) => {
+    const item = instances.get(event.target.parentElement);
+    if (item?.content !== event.target) return;
+    const open = event.newState === "open";
+    if (!open && active === item && normalize(item.content.textContent)) {
+      clearTimeout(timer);
+      item.pending = false;
+      active = null;
+    }
+    if (item.click) item.trigger.setAttribute("aria-expanded", String(open));
+    track(item.content, open ? item.trigger : null);
+  }, true);
+
+  document.querySelectorAll(".el-tooltip").forEach(sync);
+  const observer = new MutationObserver((records) => {
+    const roots = new Set();
+    for (const record of records) {
+      const target = record.target.nodeType === 1 ? record.target : record.target.parentElement;
+      const root = target?.closest(".el-tooltip");
+      if (root) roots.add(root);
+      for (const node of [...record.addedNodes, ...record.removedNodes]) {
+        if (node.nodeType !== 1) continue;
+        if (node.matches(".el-tooltip")) roots.add(node);
+        node.querySelectorAll(".el-tooltip").forEach((child) => roots.add(child));
+      }
+    }
+    roots.forEach(sync);
+  });
+  observer.observe(document.documentElement, {
+    subtree: true, childList: true, characterData: true,
+    attributeFilter: ["disabled", "aria-disabled", "data-loading", "data-trigger", "aria-label", "aria-labelledby", "data-position"],
   });
 })();

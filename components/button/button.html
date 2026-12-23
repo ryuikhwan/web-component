@@ -15,6 +15,7 @@
       inline-size: min(100%, 320px);
     }
   </style>
+  <script src="./button.js" defer></script>
 </head>
 <body>
   <main class="preview">
@@ -145,7 +146,7 @@
           <button type="button" class="el-button" data-variant="outline" data-color="neutral" disabled>
             <span class="label">Disabled</span>
           </button>
-          <a class="el-button" href="#disabled-link" aria-disabled="true" tabindex="-1">
+          <a class="el-button" role="link" aria-disabled="true" tabindex="-1">
             <span class="label">Disabled link</span>
           </a>
         </div>

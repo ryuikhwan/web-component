@@ -220,17 +220,15 @@
   &:is(:disabled, [aria-disabled="true"]):not([data-loading]) {
     opacity: var(--opacity-disabled);
     cursor: not-allowed;
-    pointer-events: none;
   }
 
   &[data-loading] {
-    pointer-events: none;
     cursor: progress;
     color: transparent;
 
     .el-icon,
     .label {
-      visibility: hidden;
+      opacity: 0;
     }
 
     &::after {

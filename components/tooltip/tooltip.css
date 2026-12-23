@@ -17,7 +17,7 @@
     box-sizing: border-box;
   }
 
-  .bubble {
+  > .content {
     position: fixed;
     inset: auto;
     inline-size: max-content;
@@ -53,7 +53,9 @@
       transform: translate(0, 0);
     }
 
-    .content {
+    > .body {
+      max-block-size: calc(100dvh - var(--space-800));
+      overflow: auto;
       display: grid;
       gap: var(--space-150);
       color: inherit;
@@ -70,7 +72,7 @@
       font: inherit;
     }
 
-    .close {
+    > .close {
       position: absolute;
       inset-block-start: var(--space-100);
       inset-inline-end: var(--space-100);
@@ -108,7 +110,7 @@
     --el-tooltip-enter: 0, calc(var(--el-tooltip-shift) * -1);
   }
 
-  &[data-position="bottom"] .bubble {
+  &[data-position="bottom"] > .content {
     position-area: block-end;
     margin-block-end: 0;
     margin-block-start: var(--el-tooltip-gap);
@@ -118,7 +120,7 @@
     --el-tooltip-enter: var(--el-tooltip-shift), 0;
   }
 
-  &[data-position="left"] .bubble {
+  &[data-position="left"] > .content {
     position-area: inline-start;
     margin-block-end: 0;
     margin-inline-end: var(--el-tooltip-gap);
@@ -128,13 +130,13 @@
     --el-tooltip-enter: calc(var(--el-tooltip-shift) * -1), 0;
   }
 
-  &[data-position="right"] .bubble {
+  &[data-position="right"] > .content {
     position-area: inline-end;
     margin-block-end: 0;
     margin-inline-start: var(--el-tooltip-gap);
   }
 
-  &[data-arrow] .bubble::after {
+  &[data-arrow] > .content::after {
     --el-tooltip-arrow-half: calc(var(--el-tooltip-arrow) / 2);
 
     content: "";
@@ -147,23 +149,23 @@
     rotate: 45deg;
   }
 
-  &[data-arrow] .bubble[data-side="top"]::after {
+  &[data-arrow] > .content[data-side="top"]::after {
     inset-block-start: calc(100% - var(--el-tooltip-arrow-half));
   }
 
-  &[data-arrow] .bubble[data-side="bottom"]::after {
+  &[data-arrow] > .content[data-side="bottom"]::after {
     inset-block-start: calc(var(--el-tooltip-arrow-half) * -1);
   }
 
-  &[data-arrow] .bubble[data-side="left"]::after {
+  &[data-arrow] > .content[data-side="left"]::after {
     inset-inline-start: calc(100% - var(--el-tooltip-arrow-half));
   }
 
-  &[data-arrow] .bubble[data-side="right"]::after {
+  &[data-arrow] > .content[data-side="right"]::after {
     inset-inline-start: calc(var(--el-tooltip-arrow-half) * -1);
   }
 
-  &[data-trigger="click"] .bubble {
+  &[data-trigger="click"] > .content {
     max-inline-size: min(280px, calc(100vw - var(--space-800)));
     padding: var(--space-300);
     padding-inline-end: var(--space-700);
@@ -171,15 +173,39 @@
 }
 
 @starting-style {
-  .el-tooltip .bubble:popover-open {
+  .el-tooltip .content:popover-open {
     opacity: 0;
     transform: translate(var(--el-tooltip-enter));
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .el-tooltip .bubble {
+  .el-tooltip .content {
     transition: none;
     transform: none;
+  }
+}
+
+@supports not (position-area: block-start) {
+  .el-tooltip > .content:popover-open {
+    inset: 0;
+    margin: auto;
+    block-size: fit-content;
+
+    &::after {
+      display: none;
+    }
+  }
+}
+
+@supports not selector(:popover-open) {
+  .el-tooltip > .content {
+    position: static;
+    opacity: 1;
+    transform: none;
+  }
+
+  .el-tooltip > .content > .close {
+    display: none;
   }
 }

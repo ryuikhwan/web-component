@@ -4,7 +4,7 @@ HTML 단계의 버튼 명세입니다. 이후 Shadow DOM Custom Element로 옮�
 
 미리보기: `components/button/button.html`  
 스타일: `components/button/button.css`  
-동작 스크립트: `components/button/button.js` (현재 비어 있음)
+동작 스크립트: `components/button/button.js`
 
 ## 파일
 
@@ -149,7 +149,9 @@ neutral의 outline/ghost 글자색은 `--color-fg-100`을 사용합니다.
 
 로딩 예시에는 `data-loading`, `aria-busy="true"`, 버튼이면 `disabled`를 함께 둡니다. 링크 로딩은 `aria-busy="true"`, `aria-disabled="true"`, `tabindex="-1"`을 둡니다. 로딩 중에는 입력을 막고, 비활성 투명도는 적용하지 않습니다.
 
-JS가 생기면 그때 `aria-busy`와 로딩 상태를 토글합니다.
+애플리케이션에서 요청 전후에 `button.disabled = pending`, `button.toggleAttribute("data-loading", pending)`, `button.setAttribute("aria-busy", String(pending))`를 함께 갱신합니다. 기존 비활성 조건도 유지합니다. 로딩 중에도 레이블은 접근성 트리에 남깁니다.
+
+비활성·로딩 링크는 `href`를 빼고 `role="link" aria-disabled="true" tabindex="-1"`을 사용합니다. 다시 활성화할 때 원래 주소와 탭 순서를 복원합니다. `button.js`를 defer로 한 번 로드하면 동적으로 추가된 버튼과 링크에서도 비활성·로딩 중 click과 auxclick 실행을 차단합니다. 활성 상태는 기본 click 이벤트를 사용합니다.
 
 ## 접근성
 
@@ -171,3 +173,20 @@ JS가 생기면 그때 `aria-busy`와 로딩 상태를 토글합니다.
 - `<a>`는 밑줄 제거
 
 미리보기 공통 레이아웃은 `styles/preview.css`, 이 페이지에만 필요한 스타일은 `button.html`에 두고, 컴포넌트 CSS에 넣지 않습니다.
+
+## 연동과 검증
+
+`color.css`, `token.css`, `base.css`, 아이콘 사용 시 `icon.css`, `button.css` 순으로 로드합니다. 비활성·로딩 입력 차단에는 `button.js`를 defer로 로드합니다. 텍스트 버튼은 `.label`에 이름을 넣고 아이콘 전용 버튼은 루트에 이름을 지정합니다.
+
+```js
+function renderSave(button, { pending, canSave }) {
+  button.disabled = pending || !canSave;
+  button.toggleAttribute("data-loading", pending);
+  button.setAttribute("aria-busy", String(pending));
+  button.querySelector(":scope > .label").textContent = pending ? "저장 중" : "저장";
+}
+```
+
+- 요청 성공과 실패 모두 최신 권한과 요청 상태로 갱신합니다. React·Vue에서는 같은 상태로 속성과 레이블을 렌더링합니다.
+- 일반 버튼은 Enter와 Space, 링크는 Enter로 동작합니다. 로딩 중에는 스피너가 표시되고 접근성 이름은 유지되며 재실행되지 않아야 합니다. 요청 종료 후에도 권한이 없으면 비활성 상태를 유지합니다.
+- Custom Element로 전환할 때 레이블과 아이콘 전달 영역을 구분하고 네이티브 버튼의 포커스, 폼 제출과 비활성 동작을 검증합니다.

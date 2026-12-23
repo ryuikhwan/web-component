@@ -2,7 +2,7 @@
 
 순수 HTML/CSS/vanilla JS로 시작해 추후 네이티브 Custom Elements로 전환하는 웹 컴포넌트 프로젝트입니다.
 
-공통 작업 규칙은 `AGENTS.md`, 버튼 명세는 `components/button/button.md`, 아이콘 명세는 `components/icon/icon.md`, 툴팁 명세는 `components/tooltip/tooltip.md`를 참고합니다.
+[공통 작업 규칙](AGENTS.md) · [Button 명세](components/button/button.md) · [Icon 명세](components/icon/icon.md) · [Tooltip 명세](components/tooltip/tooltip.md)
 
 ## 폴더 구조
 
@@ -61,3 +61,15 @@
 ## 미리보기
 
 로컬 서버에서 루트 `index.html`, `components/button/button.html`, `components/icon/icon.html`, `components/tooltip/tooltip.html`을 엽니다.
+
+## 브라우저 회귀 테스트
+
+런타임에 별도 패키지는 필요 없습니다. 테스트할 때만 Python 가상 환경에서 아래 명령을 저장소 루트에서 실행합니다.
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python tests/components.py
+```
+
+기존 Chromium 실행 파일은 `CHROMIUM_PATH` 환경 변수로 지정할 수 있습니다. 테스트는 임시 로컬 서버를 열고 루트 미리보기에서 시작합니다.

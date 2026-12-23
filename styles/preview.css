@@ -27,7 +27,7 @@
   font: var(--typo-body-sm);
 }
 
-.theme {
+.preview .theme {
   display: grid;
   gap: var(--space-600);
   padding: var(--space-600);
@@ -37,14 +37,14 @@
   color: var(--color-fg-100);
 }
 
-.row {
+.preview .row {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-300);
   align-items: center;
 }
 
-.block {
+.preview .block {
   display: grid;
   gap: var(--space-300);
 }
