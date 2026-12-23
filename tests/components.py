@@ -78,6 +78,117 @@ def check(page, url):
     assert not errors, errors
 
 
+def check_tabs(page, url):
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto(url)
+    page.get_by_text("Tabs 미리보기").click()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    project = page.get_by_role("tablist", name="프로젝트")
+    first = project.get_by_role("tab").first
+    assert first.bounding_box()["height"] == 40
+    first.focus()
+    page.keyboard.press("ArrowRight")
+    nested = page.get_by_role("tablist", name="작업 상태")
+    nested.get_by_text("완료").click()
+    expect(page.get_by_text("완료한 작업 12개")).to_be_visible()
+    project.get_by_text("작업 목록").press("ArrowRight")
+    expect(project.get_by_text("참여자")).to_be_focused()
+    page.keyboard.press("Home")
+    expect(first).to_be_focused()
+    page.wait_for_timeout(300)
+    indicator = project.evaluate("el => parseFloat(getComputedStyle(el, '::after').width)")
+    assert abs(indicator - first.bounding_box()["width"]) < 1
+
+    manual = page.get_by_role("tablist", name="보고서")
+    reports = page.locator('[data-activation="manual"]').first
+    reports.evaluate("""el => {
+      window.selections = [];
+      el.addEventListener('tabchange', e => window.selections.push(e.detail.value));
+    }""")
+    sales, orders, returns = manual.get_by_role("tab").all()
+    sales.focus()
+    for key, target in [("End", returns), ("Home", sales), ("ArrowLeft", returns), ("ArrowRight", sales), ("ArrowRight", orders)]:
+        page.keyboard.press(key)
+        expect(target).to_be_focused()
+        expect(sales).to_have_attribute("aria-selected", "true")
+        expect(reports).to_have_attribute("data-value", "sales")
+        expect(reports.get_by_role("tabpanel")).to_have_text("이번 달 매출 320만 원")
+    assert page.evaluate("window.selections") == []
+    page.keyboard.press("Tab")
+    expect(reports.get_by_role("tabpanel")).to_be_focused()
+    page.keyboard.press("Shift+Tab")
+    expect(sales).to_be_focused()
+    page.keyboard.press("ArrowRight")
+    page.keyboard.press("Enter")
+    expect(orders).to_have_attribute("aria-selected", "true")
+    page.keyboard.press("End")
+    page.keyboard.press("Space")
+    page.keyboard.press("Space")
+    expect(returns).to_have_attribute("aria-selected", "true")
+    sales.click()
+    assert page.evaluate("window.selections") == ["orders", "returns", "sales"]
+
+    scroll = page.get_by_role("tablist", name="가로 스크롤")
+    scroll.hover()
+    expect(scroll).to_have_attribute("data-right", "")
+    page.mouse.wheel(0, 100)
+    expect(scroll).to_have_attribute("data-left", "")
+    scroll.evaluate("el => el.scrollLeft = el.scrollWidth")
+    page.wait_for_timeout(100)
+    assert scroll.get_attribute("data-right") is None
+    assert scroll.evaluate("""el => el.dispatchEvent(new WheelEvent('wheel',
+      {deltaY: 50, cancelable: true}))""")
+    arrows = page.get_by_role("tablist", name="이전·다음 버튼")
+    page.get_by_role("button", name="다음 탭 보기").click()
+    expect(arrows).to_have_attribute("data-left", "")
+    page.get_by_role("button", name="이전 탭 보기").click()
+    expect(arrows.get_by_role("tab").first).to_have_attribute("aria-selected", "true")
+    arrows.evaluate("el => el.replaceChildren(el.firstElementChild)")
+    expect(page.locator(".el-tabs > .header > .next").first).to_be_hidden()
+    assert arrows.get_attribute("data-right") is None
+    wrap = page.get_by_role("tablist", name="자동 줄바꿈")
+    assert wrap.evaluate("el => el.scrollWidth <= el.clientWidth && el.clientHeight > 40")
+    for variant in ("text", "button", "pill"):
+        row = page.get_by_role("tablist", name=variant, exact=True)
+        assert row.evaluate("el => getComputedStyle(el, '::after').content") == "none"
+
+    page.get_by_text("설정 열기").click()
+    dialog = page.get_by_role("dialog")
+    dialog.get_by_role("tab", name="알림").click()
+    tip = dialog.get_by_role("tooltip", include_hidden=True)
+    dialog.get_by_text("알림 기준").hover()
+    expect(tip).to_be_visible()
+    tip.evaluate('el => el.textContent = "새 알림"')
+    expect(tip).to_have_text("새 알림")
+    page.keyboard.press("Escape")
+    expect(tip).to_be_hidden()
+    expect(dialog).to_be_visible()
+    dialog.locator(".el-tabs").evaluate('el => el.dataset.value = "account"')
+    expect(dialog.get_by_text("내 계정 정보")).to_be_visible()
+    dialog.get_by_text("닫기").click()
+    page.evaluate("""() => {
+      const root = document.querySelector('.el-tabs');
+      root.insertAdjacentHTML('afterend', root.outerHTML);
+      const clone = root.nextElementSibling;
+      clone.id = 'clone';
+      clone.addEventListener('tabchange', () => window.changes = (window.changes || 0) + 1);
+      clone.querySelector('[role=tablist]').innerHTML =
+        '<button type="button" role="tab" value="overview">첫째</button>' +
+        '<button type="button" role="tab" value="members">둘째</button>';
+    }""")
+    clone = page.locator("#clone")
+    clone.get_by_text("둘째").click()
+    expect(clone.get_by_text("참여자 5명")).to_be_visible()
+    assert page.evaluate("window.changes") == 1
+    expect(first).to_have_attribute("aria-selected", "true")
+    clone.get_by_text("둘째").evaluate("el => el.disabled = true")
+    expect(clone.get_by_text("첫째")).to_have_attribute("aria-selected", "true")
+    assert page.evaluate("window.changes") == 1
+    clone.evaluate("el => el.remove()")
+    assert not errors, errors
+
+
 if __name__ == "__main__":
     with ThreadingHTTPServer(("127.0.0.1", 0), SimpleHTTPRequestHandler) as server, sync_playwright() as pw:
         Thread(target=server.serve_forever, daemon=True).start()
@@ -86,6 +197,7 @@ if __name__ == "__main__":
             for width in (390, 1280):
                 tab = browser.new_page(viewport={"width": width, "height": 600})
                 check(tab, f"http://127.0.0.1:{server.server_port}/")
+                check_tabs(tab, f"http://127.0.0.1:{server.server_port}/")
                 tab.close()
                 print(f"PASS {width}px")
         finally:
