@@ -47,6 +47,8 @@ HTML 단계의 툴팁 명세입니다. 이후 Shadow DOM Custom Element로 옮�
 
 값이 있으면 트리거 쪽을 가리키는 화살표를 그립니다.
 
+공간이 부족해 말풍선이 다른 방향에 놓이면 화살표도 그 방향에 맞춰 바뀝니다. 실제로 놓인 방향은 `tooltip.js`가 `.bubble`의 `data-side`에 적으며, 마크업에 직접 쓰지 않습니다.
+
 ### boolean
 
 - `data-arrow`: 화살표를 표시합니다.
@@ -109,4 +111,4 @@ HTML 단계의 툴팁 명세입니다. 이후 Shadow DOM Custom Element로 옮�
 - 위치는 `position-area`와 `position-try-fallbacks`
 - 화면 가장자리에서는 말풍선이 잘리지 않게 안쪽으로 옮깁니다
 
-미리보기 페이지 레이아웃은 `tooltip.html`의 페이지 스타일에 두고, 컴포넌트 CSS에 넣지 않습니다.
+미리보기 공통 레이아웃은 `styles/preview.css`, 이 페이지에만 필요한 스타일은 `tooltip.html`에 두고, 컴포넌트 CSS에 넣지 않습니다.

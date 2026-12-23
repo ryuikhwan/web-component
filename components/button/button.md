@@ -10,6 +10,7 @@ HTML 단계의 버튼 명세입니다. 이후 Shadow DOM Custom Element로 옮�
 
 - 구현과 미리보기는 `components/button/`에 둡니다.
 - `docs/`는 이 컴포넌트를 불러와 설명합니다.
+- 아이콘은 Icon 컴포넌트를 사용합니다. 아이콘을 넣는 페이지는 `components/icon/icon.css`도 불러옵니다.
 
 ## 요소
 
@@ -71,8 +72,8 @@ HTML 단계의 버튼 명세입니다. 이후 Shadow DOM Custom Element로 옮�
 
 텍스트와 아이콘을 함께 쓸 때 아이콘 위치입니다.
 
-- `start`: `.icon` 다음 `.label`
-- `end`: `.label` 다음 `.icon`
+- `start`: `.el-icon` 다음 `.label`
+- `end`: `.label` 다음 `.el-icon`
 
 `both`는 사용하지 않습니다. 아이콘 전용에는 `data-icon`을 쓰지 않습니다.
 
@@ -153,7 +154,7 @@ JS가 생기면 그때 `aria-busy`와 로딩 상태를 토글합니다.
 ## 접근성
 
 - 아이콘 전용 버튼과 아이콘 전용 링크에는 `aria-label`을 둡니다.
-- 장식 SVG와 `.icon`, `.el-icon`은 `aria-hidden="true"`입니다.
+- 장식 SVG와 `.el-icon`은 `aria-hidden="true"`입니다.
 - `:focus-visible`에 `--color-stroke-focus`, `--focus-ring-width`, `--focus-ring-offset`을 사용합니다.
 - 로딩 중에는 클릭과 키보드 실행이 되지 않아야 합니다.
 - 스피너 애니메이션은 `prefers-reduced-motion: reduce`에서 멈춥니다.
@@ -169,4 +170,4 @@ JS가 생기면 그때 `aria-busy`와 로딩 상태를 토글합니다.
 - 글꼴은 토큰으로 지정
 - `<a>`는 밑줄 제거
 
-미리보기 페이지 레이아웃은 `button.html`의 페이지 스타일에 두고, 컴포넌트 CSS에 넣지 않습니다.
+미리보기 공통 레이아웃은 `styles/preview.css`, 이 페이지에만 필요한 스타일은 `button.html`에 두고, 컴포넌트 CSS에 넣지 않습니다.

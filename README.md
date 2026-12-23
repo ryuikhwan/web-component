@@ -46,7 +46,8 @@
 └── styles/
     ├── color.css
     ├── token.css
-    └── base.css
+    ├── base.css
+    └── preview.css
 ```
 
 ## CSS 로드 순서
@@ -55,7 +56,7 @@
 2. `styles/token.css`
 3. `styles/base.css`
 4. 컴포넌트 CSS
-5. docs 스타일
+5. 미리보기 또는 docs 스타일
 
 ## 미리보기
 
