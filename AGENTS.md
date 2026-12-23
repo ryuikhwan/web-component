@@ -14,6 +14,7 @@
 - `docs/`: 컴포넌트를 불러와 설명하는 문서
 - `styles/color.css`, `styles/token.css`: 디자인 토큰
 - `styles/base.css`: 문서·페이지용 전역 스타일. 컴포넌트 내부 초기화는 각 컴포넌트 CSS가 가집니다.
+- `styles/preview.css`: 컴포넌트 미리보기 페이지의 공통 레이아웃
 
 ## CSS 로드 순서
 
@@ -21,7 +22,7 @@
 2. `styles/token.css`
 3. `styles/base.css`
 4. 컴포넌트 CSS
-5. docs 스타일
+5. 미리보기 또는 docs 스타일
 
 ## 공통 컴포넌트 규칙
 

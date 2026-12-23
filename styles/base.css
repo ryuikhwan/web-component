@@ -1,3 +1,11 @@
 :root {
   interpolate-size: allow-keywords;
 }
+
+html,
+body {
+  margin: 0;
+  background: var(--color-bg-canvas);
+  color: var(--color-fg-100);
+  font: var(--typo-body-md);
+}

@@ -100,14 +100,6 @@
   --typo-caption-md: var(--font-weight-400) var(--font-size-xs)/var(--line-height-normal) var(--font-family-sans);
   --typo-caption-sm: var(--font-weight-400) var(--font-size-2xs)/var(--line-height-normal) var(--font-family-sans);
 
-  /* Shadow */
-  --shadow-none: none;
-  --shadow-xs: 0 0 0 1px var(--color-shadow-ring), 0 1px 2px var(--color-shadow-ambient);
-  --shadow-sm: 0 0 0 1px var(--color-shadow-ring), 0 1px 3px var(--color-shadow-key), 0 1px 2px var(--color-shadow-ambient);
-  --shadow-md: 0 0 0 1px var(--color-shadow-ring), 0 4px 6px -1px var(--color-shadow-key), 0 2px 4px -2px var(--color-shadow-ambient);
-  --shadow-lg: 0 0 0 1px var(--color-shadow-ring), 0 10px 15px -3px var(--color-shadow-key), 0 4px 6px -4px var(--color-shadow-ambient);
-  --shadow-xl: 0 0 0 1px var(--color-shadow-ring), 0 20px 25px -5px var(--color-shadow-key), 0 8px 10px -6px var(--color-shadow-ambient);
-
   /* Z-index */
   --z-base: 0;
   --z-dropdown: 100;
@@ -135,4 +127,15 @@
 
   /* Opacity */
   --opacity-disabled: 0.45;
+}
+
+/* --color-shadow-*를 참조하므로 테마가 바뀌는 요소마다 다시 선언합니다. */
+:root,
+[data-theme="dark"] {
+  --shadow-none: none;
+  --shadow-xs: 0 0 0 1px var(--color-shadow-ring), 0 1px 2px var(--color-shadow-ambient);
+  --shadow-sm: 0 0 0 1px var(--color-shadow-ring), 0 1px 3px var(--color-shadow-key), 0 1px 2px var(--color-shadow-ambient);
+  --shadow-md: 0 0 0 1px var(--color-shadow-ring), 0 4px 6px -1px var(--color-shadow-key), 0 2px 4px -2px var(--color-shadow-ambient);
+  --shadow-lg: 0 0 0 1px var(--color-shadow-ring), 0 10px 15px -3px var(--color-shadow-key), 0 4px 6px -4px var(--color-shadow-ambient);
+  --shadow-xl: 0 0 0 1px var(--color-shadow-ring), 0 20px 25px -5px var(--color-shadow-key), 0 8px 10px -6px var(--color-shadow-ambient);
 }
