@@ -16,11 +16,42 @@ def check(page, url):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         if name == "Button":
             expect(page.locator("[data-loading]").first).to_have_accessible_name("저장 중")
+            assert page.evaluate("""() => {
+              const button = document.createElement("button");
+              button.className = "el-button";
+              document.body.append(button);
+              const ok = ["2xs", "xs", "sm", "md", "lg", "xl"].every(size => {
+                button.dataset.size = size;
+                return button.offsetWidth >= button.offsetHeight && button.offsetHeight > 0;
+              });
+              button.remove();
+              return ok;
+            }""")
             link = page.locator("a[aria-disabled]").first
             link.evaluate('el => el.href = "#disabled"')
             link.focus()
             page.keyboard.press("Enter")
             assert "#" not in page.url
+
+    for selector in [".el-tooltip:not([data-arrow])"] + [
+        f'.el-tooltip[data-position="{side}"][data-arrow]' for side in ("top", "bottom", "left", "right")
+    ]:
+        root = page.locator(selector).first
+        root.evaluate("el => el.scrollIntoView({block: 'center'})")
+        root.locator("button").first.focus()
+        content = root.locator(".content:popover-open")
+        expect(content).to_have_css("opacity", "1")
+        gap = content.evaluate("""el => {
+          const r = el.getBoundingClientRect();
+          const t = el.parentElement.querySelector("button").getBoundingClientRect();
+          const distances = {top: t.top-r.bottom, bottom: r.top-t.bottom,
+                             left: t.left-r.right, right: r.left-t.right};
+          const arrow = getComputedStyle(el, "::after");
+          return distances[el.dataset.side] - (arrow.content === "none" ? 0 : parseFloat(arrow.width)/Math.SQRT2);
+        }""")
+        assert abs(gap - 4) < 0.6, (selector, gap)
+        page.keyboard.press("Escape")
+        root.locator("button").first.blur()
 
     opened = page.locator(".el-tooltip > .content:popover-open")
     trigger = page.locator(".el-tooltip > button").first
@@ -87,6 +118,12 @@ def check_tabs(page, url):
     project = page.get_by_role("tablist", name="프로젝트")
     first = project.get_by_role("tab").first
     assert first.bounding_box()["height"] == 40
+    other = project.get_by_text("작업 목록")
+    other.hover()
+    expect(other).to_have_css("background-color", "rgba(0, 0, 0, 0)")
+    project.evaluate("el => el.dataset.color = 'neutral'")
+    expect(other).not_to_have_css("background-color", "rgba(0, 0, 0, 0)")
+    project.evaluate("el => delete el.dataset.color")
     first.focus()
     page.keyboard.press("ArrowRight")
     nested = page.get_by_role("tablist", name="작업 상태")
@@ -236,7 +273,7 @@ def check_segmented(page, url):
     assert max(widths) - min(widths) <= 1
     sizes = page.locator(".el-segmented[data-size]").evaluate_all("els => els.map(el => el.offsetHeight)")
     assert sizes == [20, 24, 32, 40, 48, 56]
-    expect(page.get_by_role("radio", name="목록")).to_be_checked()
+    expect(page.locator(".el-segmented > label:not(:has(> .label))")).to_have_count(0)
     page.get_by_role("tab", name="상세").click()
     page.get_by_text("주별", exact=True).click()
     expect(page.get_by_role("radio", name="주별")).to_be_checked()
@@ -316,6 +353,46 @@ def check_style_options(page):
     assert not result, result[:10]
 
 
+def check_badge(page, url):
+    page.goto(url)
+    page.get_by_text("Badge 미리보기").click()
+    expect(page.get_by_role("img", name="접속 중")).to_be_visible()
+    expect(page.get_by_role("img", name="승인됨")).to_be_visible()
+    expect(page.get_by_role("button", name="받은 편지함")).to_have_accessible_description("읽지 않은 편지 3개")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    for selector, expected in [
+        ('.el-badge[data-size]:not([data-type])', [14, 16, 18, 20, 24, 28]),
+        ('.el-badge[data-size] .el-icon', [10, 10, 12, 12, 14, 16]),
+        ('.el-badge[data-size][data-type="dot"]', [4, 6, 8, 8, 10, 12]),
+    ]:
+        assert page.locator(selector).evaluate_all("els => els.map(el => el.offsetHeight)") == expected
+    assert page.locator('.el-badge[data-size][data-type="count"]').evaluate_all(
+        "els => els.every(el => el.offsetWidth === el.offsetHeight)")
+    text = page.get_by_text("온라인", exact=True)
+    expect(text).to_have_css("padding-left", "0px")
+    expect(text).to_have_css("background-color", "rgba(0, 0, 0, 0)")
+    assert text.evaluate("el => getComputedStyle(el, '::before').width") == "8px"
+    for section in page.locator(".theme").all()[:2]:
+        badges = section.locator(".el-badge")
+        expect(badges).to_have_count(20)
+        assert badges.evaluate_all("""els => els.every(el => {
+          const style = getComputedStyle(el);
+          switch (el.dataset.variant) {
+            case "text": return style.backgroundColor === "rgba(0, 0, 0, 0)" && style.boxShadow === "none";
+            case "outline": return style.boxShadow.includes("inset");
+            default: return style.backgroundColor !== "rgba(0, 0, 0, 0)" && style.backgroundColor !== style.color;
+          }
+        })""")
+    count = page.locator('.el-badge-anchor > [data-type="count"]')
+    expect(count).to_have_css("pointer-events", "none")
+    count.evaluate('el => el.textContent = "99+"')
+    assert count.bounding_box()["width"] > count.bounding_box()["height"]
+    count.evaluate("el => el.hidden = true")
+    expect(count).to_be_hidden()
+    count.evaluate("el => el.hidden = false")
+    expect(count).to_be_visible()
+
+
 if __name__ == "__main__":
     with ThreadingHTTPServer(("127.0.0.1", 0), SimpleHTTPRequestHandler) as server, sync_playwright() as pw:
         Thread(target=server.serve_forever, daemon=True).start()
@@ -327,6 +404,7 @@ if __name__ == "__main__":
                 check_tabs(tab, f"http://127.0.0.1:{server.server_port}/")
                 check_segmented(tab, f"http://127.0.0.1:{server.server_port}/")
                 check_style_options(tab)
+                check_badge(tab, f"http://127.0.0.1:{server.server_port}/")
                 tab.close()
                 print(f"PASS {width}px")
         finally:

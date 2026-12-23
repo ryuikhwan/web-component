@@ -1,4 +1,5 @@
 .el-tabs {
+  --tabs-hover-bg: transparent;
   --tabs-size: var(--el-size-md);
   --tabs-accent: var(--color-fg-100);
   --tabs-selected-bg: transparent;
@@ -93,7 +94,10 @@
     }
   }
 
-  &[data-color="neutral"] { --tabs-line: var(--tabs-accent); }
+  &[data-color="neutral"] {
+    --tabs-line: var(--tabs-accent);
+    --tabs-hover-bg: var(--color-neutral-ghost-hover);
+  }
 
   &[data-color="primary"] {
     --tabs-accent: var(--color-primary-fg);
@@ -201,7 +205,7 @@
 
   &:hover:enabled:where(:not([aria-disabled="true"], [aria-selected="true"], [aria-pressed="true"])) {
     color: var(--color-fg-100);
-    background: var(--color-neutral-ghost-hover);
+    background: var(--tabs-hover-bg, var(--color-neutral-ghost-hover));
   }
 
   &[hidden] { display: none; }

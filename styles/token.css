@@ -18,6 +18,26 @@
   --el-icon-size-lg:  20px;
   --el-icon-size-xl:  20px;
 
+  /* Badge Size */
+  --el-badge-size-2xs: 14px;
+  --el-badge-size-xs: 16px;
+  --el-badge-size-sm: 18px;
+  --el-badge-size-md: 20px;
+  --el-badge-size-lg: 24px;
+  --el-badge-size-xl: 28px;
+  --el-badge-icon-2xs: 10px;
+  --el-badge-icon-xs: 10px;
+  --el-badge-icon-sm: 12px;
+  --el-badge-icon-md: 12px;
+  --el-badge-icon-lg: 14px;
+  --el-badge-icon-xl: 16px;
+  --el-badge-dot-2xs: 4px;
+  --el-badge-dot-xs: 6px;
+  --el-badge-dot-sm: 8px;
+  --el-badge-dot-md: 8px;
+  --el-badge-dot-lg: 10px;
+  --el-badge-dot-xl: 12px;
+
   /* Spacing */
   --space-0:    0px;
   --space-50:   2px;
