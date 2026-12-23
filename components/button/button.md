@@ -61,7 +61,7 @@ HTML 단계의 버튼 명세입니다. 이후 Shadow DOM Custom Element로 옮�
 
 ### data-shape
 
-- 없음: 기본 라운드
+- 생략 또는 `rounded`: 크기별 기본 라운드
 - `pill`: 텍스트 버튼의 알약형
 - `icon-square`: 아이콘 전용, 둥근 사각
 - `icon-circle`: 아이콘 전용, 원형

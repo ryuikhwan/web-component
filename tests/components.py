@@ -149,7 +149,7 @@ def check_tabs(page, url):
     assert arrows.get_attribute("data-right") is None
     wrap = page.get_by_role("tablist", name="자동 줄바꿈")
     assert wrap.evaluate("el => el.scrollWidth <= el.clientWidth && el.clientHeight > 40")
-    for variant in ("text", "button", "pill"):
+    for variant in ("text", "soft", "solid"):
         row = page.get_by_role("tablist", name=variant, exact=True)
         assert row.evaluate("el => getComputedStyle(el, '::after').content") == "none"
 
@@ -249,6 +249,73 @@ def check_segmented(page, url):
     assert not errors, errors
 
 
+def check_style_options(page):
+    # Segmented 미리보기에서 로드한 실제 Button·Tabs·Segmented 스타일을 함께 검증합니다.
+    page.evaluate("""() => {
+      document.body.innerHTML = `
+        <button type="button" class="el-button"><span class="label">선택</span></button>
+        <div class="el-tabs" role="group" aria-label="필터" data-full-width data-equal>
+          <button type="button" value="a">선택</button><button type="button" value="b">전체 목록</button>
+        </div>
+        <div class="el-segmented" role="radiogroup" aria-label="조건" data-full-width data-equal>
+          <label><input type="radio" name="sample" value="a" checked><span class="label">선택</span></label>
+          <label><input type="radio" name="sample" value="b"><span class="label">전체 목록</span></label>
+        </div>`;
+    }""")
+    expect(page.locator(".el-tabs > button").first).to_have_attribute("aria-pressed", "true")
+    result = page.evaluate("""() => {
+      const [button, tabs, segmented] = document.body.children;
+      const tab = tabs.firstElementChild;
+      const radio = segmented.querySelector("input");
+      const errors = [];
+      const check = (ok, name) => { if (!ok) errors.push(name); };
+      for (const theme of ["light", "dark"]) {
+        document.body.dataset.theme = theme;
+        for (const color of ["neutral", "primary"]) {
+          for (const shape of ["pill", "rounded"]) {
+            for (const size of ["2xs", "xs", "sm", "md", "lg", "xl"]) {
+              const id = [theme, color, shape, size].join("/");
+              for (const el of [button, tabs, segmented]) {
+                Object.assign(el.dataset, {variant: "solid", color, shape, size});
+              }
+              const base = getComputedStyle(button);
+              const t = getComputedStyle(tab);
+              const s = getComputedStyle(segmented);
+              check(button.offsetHeight === tab.offsetHeight && button.offsetHeight === segmented.offsetHeight, id + " height");
+              check(base.fontSize === t.fontSize && base.fontSize === s.fontSize, id + " font");
+              check(base.borderRadius === t.borderRadius && base.borderRadius === s.borderRadius, id + " radius");
+              check(base.backgroundColor === t.backgroundColor &&
+                base.backgroundColor === getComputedStyle(radio).backgroundColor, id + " solid");
+              check(base.color === t.color && base.color === getComputedStyle(radio.parentElement).color, id + " text");
+              for (const row of [tabs, segmented]) {
+                check(Math.abs(row.firstElementChild.offsetWidth - row.lastElementChild.offsetWidth) <= 1, id + " equal");
+                check(row.clientWidth === document.body.clientWidth, id + " full");
+              }
+            }
+            tabs.dataset.variant = segmented.dataset.variant = "soft";
+            check(getComputedStyle(tab).backgroundColor === getComputedStyle(radio).backgroundColor, "soft " + color);
+            segmented.dataset.variant = "outline";
+            check(getComputedStyle(radio).boxShadow.includes("inset"), "outline");
+            segmented.dataset.variant = "surface";
+            check(!["none", ""].includes(getComputedStyle(radio).boxShadow), "surface");
+          }
+        }
+      }
+      delete tabs.dataset.shape;
+      for (const legacy of ["button", "pill"]) {
+        tabs.dataset.variant = legacy;
+        const radius = getComputedStyle(tab).borderRadius;
+        const bg = getComputedStyle(tab).backgroundColor;
+        tabs.dataset.variant = "soft";
+        tabs.dataset.shape = legacy === "pill" ? "pill" : "rounded";
+        check(radius === getComputedStyle(tab).borderRadius && bg === getComputedStyle(tab).backgroundColor, legacy);
+        delete tabs.dataset.shape;
+      }
+      return errors;
+    }""")
+    assert not result, result[:10]
+
+
 if __name__ == "__main__":
     with ThreadingHTTPServer(("127.0.0.1", 0), SimpleHTTPRequestHandler) as server, sync_playwright() as pw:
         Thread(target=server.serve_forever, daemon=True).start()
@@ -259,6 +326,7 @@ if __name__ == "__main__":
                 check(tab, f"http://127.0.0.1:{server.server_port}/")
                 check_tabs(tab, f"http://127.0.0.1:{server.server_port}/")
                 check_segmented(tab, f"http://127.0.0.1:{server.server_port}/")
+                check_style_options(tab)
                 tab.close()
                 print(f"PASS {width}px")
         finally:

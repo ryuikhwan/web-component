@@ -286,6 +286,6 @@
   }).observe(document.documentElement, {
     subtree: true, childList: true, attributeOldValue: true,
     attributeFilter: ["data-activation", "data-value", "value", "aria-controls", "id", "role",
-      "data-scroll-buttons", "data-wrap", "data-size", "data-variant", "aria-disabled", "disabled", "hidden", "dir"],
+      "data-scroll-buttons", "data-wrap", "data-size", "data-variant", "data-shape", "data-full-width", "data-equal", "aria-disabled", "disabled", "hidden", "dir"],
   });
 })();
