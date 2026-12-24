@@ -17,6 +17,11 @@
   --el-button-ghost-hover: var(--color-primary-ghost-hover);
   --el-button-ghost-active: var(--color-primary-ghost-active);
   --el-button-bg: var(--el-button-solid);
+  --el-button-bg-selected: var(--el-button-solid-active);
+  --el-button-border-selected: transparent;
+  --el-button-selected-weight: var(--el-button-font-weight);
+  --el-button-selected-ring: var(--border-width-lg);
+  --el-button-selected-active: color-mix(in srgb, var(--el-button-bg-selected) 85%, var(--el-button-content));
   --el-button-bg-hover: var(--el-button-solid-hover);
   --el-button-bg-active: var(--el-button-solid-active);
   --el-button-content: var(--el-button-on-solid);
@@ -203,6 +208,8 @@
   :where(.el-button-group[data-button-variant="outline"],
     .el-button-group[data-button-variant="outline"] > .el-tooltip) > &:not([data-variant]) {
     --el-button-bg: transparent;
+    --el-button-bg-selected: var(--el-button-soft-active);
+    --el-button-border-selected: var(--el-button-fg);
     --el-button-bg-hover: var(--el-button-soft-hover);
     --el-button-bg-active: var(--el-button-soft-active);
     --el-button-content: var(--el-button-fg);
@@ -213,6 +220,7 @@
   :where(.el-button-group[data-button-variant="ghost"],
     .el-button-group[data-button-variant="ghost"] > .el-tooltip) > &:not([data-variant]) {
     --el-button-bg: transparent;
+    --el-button-bg-selected: var(--el-button-ghost-active);
     --el-button-bg-hover: var(--el-button-ghost-hover);
     --el-button-bg-active: var(--el-button-ghost-active);
     --el-button-content: var(--el-button-fg);
@@ -222,6 +230,10 @@
   :where(.el-button-group:is([data-button-variant="text"], [data-button-variant="link"]),
     .el-button-group:is([data-button-variant="text"], [data-button-variant="link"]) > .el-tooltip) > &:not([data-variant]) {
     --el-button-bg: transparent;
+    --el-button-bg-selected: transparent;
+    --el-button-selected-weight: var(--font-weight-700);
+    --el-button-selected-ring: 0px;
+    --el-button-selected-active: transparent;
     --el-button-bg-hover: transparent;
     --el-button-bg-active: transparent;
     --el-button-content: var(--el-button-fg);
@@ -246,9 +258,29 @@
     inline-size: 100%;
   }
 
+  &:is([aria-pressed="true"], [aria-pressed="mixed"]) {
+    --el-button-bg: var(--el-button-bg-selected);
+    --el-button-border: var(--el-button-border-selected);
+    --el-button-bg-active: var(--el-button-selected-active);
+    font-weight: var(--el-button-selected-weight);
+    box-shadow: inset 0 0 0 var(--el-button-selected-ring) currentColor;
+
+    &[aria-pressed="mixed"]:not(:focus-visible) {
+      outline: var(--border-width-lg) dashed currentColor;
+      outline-offset: calc(-1 * var(--space-100));
+    }
+
+    @media (forced-colors: active) {
+      border-color: Highlight;
+      border-width: var(--border-width-lg);
+    }
+  }
+
   &:not(:disabled, [aria-disabled="true"], [data-loading]) {
     @media (hover: hover) {
-      &[data-variant="link"]:hover > .label {
+      &[data-variant="link"]:hover > .label,
+      :where(.el-button-group[data-button-variant="link"],
+        .el-button-group[data-button-variant="link"] > .el-tooltip) > &:not([data-variant]):hover > .label {
         text-decoration: underline;
       }
 

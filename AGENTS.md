@@ -133,7 +133,7 @@
 
 ## 버튼 그룹
 
-`components/button-group/button-group.md`를 따릅니다. 그룹은 배치와 기본값만 제공하고 각 Button의 상태와 이벤트는 그대로 유지합니다. Button 옵션 추가 시 그룹 기본값과 개별 속성 우선순위를 함께 검증합니다.
+`components/button-group/button-group.md`를 따릅니다. 그룹은 배치와 기본값을 제공하고 `data-selection`으로 토글 버튼의 선택 방식을 지정합니다. 일시적인 `:active`와 지속적인 selected 스타일을 구분하고, 토글 상태는 `aria-pressed`만 사용합니다. 일반 버튼에 선택 속성을 자동으로 추가하지 않습니다. Button 옵션 추가 시 그룹 기본값과 개별 속성 우선순위를 함께 검증합니다.
 
 ## 아이콘
 

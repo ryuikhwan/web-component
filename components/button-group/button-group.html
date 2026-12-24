@@ -22,6 +22,15 @@
       <p>서로 관련된 작업을 한 줄이나 한 열에 배치합니다.</p>
     </header>
     <section class="theme">
+      <h2>단일 선택 · 다시 누르면 해제</h2>
+      <div class="el-button-group" role="group" aria-label="텍스트 정렬" data-selection="single" data-button-variant="outline" data-color="neutral">
+        <button type="button" class="el-button" value="left" aria-pressed="true"><span class="label">왼쪽</span></button>
+        <div class="el-tooltip" data-arrow>
+          <button type="button" class="el-button" value="center" aria-pressed="false"><span class="label">가운데</span></button>
+          <div class="content">문단을 중앙에 맞춥니다.</div>
+        </div>
+        <button type="button" class="el-button" value="right" aria-pressed="false"><span class="label">오른쪽</span></button>
+      </div>
       <h2>연결형 · 툴팁</h2>
       <div class="el-button-group" role="group" aria-label="기간 이동" data-color="neutral" data-button-variant="outline">
         <button type="button" class="el-button"><span class="label">이전</span></button>
@@ -45,6 +54,12 @@
       </div>
     </section>
     <section class="theme" data-theme="dark">
+      <h2>다중 선택 · 독립적으로 적용</h2>
+      <div class="el-button-group" role="group" aria-label="텍스트 서식" data-selection="multiple" data-button-variant="ghost" data-variant="separated" data-color="neutral" data-size="sm">
+        <button type="button" class="el-button" value="bold" aria-pressed="true"><span class="label">굵게</span></button>
+        <button type="button" class="el-button" value="italic" aria-pressed="false"><span class="label">기울임</span></button>
+        <button type="button" class="el-button" value="underline" aria-pressed="mixed"><span class="label">밑줄</span></button>
+      </div>
       <h2>세로형 · 페이지 이동</h2>
       <div class="el-button-group" role="group" aria-label="관련 문서" data-orientation="vertical" data-button-variant="outline" data-color="neutral">
         <a class="el-button" href="../button/button.html"><span class="label">Button</span></a>
@@ -69,6 +84,94 @@
         <button type="button" class="el-button" data-loading aria-busy="true" disabled><span class="label">전송 중</span></button>
       </div>
     </section>
+    <section class="theme">
+      <h2>옵션 직접 비교</h2>
+      <p>간격은 분리형에서만 적용됩니다. 가운데 링크를 숨기면 연결형의 모서리가 다시 맞춰집니다.</p>
+      <div id="controls" class="row">
+        <label>크기
+          <select name="size">
+            <option>md</option>
+            <option>2xs</option>
+            <option>xs</option>
+            <option>sm</option>
+            <option>lg</option>
+            <option>xl</option>
+          </select>
+        </label>
+        <label>배치
+          <select name="variant">
+            <option>separated</option>
+            <option>attached</option>
+          </select>
+        </label>
+        <label>간격
+          <select name="gap">
+            <option>sm</option>
+            <option>xs</option>
+            <option>md</option>
+            <option>lg</option>
+          </select>
+        </label>
+        <label>방향
+          <select name="orientation">
+            <option>horizontal</option>
+            <option>vertical</option>
+          </select>
+        </label>
+        <label>모양
+          <select name="shape">
+            <option>rounded</option>
+            <option>pill</option>
+          </select>
+        </label>
+        <label>색상
+          <select name="color">
+            <option>primary</option>
+            <option>secondary</option>
+            <option>neutral</option>
+            <option>positive</option>
+            <option>negative</option>
+            <option>warning</option>
+          </select>
+        </label>
+        <label>버튼 스타일
+          <select name="buttonVariant">
+            <option>solid</option>
+            <option>outline</option>
+            <option>ghost</option>
+            <option>text</option>
+            <option>link</option>
+          </select>
+        </label>
+        <label><input type="checkbox" name="rtl"> 오른쪽부터 배치</label>
+        <label><input type="checkbox" name="hide"> 가운데 숨기기</label>
+      </div>
+      <div class="el-button-group" id="sample" role="group" aria-label="미리보기 이동" data-selection="none" data-variant="separated" data-wrap>
+        <a class="el-button" href="../button/button.html"><span class="label">버튼</span></a>
+        <a class="el-button" href="../tabs/tabs.html"><span class="label">탭</span></a>
+        <a class="el-button" href="../badge/badge.html"><span class="label">배지</span></a>
+      </div>
+    </section>
   </main>
+  <script>
+    const sample = document.querySelector("#sample");
+    document.querySelector("#controls").addEventListener("change", event => {
+      const control = event.target;
+      if (control.name === "rtl") sample.dir = control.checked ? "rtl" : "ltr";
+      else if (control.name === "hide") sample.children[1].hidden = control.checked;
+      else sample.dataset[control.name] = control.value;
+    });
+
+    for (const group of document.querySelectorAll('[data-selection="single"], [data-selection="multiple"]')) {
+      const result = document.createElement("output");
+      group.after(result);
+      function update() {
+        const labels = [...group.querySelectorAll('[aria-pressed="true"]')].map(button => button.textContent.trim());
+        result.value = "선택 · " + (labels.join(", ") || "없음");
+      }
+      group.addEventListener("buttonchange", update);
+      update();
+    }
+  </script>
 </body>
 </html>

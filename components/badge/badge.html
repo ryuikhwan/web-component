@@ -246,6 +246,32 @@
         <span class="el-badge" data-size="xl" data-type="dot" data-color="primary" aria-hidden="true"></span>
       </div>
     </section>
+    <section class="theme">
+      <h2>알림 수 갱신 · 0개일 때 숨김</h2>
+      <div class="row">
+        <button type="button" class="el-button" id="notify" data-size="sm"><span class="label">알림 추가</span></button>
+        <button type="button" class="el-button" id="clear" data-size="sm" data-color="secondary"><span class="label">모두 읽기</span></button>
+        <span class="el-badge" data-type="count" data-color="negative" id="total" aria-hidden="true">99</span>
+      </div>
+      <output id="notice">읽지 않은 알림 99개</output>
+      <div class="row">
+        <span class="el-badge" data-type="label" data-color="secondary" data-shape="pill">
+          <span class="label">첨부 파일과 결재 내용을 모두 확인한 후 승인 대기 중인 요청</span>
+        </span>
+      </div>
+    </section>
   </main>
+  <script>
+    let total = 99;
+    function renderCount(value) {
+      total = value;
+      const badge = document.querySelector("#total");
+      badge.hidden = total === 0;
+      badge.textContent = total > 99 ? "99+" : String(total);
+      document.querySelector("#notice").value = "읽지 않은 알림 " + total + "개";
+    }
+    document.querySelector("#notify").addEventListener("click", () => renderCount(total + 1));
+    document.querySelector("#clear").addEventListener("click", () => renderCount(0));
+  </script>
 </body>
 </html>
