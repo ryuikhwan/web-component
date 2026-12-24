@@ -68,6 +68,12 @@
     --badge-font: var(--font-size-md);
   }
 
+  &[data-color="secondary"] {
+    --badge-solid: var(--color-secondary-solid);
+    --badge-on-solid: var(--color-secondary-on-solid);
+    --badge-stroke: var(--color-secondary-stroke);
+  }
+
   &[data-color="primary"] {
     --badge-fg: var(--color-primary-fg);
     --badge-solid: var(--color-primary-solid);

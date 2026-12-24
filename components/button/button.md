@@ -36,7 +36,7 @@ HTML 단계의 버튼 명세입니다. 이후 Shadow DOM Custom Element로 옮�
 - `outline`
 - `ghost`
 - `text`는 배경과 밑줄 없이 글자를 표시합니다.
-- `link`는 투명한 배경에서 마우스 호버 또는 키보드 포커스 시 직계 `.label`에 밑줄을 표시합니다. 포커스 링은 유지하며 disabled, aria-disabled="true", data-loading에서는 밑줄을 표시하지 않습니다. 링크 의미가 필요하면 href가 있는 a를 사용합니다.
+- `link`는 투명한 배경에서 마우스 호버 시에만 직계 `.label`에 밑줄을 표시합니다. 포커스 링은 유지하며 disabled, aria-disabled="true", data-loading에서는 밑줄을 표시하지 않습니다. 링크 의미가 필요하면 href가 있는 a를 사용합니다.
 
 ### data-color
 
@@ -47,7 +47,7 @@ HTML 단계의 버튼 명세입니다. 이후 Shadow DOM Custom Element로 옮�
 - `negative`
 - `warning`
 
-`secondary`는 취소 등 보조 액션에 사용합니다. 기본 solid에서 밝은 회색 바탕과 진한 글자를 사용하고 다크 테마에서는 어두운 회색과 밝은 글자로 전환합니다. 호버, 누름 상태에는 각각 secondary의 solid-hover, solid-active 토큰을 사용합니다. 다른 variant에서는 neutral과 같은 색을 사용합니다.
+`secondary`는 취소 등 보조 액션에 사용합니다. 기본 solid에서 밝은 회색 바탕과 진한 글자를 사용하고 다크 테마에서는 어두운 회색과 밝은 글자로 전환합니다. 호버, 누름 상태에는 각각 secondary의 solid-hover, solid-active 토큰을 사용합니다. outline은 투명한 배경에 neutral보다 옅은 테두리를 표시합니다. 호버와 누름 배경 및 나머지 variant는 neutral과 같습니다.
 
 ```html
 <button type="button" class="el-button" data-color="secondary"><span class="label">취소</span></button>

@@ -20,7 +20,7 @@
 <body>
   <main class="preview">
     <header class="block">
-      <h1 id="button">Button</h1>
+      <h1 id="button" tabindex="-1">Button</h1>
       <p>HTML 버튼 미리보기입니다. 라이트와 다크 테마를 함께 확인합니다.</p>
     </header>
 
@@ -48,6 +48,7 @@
         </div>
         <div class="row">
           <button type="button" class="el-button" data-variant="outline"><span class="label">Primary</span></button>
+          <button type="button" class="el-button" data-variant="outline" data-color="secondary"><span class="label">Secondary</span></button>
           <button type="button" class="el-button" data-variant="outline" data-color="neutral"><span class="label">Neutral</span></button>
           <button type="button" class="el-button" data-variant="outline" data-color="positive"><span class="label">Positive</span></button>
           <button type="button" class="el-button" data-variant="outline" data-color="negative"><span class="label">Negative</span></button>
@@ -189,16 +190,16 @@
       <div class="block">
         <h3>링크 요소 · Solid / Outline</h3>
         <div class="row">
-          <a class="el-button" href="#link-solid"><span class="label">이동</span></a>
-          <a class="el-button" href="#link-outline" data-variant="outline" data-color="neutral">
-            <span class="label">문서</span>
+          <a class="el-button" href="#dark"><span class="label">다크 테마로 이동</span></a>
+          <a class="el-button" href="./button.md" data-variant="outline" data-color="neutral">
+            <span class="label">Button 명세</span>
           </a>
         </div>
       </div>
     </section>
 
     <section class="theme" data-theme="dark">
-      <h2>Dark</h2>
+      <h2 id="dark" tabindex="-1">Dark</h2>
 
       <div class="block">
         <h3>Text / Link</h3>
@@ -221,6 +222,7 @@
         </div>
         <div class="row">
           <button type="button" class="el-button" data-variant="outline"><span class="label">Primary</span></button>
+          <button type="button" class="el-button" data-variant="outline" data-color="secondary"><span class="label">Secondary</span></button>
           <button type="button" class="el-button" data-variant="outline" data-color="neutral"><span class="label">Neutral</span></button>
           <button type="button" class="el-button" data-variant="outline" data-color="positive"><span class="label">Positive</span></button>
           <button type="button" class="el-button" data-variant="outline" data-color="negative"><span class="label">Negative</span></button>

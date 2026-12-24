@@ -144,6 +144,7 @@
   --color-secondary-solid-hover: var(--palette-gray-5);
   --color-secondary-solid-active: var(--palette-gray-6);
   --color-secondary-on-solid: var(--color-fg-100);
+  --color-secondary-stroke: var(--color-neutral-soft-stroke);
 
   --color-neutral-solid: var(--palette-gray-12);
   --color-neutral-solid-hover: oklch(0.28 0.008 260);
@@ -249,6 +250,7 @@
   --color-secondary-solid-hover: var(--palette-white-a5);
   --color-secondary-solid-active: var(--palette-white-a6);
   --color-secondary-on-solid: var(--color-fg-100);
+  --color-secondary-stroke: var(--color-neutral-soft-stroke);
 
   --color-neutral-solid: oklch(0.94 0.004 260);
   --color-neutral-solid-hover: oklch(0.88 0.005 260);
