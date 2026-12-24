@@ -1,5 +1,7 @@
 # Button
 
+[Button Group](../button-group/button-group.md) 안에서는 생략한 크기·색상·표현 방식에 그룹 기본값이 적용됩니다. 직접 지정한 속성은 기본값인 md, primary, solid도 우선합니다.
+
 HTML 단계의 버튼 명세입니다. 이후 Shadow DOM Custom Element로 옮길 때도 이 속성 의미와 시각 규칙을 유지합니다.
 
 미리보기: `components/button/button.html`  

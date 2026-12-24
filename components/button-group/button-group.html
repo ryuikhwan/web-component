@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Button Group · Web Components</title>
+  <link rel="stylesheet" href="../../styles/color.css">
+  <link rel="stylesheet" href="../../styles/token.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../icon/icon.css">
+  <link rel="stylesheet" href="../button/button.css">
+  <link rel="stylesheet" href="../tooltip/tooltip.css">
+  <link rel="stylesheet" href="./button-group.css">
+  <link rel="stylesheet" href="../../styles/preview.css">
+  <script src="../button/button.js" defer></script>
+  <script src="../tooltip/tooltip.js" defer></script>
+</head>
+<body>
+  <main class="preview">
+    <header class="block">
+      <h1>Button Group</h1>
+      <p>서로 관련된 작업을 한 줄이나 한 열에 배치합니다.</p>
+    </header>
+    <section class="theme">
+      <h2>연결형 · 툴팁</h2>
+      <div class="el-button-group" role="group" aria-label="기간 이동" data-color="neutral" data-button-variant="outline">
+        <button type="button" class="el-button"><span class="label">이전</span></button>
+        <div class="el-tooltip" data-arrow>
+          <button type="button" class="el-button"><span class="label">오늘</span></button>
+          <div class="content">오늘 날짜로 이동</div>
+        </div>
+        <button type="button" class="el-button"><span class="label">다음</span></button>
+      </div>
+      <h2>Pill · 균등 분할</h2>
+      <div class="el-button-group" role="group" aria-label="편집" data-shape="pill" data-button-variant="outline" data-full-width data-equal>
+        <button type="button" class="el-button"><span class="label">복사</span></button>
+        <button type="button" class="el-button"><span class="label">붙여넣기</span></button>
+        <button type="button" class="el-button" data-color="negative"><span class="label">삭제</span></button>
+      </div>
+      <h2>분리형 · 개별 버튼 설정</h2>
+      <div class="el-button-group" role="group" aria-label="저장 작업" data-variant="separated" data-size="sm" data-color="secondary" data-wrap>
+        <button type="button" class="el-button"><span class="label">취소</span></button>
+        <button type="button" class="el-button" data-variant="outline"><span class="label">임시 저장</span></button>
+        <button type="button" class="el-button" data-color="primary"><span class="label">저장</span></button>
+      </div>
+    </section>
+    <section class="theme" data-theme="dark">
+      <h2>세로형 · 페이지 이동</h2>
+      <div class="el-button-group" role="group" aria-label="관련 문서" data-orientation="vertical" data-button-variant="outline" data-color="neutral">
+        <a class="el-button" href="../button/button.html"><span class="label">Button</span></a>
+        <a class="el-button" href="../tooltip/tooltip.html"><span class="label">Tooltip</span></a>
+        <a class="el-button" href="../../index.html"><span class="label">전체 목록</span></a>
+      </div>
+      <h2>분할 버튼 · 네이티브 팝오버</h2>
+      <div class="el-button-group" role="group" aria-label="저장 옵션">
+        <button type="button" class="el-button"><span class="label">저장</span></button>
+        <button type="button" class="el-button" data-shape="icon-square" aria-label="저장 방법 보기" popovertarget="options">
+          <span class="el-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+      <div id="options" popover>저장 방법 예시 · 사본으로 저장</div>
+      <h2>작업 상태</h2>
+      <div class="el-button-group" role="group" aria-label="전송" data-variant="separated" data-gap="md" data-wrap>
+        <button type="button" class="el-button" data-color="secondary" disabled><span class="label">취소</span></button>
+        <button type="button" class="el-button" data-loading aria-busy="true" disabled><span class="label">전송 중</span></button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

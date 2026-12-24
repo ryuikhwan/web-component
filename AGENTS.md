@@ -131,6 +131,10 @@
 
 버튼 속성, 마크업, 상태 규칙은 `components/button/button.md`를 따릅니다.
 
+## 버튼 그룹
+
+`components/button-group/button-group.md`를 따릅니다. 그룹은 배치와 기본값만 제공하고 각 Button의 상태와 이벤트는 그대로 유지합니다. Button 옵션 추가 시 그룹 기본값과 개별 속성 우선순위를 함께 검증합니다.
+
 ## 아이콘
 
 아이콘 속성, 마크업, 접근성 규칙은 `components/icon/icon.md`를 따릅니다.

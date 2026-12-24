@@ -74,7 +74,9 @@
     outline-offset: var(--focus-ring-offset);
   }
 
-  &[data-size="2xs"] {
+  &[data-size="2xs"],
+  :where(.el-button-group[data-size="2xs"],
+    .el-button-group[data-size="2xs"] > .el-tooltip) > &:not([data-size]) {
     --el-button-size: var(--el-size-2xs);
     --el-button-icon-size: var(--el-icon-size-2xs);
     --el-button-gap: var(--space-100);
@@ -83,7 +85,9 @@
     --el-button-font-size: var(--font-size-2xs);
   }
 
-  &[data-size="xs"] {
+  &[data-size="xs"],
+  :where(.el-button-group[data-size="xs"],
+    .el-button-group[data-size="xs"] > .el-tooltip) > &:not([data-size]) {
     --el-button-size: var(--el-size-xs);
     --el-button-icon-size: var(--el-icon-size-xs);
     --el-button-gap: var(--space-100);
@@ -92,7 +96,9 @@
     --el-button-font-size: var(--font-size-xs);
   }
 
-  &[data-size="sm"] {
+  &[data-size="sm"],
+  :where(.el-button-group[data-size="sm"],
+    .el-button-group[data-size="sm"] > .el-tooltip) > &:not([data-size]) {
     --el-button-size: var(--el-size-sm);
     --el-button-icon-size: var(--el-icon-size-sm);
     --el-button-gap: var(--space-150);
@@ -101,7 +107,9 @@
     --el-button-font-size: var(--font-size-sm);
   }
 
-  &[data-size="lg"] {
+  &[data-size="lg"],
+  :where(.el-button-group[data-size="lg"],
+    .el-button-group[data-size="lg"] > .el-tooltip) > &:not([data-size]) {
     --el-button-size: var(--el-size-lg);
     --el-button-icon-size: var(--el-icon-size-lg);
     --el-button-gap: var(--space-200);
@@ -110,7 +118,9 @@
     --el-button-font-size: var(--font-size-md);
   }
 
-  &[data-size="xl"] {
+  &[data-size="xl"],
+  :where(.el-button-group[data-size="xl"],
+    .el-button-group[data-size="xl"] > .el-tooltip) > &:not([data-size]) {
     --el-button-size: var(--el-size-xl);
     --el-button-icon-size: var(--el-icon-size-xl);
     --el-button-gap: var(--space-250);
@@ -119,7 +129,9 @@
     --el-button-font-size: var(--font-size-md);
   }
 
-  &:is([data-color="neutral"], [data-color="secondary"]) {
+  &:is([data-color="neutral"], [data-color="secondary"]),
+  :where(.el-button-group:is([data-color="neutral"], [data-color="secondary"]),
+    .el-button-group:is([data-color="neutral"], [data-color="secondary"]) > .el-tooltip) > &:not([data-color]) {
     --el-button-solid: var(--color-neutral-solid);
     --el-button-solid-hover: var(--color-neutral-solid-hover);
     --el-button-solid-active: var(--color-neutral-solid-active);
@@ -132,7 +144,9 @@
     --el-button-ghost-active: var(--color-neutral-ghost-active);
   }
 
-  &[data-color="secondary"] {
+  &[data-color="secondary"],
+  :where(.el-button-group[data-color="secondary"],
+    .el-button-group[data-color="secondary"] > .el-tooltip) > &:not([data-color]) {
     --el-button-solid: var(--color-secondary-solid);
     --el-button-stroke: var(--color-secondary-stroke);
     --el-button-solid-hover: var(--color-secondary-solid-hover);
@@ -140,7 +154,9 @@
     --el-button-on-solid: var(--color-secondary-on-solid);
   }
 
-  &[data-color="positive"] {
+  &[data-color="positive"],
+  :where(.el-button-group[data-color="positive"],
+    .el-button-group[data-color="positive"] > .el-tooltip) > &:not([data-color]) {
     --el-button-solid: var(--color-positive-solid);
     --el-button-solid-hover: var(--color-positive-solid-hover);
     --el-button-solid-active: var(--color-positive-solid-active);
@@ -153,7 +169,9 @@
     --el-button-ghost-active: var(--color-positive-ghost-active);
   }
 
-  &[data-color="negative"] {
+  &[data-color="negative"],
+  :where(.el-button-group[data-color="negative"],
+    .el-button-group[data-color="negative"] > .el-tooltip) > &:not([data-color]) {
     --el-button-solid: var(--color-negative-solid);
     --el-button-solid-hover: var(--color-negative-solid-hover);
     --el-button-solid-active: var(--color-negative-solid-active);
@@ -166,7 +184,9 @@
     --el-button-ghost-active: var(--color-negative-ghost-active);
   }
 
-  &[data-color="warning"] {
+  &[data-color="warning"],
+  :where(.el-button-group[data-color="warning"],
+    .el-button-group[data-color="warning"] > .el-tooltip) > &:not([data-color]) {
     --el-button-solid: var(--color-warning-solid);
     --el-button-solid-hover: var(--color-warning-solid-hover);
     --el-button-solid-active: var(--color-warning-solid-active);
@@ -179,7 +199,9 @@
     --el-button-ghost-active: var(--color-warning-ghost-active);
   }
 
-  &[data-variant="outline"] {
+  &[data-variant="outline"],
+  :where(.el-button-group[data-button-variant="outline"],
+    .el-button-group[data-button-variant="outline"] > .el-tooltip) > &:not([data-variant]) {
     --el-button-bg: transparent;
     --el-button-bg-hover: var(--el-button-soft-hover);
     --el-button-bg-active: var(--el-button-soft-active);
@@ -187,14 +209,18 @@
     --el-button-border: var(--el-button-stroke);
   }
 
-  &[data-variant="ghost"] {
+  &[data-variant="ghost"],
+  :where(.el-button-group[data-button-variant="ghost"],
+    .el-button-group[data-button-variant="ghost"] > .el-tooltip) > &:not([data-variant]) {
     --el-button-bg: transparent;
     --el-button-bg-hover: var(--el-button-ghost-hover);
     --el-button-bg-active: var(--el-button-ghost-active);
     --el-button-content: var(--el-button-fg);
   }
 
-  &:is([data-variant="text"], [data-variant="link"]) {
+  &:is([data-variant="text"], [data-variant="link"]),
+  :where(.el-button-group:is([data-button-variant="text"], [data-button-variant="link"]),
+    .el-button-group:is([data-button-variant="text"], [data-button-variant="link"]) > .el-tooltip) > &:not([data-variant]) {
     --el-button-bg: transparent;
     --el-button-bg-hover: transparent;
     --el-button-bg-active: transparent;
