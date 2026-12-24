@@ -145,3 +145,27 @@ main.expanded { grid-template: 1fr / 1fr; }
 @media (min-width: 850px) {
   #keys { display: none; }
 }
+
+#files { margin: 6px 8px; flex: none; }
+#suggestions {
+  flex: none;
+  display: flex;
+  overflow-x: auto;
+  border-top: 1px solid var(--line);
+  background: var(--color-surface-100);
+}
+#suggestions button {
+  flex: none;
+  color: var(--accent);
+  font: 14px monospace;
+  white-space: nowrap;
+}
+nav { flex: none; gap: 0; padding-inline: 4px; }
+nav button { flex: 1; padding-inline: 4px; white-space: nowrap; }
+@media (max-width: 360px) {
+  nav button { font-size: 13px; padding-inline: 2px; }
+}
+@media (max-height: 650px) and (max-width: 849px) {
+  #editor { min-height: 110px; }
+  .panel { overflow-y: auto; }
+}
