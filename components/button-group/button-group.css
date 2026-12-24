@@ -1,0 +1,148 @@
+.el-button-group {
+  box-sizing: border-box;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  align-items: center;
+  vertical-align: middle;
+
+  &[hidden],
+  > :is(.el-button, .el-tooltip)[hidden],
+  > .el-tooltip:has(> .el-button[hidden]) {
+    display: none;
+  }
+
+  &[data-full-width] { inline-size: 100%; }
+
+  > :is(.el-button, .el-tooltip) {
+    position: relative;
+
+    &:hover { z-index: 1; }
+    &:focus-within { z-index: 2; }
+  }
+
+  > .el-tooltip > .el-button:not([data-shape^="icon-"]) {
+    flex: 1;
+  }
+
+  &[data-orientation="vertical"] {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  &:not([data-orientation="vertical"]):is([data-full-width], [data-equal]) {
+    > :is(.el-button, .el-tooltip) { flex: 1 1 auto; }
+
+    &[data-equal]:not([data-variant="separated"][data-wrap]) > :is(.el-button, .el-tooltip) {
+      flex-basis: 0;
+      min-inline-size: 0;
+    }
+
+    > .el-button[data-shape^="icon-"],
+    > .el-tooltip:has(> .el-button[data-shape^="icon-"]) {
+      flex: none;
+    }
+  }
+
+  > .el-button,
+  > .el-tooltip > .el-button {
+    max-inline-size: 100%;
+
+    > .label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  &[data-variant="separated"][data-shape="pill"] {
+    > .el-button:not([data-shape]),
+    > .el-tooltip > .el-button:not([data-shape]) {
+      border-radius: var(--radius-full);
+    }
+  }
+
+  &[data-variant="separated"] {
+    gap: var(--space-200);
+
+    &[data-gap="xs"] { gap: var(--space-100); }
+    &[data-gap="md"] { gap: var(--space-300); }
+    &[data-gap="lg"] { gap: var(--space-400); }
+    &[data-wrap]:not([data-orientation="vertical"]) { flex-wrap: wrap; }
+  }
+
+  &:not([data-variant="separated"]) {
+    /* hidden 항목과 숨긴 툴팁 트리거를 제외한 실제 순서로 연결합니다. */
+    > :is(.el-button, .el-tooltip:has(> .el-button:not([hidden]))):not([hidden]) {
+      --group-start: initial;
+      --group-divider: none;
+      --group-offset: 0px;
+      margin-inline-start: var(--group-offset);
+      --group-end: initial;
+
+      &:nth-child(n+2 of :is(.el-button, .el-tooltip:has(> .el-button:not([hidden]))):not([hidden])) {
+        --group-start: 0px;
+        --group-divider: "";
+        --group-offset: calc(-1 * var(--border-width-sm));
+      }
+
+      &:nth-last-child(n+2 of :is(.el-button, .el-tooltip:has(> .el-button:not([hidden]))):not([hidden])) {
+        --group-end: 0px;
+      }
+    }
+
+    > .el-button,
+    > .el-tooltip > .el-button {
+      --group-radius: var(--el-button-radius);
+      border-start-start-radius: var(--group-start, var(--group-radius));
+      border-end-start-radius: var(--group-start, var(--group-radius));
+      border-start-end-radius: var(--group-end, var(--group-radius));
+      border-end-end-radius: var(--group-end, var(--group-radius));
+
+      &:is([data-shape="pill"], [data-shape="icon-circle"]) { --group-radius: var(--radius-full); }
+    }
+
+    &:is(:not([data-button-variant]), [data-button-variant="solid"]) {
+      > .el-button:not([data-variant]:not([data-variant="solid"]))::before,
+      > .el-tooltip > .el-button:not([data-variant]:not([data-variant="solid"]))::before {
+        content: var(--group-divider);
+        position: absolute;
+        inset-inline-start: calc(-1 * var(--border-width-sm));
+        inset-block: 0;
+        inline-size: var(--border-width-sm);
+        background: var(--el-button-content);
+        opacity: var(--opacity-disabled);
+        pointer-events: none;
+      }
+
+      &[data-orientation="vertical"] {
+        > .el-button::before,
+        > .el-tooltip > .el-button::before {
+          inset-inline: 0;
+          inset-block: calc(-1 * var(--border-width-sm)) auto;
+          inline-size: auto;
+          block-size: var(--border-width-sm);
+        }
+      }
+    }
+
+    &[data-shape="pill"] {
+      > .el-button:not([data-shape]),
+      > .el-tooltip > .el-button:not([data-shape]) {
+        --group-radius: var(--radius-full);
+      }
+    }
+
+    &[data-orientation="vertical"] {
+      > :is(.el-button, .el-tooltip) {
+        margin-inline-start: 0;
+        margin-block-start: var(--group-offset);
+      }
+
+      > .el-button,
+      > .el-tooltip > .el-button {
+        border-start-end-radius: var(--group-start, var(--group-radius));
+        border-end-start-radius: var(--group-end, var(--group-radius));
+      }
+    }
+  }
+}

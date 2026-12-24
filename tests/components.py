@@ -446,6 +446,68 @@ def check_badge(page, url):
     expect(count).to_be_visible()
 
 
+def check_button_group(page, url):
+    page.goto(url)
+    page.get_by_text("Button Group 미리보기", exact=True).click()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    group = page.get_by_role("group", name="기간 이동")
+    first, middle, last = [group.get_by_role("button", name=name) for name in ("이전", "오늘", "다음")]
+    expect(first).to_have_css("background-color", "rgba(0, 0, 0, 0)")
+    expect(middle).to_have_css("border-top-left-radius", "0px")
+    assert first.bounding_box()["x"] + first.bounding_box()["width"] - middle.bounding_box()["x"] == 1
+    first.focus()
+    page.keyboard.press("Tab")
+    expect(middle).to_be_focused()
+    expect(page.get_by_role("tooltip")).to_be_visible()
+    page.keyboard.press("Escape")
+    page.keyboard.press("Tab")
+    expect(last).to_be_focused()
+    group.evaluate("el => el.firstElementChild.hidden = true")
+    expect(middle).not_to_have_css("border-top-left-radius", "0px")
+    middle.evaluate("el => el.hidden = true")
+    only = group.get_by_role("button", name="다음")
+    expect(only).not_to_have_css("border-top-left-radius", "0px")
+    group.evaluate("""el => {
+      el.hidden = true;
+      el.firstElementChild.hidden = false;
+      el.querySelector(".el-tooltip button").hidden = false;
+      el.lastElementChild.replaceWith(el.lastElementChild.cloneNode(true));
+      el.dataset.size = "sm";
+      el.dir = "rtl";
+      el.hidden = false;
+    }""")
+    expect(middle).to_have_css("height", "32px")
+    expect(first).to_have_css("border-top-left-radius", "0px")
+    expect(first).not_to_have_css("border-top-right-radius", "0px")
+    expect(last).not_to_have_css("border-top-left-radius", "0px")
+    last.evaluate("el => Object.assign(el.dataset, {size: 'md', variant: 'solid'})")
+    expect(last).to_have_css("height", "40px")
+    expect(last).not_to_have_css("background-color", "rgba(0, 0, 0, 0)")
+    links = page.get_by_role("group", name="관련 문서").get_by_role("link")
+    expect(links.first).to_have_css("border-bottom-left-radius", "0px")
+    expect(links.last).to_have_css("border-top-right-radius", "0px")
+    assert links.first.bounding_box()["y"] + 39 == links.nth(1).bounding_box()["y"]
+    edit = page.get_by_role("group", name="편집")
+    widths = edit.get_by_role("button").evaluate_all("els => els.map(el => el.offsetWidth)")
+    assert max(widths) - min(widths) <= 1
+    expect(edit.get_by_role("button").first).to_have_css("border-top-right-radius", "0px")
+    save = page.get_by_role("group", name="저장 작업")
+    cancel, draft, submit = save.get_by_role("button").all()
+    expect(cancel).to_have_css("height", "32px")
+    expect(draft).to_have_css("background-color", "rgba(0, 0, 0, 0)")
+    assert cancel.evaluate("el => getComputedStyle(el).backgroundColor !== getComputedStyle(el.parentElement.lastElementChild).backgroundColor")
+    save.evaluate("el => el.style.width = '110px'")
+    assert submit.bounding_box()["y"] > cancel.bounding_box()["y"]
+    edit.locator(".label").first.evaluate("el => el.textContent = '복사할 항목 이름'.repeat(20)")
+    assert edit.evaluate("el => el.scrollWidth <= el.clientWidth")
+    split = page.get_by_role("button", name="저장 방법 보기")
+    assert split.evaluate("el => getComputedStyle(el, '::before').width") == "1px"
+    split.click()
+    expect(page.locator("#options")).to_be_visible()
+    page.keyboard.press("Escape")
+    expect(page.locator("#options")).to_be_hidden()
+
+
 if __name__ == "__main__":
     with ThreadingHTTPServer(("127.0.0.1", 0), SimpleHTTPRequestHandler) as server, sync_playwright() as pw:
         Thread(target=server.serve_forever, daemon=True).start()
@@ -454,6 +516,7 @@ if __name__ == "__main__":
             for width in (390, 1280):
                 tab = browser.new_page(viewport={"width": width, "height": 600})
                 check(tab, f"http://127.0.0.1:{server.server_port}/")
+                check_button_group(tab, f"http://127.0.0.1:{server.server_port}/")
                 check_tabs(tab, f"http://127.0.0.1:{server.server_port}/")
                 check_segmented(tab, f"http://127.0.0.1:{server.server_port}/")
                 check_style_options(tab)
