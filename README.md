@@ -78,6 +78,16 @@
 4. 컴포넌트 CSS
 5. 미리보기 또는 docs 스타일
 
+## Playground
+
+[Playground](playground/index.html)는 루트에서 HTTP 서버를 실행하고 엽니다. 컴포넌트 7종의 CSS와 동작 파일을 직접 불러옵니다. 모바일은 상하 배치, 넓은 화면은 좌우 배치입니다.
+
+- 옵션은 HTML의 첫 번째 해당 컴포넌트를 편집합니다. HTML과 CSS는 자동으로 반영하고 JS는 실행을 눌러 새 미리보기에서 실행합니다. 다른 편집이나 테마 전환은 미리보기 상태를 초기화합니다.
+- 기기 저장은 컴포넌트별로 현재 브라우저의 localStorage에 코드 한 벌을 저장합니다. 저장하지 않은 수정은 새로고침 시 사라집니다. 초기화는 선택한 컴포넌트의 저장본도 지웁니다.
+- 복사는 현재 코드 탭을 대상으로 하며 옵션에서는 HTML을 복사합니다. 내보내기는 편집한 세 코드를 텍스트 파일로 묶습니다. 프로젝트 원본과 GitHub에는 쓰지 않습니다.
+- 격리된 iframe에서 실행합니다. HTML에 넣은 script나 이벤트 속성 대신 JS 탭을 사용합니다. 외부 리소스와 네트워크 요청은 제한됩니다. 직접 작성하거나 검토한 코드만 실행하세요. 무한 루프는 브라우저를 멈출 수 있습니다.
+- Python Playwright와 Chromium 환경에서 `python tests/playground.py`로 검사합니다.
+
 ## 미리보기
 
 로컬 서버에서 루트 `index.html`, `components/button/button.html`, `components/button-group/button-group.html`, `components/icon/icon.html`, `components/tooltip/tooltip.html`, `components/tabs/tabs.html`, `components/segmented/segmented.html`, `components/badge/badge.html`을 엽니다.
