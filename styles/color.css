@@ -140,6 +140,11 @@
   --color-stroke-focus: var(--palette-blue-9);
 
   /* Neutral */
+  --color-secondary-solid: var(--palette-gray-4);
+  --color-secondary-solid-hover: var(--palette-gray-5);
+  --color-secondary-solid-active: var(--palette-gray-6);
+  --color-secondary-on-solid: var(--color-fg-100);
+
   --color-neutral-solid: var(--palette-gray-12);
   --color-neutral-solid-hover: oklch(0.28 0.008 260);
   --color-neutral-solid-active: oklch(0.35 0.008 260);
@@ -240,6 +245,11 @@
   --color-stroke-focus: oklch(0.68 0.16 254);
 
   /* Neutral */
+  --color-secondary-solid: var(--palette-white-a4);
+  --color-secondary-solid-hover: var(--palette-white-a5);
+  --color-secondary-solid-active: var(--palette-white-a6);
+  --color-secondary-on-solid: var(--color-fg-100);
+
   --color-neutral-solid: oklch(0.94 0.004 260);
   --color-neutral-solid-hover: oklch(0.88 0.005 260);
   --color-neutral-solid-active: oklch(0.82 0.006 260);

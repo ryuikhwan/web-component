@@ -34,7 +34,7 @@
 | `data-value` | 선택 가능한 첫 탭 | 유효한 값 우선, 없으면 기존 선택, 그다음 첫 활성 탭 |
 | `data-activation` | `auto` | `manual`은 키보드 탐색과 선택을 분리합니다. |
 | `data-variant` | `line` | 하단 이동선. `text`는 글자, `soft`는 연한 배경, `solid`는 채운 배경으로 선택 표시 |
-| `data-color` | 생략 | `neutral`, `primary`. 생략하면 기본 밑줄은 primary, 글자와 배경은 neutral. 미선택 탭 호버 배경은 생략 및 `primary`에서 투명하며 명시적 `neutral`에서만 옅게 표시 |
+| `data-color` | 생략 | `neutral`, `primary`, `secondary`. `data-variant="solid" data-color="secondary"`는 선택 항목에 Button의 보조 액션과 같은 회색 배경과 전경색을 사용합니다. 다른 표현에서는 secondary가 기본 색상을 유지합니다. 생략하면 기본 밑줄은 primary, 글자와 배경은 neutral. 미선택 탭 호버 배경은 생략 및 `primary`에서 투명하며 명시적 `neutral`에서만 옅게 표시 |
 | `data-shape` | `rounded` | `rounded`, `pill`. 항목 배경의 모서리를 지정하며 이동선은 유지 |
 | `data-full-width` | 없음 | 항목이 남은 공간을 나눠 채움. 긴 라벨은 기존 넘침 처리 유지 |
 | `data-equal` | 없음 | 한 줄에서 균등 분할. 전체 너비와 조합 가능. 공간이 부족하면 라벨의 최소 필요 너비를 보존하며, 줄바꿈 옵션이 우선 |

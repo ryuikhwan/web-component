@@ -6,6 +6,44 @@ from threading import Thread
 from playwright.sync_api import expect, sync_playwright
 
 
+def check_button_styles(page):
+    for theme in page.locator("section.theme").all():
+        secondary = theme.locator('button[data-color="secondary"]:not([data-variant])')
+        neutral = theme.locator('button[data-color="neutral"]:not([data-variant])').first
+        background = "el => getComputedStyle(el).backgroundColor"
+        page.mouse.move(0, 0)
+        base = secondary.evaluate(background)
+        assert base != neutral.evaluate(background)
+        secondary.hover()
+        expect(secondary).not_to_have_css("background-color", base)
+        text = theme.locator('[data-variant="text"]')
+        text.hover()
+        expect(text.locator(".label")).to_have_css("text-decoration-line", "none")
+        link = theme.get_by_role("link", name="맨 위로")
+        label = link.locator(".label")
+        expect(label).to_have_css("text-decoration-line", "none")
+        link.hover()
+        expect(label).to_have_css("text-decoration-line", "underline")
+        page.mouse.move(0, 0)
+        text.focus()
+        page.keyboard.press("Tab")
+        expect(link).to_be_focused()
+        expect(link).to_have_css("outline-style", "solid")
+        expect(label).to_have_css("text-decoration-line", "underline")
+        for attr in ("aria-disabled", "data-loading"):
+            link.evaluate("(el, attr) => el.setAttribute(attr, 'true')", attr)
+            expect(label).to_have_css("text-decoration-line", "none")
+            page.keyboard.press("Enter")
+            assert "#button" not in page.url
+            link.evaluate("(el, attr) => el.removeAttribute(attr)", attr)
+        page.keyboard.press("Enter")
+        assert page.url.endswith("#button")
+        page.evaluate("history.replaceState(null, '', location.pathname)")
+        disabled = theme.locator('[data-variant="link"][disabled]')
+        disabled.hover()
+        expect(disabled.locator(".label")).to_have_css("text-decoration-line", "none")
+
+
 def check(page, url):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -15,6 +53,7 @@ def check(page, url):
         expect(page.locator(f".el-{name.lower()}").first).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         if name == "Button":
+            check_button_styles(page)
             expect(page.locator("[data-loading]").first).to_have_accessible_name("저장 중")
             assert page.evaluate("""() => {
               const button = document.createElement("button");
@@ -308,7 +347,7 @@ def check_style_options(page):
       const check = (ok, name) => { if (!ok) errors.push(name); };
       for (const theme of ["light", "dark"]) {
         document.body.dataset.theme = theme;
-        for (const color of ["neutral", "primary"]) {
+        for (const color of ["neutral", "primary", "secondary"]) {
           for (const shape of ["pill", "rounded"]) {
             for (const size of ["2xs", "xs", "sm", "md", "lg", "xl"]) {
               const id = [theme, color, shape, size].join("/");
