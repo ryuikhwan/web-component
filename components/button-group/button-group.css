@@ -17,8 +17,10 @@
   > :is(.el-button, .el-tooltip) {
     position: relative;
 
-    &:hover { z-index: 1; }
-    &:focus-within { z-index: 2; }
+    &:is([aria-pressed="true"], [aria-pressed="mixed"]),
+    &:where(.el-tooltip:has(> .el-button:is([aria-pressed="true"], [aria-pressed="mixed"]))) { z-index: 1; }
+    &:hover { z-index: 2; }
+    &:focus-within { z-index: 3; }
   }
 
   > .el-tooltip > .el-button:not([data-shape^="icon-"]) {
@@ -76,7 +78,6 @@
       --group-start: initial;
       --group-divider: none;
       --group-offset: 0px;
-      margin-inline-start: var(--group-offset);
       --group-end: initial;
 
       &:nth-child(n+2 of :is(.el-button, .el-tooltip:has(> .el-button:not([hidden]))):not([hidden])) {
@@ -132,9 +133,12 @@
       }
     }
 
+    &:not([data-orientation="vertical"]) > :is(.el-button, .el-tooltip) {
+      margin-inline-start: var(--group-offset);
+    }
+
     &[data-orientation="vertical"] {
       > :is(.el-button, .el-tooltip) {
-        margin-inline-start: 0;
         margin-block-start: var(--group-offset);
       }
 

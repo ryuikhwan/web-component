@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="../../styles/token.css">
   <link rel="stylesheet" href="../../styles/base.css">
   <link rel="stylesheet" href="./icon.css">
+  <script src="../button/button.js" defer></script>
   <link rel="stylesheet" href="../button/button.css">
   <link rel="stylesheet" href="../../styles/preview.css">
   <style>
@@ -301,6 +302,26 @@
         </div>
       </div>
     </section>
+    <section class="theme">
+      <h2>상태에 따라 바뀌는 아이콘</h2>
+      <div class="row">
+        <button type="button" class="el-button" id="star" data-variant="outline" aria-pressed="false" aria-label="즐겨찾기" data-shape="icon-square">
+          <span class="el-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 3l3 6 6 1-4.5 4.5 1 6-5.5-3-5.5 3 1-6L3 10l6-1z"/>
+            </svg>
+          </span>
+        </button>
+        <output id="star-state">즐겨찾기 해제됨</output>
+      </div>
+    </section>
   </main>
+  <script>
+    document.querySelector("#star").addEventListener("buttonchange", event => {
+      const selected = event.detail.selected;
+      event.currentTarget.querySelector("svg").setAttribute("fill", selected ? "currentColor" : "none");
+      document.querySelector("#star-state").value = selected ? "즐겨찾기 추가됨" : "즐겨찾기 해제됨";
+    });
+  </script>
 </body>
 </html>

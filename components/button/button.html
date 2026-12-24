@@ -28,6 +28,15 @@
       <h2>Light</h2>
 
       <div class="block">
+        <h3>토글 · 선택 및 부분 적용</h3>
+        <div class="row">
+          <button type="button" class="el-button" value="favorite" aria-pressed="false"><span class="label">즐겨찾기</span></button>
+          <button type="button" class="el-button" data-variant="outline" value="pin" aria-pressed="true"><span class="label">고정</span></button>
+          <button type="button" class="el-button" data-variant="ghost" value="bold" aria-pressed="mixed"><span class="label">굵게</span></button>
+          <button type="button" class="el-button" data-variant="text" value="mark" aria-pressed="true"><span class="label">중요</span></button>
+        </div>
+      </div>
+      <div class="block">
         <h3>Text</h3>
         <div class="row">
           <button type="button" class="el-button" data-variant="text"><span class="label">Text</span></button>
@@ -62,6 +71,7 @@
         </div>
         <div class="row">
           <button type="button" class="el-button" data-variant="ghost"><span class="label">Primary</span></button>
+          <button type="button" class="el-button" data-variant="ghost" data-color="secondary"><span class="label">Secondary</span></button>
           <button type="button" class="el-button" data-variant="ghost" data-color="neutral"><span class="label">Neutral</span></button>
           <button type="button" class="el-button" data-variant="ghost" data-color="positive"><span class="label">Positive</span></button>
           <button type="button" class="el-button" data-variant="ghost" data-color="negative"><span class="label">Negative</span></button>
@@ -208,6 +218,15 @@
       <h2 id="dark" tabindex="-1">Dark</h2>
 
       <div class="block">
+        <h3>토글 · 선택 및 부분 적용</h3>
+        <div class="row">
+          <button type="button" class="el-button" value="favorite" aria-pressed="false"><span class="label">즐겨찾기</span></button>
+          <button type="button" class="el-button" data-variant="outline" value="pin" aria-pressed="true"><span class="label">고정</span></button>
+          <button type="button" class="el-button" data-variant="ghost" value="bold" aria-pressed="mixed"><span class="label">굵게</span></button>
+          <button type="button" class="el-button" data-variant="text" value="mark" aria-pressed="true"><span class="label">중요</span></button>
+        </div>
+      </div>
+      <div class="block">
         <h3>Text</h3>
         <div class="row">
           <button type="button" class="el-button" data-variant="text"><span class="label">Text</span></button>
@@ -242,6 +261,7 @@
         </div>
         <div class="row">
           <button type="button" class="el-button" data-variant="ghost"><span class="label">Primary</span></button>
+          <button type="button" class="el-button" data-variant="ghost" data-color="secondary"><span class="label">Secondary</span></button>
           <button type="button" class="el-button" data-variant="ghost" data-color="neutral"><span class="label">Neutral</span></button>
           <button type="button" class="el-button" data-variant="ghost" data-color="positive"><span class="label">Positive</span></button>
           <button type="button" class="el-button" data-variant="ghost" data-color="negative"><span class="label">Negative</span></button>
@@ -281,6 +301,36 @@
         </div>
       </div>
     </section>
+    <section class="theme">
+      <h2>로딩 전환과 선택 상태</h2>
+      <div class="row">
+        <button type="button" id="save-demo" class="el-button" data-variant="solid" data-shape="rounded">
+          <span class="label">저장 실행</span>
+        </button>
+        <output id="save-status">대기 중</output>
+      </div>
+      <div class="row">
+        <button type="button" class="el-button" aria-pressed="true" disabled><span class="label">선택 잠김</span></button>
+        <button type="button" class="el-button" aria-pressed="false" aria-disabled="true" data-variant="outline"><span class="label">권한 없음</span></button>
+        <a class="el-button" data-variant="link" role="link" aria-disabled="true" tabindex="-1"><span class="label">이동 불가</span></a>
+      </div>
+    </section>
   </main>
+  <script>
+    document.querySelector("#save-demo").addEventListener("click", event => {
+      const button = event.currentTarget;
+      const status = document.querySelector("#save-status");
+      button.disabled = true;
+      button.toggleAttribute("data-loading", true);
+      button.setAttribute("aria-busy", "true");
+      status.value = "저장 중…";
+      setTimeout(() => {
+        button.disabled = false;
+        button.removeAttribute("data-loading");
+        button.removeAttribute("aria-busy");
+        status.value = "저장 완료";
+      }, 1000);
+    });
+  </script>
 </body>
 </html>

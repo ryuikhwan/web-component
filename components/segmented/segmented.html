@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="../../styles/color.css">
   <link rel="stylesheet" href="../../styles/token.css">
   <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../icon/icon.css">
   <link rel="stylesheet" href="../button/button.css">
   <link rel="stylesheet" href="../tabs/tabs.css">
   <link rel="stylesheet" href="./segmented.css">
@@ -282,6 +283,35 @@
         </div>
       </div>
     </section>
+    <section class="theme">
+      <h2>아이콘과 라벨 · 보기 방식</h2>
+      <div class="el-segmented" data-color="neutral" role="radiogroup" aria-label="보기 방식">
+        <label>
+          <input type="radio" name="view" value="목록" checked>
+          <span class="el-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </span>
+          <span class="label">목록</span>
+        </label>
+        <label>
+          <input type="radio" name="view" value="격자">
+          <span class="el-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>
+            </svg>
+          </span>
+          <span class="label">격자</span>
+        </label>
+      </div>
+      <output id="view-result">보기 방식 · 목록</output>
+    </section>
   </main>
+  <script>
+    document.querySelector('[name="view"]').closest(".el-segmented").addEventListener("change", event => {
+      document.querySelector("#view-result").value = "보기 방식 · " + event.target.value;
+    });
+  </script>
 </body>
 </html>

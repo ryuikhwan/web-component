@@ -329,9 +329,43 @@
         <form method="dialog"><button class="el-button"><span class="label">닫기</span></button></form>
       </dialog>
     </section>
+    <section class="theme">
+      <h2>필터 항목 추가와 삭제</h2>
+      <div class="el-tabs" id="topics" role="group" data-activation="auto" data-variant="text" aria-label="관심 주제">
+        <button type="button" value="디자인">디자인</button>
+        <button type="button" value="개발">개발</button>
+      </div>
+      <div class="row">
+        <button type="button" id="topic-toggle" class="el-button" data-color="secondary" data-size="sm"><span class="label">기획 추가</span></button>
+        <output id="topic-value">선택 · 디자인</output>
+      </div>
+    </section>
   </main>
   <script>
     document.querySelector("#open").addEventListener("click", () => document.querySelector("dialog").showModal());
+  </script>
+  <script>
+    const topics = document.querySelector("#topics");
+    const topicValue = document.querySelector("#topic-value");
+    topics.addEventListener("tabchange", event => {
+      topicValue.value = "선택 · " + event.detail.value;
+    });
+    document.querySelector("#topic-toggle").addEventListener("click", event => {
+      const item = topics.querySelector('[value="기획"]');
+      if (item) {
+        if (topics.dataset.value === item.value) {
+          topics.dataset.value = "디자인";
+          topicValue.value = "선택 · 디자인";
+        }
+        item.remove();
+      } else {
+        const tab = document.createElement("button");
+        tab.type = "button";
+        tab.value = tab.textContent = "기획";
+        topics.append(tab);
+      }
+      event.currentTarget.querySelector(".label").textContent = item ? "기획 추가" : "기획 삭제";
+    });
   </script>
 </body>
 </html>

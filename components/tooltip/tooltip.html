@@ -156,7 +156,31 @@
         </div>
       </div>
     </section>
+    <section class="theme">
+      <h2 id="tooltip-details" tabindex="-1">비동기 설명 · 저장 상태</h2>
+      <p>버튼을 누르면 저장 결과가 도착하는 상황을 재현합니다. 포커스를 유지하면 설명이 바뀝니다.</p>
+      <div class="row">
+        <div class="el-tooltip" data-arrow data-trigger="hover">
+          <button type="button" class="el-button" id="sync"><span class="label">저장 확인</span></button>
+          <div class="content" popover="hint" role="tooltip">저장 상태를 확인합니다.</div>
+        </div>
+        <output id="sync-status">확인 전</output>
+      </div>
+    </section>
   </main>
   <script src="./tooltip.js"></script>
+  <script>
+    const sync = document.querySelector("#sync");
+    let timer;
+    sync.addEventListener("click", () => {
+      clearTimeout(timer);
+      const message = sync.nextElementSibling;
+      const status = document.querySelector("#sync-status");
+      message.textContent = status.value = "확인 중…";
+      timer = setTimeout(() => {
+        message.textContent = status.value = "모든 변경 사항이 저장되었습니다.";
+      }, 800);
+    });
+  </script>
 </body>
 </html>

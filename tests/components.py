@@ -6,8 +6,81 @@ from threading import Thread
 from playwright.sync_api import expect, sync_playwright
 
 
+def check_examples(page, url):
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+
+    def preview(name):
+        page.goto(url)
+        page.get_by_text(name + " 미리보기", exact=True).click()
+        page.evaluate("document.fonts.ready.then(() => true)")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), name
+
+    preview("Button")
+    page.locator("#save-demo").click()
+    expect(page.locator("#save-demo")).to_be_disabled()
+    expect(page.locator("#save-status")).to_have_text("저장 완료")
+    expect(page.locator("#save-demo")).to_be_enabled()
+    preview("Icon")
+    page.locator("#star").click()
+    expect(page.locator("#star svg")).to_have_attribute("fill", "currentColor")
+    preview("Badge")
+    page.locator("#notify").click()
+    expect(page.locator("#total")).to_have_text("99+")
+    page.locator("#clear").click()
+    expect(page.locator("#total")).to_be_hidden()
+    preview("Tooltip")
+    page.locator("#sync").click()
+    expect(page.locator("#sync + .content:popover-open")).to_have_text("모든 변경 사항이 저장되었습니다.")
+    preview("Segmented")
+    page.get_by_text("격자", exact=True).click()
+    expect(page.locator("#view-result")).to_have_text("보기 방식 · 격자")
+    preview("Tabs")
+    page.locator("#topic-toggle").click()
+    page.locator("#topics").get_by_text("기획").click()
+    expect(page.locator("#topic-value")).to_have_text("선택 · 기획")
+    page.locator("#topic-toggle").click()
+    expect(page.locator("#topics")).to_have_attribute("data-value", "디자인")
+    preview("Button Group")
+    sample = page.locator("#sample")
+    for size, height in zip(("2xs", "xs", "sm", "md", "lg", "xl"), (20, 24, 32, 40, 48, 56)):
+        page.locator('select[name="size"]').select_option(size)
+        expect(sample.locator("a").first).to_have_css("height", f"{height}px")
+    for gap, space in zip(("xs", "sm", "md", "lg"), (4, 8, 12, 16)):
+        page.locator('select[name="gap"]').select_option(gap)
+        expect(sample).to_have_css("gap", f"{space}px")
+    page.locator('select[name="buttonVariant"]').select_option("link")
+    sample.locator("a").first.hover()
+    expect(sample.locator(".label").first).to_have_css("text-decoration-line", "underline")
+    page.locator('[name="hide"]').check()
+    expect(sample.get_by_role("link")).to_have_count(2)
+    assert not errors, errors
+
+
 def check_button_styles(page):
-    for theme in page.locator("section.theme").all():
+    for theme in page.locator("section.theme:has([value=favorite])").all():
+        toggle = theme.get_by_role("button", name="즐겨찾기")
+        bg = "el => getComputedStyle(el).backgroundColor"
+        page.mouse.move(0, 0)
+        initial = toggle.evaluate(bg)
+        toggle.hover()
+        hover = toggle.evaluate(bg)
+        page.mouse.down()
+        active = toggle.evaluate(bg)
+        assert active != hover
+        expect(toggle).to_have_attribute("aria-pressed", "false")
+        page.mouse.up()
+        page.mouse.move(0, 0)
+        expect(toggle).to_have_attribute("aria-pressed", "true")
+        assert toggle.evaluate(bg) == active != initial
+        toggle.hover()
+        page.mouse.down()
+        assert toggle.evaluate(bg) != active
+        page.mouse.up()
+        expect(toggle).to_have_attribute("aria-pressed", "false")
+        toggle.press("Space")
+        expect(toggle).to_have_attribute("aria-pressed", "true")
+        expect(theme.get_by_role("button", name="중요")).to_have_css("font-weight", "700")
         secondary = theme.locator('button[data-color="secondary"]:not([data-variant])')
         neutral = theme.locator('button[data-color="neutral"]:not([data-variant])').first
         background = "el => getComputedStyle(el).backgroundColor"
@@ -22,7 +95,7 @@ def check_button_styles(page):
         expect(outline).not_to_have_css("background-color", "rgba(0, 0, 0, 0)")
         secondary.hover()
         expect(secondary).not_to_have_css("background-color", base)
-        text = theme.locator('[data-variant="text"]')
+        text = theme.locator('[data-variant="text"]:not([aria-pressed])')
         text.hover()
         expect(text.locator(".label")).to_have_css("text-decoration-line", "none")
         link = theme.get_by_role("link", name="맨 위로")
@@ -450,6 +523,49 @@ def check_button_group(page, url):
     page.goto(url)
     page.get_by_text("Button Group 미리보기", exact=True).click()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.evaluate("""() => {
+      window.changes = [];
+      document.addEventListener("buttonchange", e => changes.push(e.detail));
+    }""")
+    align = page.get_by_role("group", name="텍스트 정렬")
+    center = align.get_by_role("button", name="가운데")
+    center.locator(".label").click()
+    expect(align.get_by_role("button", name="왼쪽")).to_have_attribute("aria-pressed", "false")
+    expect(center).to_have_attribute("aria-pressed", "true")
+    center.press("Enter")
+    expect(align.locator('[aria-pressed="true"]')).to_have_count(0)
+    fmt = page.get_by_role("group", name="텍스트 서식")
+    underline = fmt.get_by_role("button", name="밑줄")
+    underline.press("Space")
+    expect(underline).to_have_attribute("aria-pressed", "true")
+    fmt.evaluate("""el => {
+      const b = el.lastElementChild.cloneNode(true);
+      b.value = "new";
+      b.querySelector(".label").textContent = "새 서식";
+      b.setAttribute("aria-pressed", "false");
+      el.replaceChild(b, el.lastElementChild);
+    }""")
+    new = fmt.get_by_role("button", name="새 서식")
+    new.click()
+    expect(new).to_have_attribute("aria-pressed", "true")
+    new.evaluate("""b => {
+      b.setAttribute("aria-pressed", "false");
+      for (const attr of ["aria-disabled", "data-loading", "disabled"]) {
+        b.setAttribute(attr, "true");
+        b.click();
+        b.removeAttribute(attr);
+      }
+      b.addEventListener("click", e => e.preventDefault(), {once: true});
+      b.click();
+    }""")
+    expect(new).to_have_attribute("aria-pressed", "false")
+    assert page.evaluate("changes") == [
+        {"value": "center", "selected": True, "values": ["center"]},
+        {"value": "center", "selected": False, "values": []},
+        {"value": "underline", "selected": True, "values": ["bold", "underline"]},
+        {"value": "new", "selected": True, "values": ["bold", "new"]},
+    ]
+    page.mouse.move(0, 0)
     group = page.get_by_role("group", name="기간 이동")
     first, middle, last = [group.get_by_role("button", name=name) for name in ("이전", "오늘", "다음")]
     expect(first).to_have_css("background-color", "rgba(0, 0, 0, 0)")
@@ -486,7 +602,15 @@ def check_button_group(page, url):
     links = page.get_by_role("group", name="관련 문서").get_by_role("link")
     expect(links.first).to_have_css("border-bottom-left-radius", "0px")
     expect(links.last).to_have_css("border-top-right-radius", "0px")
-    assert links.first.bounding_box()["y"] + 39 == links.nth(1).bounding_box()["y"]
+    vertical = page.get_by_role("group", name="관련 문서")
+    for direction in ("ltr", "rtl"):
+        vertical.evaluate("(el, dir) => el.dir = dir", direction)
+        assert vertical.evaluate("""el => {
+          const group = el.getBoundingClientRect();
+          const rows = [...el.children].map(child => child.getBoundingClientRect());
+          return rows.every((row, i) => row.left === group.left && row.right === group.right &&
+            (i === 0 || rows[i - 1].bottom - row.top === 1));
+        }""")
     edit = page.get_by_role("group", name="편집")
     widths = edit.get_by_role("button").evaluate_all("els => els.map(el => el.offsetWidth)")
     assert max(widths) - min(widths) <= 1
@@ -515,6 +639,7 @@ if __name__ == "__main__":
         try:
             for width in (390, 1280):
                 tab = browser.new_page(viewport={"width": width, "height": 600})
+                check_examples(tab, f"http://127.0.0.1:{server.server_port}/")
                 check(tab, f"http://127.0.0.1:{server.server_port}/")
                 check_button_group(tab, f"http://127.0.0.1:{server.server_port}/")
                 check_tabs(tab, f"http://127.0.0.1:{server.server_port}/")
