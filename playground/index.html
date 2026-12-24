@@ -7,8 +7,8 @@
   <link rel="stylesheet" href="../styles/color.css">
   <link rel="stylesheet" href="../styles/token.css">
   <link rel="stylesheet" href="../styles/base.css">
-  <link rel="stylesheet" href="playground.css">
-  <script src="playground.js" defer></script>
+  <link rel="stylesheet" href="playground.css?v=2">
+  <script src="playground.js?v=2" defer></script>
 </head>
 <body>
   <header>
@@ -19,7 +19,7 @@
     <h1>Playground</h1>
     <select id="component" aria-label="컴포넌트"></select>
   </header>
-  <main>
+  <main inert>
     <section class="canvas" aria-label="미리보기">
       <div class="tools">
         <strong>미리보기</strong>
@@ -40,10 +40,13 @@
         <button data-mode="html" aria-pressed="false">HTML</button>
         <button data-mode="css" aria-pressed="false">CSS</button>
         <button data-mode="js" aria-pressed="false">JS</button>
+        <button data-mode="source" aria-pressed="false">소스</button>
         <button id="run" title="JS 실행" hidden>▷ 실행</button>
       </nav>
       <div id="options"></div>
+      <select id="files" aria-label="원본 파일" hidden></select>
       <textarea id="editor" aria-label="코드" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" hidden></textarea>
+      <div id="suggestions" aria-label="자동완성 후보" hidden></div>
       <div id="keys" aria-label="코드 입력 도구" hidden></div>
       <div class="actions">
         <button id="reset">초기화</button>

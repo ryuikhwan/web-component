@@ -113,15 +113,28 @@ let timer;
 let runID = 0;
 let dark = matchMedia("(prefers-color-scheme: dark)").matches;
 const current = () => drafts.get(component.value);
+const names = Object.keys(examples);
+const common = ["styles/color.css", "styles/token.css", "styles/base.css", "styles/preview.css"];
+const pathFor = (name, ext) => `components/${name}/${name}.${ext}`;
+const original = (name, ext) => assets.get(pathFor(name, ext));
+const files = $("#files");
+const suggestions = $("#suggestions");
 const initial = name => ({
   html: examples[name].html,
-  css: examples[name].css || ".el-" + name + " {\n  /* 스타일을 입력하세요 */\n}",
-  js: "// 실행 버튼으로 이 코드를 미리보기 안에서 실행합니다.\n"
+  css: original(name, "css"),
+  js: original(name, "js")
 });
 
 function info() {
+  if (mode === "source") {
+    statusLine.textContent = "저장소 원본 · 읽기 전용";
+    return;
+  }
   const dirty = JSON.stringify(current()) !== JSON.stringify(saved.get(component.value) || initial(component.value));
-  statusLine.textContent = mode === "js" ? "실행을 누르면 새 화면에서 JS가 실행돼요." :
+  const state = dirty ? "수정 중" : saved.has(component.value) ? "기기 저장본" : "원본";
+  statusLine.textContent = mode === "js" ? component.value + ".js · " + state + " · 실행을 눌러 적용" :
+    mode === "css" ? component.value + ".css · " + state :
+    mode === "html" ? "실행 예제 · 전체 HTML은 소스에서 확인하세요." :
     dirty ? "저장하지 않은 변경 사항" : saved.has(component.value) ? "이 기기에서 불러옴" : "기본 예제 · 기기 저장은 현재 컴포넌트에 적용돼요.";
 }
 
@@ -196,19 +209,48 @@ function updateOptions() {
 }
 
 // The frame runs with an opaque origin. Only fixed project files are fetched by the host.
+async function read(path) {
+  const response = await fetch("../" + path, { cache: "no-cache" });
+  if (!response.ok) throw new Error(path);
+  return response.text();
+}
+
 async function loadAssets() {
-  const names = Object.keys(examples);
-  async function read(path) {
-    const response = await fetch("../" + path);
-    if (!response.ok) throw new Error(path);
-    return response.text();
+  const paths = [...common.slice(0, 3), ...names.flatMap(name => ["css", "js"].map(ext => pathFor(name, ext)))];
+  return new Map(await Promise.all(paths.map(async path => [path, await read(path)])));
+}
+
+async function viewFile() {
+  const path = files.value;
+  editor.value = "";
+  editor.placeholder = "원본 불러오는 중…";
+  $("#copy").disabled = true;
+  try {
+    if (!assets.has(path)) assets.set(path, await read(path));
+    if (mode !== "source" || path !== files.value) return;
+    editor.value = assets.get(path);
+    editor.placeholder = "내용이 없는 파일입니다.";
+    editor.scrollTop = 0;
+    $("#copy").disabled = !editor.value;
+  } catch {
+    if (mode === "source" && path === files.value) editor.placeholder = "파일을 불러오지 못했어요.";
   }
-  const paths = ["styles/color.css", "styles/token.css", "styles/base.css",
-    ...names.map(name => "components/" + name + "/" + name + ".css")];
-  const scripts = ["button", "tabs", "tooltip", "segmented"];
-  const files = await Promise.all([...paths, ...scripts.map(name => "components/" + name + "/" + name + ".js")].map(read));
-  return { css: files.slice(0, paths.length).join("\n").replace(/^@import .*$/gm, ""),
-    js: files.slice(paths.length) };
+}
+files.onchange = viewFile;
+
+function sourceList() {
+  const selected = component.value;
+  files.replaceChildren();
+  for (const name of [selected, ...names.filter(name => name !== selected)]) {
+    const group = document.createElement("optgroup");
+    group.label = examples[name].name;
+    for (const ext of ["html", "css", "js", "md"]) {
+      group.append(new Option(name + "." + ext, pathFor(name, ext)));
+    }
+    files.append(group);
+  }
+  for (const path of common) files.add(new Option(path, path));
+  viewFile();
 }
 
 // Share the font bytes without giving the sandbox access to the parent origin.
@@ -247,15 +289,18 @@ function render(execute = false) {
   if (!assets) return;
   errorLine.hidden = true;
   const nonce = crypto.getRandomValues(new Uint32Array(4)).join("");
+  const name = component.value;
   const data = JSON.stringify({
     html: current().html,
     css: current().css,
-    scripts: execute ? [...assets.js, current().js] : assets.js
+    scripts: names.map(id => execute && id === name ? current().js : original(id, "js")).filter(Boolean)
   }).replaceAll("<", "\\u003c");
   frame.srcdoc = `<!doctype html><html lang="ko" data-theme="${dark ? "dark" : "light"}">
     <meta charset="utf-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-${nonce}'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
-    <style>${assets.css}
+    <style>${common.slice(0, 3).map(path => assets.get(path)).join("\n").replace(/^@import .*$/gm, "")}
+      ${names.filter(id => id !== name).map(id => original(id, "css")).join("\n")}
+      ${examples[name].css || ""}
       body { display:grid; min-height:100vh; background:radial-gradient(var(--color-stroke-100) 1px,transparent 1px) center/16px 16px var(--color-surface-200); }
       main { margin:auto; width:fit-content; max-width:calc(100vw - 32px); padding-block:16px; }
       main:has(> [data-full-width]) { width:calc(100vw - 32px); }
@@ -271,19 +316,29 @@ addEventListener("message", event => {
 
 function show(next) {
   mode = next;
+  suggestions.hidden = true;
+  files.hidden = mode !== "source";
+  editor.readOnly = mode === "source";
+  editor.placeholder = mode === "js" ? "이 파일은 비어 있어요. JS를 작성하고 실행하세요." : "";
+  $("#copy").disabled = false;
+  $("#save").hidden = $("#reset").hidden = $("#export").hidden = editor.readOnly;
   for (const button of document.querySelectorAll("[data-mode]")) {
     button.setAttribute("aria-pressed", String(mode === button.dataset.mode));
   }
   $("#options").hidden = mode !== "options";
   $("#run").hidden = mode !== "js";
   editor.hidden = mode === "options";
-  $("#keys").hidden = editor.hidden;
+  $("#keys").hidden = editor.hidden || editor.readOnly;
   if (editor.hidden) updateOptions();
-  else {
+  else if (editor.readOnly) {
+    editor.setAttribute("aria-label", "파일 원본");
+    sourceList();
+  } else {
     editor.value = current()[mode];
+    editor.scrollTop = 0;
     editor.setAttribute("aria-label", mode.toUpperCase() + " 코드");
   }
-  $("#copy").textContent = editor.hidden ? "HTML 복사" : mode.toUpperCase() + " 복사";
+  $("#copy").textContent = editor.readOnly ? "원본 복사" : editor.hidden ? "HTML 복사" : mode.toUpperCase() + " 복사";
   info();
 }
 
@@ -292,7 +347,16 @@ function choose() {
   if (!drafts.has(name)) {
     try {
       const data = JSON.parse(localStorage.getItem(key(name)));
-      if (data && ["html", "css", "js"].every(k => typeof data[k] === "string")) saved.set(name, data);
+      if (typeof data?.html === "string") {
+        const draft = initial(name);
+        draft.html = data.html;
+        for (const ext of ["css", "js"]) {
+          if (typeof data[ext] !== "string") continue;
+          // Older drafts contained only user overrides.
+          draft[ext] = data.version === 2 ? data[ext] : draft[ext] + "\n" + data[ext];
+        }
+        saved.set(name, draft);
+      }
     } catch {}
     drafts.set(name, { ...(saved.get(name) || initial(name)) });
   }
@@ -308,6 +372,7 @@ function theme() {
 }
 
 for (const [name, example] of Object.entries(examples)) component.add(new Option(example.name, name));
+component.disabled = true;
 component.onchange = choose;
 for (const button of document.querySelectorAll("[data-mode]")) button.onclick = () => show(button.dataset.mode);
 editor.oninput = () => {
@@ -348,7 +413,11 @@ $("#export").onclick = () => {
 };
 $("#save").onclick = () => {
   try {
-    localStorage.setItem(key(component.value), JSON.stringify(current()));
+    const data = { version: 2, html: current().html };
+    for (const ext of ["css", "js"]) {
+      if (current()[ext] !== original(component.value, ext)) data[ext] = current()[ext];
+    }
+    localStorage.setItem(key(component.value), JSON.stringify(data));
     saved.set(component.value, { ...current() });
     statusLine.textContent = "이 기기에 저장했어요.";
   } catch { statusLine.textContent = "저장 공간을 사용할 수 없어요. 코드를 복사해 주세요."; }
@@ -356,10 +425,10 @@ $("#save").onclick = () => {
 $("#copy").onclick = async () => {
   const source = mode === "options" ? "html" : mode;
   try {
-    await navigator.clipboard.writeText(current()[source]);
+    await navigator.clipboard.writeText(editor.readOnly ? editor.value : current()[source]);
     statusLine.textContent = "복사했어요.";
   } catch {
-    show(source);
+    if (!editor.readOnly) show(source);
     editor.focus();
     editor.select();
     statusLine.textContent = "선택된 코드를 직접 복사해 주세요.";
@@ -376,11 +445,87 @@ dialog.onclose = () => {
   choose();
 };
 theme();
-choose();
 loadAssets().then(result => {
   assets = result;
-  render();
+  tokens = [...new Set([...assets.values()].flatMap(text => text.match(/--[\w-]+(?=\s*:)/g) || []))];
+  component.disabled = false;
+  $("main").inert = false;
+  choose();
 }).catch(error => {
   errorLine.textContent = "파일을 불러오지 못했어요. HTTP 서버에서 열어 주세요. " + error.message;
   errorLine.hidden = false;
+});
+
+const classes = names.map(name => "el-" + name).concat("el-badge-anchor", "label", "content");
+const properties = Array.from(getComputedStyle(document.documentElement))
+  .filter(key => /^[a-z]/.test(key));
+const domWords = [
+  "document.querySelector", "document.querySelectorAll", "document.getElementById",
+  "document.createElement", "document.addEventListener", "document.body", "window",
+  "addEventListener", "removeEventListener", "getAttribute", "setAttribute", "toggleAttribute",
+  "classList", "dataset", "textContent", "preventDefault", "currentTarget", "console.log",
+  "function", "return", "const", "let", "buttonchange", "tabchange"
+];
+let tokens = [];
+
+function complete() {
+  suggestions.hidden = true;
+  if (editor.hidden || editor.readOnly || editor.selectionStart !== editor.selectionEnd) return;
+  const end = editor.selectionStart;
+  const prefix = editor.value.slice(0, end);
+  const word = prefix.match(mode === "js" ? /[\w.]+$/ : /[\w-]+$/)?.[0];
+  if (!word) return;
+
+  let choices;
+  if (mode === "css") {
+    choices = word.startsWith("--") ? tokens : prefix.endsWith("." + word) ? classes : properties;
+  } else if (mode === "html") {
+    const field = prefix.match(/data-([\w-]+)=["']([^"']*)$/)?.[1];
+    const values = examples[component.value].fields[field]?.[1];
+    choices = values ? values.split(" ") : [...classes, "class", "type", "button", "span", "div",
+      "aria-label", "aria-pressed", "aria-disabled", "aria-hidden", "disabled", "role",
+      ...Object.keys(examples[component.value].fields).filter(k => !["disabled", "aria-pressed"].includes(k)).map(k => "data-" + k)];
+  } else {
+    choices = domWords;
+  }
+  const fragment = mode === "js" && word.includes(".") && !domWords.some(v => v.startsWith(word))
+    ? word.split(".").pop() : word;
+  if (!fragment) return;
+  const matches = choices.filter(value => value.startsWith(fragment) && value !== fragment);
+  if (!matches.length) return;
+  suggestions.replaceChildren();
+  const start = end - fragment.length;
+  const tail = editor.value.slice(end).match(mode === "js" ? /^\w*/ : /^[\w-]*/)[0];
+  for (const value of matches) {
+    const button = document.createElement("button");
+    button.textContent = value;
+    button.onmousedown = event => event.preventDefault();
+    button.onclick = () => {
+      editor.focus();
+      editor.setRangeText(value, start, end + tail.length, "end");
+      editor.dispatchEvent(new Event("input"));
+      suggestions.hidden = true;
+    };
+    suggestions.append(button);
+  }
+  suggestions.hidden = false;
+  suggestions.scrollLeft = 0;
+}
+
+editor.onkeydown = event => {
+  if (event.isComposing || suggestions.hidden) return;
+  if (event.key === "Escape") suggestions.hidden = true;
+  if (event.key === "Tab" && !event.shiftKey) {
+    event.preventDefault();
+    suggestions.firstElementChild.click();
+  }
+};
+editor.onclick = complete;
+editor.onkeyup = event => {
+  if (event.key.startsWith("Arrow")) complete();
+};
+editor.oncompositionend = complete;
+editor.addEventListener("input", event => {
+  if (!event.isComposing) complete();
+  else suggestions.hidden = true;
 });
