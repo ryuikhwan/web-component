@@ -119,7 +119,7 @@
     --el-button-font-size: var(--font-size-md);
   }
 
-  &[data-color="neutral"] {
+  &:is([data-color="neutral"], [data-color="secondary"]) {
     --el-button-solid: var(--color-neutral-solid);
     --el-button-solid-hover: var(--color-neutral-solid-hover);
     --el-button-solid-active: var(--color-neutral-solid-active);
@@ -130,6 +130,13 @@
     --el-button-soft-active: var(--color-neutral-soft-active);
     --el-button-ghost-hover: var(--color-neutral-ghost-hover);
     --el-button-ghost-active: var(--color-neutral-ghost-active);
+  }
+
+  &[data-color="secondary"] {
+    --el-button-solid: var(--color-secondary-solid);
+    --el-button-solid-hover: var(--color-secondary-solid-hover);
+    --el-button-solid-active: var(--color-secondary-solid-active);
+    --el-button-on-solid: var(--color-secondary-on-solid);
   }
 
   &[data-color="positive"] {
@@ -186,6 +193,13 @@
     --el-button-content: var(--el-button-fg);
   }
 
+  &:is([data-variant="text"], [data-variant="link"]) {
+    --el-button-bg: transparent;
+    --el-button-bg-hover: transparent;
+    --el-button-bg-active: transparent;
+    --el-button-content: var(--el-button-fg);
+  }
+
   &[data-shape="pill"],
   &[data-shape="icon-circle"] {
     border-radius: var(--radius-full);
@@ -206,7 +220,15 @@
   }
 
   &:not(:disabled, [aria-disabled="true"], [data-loading]) {
+    &[data-variant="link"]:focus-visible > .label {
+      text-decoration: underline;
+    }
+
     @media (hover: hover) {
+      &[data-variant="link"]:hover > .label {
+        text-decoration: underline;
+      }
+
       &:hover {
         background: var(--el-button-bg-hover);
       }

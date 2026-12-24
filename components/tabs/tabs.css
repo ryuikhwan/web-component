@@ -99,6 +99,11 @@
     --tabs-hover-bg: var(--color-neutral-ghost-hover);
   }
 
+  &[data-color="secondary"][data-variant="solid"] {
+    --tabs-solid: var(--color-secondary-solid);
+    --tabs-on-solid: var(--color-secondary-on-solid);
+  }
+
   &[data-color="primary"] {
     --tabs-accent: var(--color-primary-fg);
     --tabs-soft: var(--color-primary-soft);

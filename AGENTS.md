@@ -102,6 +102,8 @@
 
 - `data-type`은 컴포넌트 안에서 용도와 내용 구조가 달라지는 유형을 구분합니다. 배지의 `label`, `dot`, `count`가 예입니다. HTML의 표준 `type` 속성을 대체하지 않습니다.
 - `data-variant`는 표현 방식, `data-color`는 시맨틱 색상, `data-shape`는 모양, `data-size`는 크기를 지정합니다. 모양을 바꾸기 위해 새로운 variant를 만들지 않습니다.
+- `data-color="secondary"`는 보조 액션에 사용합니다. Button과 Tabs·Segmented의 `solid` 선택 표시는 `--color-secondary-solid`와 `--color-secondary-on-solid`를 공유합니다. 기존 `neutral`과 상태 표시용 Badge는 유지합니다.
+- Button의 `text`와 `link`는 투명한 표현입니다. `link`만 활성 상태에서 호버·키보드 포커스 시 라벨에 밑줄을 표시합니다. 이동에는 `a href`, 동작에는 `button`을 사용합니다.
 - `data-full-width`는 가용 너비를 채우고 `data-equal`은 여러 항목의 너비를 균등하게 합니다. 속성은 독립적으로 조합하고 충돌 시 우선순위는 각 명세에 기록합니다.
 - 같은 역할의 옵션은 Button과 공통 토큰을 기준으로 크기, 색상, 반경을 비교합니다. 각 컴포넌트의 기본값과 네이티브 동작은 유지합니다.
 

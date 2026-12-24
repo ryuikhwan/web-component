@@ -63,6 +63,12 @@
     --seg-corner: var(--radius-lg);
   }
 
+  &[data-color="secondary"][data-variant="solid"] {
+    --seg-solid: var(--color-secondary-solid);
+    --seg-on-solid: var(--color-secondary-on-solid);
+    --seg-track: var(--color-surface-200);
+  }
+
   &[data-color="primary"] {
     --seg-accent: var(--color-primary-fg);
     --seg-solid: var(--color-primary-solid);
