@@ -134,6 +134,7 @@
 
   &[data-color="secondary"] {
     --el-button-solid: var(--color-secondary-solid);
+    --el-button-stroke: var(--color-secondary-stroke);
     --el-button-solid-hover: var(--color-secondary-solid-hover);
     --el-button-solid-active: var(--color-secondary-solid-active);
     --el-button-on-solid: var(--color-secondary-on-solid);
@@ -220,10 +221,6 @@
   }
 
   &:not(:disabled, [aria-disabled="true"], [data-loading]) {
-    &[data-variant="link"]:focus-visible > .label {
-      text-decoration: underline;
-    }
-
     @media (hover: hover) {
       &[data-variant="link"]:hover > .label {
         text-decoration: underline;

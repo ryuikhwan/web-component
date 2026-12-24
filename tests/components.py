@@ -14,6 +14,12 @@ def check_button_styles(page):
         page.mouse.move(0, 0)
         base = secondary.evaluate(background)
         assert base != neutral.evaluate(background)
+        outline = theme.locator('button[data-color="secondary"][data-variant="outline"]')
+        stroke = "el => getComputedStyle(el).borderTopColor"
+        assert outline.evaluate(stroke) != theme.locator('button[data-color="neutral"][data-variant="outline"]').first.evaluate(stroke)
+        expect(outline).to_have_css("background-color", "rgba(0, 0, 0, 0)")
+        outline.hover()
+        expect(outline).not_to_have_css("background-color", "rgba(0, 0, 0, 0)")
         secondary.hover()
         expect(secondary).not_to_have_css("background-color", base)
         text = theme.locator('[data-variant="text"]')
@@ -22,14 +28,16 @@ def check_button_styles(page):
         link = theme.get_by_role("link", name="맨 위로")
         label = link.locator(".label")
         expect(label).to_have_css("text-decoration-line", "none")
+        expect(link).to_have_css("background-color", "rgba(0, 0, 0, 0)")
         link.hover()
+        expect(link).to_have_css("background-color", "rgba(0, 0, 0, 0)")
         expect(label).to_have_css("text-decoration-line", "underline")
         page.mouse.move(0, 0)
         text.focus()
         page.keyboard.press("Tab")
         expect(link).to_be_focused()
         expect(link).to_have_css("outline-style", "solid")
-        expect(label).to_have_css("text-decoration-line", "underline")
+        expect(label).to_have_css("text-decoration-line", "none")
         for attr in ("aria-disabled", "data-loading"):
             link.evaluate("(el, attr) => el.setAttribute(attr, 'true')", attr)
             expect(label).to_have_css("text-decoration-line", "none")
@@ -38,6 +46,8 @@ def check_button_styles(page):
             link.evaluate("(el, attr) => el.removeAttribute(attr)", attr)
         page.keyboard.press("Enter")
         assert page.url.endswith("#button")
+        expect(page.get_by_role("heading", name="Button", exact=True)).to_be_focused()
+        expect(theme.get_by_role("button", name="자세히", exact=True)).to_be_enabled()
         page.evaluate("history.replaceState(null, '', location.pathname)")
         disabled = theme.locator('[data-variant="link"][disabled]')
         disabled.hover()
@@ -413,7 +423,11 @@ def check_badge(page, url):
     assert text.evaluate("el => getComputedStyle(el, '::before').width") == "8px"
     for section in page.locator(".theme").all()[:2]:
         badges = section.locator(".el-badge")
-        expect(badges).to_have_count(20)
+        expect(badges).to_have_count(24)
+        for variant, prop in (("solid", "backgroundColor"), ("outline", "boxShadow")):
+            pair = section.locator(f'.el-badge[data-variant="{variant}"]:is([data-color="neutral"], [data-color="secondary"])')
+            colors = pair.evaluate_all("(els, key) => els.map(el => getComputedStyle(el)[key])", prop)
+            assert len(set(colors)) == 2
         assert badges.evaluate_all("""els => els.every(el => {
           const style = getComputedStyle(el);
           switch (el.dataset.variant) {
