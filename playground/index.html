@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Playground · Web Components</title>
+  <link rel="stylesheet" href="../styles/color.css">
+  <link rel="stylesheet" href="../styles/token.css">
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="playground.css">
+  <script src="playground.js" defer></script>
+</head>
+<body>
+  <header>
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="9" fill="currentColor"/>
+      <path d="M7 12 16 7l9 5-9 5zM7 17l9 5 9-5M7 22l9 5 9-5" stroke="white" fill="none" stroke-width="1.7" stroke-linejoin="round"/>
+    </svg>
+    <h1>Playground</h1>
+    <select id="component" aria-label="컴포넌트"></select>
+  </header>
+  <main>
+    <section class="canvas" aria-label="미리보기">
+      <div class="tools">
+        <strong>미리보기</strong>
+        <span id="size"></span>
+        <button id="theme" aria-label="다크 테마" title="다크 테마" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+        </button>
+        <button id="expand" aria-label="미리보기 확대" title="미리보기 확대" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg>
+        </button>
+      </div>
+      <iframe title="컴포넌트 실행 화면" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+      <output id="error" role="alert" hidden></output>
+    </section>
+    <section class="panel" aria-label="편집">
+      <nav aria-label="편집 모드">
+        <button data-mode="options" aria-pressed="true">옵션</button>
+        <button data-mode="html" aria-pressed="false">HTML</button>
+        <button data-mode="css" aria-pressed="false">CSS</button>
+        <button data-mode="js" aria-pressed="false">JS</button>
+        <button id="run" title="JS 실행" hidden>▷ 실행</button>
+      </nav>
+      <div id="options"></div>
+      <textarea id="editor" aria-label="코드" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" hidden></textarea>
+      <div id="keys" aria-label="코드 입력 도구" hidden></div>
+      <div class="actions">
+        <button id="reset">초기화</button>
+        <button id="export" title="전체 코드 내보내기" aria-label="전체 코드 내보내기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+        </button>
+        <button id="copy">복사</button>
+        <button id="save">기기 저장</button>
+      </div>
+      <output id="status">컴포넌트 불러오는 중…</output>
+    </section>
+  </main>
+  <dialog>
+    <form method="dialog">
+      <h2>기본 예제로 되돌릴까?</h2>
+      <p>이 컴포넌트의 편집 내용과 기기에 저장한 코드가 삭제돼.</p>
+      <div class="actions">
+        <button value="cancel" autofocus>취소</button>
+        <button value="reset">초기화</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
