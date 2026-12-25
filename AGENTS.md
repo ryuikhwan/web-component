@@ -138,6 +138,7 @@
 ## 아이콘
 
 아이콘 속성, 마크업, 접근성 규칙은 `components/icon/icon.md`를 따릅니다.
+생성 CSS는 직접 편집하지 않습니다. SVG 또는 매핑 설정을 변경하면 `node scripts/generate-icons.mjs`로 재생성하고 `node scripts/generate-icons.mjs --check`와 `node --test tests/icons.mjs`로 확인합니다.
 
 ## 툴팁
 

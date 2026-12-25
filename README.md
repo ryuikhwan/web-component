@@ -120,3 +120,7 @@ python tests/components.py
 ```
 
 기존 Chromium 실행 파일은 `CHROMIUM_PATH` 환경 변수로 지정할 수 있습니다. 테스트는 임시 로컬 서버를 열고 루트 미리보기에서 시작합니다.
+
+## 아이콘 매핑
+
+[Icon 명세](components/icon/icon.md#라이브러리와-이름-매핑)에 따라 `scripts/icon-libraries.mjs`를 설정하고 `node scripts/generate-icons.mjs`로 전체 또는 선택한 아이콘 CSS를 생성합니다.

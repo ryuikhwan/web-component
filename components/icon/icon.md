@@ -16,7 +16,7 @@ HTML 단계의 아이콘 명세입니다. 이후 Shadow DOM Custom Element로 �
 
 기본은 `<span class="el-icon">`입니다. 아이콘은 이동이나 동작을 실행하지 않습니다.
 
-SVG는 루트 안에 인라인으로 둡니다. `viewBox`는 `0 0 16 16`을 기준으로 하고, 선과 면은 `currentColor`를 사용합니다.
+인라인 방식은 루트 안에 SVG를 둡니다. `viewBox`는 `0 0 16 16`을 기준으로 하고, 선과 면은 `currentColor`를 사용합니다.
 
 ## 기본값
 
@@ -115,7 +115,7 @@ SVG는 루트 안에 인라인으로 둡니다. `viewBox`는 `0 0 16 16`을 기�
 
 ## 연동과 상태 변경
 
-`color.css`, `token.css`, `base.css`, `icon.css` 순으로 로드합니다. 버튼과 조합할 때는 그 뒤에 `button.css`를 로드합니다. Icon 자체는 JS 초기화, 전용 프로퍼티, 이벤트가 없습니다. 루트에 인라인 SVG 한 개를 넣습니다.
+`color.css`, `token.css`, `base.css`, `icon.css` 순으로 로드합니다. 버튼과 조합할 때는 그 뒤에 `button.css`를 로드합니다. Icon 자체는 JS 초기화, 전용 프로퍼티, 이벤트가 없습니다. 인라인 SVG 또는 아래 이름 매핑을 사용합니다.
 
 ```js
 // 독립적인 의미를 가진 role="img" 아이콘
@@ -130,3 +130,36 @@ icon.setAttribute("aria-label", statusLabel);
 - 크기 속성을 제거하면 독립 아이콘은 16px로 돌아가고, 테마 전환 시 선과 면은 부모의 글자색을 따라야 합니다.
 - 장식 아이콘은 컨트롤 이름에 중복되지 않고 의미 있는 아이콘은 이미지 이름으로 읽혀야 합니다. 아이콘 자체에 탭 정지점이 없어야 합니다.
 - Custom Element에서는 SVG를 기본 슬롯으로 전달하고 크기 속성과 색상 상속을 유지하는 방식을 우선 검토합니다.
+
+## 라이브러리와 이름 매핑
+
+공통 CSS와 icon.css 뒤에 필요한 매핑 CSS만 연결합니다. 다음 예시는 저장소 루트 기준입니다.
+
+```html
+<link rel="stylesheet" href="./assets/icons/project-icon.css">
+<span class="el-icon" data-library="project" data-name="home" role="img" aria-label="홈"></span>
+<span class="el-icon" data-library="project" data-name="confirm" aria-hidden="true"></span>
+```
+
+전체 Remix 목록을 쓰려면 remix-icon.css를 연결하고 `data-library="remix" data-name="home-line"`처럼 지정합니다. 각 파일은 SVG를 직접 참조하므로 project만 쓸 때 remix-icon.css는 필요 없습니다. 배포할 때 CSS와 해당 SVG의 상대 경로를 유지하고 같은 출처의 HTTP 서버에서 제공합니다.
+
+- `data-library` 생략은 직접 만든 original 전용입니다. original을 등록하기 전에는 인라인 SVG를 쓰거나 라이브러리를 명시합니다.
+- `data-name`은 확장자를 뺀 파일명 또는 별칭입니다. 영문, 숫자, 밑줄과 하이픈을 허용하고 대소문자를 구분합니다.
+- 단색 SVG는 CSS mask와 currentColor로 표시합니다. 다색이나 별도 스타일이 필요한 경우 인라인 SVG를 사용합니다. 직접 자식 SVG가 우선합니다.
+- 속성을 바꾸면 즉시 다시 매핑됩니다. 매핑이 없으면 빈 영역이 남습니다. 의미가 바뀌면 접근 가능한 이름도 함께 변경합니다.
+
+### 생성과 관리
+
+Node.js 24에서 추가 패키지 없이 실행합니다. `scripts/icon-libraries.mjs` 배열에 실제 폴더가 있는 항목만 등록합니다. 아래는 설정 예시입니다.
+
+```js
+[
+  { id: "original", source: "assets/icons/original", output: "assets/icons/original.css" },
+  { id: "remix", source: "assets/icons/remixIcon", include: ["home-line", "check-line"], output: "assets/icons/remix-icon.css" },
+  { id: "project", icons: { home: "remix:home-line", logo: "original:logo" }, output: "assets/icons/project-icon.css" },
+]
+```
+
+1. SVG를 추가하거나 삭제합니다. 하위 폴더까지 검색합니다. include 생략 또는 "*"는 전체이며 배열은 선택 목록입니다. 파일명 충돌은 `getName: ({ file, stem }) => ...`으로 이름을 변경하거나 null을 반환해 제외합니다.
+2. 통합 목록의 icons에는 별칭과 원본 라이브러리의 이름을 연결합니다. 원본의 include와 무관하게 전체 원본에서 찾습니다. 원본 설정에서 output을 생략하면 통합용으로만 사용합니다.
+3. `node scripts/generate-icons.mjs`로 CSS를 재생성하고 `node scripts/generate-icons.mjs --check`로 일치 여부를 확인합니다. 삭제한 이름을 참조하는 목록도 갱신합니다. 설정에서 출력 파일을 제거한 경우 이전 CSS는 직접 정리합니다.
