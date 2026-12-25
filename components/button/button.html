@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="../../styles/token.css">
   <link rel="stylesheet" href="../../styles/base.css">
   <link rel="stylesheet" href="../icon/icon.css">
+  <link rel="stylesheet" href="../../assets/icons/project-icon.css">
   <link rel="stylesheet" href="./button.css">
   <link rel="stylesheet" href="../../styles/preview.css">
   <style>
@@ -95,28 +96,15 @@
         <h3>Icon</h3>
         <div class="row">
           <button type="button" class="el-button" data-icon="start">
-            <span class="el-icon" data-size="md" aria-hidden="true">
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-            </span>
+            <span class="el-icon" data-size="md" aria-hidden="true" data-library="project" data-name="add"></span>
             <span class="label">추가</span>
           </button>
           <button type="button" class="el-button" data-variant="outline" data-color="neutral" data-icon="end">
             <span class="label">다음</span>
-            <span class="el-icon" data-size="md" aria-hidden="true">
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
+            <span class="el-icon" data-size="md" aria-hidden="true" data-library="project" data-name="next"></span>
           </button>
           <button type="button" class="el-button" data-variant="ghost" data-color="primary" data-shape="pill" data-icon="start">
-            <span class="el-icon" data-size="md" aria-hidden="true">
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <circle cx="7" cy="7" r="3.25" stroke="currentColor" stroke-width="1.5"/>
-                <path d="M9.5 9.5 13 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-            </span>
+            <span class="el-icon" data-size="md" aria-hidden="true" data-library="project" data-name="search"></span>
             <span class="label">검색</span>
           </button>
         </div>
@@ -126,33 +114,16 @@
         <h3>Icon only</h3>
         <div class="row">
           <button type="button" class="el-button" data-size="2xs" data-shape="icon-square" aria-label="추가">
-            <span class="el-icon" data-size="2xs" aria-hidden="true">
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-            </span>
+            <span class="el-icon" data-size="2xs" aria-hidden="true" data-library="project" data-name="add"></span>
           </button>
           <button type="button" class="el-button" data-variant="outline" data-color="neutral" data-size="sm" data-shape="icon-square" aria-label="검색">
-            <span class="el-icon" data-size="sm" aria-hidden="true">
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <circle cx="7" cy="7" r="3.25" stroke="currentColor" stroke-width="1.5"/>
-                <path d="M9.5 9.5 13 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-            </span>
+            <span class="el-icon" data-size="sm" aria-hidden="true" data-library="project" data-name="search"></span>
           </button>
           <button type="button" class="el-button" data-variant="ghost" data-color="negative" data-size="md" data-shape="icon-circle" aria-label="닫기">
-            <span class="el-icon" data-size="md" aria-hidden="true">
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-            </span>
+            <span class="el-icon" data-size="md" aria-hidden="true" data-library="project" data-name="close"></span>
           </button>
           <button type="button" class="el-button" data-color="positive" data-size="lg" data-shape="icon-circle" aria-label="완료">
-            <span class="el-icon" data-size="lg" aria-hidden="true">
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
+            <span class="el-icon" data-size="lg" aria-hidden="true" data-library="project" data-name="confirm"></span>
           </button>
         </div>
       </div>
@@ -186,19 +157,11 @@
             <span class="label">저장 중</span>
           </button>
           <button type="button" class="el-button" data-variant="outline" data-color="neutral" data-icon="start" data-loading aria-busy="true" disabled>
-            <span class="el-icon" data-size="md" aria-hidden="true">
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-            </span>
+            <span class="el-icon" data-size="md" aria-hidden="true" data-library="project" data-name="add"></span>
             <span class="label">추가 중</span>
           </button>
           <button type="button" class="el-button" data-variant="ghost" data-color="primary" data-shape="icon-circle" data-loading aria-busy="true" disabled aria-label="불러오는 중">
-            <span class="el-icon" data-size="md" aria-hidden="true">
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-            </span>
+            <span class="el-icon" data-size="md" aria-hidden="true" data-library="project" data-name="close"></span>
           </button>
         </div>
       </div>
@@ -273,30 +236,17 @@
         <h3>Size / Icon / Loading</h3>
         <div class="row">
           <button type="button" class="el-button" data-size="sm" data-icon="start">
-            <span class="el-icon" data-size="sm" aria-hidden="true">
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-            </span>
+            <span class="el-icon" data-size="sm" aria-hidden="true" data-library="project" data-name="add"></span>
             <span class="label">추가</span>
           </button>
           <button type="button" class="el-button" data-variant="outline" data-color="warning" data-shape="icon-square" aria-label="검색">
-            <span class="el-icon" data-size="md" aria-hidden="true">
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <circle cx="7" cy="7" r="3.25" stroke="currentColor" stroke-width="1.5"/>
-                <path d="M9.5 9.5 13 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-            </span>
+            <span class="el-icon" data-size="md" aria-hidden="true" data-library="project" data-name="search"></span>
           </button>
           <button type="button" class="el-button" data-loading aria-busy="true" disabled>
             <span class="label">저장 중</span>
           </button>
           <button type="button" class="el-button" data-color="neutral" data-shape="icon-circle" data-loading aria-busy="true" disabled aria-label="불러오는 중">
-            <span class="el-icon" data-size="md" aria-hidden="true">
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-            </span>
+            <span class="el-icon" data-size="md" aria-hidden="true" data-library="project" data-name="close"></span>
           </button>
         </div>
       </div>

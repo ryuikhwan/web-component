@@ -14,6 +14,8 @@ def check_examples(page, url):
         page.goto(url)
         page.get_by_text(name + " 미리보기", exact=True).click()
         page.evaluate("document.fonts.ready.then(() => true)")
+        assert page.locator(".el-icon[data-name]").evaluate_all("""icons => icons.every(icon =>
+          getComputedStyle(icon).maskImage.includes("url("))"""), name
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), name
 
     preview("Button")
@@ -23,7 +25,9 @@ def check_examples(page, url):
     expect(page.locator("#save-demo")).to_be_enabled()
     preview("Icon")
     page.locator("#star").click()
-    expect(page.locator("#star svg")).to_have_attribute("fill", "currentColor")
+    expect(page.locator("#star .el-icon")).to_have_attribute("data-name", "favorited")
+    page.locator("#star").click()
+    expect(page.locator("#star .el-icon")).to_have_attribute("data-name", "favorite")
     preview("Badge")
     page.locator("#notify").click()
     expect(page.locator("#total")).to_have_text("99+")
@@ -148,7 +152,7 @@ def check(page, url):
             assert "url(" not in home.evaluate(mask)
             home.evaluate("el => delete el.dataset.library")
             assert "url(" not in home.evaluate(mask)
-            assert "check-line.svg" in page.locator('[data-library="project"]').evaluate(mask)
+            assert "check-line.svg" in page.locator('[data-library="project"][data-name="confirm"]').first.evaluate(mask)
         if name == "Button":
             check_button_styles(page)
             expect(page.locator("[data-loading]").first).to_have_accessible_name("저장 중")
