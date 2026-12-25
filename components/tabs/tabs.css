@@ -99,7 +99,15 @@
     --tabs-hover-bg: var(--color-neutral-ghost-hover);
   }
 
-  &[data-color="secondary"][data-variant="solid"] {
+  &[data-color="muted"][data-variant="solid"] {
+    --tabs-solid: var(--color-muted-solid);
+    --tabs-on-solid: var(--color-muted-on-solid);
+  }
+
+  &[data-color="secondary"] {
+    --tabs-line: var(--color-secondary-fg);
+    --tabs-accent: var(--color-secondary-fg);
+    --tabs-soft: var(--color-secondary-soft);
     --tabs-solid: var(--color-secondary-solid);
     --tabs-on-solid: var(--color-secondary-on-solid);
   }

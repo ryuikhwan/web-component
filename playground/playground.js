@@ -7,10 +7,10 @@ const frame = $("iframe");
 const statusLine = $("#status");
 const errorLine = $("#error");
 const sizes = ["크기", "2xs xs sm md lg xl"];
-const colors = ["색상", "primary secondary neutral positive negative warning"];
+const colors = ["색상", "primary secondary muted neutral positive negative warning"];
 const shapes = ["모양", "rounded pill"];
 const variants = ["스타일", "solid outline ghost text link"];
-const tones = ["색상", "primary secondary neutral"];
+const tones = ["색상", "primary secondary muted neutral"];
 const flags = { "full-width": ["전체 너비"], equal: ["균등 분할"] };
 const examples = {
   "button-group": {

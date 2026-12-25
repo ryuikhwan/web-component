@@ -68,9 +68,17 @@
     --badge-font: var(--font-size-md);
   }
 
+  &[data-color="muted"] {
+    --badge-solid: var(--color-muted-solid);
+    --badge-on-solid: var(--color-muted-on-solid);
+    --badge-stroke: var(--color-muted-stroke);
+  }
+
   &[data-color="secondary"] {
+    --badge-fg: var(--color-secondary-fg);
     --badge-solid: var(--color-secondary-solid);
     --badge-on-solid: var(--color-secondary-on-solid);
+    --badge-soft: var(--color-secondary-soft);
     --badge-stroke: var(--color-secondary-stroke);
   }
 

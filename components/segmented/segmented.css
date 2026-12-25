@@ -63,10 +63,18 @@
     --seg-corner: var(--radius-lg);
   }
 
-  &[data-color="secondary"][data-variant="solid"] {
+  &[data-color="muted"][data-variant="solid"] {
+    --seg-solid: var(--color-muted-solid);
+    --seg-on-solid: var(--color-muted-on-solid);
+    --seg-track: var(--color-surface-200);
+  }
+
+  &[data-color="secondary"] {
+    --seg-accent: var(--color-secondary-fg);
     --seg-solid: var(--color-secondary-solid);
     --seg-on-solid: var(--color-secondary-on-solid);
-    --seg-track: var(--color-surface-200);
+    --seg-soft: var(--color-secondary-soft);
+    --seg-stroke: var(--color-secondary-stroke);
   }
 
   &[data-color="primary"] {

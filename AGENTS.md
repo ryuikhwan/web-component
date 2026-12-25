@@ -61,6 +61,13 @@
 - `styles/base.css`: 문서·페이지용 전역 스타일. 컴포넌트 내부 초기화는 각 컴포넌트 CSS가 가집니다.
 - `docs/styles/preview.css`: 컴포넌트 미리보기 페이지의 공통 레이아웃
 
+## 문서 작성과 의존성
+
+- 문서마다 해당 컴포넌트 CSS, JS, 명세를 대조해 실제 지원하는 속성과 기본값을 설명합니다. 공통 옵션을 일괄 복제하지 않습니다.
+- Docs 목차는 본문의 h2와 h3를 읽습니다. 영구 링크로 사용할 제목에 고유 id를 지정합니다. 새 컴포넌트는 docs/index.html의 해당 분류에 한 번만 등록합니다.
+- docs.js와 code-view.js는 문서 전용입니다. 컴포넌트 모듈보다 먼저 로드해 초기 예제와 관련된 script[data-for]만 표시합니다. 적용 범위가 겹치는 코드를 중복 실행하지 않습니다.
+- 새 컴포넌트는 통합 진입점에도 등록합니다. CSS는 components/components.css, 동작 모듈은 components/components.js에서 관리합니다. 예제 페이지는 의존하는 파일만 개별 로드합니다.
+
 ## CSS 로드 순서
 
 1. `styles/color.css`
@@ -104,7 +111,7 @@
 
 - `data-type`은 컴포넌트 안에서 용도와 내용 구조가 달라지는 유형을 구분합니다. 배지의 `label`, `dot`, `count`가 예입니다. HTML의 표준 `type` 속성을 대체하지 않습니다.
 - `data-variant`는 표현 방식, `data-color`는 시맨틱 색상, `data-shape`는 모양, `data-size`는 크기를 지정합니다. 모양을 바꾸기 위해 새로운 variant를 만들지 않습니다.
-- `data-color="secondary"`는 보조 액션이나 보조 정보에 사용합니다. Button·Badge와 Tabs·Segmented의 `solid` 선택 표시는 `--color-secondary-solid`와 `--color-secondary-on-solid`를 공유합니다. Button·Badge의 `outline`은 `--color-secondary-stroke`로 기존 `neutral`보다 옅은 테두리를 표시합니다.
+- `primary`는 퍼플, `secondary`는 핑크, `muted`는 회색, `neutral`은 테마별 흑백입니다. Tabs와 Segmented에서 muted는 solid 선택에만 적용합니다.
 - Button의 `text`와 `link`는 투명한 표현입니다. `link`만 활성 상태에서 마우스 호버 시에만 라벨에 밑줄을 표시합니다. 이동에는 `a href`, 동작에는 `button`을 사용합니다.
 - `data-full-width`는 가용 너비를 채우고 `data-equal`은 여러 항목의 너비를 균등하게 합니다. 속성은 독립적으로 조합하고 충돌 시 우선순위는 각 명세에 기록합니다.
 - 같은 역할의 옵션은 Button과 공통 토큰을 기준으로 크기, 색상, 반경을 비교합니다. 각 컴포넌트의 기본값과 네이티브 동작은 유지합니다.

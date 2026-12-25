@@ -8,21 +8,50 @@
   <link rel="stylesheet" href="../../styles/token.css">
   <link rel="stylesheet" href="../../styles/base.css">
   <link rel="stylesheet" href="../icon/icon.css">
-  <link rel="stylesheet" href="../../assets/icons/remix-icon.css">
   <link rel="stylesheet" href="../button/button.css">
+  <link rel="stylesheet" href="../tabs/tabs.css">
+  <link rel="stylesheet" href="../button-group/button-group.css">
   <link rel="stylesheet" href="../tooltip/tooltip.css">
-  <link rel="stylesheet" href="./button-group.css">
+  <link rel="stylesheet" href="../../assets/icons/remix-icon.css">
+  <link rel="stylesheet" href="../../docs/styles/docs.css">
   <link rel="stylesheet" href="../../docs/styles/preview.css">
-  <script src="../button/button.js" defer></script>
-  <script src="../tooltip/tooltip.js" defer></script>
+  <link rel="stylesheet" href="../../docs/styles/code-view.css">
+  <script type="module" src="../../docs/scripts/docs.js"></script>
+  <script type="module" src="../button/button.js"></script>
+  <script type="module" src="../tabs/tabs.js"></script>
+  <script type="module" src="../tooltip/tooltip.js"></script>
 </head>
 <body>
-  <nav class="preview-nav" aria-label="문서"><a href="../../docs/index.html">← YOUI Docs</a></nav>
-  <main class="preview">
+  <main class="preview" data-component="button-group">
     <header class="block">
       <h1>Button Group</h1>
       <p>서로 관련된 작업을 한 줄이나 한 열에 배치합니다.</p>
     </header>
+    <section class="block">
+      <h2 id="options-guide">사용법과 속성</h2>
+      <dl class="options">
+        <dt><code>data-selection</code></dt>
+        <dd>none(기본) · single · multiple. 선택 버튼에는 aria-pressed를 지정합니다.</dd>
+        <dt><code>data-orientation</code></dt>
+        <dd>horizontal(기본) · vertical</dd>
+        <dt><code>data-variant</code></dt>
+        <dd>attached(연결) · separated(분리)</dd>
+        <dt><code>data-button-variant</code></dt>
+        <dd>solid · outline · ghost · text · link</dd>
+        <dt><code>data-color</code></dt>
+        <dd>primary(퍼플) · secondary(핑크) · muted(회색) · neutral(흑백) · positive · negative · warning</dd>
+        <dt><code>data-size</code></dt>
+        <dd>2xs · xs · sm · md(기본 32px) · lg · xl · 개별 버튼 설정이 우선합니다.</dd>
+        <dt><code>data-shape</code></dt>
+        <dd>rounded · pill</dd>
+        <dt><code>data-gap</code></dt>
+        <dd>분리형의 간격은 xs · sm · md · lg 중에서 선택합니다.</dd>
+        <dt><code>data-wrap</code></dt>
+        <dd>가로 분리형에서 줄바꿈을 허용합니다.</dd>
+        <dt><code>data-full-width / data-equal</code></dt>
+        <dd>전체 너비와 균등 분할을 각각 적용합니다.</dd>
+      </dl>
+    </section>
     <section class="theme">
       <h2>단일 선택 · 다시 누르면 해제</h2>
       <div class="el-button-group" role="group" aria-label="텍스트 정렬" data-selection="single" data-button-variant="outline" data-color="neutral">
@@ -126,6 +155,7 @@
           <select name="color">
             <option>primary</option>
             <option>secondary</option>
+            <option>muted</option>
             <option>neutral</option>
             <option>positive</option>
             <option>negative</option>
@@ -151,7 +181,7 @@
       </div>
     </section>
   </main>
-  <script>
+  <script type="module" data-for="#sample">
     const sample = document.querySelector("#sample");
     document.querySelector("#controls").addEventListener("change", event => {
       const control = event.target;
@@ -160,6 +190,8 @@
       else sample.dataset[control.name] = control.value;
     });
 
+  </script>
+  <script type="module" data-for="[data-selection=single], [data-selection=multiple]">
     for (const group of document.querySelectorAll('[data-selection="single"], [data-selection="multiple"]')) {
       const result = document.createElement("output");
       group.after(result);

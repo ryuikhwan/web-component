@@ -16,6 +16,8 @@
 │   ├── icons/generate-icons/
 │   └── images/.gitkeep
 ├── components/
+│   ├── components.css
+│   ├── components.js
 │   ├── badge/
 │   │   ├── badge.md
 │   │   ├── badge.html
@@ -74,6 +76,18 @@
 4. 컴포넌트 CSS
 5. 미리보기 또는 docs 스타일
 
+## 전체 로드와 개별 로드
+
+공통 스타일 다음에 필요한 컴포넌트만 개별로 불러오거나 아래 두 파일로 전체를 연결합니다. 두 방식을 한 페이지에서 혼용하지 않습니다. Remix Icon은 사용하는 페이지에서만 추가합니다.
+
+```html
+<link rel="stylesheet" href="components/components.css">
+<link rel="stylesheet" href="assets/icons/remix-icon.css">
+<script type="module" src="components/components.js"></script>
+```
+
+CSS @import와 ES Module은 원본 파일을 각각 요청합니다. Button Group의 선택은 Button이 처리합니다. Icon과 Badge는 별도 동작 모듈이 필요 없습니다.
+
 ## Playground
 
 [Playground](playground/index.html)는 루트에서 HTTP 서버를 실행하고 엽니다. 컴포넌트 7종의 CSS와 동작 파일을 직접 불러옵니다. 모바일은 상하 배치, 넓은 화면은 좌우 배치입니다.
@@ -93,7 +107,11 @@
 
 [Docs](docs/index.html)는 각 컴포넌트 HTML로 직접 연결합니다. 예제는 `components/<name>/<name>.html`에서 한 번만 작성하며 Playground 소스 보기도 이 파일을 읽습니다. 서비스에는 사용하는 컴포넌트의 CSS와 필요한 JS만 추가합니다. 문서용 스타일과 스크립트는 배포 의존성에서 제외합니다.
 
-Button의 Variants와 Color는 예제 행에 `data-example`을 지정해 같은 마크업에서 HTML 보기와 복사, 너비 조절을 제공합니다. 복사에는 HTTPS 또는 localhost가 필요합니다.
+[Docs 목록](docs/index.html)의 분류별 링크가 좌측 메뉴의 원본입니다. 우측 목차는 페이지의 제목과 id를 읽습니다. 작은 화면에서는 헤더의 문서 탐색 버튼으로 두 메뉴를 엽니다.
+
+각 예제는 .theme 안의 제목별로 나누고, 한 행만 따로 보여줄 때 data-example을 사용합니다. HTML은 초기 마크업에서 읽고, script 모듈의 data-for에 대응하는 예제 선택자를 지정하면 JS 탭이 추가됩니다. 코드와 상세 명세 복사는 HTTPS 또는 localhost에서 동작합니다. 손잡이를 드래그하거나 방향키와 Home, End로 너비를 변경합니다.
+
+기존 회색 secondary를 유지하려면 data-color를 muted로 변경합니다. primary는 퍼플, secondary는 핑크, neutral은 흑백입니다.
 
 ### 직접 조작할 수 있는 예제
 
@@ -117,6 +135,7 @@ Button의 Variants와 Color는 예제 행에 `data-example`을 지정해 같은 
 python -m pip install playwright
 python -m playwright install chromium
 python tests/components.py
+python tests/docs.py
 ```
 
 기존 Chromium 실행 파일은 `CHROMIUM_PATH` 환경 변수로 지정할 수 있습니다. 테스트는 임시 로컬 서버를 열고 루트 미리보기에서 시작합니다.

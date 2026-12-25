@@ -134,9 +134,9 @@
     --el-button-font-size: var(--font-size-md);
   }
 
-  &:is([data-color="neutral"], [data-color="secondary"]),
-  :where(.el-button-group:is([data-color="neutral"], [data-color="secondary"]),
-    .el-button-group:is([data-color="neutral"], [data-color="secondary"]) > .el-tooltip) > &:not([data-color]) {
+  &:is([data-color="neutral"], [data-color="muted"]),
+  :where(.el-button-group:is([data-color="neutral"], [data-color="muted"]),
+    .el-button-group:is([data-color="neutral"], [data-color="muted"]) > .el-tooltip) > &:not([data-color]) {
     --el-button-solid: var(--color-neutral-solid);
     --el-button-solid-hover: var(--color-neutral-solid-hover);
     --el-button-solid-active: var(--color-neutral-solid-active);
@@ -149,14 +149,29 @@
     --el-button-ghost-active: var(--color-neutral-ghost-active);
   }
 
+  &[data-color="muted"],
+  :where(.el-button-group[data-color="muted"],
+    .el-button-group[data-color="muted"] > .el-tooltip) > &:not([data-color]) {
+    --el-button-solid: var(--color-muted-solid);
+    --el-button-stroke: var(--color-muted-stroke);
+    --el-button-solid-hover: var(--color-muted-solid-hover);
+    --el-button-solid-active: var(--color-muted-solid-active);
+    --el-button-on-solid: var(--color-muted-on-solid);
+  }
+
   &[data-color="secondary"],
   :where(.el-button-group[data-color="secondary"],
     .el-button-group[data-color="secondary"] > .el-tooltip) > &:not([data-color]) {
     --el-button-solid: var(--color-secondary-solid);
-    --el-button-stroke: var(--color-secondary-stroke);
     --el-button-solid-hover: var(--color-secondary-solid-hover);
     --el-button-solid-active: var(--color-secondary-solid-active);
     --el-button-on-solid: var(--color-secondary-on-solid);
+    --el-button-fg: var(--color-secondary-fg);
+    --el-button-stroke: var(--color-secondary-stroke);
+    --el-button-soft-hover: var(--color-secondary-soft-hover);
+    --el-button-soft-active: var(--color-secondary-soft-active);
+    --el-button-ghost-hover: var(--color-secondary-ghost-hover);
+    --el-button-ghost-active: var(--color-secondary-ghost-active);
   }
 
   &[data-color="positive"],
