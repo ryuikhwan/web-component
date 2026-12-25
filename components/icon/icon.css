@@ -19,6 +19,18 @@
     box-sizing: border-box;
   }
 
+  &[data-name]:not(:has(> svg)) {
+    background-color: currentColor;
+    mask-image: linear-gradient(transparent, transparent);
+    mask-position: center;
+    mask-size: contain;
+    mask-repeat: no-repeat;
+
+    @media (forced-colors: active) {
+      forced-color-adjust: preserve-parent-color;
+    }
+  }
+
   svg {
     display: block;
     inline-size: 100%;

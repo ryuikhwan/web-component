@@ -135,6 +135,20 @@ def check(page, url):
         page.get_by_text(f"{name} 미리보기").click()
         expect(page.locator(f".el-{name.lower()}").first).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        if name == "Icon":
+            home = page.get_by_role("img", name="홈", exact=True)
+            mask = "el => getComputedStyle(el).maskImage"
+            assert "/assets/icons/remixIcon/Buildings/home-line.svg" in home.evaluate(mask)
+            for icon in page.locator("[data-library][data-name]").all():
+                src = icon.evaluate(mask).split('"')[1]
+                assert page.request.get(src).ok, src
+            home.evaluate("el => el.dataset.name = 'home-fill'")
+            assert "home-fill.svg" in home.evaluate(mask)
+            home.evaluate("el => el.dataset.library = 'other'")
+            assert "url(" not in home.evaluate(mask)
+            home.evaluate("el => delete el.dataset.library")
+            assert "url(" not in home.evaluate(mask)
+            assert "check-line.svg" in page.locator('[data-library="project"]').evaluate(mask)
         if name == "Button":
             check_button_styles(page)
             expect(page.locator("[data-loading]").first).to_have_accessible_name("저장 중")
