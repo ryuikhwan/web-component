@@ -133,6 +133,8 @@ icon.setAttribute("aria-label", statusLabel);
 
 ## 라이브러리와 이름 매핑
 
+Docs에서 테마 전환 동작은 라이트 모드에서 `moon-line`, 다크 모드에서 `sun-line`을 표시합니다. 버튼에 접근 가능한 이름과 `aria-pressed`를 제공하고 아이콘은 장식으로 숨깁니다.
+
 공통 CSS와 icon.css 뒤에 필요한 매핑 CSS만 연결합니다. 다음 예시는 저장소 루트 기준입니다.
 
 ```html

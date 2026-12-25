@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="styles/token.css">
 <link rel="stylesheet" href="styles/base.css">
 <link rel="stylesheet" href="components/segmented/segmented.css">
-<script src="components/segmented/segmented.js" defer></script>
+<script type="module" src="components/segmented/segmented.js"></script>
 
 <div class="el-segmented" role="radiogroup" aria-label="조회 기간">
   <label>
@@ -34,7 +34,7 @@
 | 루트 속성 | 기본값 | 동작 |
 |---|---|---|
 | `data-variant` | `surface` | `surface`는 표면과 그림자, `soft`는 연한 배경, `solid`는 채운 배경, `outline`은 테두리로 선택 표시 |
-| `data-color` | `neutral` | `neutral`, `primary`, `secondary`. `data-variant="solid" data-color="secondary"`는 선택 항목에 Button의 보조 액션과 같은 회색 배경과 전경색을 사용합니다. 다른 표현에서는 secondary가 기본 색상을 유지합니다. 표면형은 선택 글자, 나머지는 선택 배경 또는 테두리와 글자에 적용 |
+| `data-color` | `neutral` | `neutral`(흑백), `primary`(퍼플), `secondary`(핑크), `muted`(회색). muted는 solid 선택 배경과 글자에만 적용됩니다. 표면형은 선택 글자, 나머지는 선택 배경 또는 테두리와 글자에 적용 |
 | `data-shape` | `pill` | `rounded`는 버튼 크기에 대응하는 모서리 반경 사용 |
 | `data-size` | `md` | 2xs, xs, sm, md, lg, xl 순으로 바깥 높이 20, 24, 28, 32, 36, 40px. 공통 토큰은 순서대로 s2, s3, s4, m, l1, l2 |
 | `data-full-width` | 없음 | 컨테이너 전체 너비 사용 |

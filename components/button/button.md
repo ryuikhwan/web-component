@@ -67,14 +67,15 @@ favorite.addEventListener("buttonchange", event => {
 - `primary`
 - `neutral`
 - `secondary`
+- `muted`
 - `positive`
 - `negative`
 - `warning`
 
-`secondary`는 취소 등 보조 액션에 사용합니다. 기본 solid에서 밝은 회색 바탕과 진한 글자를 사용하고 다크 테마에서는 어두운 회색과 밝은 글자로 전환합니다. 호버, 누름 상태에는 각각 secondary의 solid-hover, solid-active 토큰을 사용합니다. outline은 투명한 배경에 neutral보다 옅은 테두리를 표시합니다. 호버와 누름 배경 및 나머지 variant는 neutral과 같습니다.
+`primary`는 퍼플, `secondary`는 핑크입니다. `muted`는 회색 바탕의 보조 동작으로 사용하고, `neutral`은 테마에 따라 흑백의 강한 대비를 제공합니다. `muted`의 outline은 neutral보다 옅은 테두리를 사용합니다.
 
 ```html
-<button type="button" class="el-button" data-color="secondary"><span class="label">취소</span></button>
+<button type="button" class="el-button" data-color="muted"><span class="label">취소</span></button>
 <a class="el-button" href="/docs" data-variant="link"><span class="label">문서 보기</span></a>
 ```
 
@@ -179,7 +180,7 @@ neutral의 outline/ghost 글자색은 `--color-fg-100`을 사용합니다.
 
 애플리케이션에서 요청 전후에 `button.disabled = pending`, `button.toggleAttribute("data-loading", pending)`, `button.setAttribute("aria-busy", String(pending))`를 함께 갱신합니다. 기존 비활성 조건도 유지합니다. 로딩 중에도 레이블은 접근성 트리에 남깁니다.
 
-비활성·로딩 링크는 `href`를 빼고 `role="link" aria-disabled="true" tabindex="-1"`을 사용합니다. 다시 활성화할 때 원래 주소와 탭 순서를 복원합니다. `button.js`를 defer로 한 번 로드하면 동적으로 추가된 버튼과 링크에서도 비활성·로딩 중 click과 auxclick 실행을 차단합니다. 활성 상태는 기본 click 이벤트를 사용합니다.
+비활성·로딩 링크는 `href`를 빼고 `role="link" aria-disabled="true" tabindex="-1"`을 사용합니다. 다시 활성화할 때 원래 주소와 탭 순서를 복원합니다. `button.js`를 `type="module"`로 한 번 로드하면 동적으로 추가된 버튼과 링크에서도 비활성·로딩 중 click과 auxclick 실행을 차단합니다. 활성 상태는 기본 click 이벤트를 사용합니다.
 
 ## 접근성
 
@@ -204,7 +205,7 @@ neutral의 outline/ghost 글자색은 `--color-fg-100`을 사용합니다.
 
 ## 연동과 검증
 
-`color.css`, `token.css`, `base.css`, 아이콘 사용 시 `icon.css`, `button.css` 순으로 로드합니다. 비활성·로딩 입력 차단에는 `button.js`를 defer로 로드합니다. 텍스트 버튼은 `.label`에 이름을 넣고 아이콘 전용 버튼은 루트에 이름을 지정합니다.
+`color.css`, `token.css`, `base.css`, 아이콘 사용 시 `icon.css`, `button.css` 순으로 로드합니다. 비활성·로딩 입력 차단에는 `button.js`를 `type="module"`로 로드합니다. 텍스트 버튼은 `.label`에 이름을 넣고 아이콘 전용 버튼은 루트에 이름을 지정합니다.
 
 ```js
 function renderSave(button, { pending, canSave }) {

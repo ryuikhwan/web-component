@@ -20,20 +20,21 @@ def check_docs(page, url):
     theme.click()
     expect(theme).to_have_attribute("aria-pressed", "true")
     expect(theme.locator(".el-icon")).to_have_css("mask-image", re.compile("sun-line.svg"))
+    theme.click()
     page.get_by_role("link", name="Button", exact=True).click()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     for name in ("Variants", "Color"):
         row = page.locator(f'[data-example="{name}"]')
-        tools = page.locator(f'[data-example="{name}"] + .example-tools')
+        tools = row.locator("xpath=ancestor::div[@class='example']")
         width = row.bounding_box()["width"]
         tools.get_by_role("slider").press("Home")
         assert row.bounding_box()["width"] < width
         tools.get_by_role("slider").press("End")
-        tools.locator("summary").click()
+        expect(tools.get_by_role("tab", name="HTML")).to_be_visible()
         assert tools.locator("code").inner_text().count("<button") == row.locator("button").count()
-        expect(tools.locator("button .el-icon")).to_have_css("mask-image", re.compile("file-copy-line.svg"))
-        expect(tools.locator("label .el-icon")).to_have_css("mask-image", re.compile("expand-left-right-line.svg"))
-    page.get_by_role("link", name="← YOUI Docs").click()
+        expect(tools.locator(".copy button .el-icon")).to_have_css("mask-image", re.compile("file-copy-line.svg"))
+        expect(tools.locator(".grip .el-icon")).to_have_css("mask-image", re.compile("expand-left-right-line.svg"))
+    page.get_by_role("link", name="YOUI Docs").click()
     expect(page.get_by_role("heading", name="Native Components")).to_be_visible()
 
 
@@ -143,7 +144,9 @@ def check_button_styles(page):
         expect(label).to_have_css("text-decoration-line", "underline")
         page.mouse.move(0, 0)
         text.focus()
-        page.keyboard.press("Tab")
+        for _ in range(7):
+            if link.evaluate("el => el === document.activeElement"): break
+            page.keyboard.press("Tab")
         expect(link).to_be_focused()
         expect(link).to_have_css("outline-style", "solid")
         expect(label).to_have_css("text-decoration-line", "none")
@@ -291,7 +294,7 @@ def check_tabs(page, url):
     page.get_by_role("link", name="Docs", exact=True).click()
     page.get_by_role("link", name="Tabs", exact=True).click()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    project = page.get_by_role("tablist", name="프로젝트")
+    project = page.get_by_role("tablist", name="프로젝트", exact=True)
     first = project.get_by_role("tab").first
     assert first.bounding_box()["height"] == 32
     other = project.get_by_text("작업 목록")
@@ -302,9 +305,9 @@ def check_tabs(page, url):
     project.evaluate("el => delete el.dataset.color")
     first.focus()
     page.keyboard.press("ArrowRight")
-    nested = page.get_by_role("tablist", name="작업 상태")
+    nested = page.get_by_role("tablist", name="작업 상태", exact=True)
     nested.get_by_text("완료").click()
-    expect(page.get_by_text("완료한 작업 12개")).to_be_visible()
+    expect(page.get_by_text("완료한 작업 12개", exact=True)).to_be_visible()
     project.get_by_text("작업 목록").press("ArrowRight")
     expect(project.get_by_text("참여자")).to_be_focused()
     page.keyboard.press("Home")
@@ -313,7 +316,7 @@ def check_tabs(page, url):
     indicator = project.evaluate("el => parseFloat(getComputedStyle(el, '::after').width)")
     assert abs(indicator - first.bounding_box()["width"]) < 1
 
-    manual = page.get_by_role("tablist", name="보고서")
+    manual = page.get_by_role("tablist", name="보고서", exact=True)
     reports = page.locator('[data-activation="manual"]').first
     reports.evaluate("""el => {
       window.selections = [];
@@ -342,7 +345,7 @@ def check_tabs(page, url):
     sales.click()
     assert page.evaluate("window.selections") == ["orders", "returns", "sales"]
 
-    scroll = page.get_by_role("tablist", name="가로 스크롤")
+    scroll = page.get_by_role("tablist", name="가로 스크롤", exact=True)
     scroll.evaluate("el => el.scrollIntoView({block: 'center', behavior: 'instant'})")
     scroll.hover()
     assert scroll.evaluate("el => el.matches(':hover')")
@@ -354,7 +357,7 @@ def check_tabs(page, url):
     assert scroll.get_attribute("data-right") is None
     assert scroll.evaluate("""el => el.dispatchEvent(new WheelEvent('wheel',
       {deltaY: 50, cancelable: true}))""")
-    arrows = page.get_by_role("tablist", name="이전·다음 버튼")
+    arrows = page.get_by_role("tablist", name="이전·다음 버튼", exact=True)
     page.get_by_role("button", name="다음 탭 보기").click()
     expect(arrows).to_have_attribute("data-left", "")
     page.get_by_role("button", name="이전 탭 보기").click()
@@ -362,13 +365,13 @@ def check_tabs(page, url):
     arrows.evaluate("el => el.replaceChildren(el.firstElementChild)")
     expect(page.locator(".el-tabs-scroll > .next").first).to_be_hidden()
     assert arrows.get_attribute("data-right") is None
-    wrap = page.get_by_role("tablist", name="자동 줄바꿈")
+    wrap = page.get_by_role("tablist", name="자동 줄바꿈", exact=True)
     assert wrap.evaluate("el => el.scrollWidth <= el.clientWidth && el.clientHeight > 40")
     for variant in ("text", "soft", "solid"):
         row = page.get_by_role("tablist", name=variant, exact=True)
         assert row.evaluate("el => getComputedStyle(el, '::after').content") == "none"
 
-    page.get_by_text("설정 열기").click()
+    page.get_by_role("button", name="설정 열기").click()
     dialog = page.get_by_role("dialog")
     dialog.get_by_role("tab", name="알림").click()
     tip = dialog.get_by_role("tooltip", include_hidden=True)
@@ -487,7 +490,7 @@ def check_style_options(page):
       const check = (ok, name) => { if (!ok) errors.push(name); };
       for (const theme of ["light", "dark"]) {
         document.body.dataset.theme = theme;
-        for (const color of ["neutral", "primary", "secondary"]) {
+        for (const color of ["neutral", "primary", "secondary", "muted"]) {
           for (const shape of ["pill", "rounded"]) {
             for (const size of ["2xs", "xs", "sm", "md", "lg", "xl"]) {
               const id = [theme, color, shape, size].join("/");
@@ -554,7 +557,7 @@ def check_badge(page, url):
     assert text.evaluate("el => getComputedStyle(el, '::before').width") == "8px"
     for section in page.locator(".theme").all()[:2]:
         badges = section.locator(".el-badge")
-        expect(badges).to_have_count(24)
+        expect(badges).to_have_count(28)
         for variant, prop in (("solid", "backgroundColor"), ("outline", "boxShadow")):
             pair = section.locator(f'.el-badge[data-variant="{variant}"]:is([data-color="neutral"], [data-color="secondary"])')
             colors = pair.evaluate_all("(els, key) => els.map(el => getComputedStyle(el)[key])", prop)

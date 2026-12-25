@@ -9,25 +9,18 @@
   <link rel="stylesheet" href="../styles/token.css">
   <link rel="stylesheet" href="../styles/base.css">
 
-  <link rel="stylesheet" href="../components/icon/icon.css">
+  <link rel="stylesheet" href="../components/components.css">
   <link rel="stylesheet" href="../assets/icons/remix-icon.css">
-  <link rel="stylesheet" href="../components/button/button.css">
   <link rel="stylesheet" href="styles/docs.css">
-  <script src="scripts/docs.js" defer></script>
+  <script type="module" src="scripts/docs.js"></script>
+  <script type="module" src="../components/components.js"></script>
 </head>
 <body>
-  <header>
-    <a href="../index.html">YOUI</a>
-    <a href="../playground/index.html">Playground</a>
-    <button type="button" class="el-button" data-variant="ghost" data-color="neutral"
-      data-shape="icon-square" aria-label="다크 모드" aria-pressed="false">
-      <span class="el-icon" data-library="remix" data-name="moon-line" aria-hidden="true"></span>
-    </button>
-  </header>
-  <main>
+  <main class="catalog">
+    <p class="eyebrow">YOUI / DOCS</p>
     <h1>Native Components</h1>
     <p>HTML로 바로 사용할 수 있는 컴포넌트와 디자인 토큰입니다.</p>
-    <nav aria-label="컴포넌트">
+    <nav data-library-nav="native" aria-label="Native Components">
       <a href="../components/button/button.html">Button</a>
       <a href="../components/button-group/button-group.html">Button Group</a>
       <a href="../components/badge/badge.html">Badge</a>
@@ -36,10 +29,10 @@
       <a href="../components/tabs/tabs.html">Tabs</a>
       <a href="../components/tooltip/tooltip.html">Tooltip</a>
     </nav>
-    <h2>Design tokens</h2>
+    <h2 id="tokens">Design tokens</h2>
     <a href="../styles/token.css">Tokens 원본</a>
     <a href="../styles/color.css">Color 원본</a>
-    <h2>Custom Elements</h2>
+    <h2 id="custom">Custom Elements</h2>
     <p>준비 중입니다.</p>
   </main>
 </body>

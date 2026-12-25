@@ -1,15 +1,75 @@
-.example-tools label {
-  display: flex;
-  align-items: center;
-  gap: var(--space-200);
+.example {
+  min-inline-size: 0;
+  border: var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-100);
 }
-.example-tools input { inline-size: 100%; min-inline-size: 0; }
-.example-tools summary { padding-block: var(--space-300); cursor: pointer; }
-.example-tools pre {
-  margin-block: var(--space-300);
-  background: var(--color-bg-canvas);
+.track { background: var(--color-surface-200); border-radius: inherit; }
+.stage {
+  position: relative;
+  padding-inline-end: var(--space-600);
+  background: var(--color-surface-100);
+  border-radius: inherit;
+}
+.demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-400);
   padding: var(--space-400);
-  border-radius: var(--radius-md);
+  align-items: start;
+  overflow-x: auto;
+  > .el-button, > .el-button-group:not([data-full-width]), > .el-badge { justify-self: start; }
+}
+.grip {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: grid;
+  place-items: center;
+  inline-size: var(--el-size-s3);
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+  color: var(--color-fg-200);
+  border-inline-start: var(--rule);
+  &:hover, &:focus-visible { color: var(--color-primary-fg); background: var(--color-primary-soft); }
+}
+.source {
+  border-block-start: var(--rule);
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-100) var(--space-200);
+    gap: var(--space-100);
+  }
+  .el-tabs { min-inline-size: 0; }
+  pre {
+    max-block-size: 18rem;
+    color: var(--color-fg-100);
+    background: var(--color-surface-200);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  }
+  .key { color: var(--color-primary-fg); font-weight: 600; }
+  .attr { color: var(--color-secondary-fg); }
+  .str { color: var(--color-positive-fg); }
+  .comment { color: var(--color-fg-200); }
+}
+.source pre, .spec pre {
+  padding: var(--space-400);
+  overflow: auto;
+  font: 13px/1.7 ui-monospace, monospace;
+  tab-size: 2;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+.copy {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: var(--space-100);
+  font-size: var(--font-size-xs);
+}
+.spec {
+  summary { cursor: pointer; padding-block: var(--space-300); color: var(--color-primary-fg); }
+  pre { max-block-size: 65dvh; }
 }

@@ -2,11 +2,11 @@
 
 상태, 분류, 수량을 표시하는 인라인 요소입니다. [미리보기](badge.html)에서 테마, 색상, 크기, 아이콘 및 겹침 배치를 확인합니다. 배지 자체에는 클릭, 선택, 삭제 동작이나 탭 정지점이 없습니다.
 
-`data-color="secondary"`는 보조 정보에 사용합니다. Button과 같은 회색 배경과 글자색을 solid에 적용하고 outline에는 neutral보다 옅은 테두리를 적용합니다. soft와 text는 neutral과 같습니다.
+`primary`는 퍼플, `secondary`는 핑크입니다. `data-color="muted"`는 회색 보조 정보에 사용합니다. Button과 같은 회색 배경과 글자색을 solid에 적용하고 outline에는 neutral보다 옅은 테두리를 적용합니다. soft와 text는 neutral과 같습니다.
 
 ```html
-<span class="el-badge" data-color="secondary" data-variant="solid">참고</span>
-<span class="el-badge" data-color="secondary" data-variant="outline">선택 사항</span>
+<span class="el-badge" data-color="muted" data-variant="solid">참고</span>
+<span class="el-badge" data-color="muted" data-variant="outline">선택 사항</span>
 ```
 
 ## 사용 방법
@@ -34,9 +34,9 @@
 |---|---|---|
 | `data-type` | `label` 기본, `count`, `dot` | 라벨, 수량, 독립된 점 |
 | `data-variant` | `soft`, `solid`, `outline`, `text` | 연한 배경, 채운 배경, 테두리, 좌우 패딩이 없는 텍스트 |
-| `data-color` | `neutral` 기본, `secondary`, `primary`, `positive`, `negative`, `warning` | 테마별 시맨틱 토큰 사용 |
+| `data-color` | `neutral` 기본, `secondary`, `muted`, `primary`, `positive`, `negative`, `warning` | 테마별 시맨틱 토큰 사용 |
 | `data-shape` | `rounded`, `pill` | 모서리 형태 |
-| `data-size` | `2xs`, `xs`, `sm`, `md` 기본, `lg`, `xl` | 배지 전용 토큰 사용 |
+| `data-size` | `2xs`, `xs`, `sm`, `md` 기본, `lg`, `xl` | 높이 14, 16, 18, 20, 24, 28px |
 | `data-dot` | 불리언, 기본 꺼짐 | 라벨 앞에 현재 글자색의 장식용 점을 추가. 해제 시 속성 제거 |
 | `hidden` | 표준 불리언 | 레이아웃과 접근성 트리에서 숨김 |
 

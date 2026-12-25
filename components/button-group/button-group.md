@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="styles/base.css">
 <link rel="stylesheet" href="components/button/button.css">
 <link rel="stylesheet" href="components/button-group/button-group.css">
-<script src="components/button/button.js" defer></script>
+<script type="module" src="components/button/button.js"></script>
 
 <div class="el-button-group" role="group" aria-label="기간 이동"
      data-button-variant="outline" data-color="neutral">
@@ -31,7 +31,7 @@
 | `data-variant` | attached | 연결형은 맞닿는 테두리를 겹치고 바깥 모서리만 유지합니다. separated는 버튼을 띄웁니다. |
 | `data-orientation` | horizontal | vertical은 위에서 아래로 배치하며 일반 버튼의 너비를 맞춥니다. |
 | `data-button-variant` | solid | solid, outline, ghost, text, link 중 하나 |
-| `data-color` | primary | primary, secondary, neutral, positive, negative, warning |
+| `data-color` | primary | primary(퍼플), secondary(핑크), muted(회색), neutral(흑백), positive, negative, warning |
 | `data-size` | md | Button과 동일하게 2xs 20px, xs 24px, sm 28px, md 32px, lg 36px, xl 40px |
 | `data-shape` | rounded | pill은 외곽을 완전히 둥글게 합니다. 아이콘 전용 모양은 버튼에서 지정합니다. |
 | `data-gap` | sm | separated에만 적용합니다. xs, sm, md, lg 순으로 4, 8, 12, 16px입니다. |
@@ -73,7 +73,7 @@ format.addEventListener("buttonchange", event => {
 
 ```html
 <div class="el-button-group" role="group" aria-label="저장 작업"
-     data-variant="separated" data-color="secondary" data-wrap>
+     data-variant="separated" data-color="muted" data-wrap>
   <button type="button" class="el-button"><span class="label">취소</span></button>
   <button type="submit" class="el-button" data-color="primary"><span class="label">저장</span></button>
 </div>

@@ -8,25 +8,47 @@
   <link rel="stylesheet" href="../../styles/token.css">
   <link rel="stylesheet" href="../../styles/base.css">
   <link rel="stylesheet" href="../icon/icon.css">
-  <link rel="stylesheet" href="../../assets/icons/remix-icon.css">
   <link rel="stylesheet" href="../button/button.css">
   <link rel="stylesheet" href="../tabs/tabs.css">
-  <link rel="stylesheet" href="./segmented.css">
+  <link rel="stylesheet" href="../segmented/segmented.css">
+  <link rel="stylesheet" href="../../assets/icons/remix-icon.css">
+  <link rel="stylesheet" href="../../docs/styles/docs.css">
   <link rel="stylesheet" href="../../docs/styles/preview.css">
-  <script src="../tabs/tabs.js" defer></script>
-  <script src="./segmented.js" defer></script>
+  <link rel="stylesheet" href="../../docs/styles/code-view.css">
+  <script type="module" src="../../docs/scripts/docs.js"></script>
+  <script type="module" src="../button/button.js"></script>
+  <script type="module" src="../tabs/tabs.js"></script>
+  <script type="module" src="../segmented/segmented.js"></script>
   <style>
     .preview, .preview .theme, .preview .block { grid-template-columns: minmax(0, 1fr); }
     .preview [role="tabpanel"] { padding-block-start: var(--space-400); }
   </style>
 </head>
 <body>
-  <nav class="preview-nav" aria-label="문서"><a href="../../docs/index.html">← YOUI Docs</a></nav>
-  <main class="preview">
+  <main class="preview" data-component="segmented">
     <div class="block">
       <h1>Segmented</h1>
       <p>하나의 값을 선택합니다. 방향키로 선택을 바꾸거나 폼을 초기화해 보세요.</p>
     </div>
+    <section class="block">
+      <h2 id="options-guide">사용법과 속성</h2>
+      <dl class="options">
+        <dt><code>name / value</code></dt>
+        <dd>같은 그룹의 라디오에 같은 name과 서로 다른 value를 지정합니다. checked로 기본값을 정합니다.</dd>
+        <dt><code>data-variant</code></dt>
+        <dd>surface(기본) · soft · solid · outline</dd>
+        <dt><code>data-color</code></dt>
+        <dd>neutral(기본) · primary · secondary · muted(회색 solid)</dd>
+        <dt><code>data-shape</code></dt>
+        <dd>pill(기본) · rounded</dd>
+        <dt><code>data-size</code></dt>
+        <dd>2xs · xs · sm · md(기본 32px) · lg · xl</dd>
+        <dt><code>data-full-width / data-equal</code></dt>
+        <dd>전체 너비와 균등 분할을 각각 적용합니다.</dd>
+        <dt><code>required / disabled</code></dt>
+        <dd>필수 입력과 비활성 상태는 라디오 속성으로 지정합니다.</dd>
+      </dl>
+    </section>
     <form class="theme">
       <h2>기본형 · Pill</h2>
       <div class="el-segmented" role="radiogroup" aria-label="조회 기간">
@@ -76,6 +98,17 @@
         </label>
         <label>
           <input type="radio" name="sort" value="popular">
+          <span class="label">인기순</span>
+        </label>
+      </div>
+      <h3>solid · muted</h3>
+      <div class="el-segmented" role="radiogroup" aria-label="회색 정렬" data-variant="solid" data-color="muted">
+        <label>
+          <input type="radio" name="sort-muted" value="recent" checked>
+          <span class="label">최신순</span>
+        </label>
+        <label>
+          <input type="radio" name="sort-muted" value="popular">
           <span class="label">인기순</span>
         </label>
       </div>
@@ -302,7 +335,7 @@
       <output id="view-result">보기 방식 · 목록</output>
     </section>
   </main>
-  <script>
+  <script type="module" data-for="#view-result">
     document.querySelector('[name="view"]').closest(".el-segmented").addEventListener("change", event => {
       document.querySelector("#view-result").value = "보기 방식 · " + event.target.value;
     });

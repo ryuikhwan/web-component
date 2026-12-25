@@ -1,0 +1,82 @@
+"""Check the public documentation from the root in Chromium."""
+import os
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+
+from playwright.sync_api import expect, sync_playwright
+
+
+def check(page, url, width):
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
+    page.goto(url)
+    page.get_by_role("link", name="Docs", exact=True).click()
+    names = page.locator("[data-library-nav] a").all_text_contents()
+    assert len(names) == len(list(Path("components").glob("*/*.html")))
+    for name in names:
+        page.get_by_role("link", name=name, exact=True).click()
+        expect(page.locator(".side [aria-current]")).to_have_text(name)
+        assert page.evaluate("""() => {
+          const ids = [...document.querySelectorAll("[id]")].map(el => el.id);
+          return new Set(ids).size === ids.length && document.documentElement.scrollWidth <= innerWidth &&
+            [...document.querySelectorAll(".toc a")].every(a => ids.includes(a.hash.slice(1))) &&
+            [...document.querySelectorAll(".source [role=tab]")].every(t => {
+              const p = document.getElementById(t.getAttribute("aria-controls"));
+              return p && p.textContent.trim() && p.getAttribute("aria-labelledby") === t.id;
+            });
+        }"""), name
+        assert page.locator(".source").count() > 0
+        assert page.locator(".source").evaluate_all("""sources => sources.every(source => {
+          const html = source.querySelector("pre code").textContent;
+          return html.includes("el-") && !html.includes("data-tabs-generated") &&
+            source.querySelector("[role=tab]").textContent === "HTML";
+        })"""), name
+        js = page.locator(".source").get_by_role("tab", name="JS", exact=True).first
+        js.click()
+        source = js.locator("xpath=ancestor::div[@class='source']")
+        expect(source.get_by_role("tabpanel", name="JS")).to_be_visible()
+        source.get_by_role("button", name="코드 복사").click()
+        expect(source.get_by_role("status")).to_have_text("복사됨")
+        assert page.evaluate("navigator.clipboard.readText()") == source.locator("pre:visible").text_content()
+        page.locator(".spec summary").click()
+        key = page.locator("main").get_attribute("data-component")
+        expect(page.locator(".spec pre")).to_have_text(Path(f"components/{key}/{key}.md").read_text())
+        page.get_by_role("button", name="명세 복사").click()
+        expect(page.locator(".spec [role=status]")).to_have_text("복사됨")
+        if name == "Button":
+            if width < 1001:
+                page.locator(".menu").click()
+            page.locator('.toc [href="#variants"]').click()
+            page.wait_for_function("Math.abs(document.querySelector('#variants').getBoundingClientRect().top - 88) < 15")
+            stage = page.locator(".stage:has([data-example=Variants])")
+            start = stage.bounding_box()
+            grip = stage.locator(".grip")
+            grip.hover()
+            page.mouse.down()
+            page.mouse.move(start["x"] + start["width"] * .6, start["y"] + 20, steps=5)
+            page.mouse.up()
+            assert stage.bounding_box()["width"] < start["width"] * .7
+            grip.press("End")
+            if width < 1001:
+                page.locator(".menu").click()
+            page.locator(".toc a").first.click()
+            page.wait_for_function("scrollY === 0")
+        page.get_by_role("link", name="YOUI Docs").click()
+    assert not errors, errors
+
+
+if __name__ == "__main__":
+    with ThreadingHTTPServer(("127.0.0.1", 0), SimpleHTTPRequestHandler) as server, sync_playwright() as pw:
+        Thread(target=server.serve_forever, daemon=True).start()
+        browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
+        for width in (320, 390, 1280):
+            page = browser.new_page(viewport={"width": width, "height": 760},
+                                    permissions=["clipboard-read", "clipboard-write"])
+            page.set_default_timeout(5000)
+            check(page, f"http://127.0.0.1:{server.server_port}/", width)
+            page.close()
+            print("PASS Docs", width)
+        browser.close()
+        server.shutdown()
