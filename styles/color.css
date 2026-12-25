@@ -115,6 +115,48 @@
   --palette-orange-11: oklch(0.468 0.132 44);
   --palette-orange-12: oklch(0.278 0.072 42);
 
+  /* Cyan */
+  --palette-cyan-1: oklch(0.993 0.008 200);
+  --palette-cyan-2: oklch(0.978 0.020 200);
+  --palette-cyan-3: oklch(0.954 0.040 201);
+  --palette-cyan-4: oklch(0.922 0.062 202);
+  --palette-cyan-5: oklch(0.884 0.080 203);
+  --palette-cyan-6: oklch(0.838 0.094 204);
+  --palette-cyan-7: oklch(0.782 0.104 205);
+  --palette-cyan-8: oklch(0.715 0.108 206);
+  --palette-cyan-9: oklch(0.805 0.112 204);
+  --palette-cyan-10: oklch(0.755 0.108 205);
+  --palette-cyan-11: oklch(0.475 0.068 205);
+  --palette-cyan-12: oklch(0.285 0.040 204);
+
+  /* Purple */
+  --palette-purple-1: oklch(0.992 0.005 305);
+  --palette-purple-2: oklch(0.974 0.014 305);
+  --palette-purple-3: oklch(0.945 0.028 304);
+  --palette-purple-4: oklch(0.906 0.046 303);
+  --palette-purple-5: oklch(0.860 0.068 302);
+  --palette-purple-6: oklch(0.804 0.094 301);
+  --palette-purple-7: oklch(0.734 0.124 300);
+  --palette-purple-8: oklch(0.645 0.152 300);
+  --palette-purple-9: oklch(0.545 0.172 300);
+  --palette-purple-10: oklch(0.488 0.164 300);
+  --palette-purple-11: oklch(0.430 0.142 301);
+  --palette-purple-12: oklch(0.255 0.078 302);
+
+  /* Pink */
+  --palette-pink-1: oklch(0.992 0.006 350);
+  --palette-pink-2: oklch(0.974 0.014 350);
+  --palette-pink-3: oklch(0.944 0.028 351);
+  --palette-pink-4: oklch(0.905 0.046 352);
+  --palette-pink-5: oklch(0.858 0.068 353);
+  --palette-pink-6: oklch(0.802 0.094 354);
+  --palette-pink-7: oklch(0.732 0.124 355);
+  --palette-pink-8: oklch(0.648 0.152 356);
+  --palette-pink-9: oklch(0.558 0.168 356);
+  --palette-pink-10: oklch(0.502 0.160 356);
+  --palette-pink-11: oklch(0.445 0.140 355);
+  --palette-pink-12: oklch(0.265 0.078 354);
+
   /* Surface */
   --color-bg-canvas: var(--palette-gray-2);
   --color-surface-100: var(--palette-white);

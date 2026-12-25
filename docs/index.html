@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YOUI DOCS</title>
+
+  <link rel="stylesheet" href="../styles/color.css">
+  <link rel="stylesheet" href="../styles/token.css">
+  <link rel="stylesheet" href="../styles/base.css">
+
+  <link rel="stylesheet" href="styles/docs.css">
+  <link rel="stylesheet" href="styles/preview.css">
+  <link rel="stylesheet" href="styles/components.css">
+</head>
+<body>
+  <header class="docs-header">
+    <div class="docs-header__brand">
+      <a href="../index.html">YOUI</a>
+    </div>
+
+    <nav class="docs-header__nav">
+      <a href="/">Native Components</a>
+      <a href="/">Custom Elements Components</a>
+    </nav>
+
+    <div class="docs-header__actions">
+      <button class="el-button"
+        data-variant="ghost"
+        data-color="neutral"
+        data-size="sm"
+        data-shape="icon-square"
+        data-theme="light"
+        aria-label="Light Mode">
+        <span class="el-icon" data-size="sm" data-library="project" data-name="sun-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="docs-main">
+    <div class="docs-main__inner">
+
+      <nav class="components-nav">
+        <h2 class="docs-main__components-nav-title">Native Components</h2>
+
+        <h3 class="docs-main__components-nav-subtitle">Tokens</h3>
+        <ul class="docs-main__components-nav-list">
+          <li><a href="./components/token/token.html">Tokens</a></li>
+          <li><a href="./components/icon/icon.html">Color</a></li>
+          <li><a href="./components/icon/icon.html">Icon</a></li>
+        </ul>
+
+        <h3 class="docs-main__components-nav-subtitle">Components</h3>
+        <ul class="docs-main__components-nav-list">
+          <li><a href="./components/button/button.html">Button</a></li>
+          <li><a href="./components/button-group/button-group.html">Button Group</a></li>
+          <li><a href="./components/badge/badge.html">Badge</a></li>
+          <li><a href="./components/segmented/segmented.html">Segmented</a></li>
+          <li><a href="./components/tabs/tabs.html">Tabs</a></li>
+          <li><a href="./components/tooltip/tooltip.html">Tooltip</a></li>
+        </ul>
+      </nav>
+
+      <div class="components-content">
+
+        <div class="components-preview">
+          <hgroup>
+            <h1 class="component-preview__title">Button</h1>
+            <p class="component-preview__description">버튼을 생성할 수 있도록 해주는 기본 컴포넌트입니다.</p>
+          </hgroup>
+
+          <article class="component-preview__content">
+            <h2 class="component-preview__content-title" id="contentVariants">Variants</h2>
+            <p class="component-preview__content-description">
+              <code>data-variant</code> 속성을 사용하여 버튼의 모양을 지정할 수 있습니다.<br>
+              <code>default</code>, <code>outline</code>, <code>ghost</code>, <code>link</code>, <code>text</code>
+            </p>
+            <div class="code-view-wrapper">
+              <div class="code-view">
+                <div class="code-view__inner">
+                  <button type="button" class="el-button" data-variant="default"><span class="label">Default</span></button>
+                  <button type="button" class="el-button" data-variant="outline"><span class="label">Outline</span></button>
+                  <button type="button" class="el-button" data-variant="ghost"><span class="label">Ghost</span></button>
+                  <button type="button" class="el-button" data-variant="link"><span class="label">Link</span></button>
+                  <button type="button" class="el-button" data-variant="text"><span class="label">Text</span></button>
+                </div>
+
+                <button class="el-button"
+                  data-variant="ghost"
+                  data-color="neutral"
+                  data-size="sm"
+                  data-shape="icon-square"
+                  aria-label="넓이 조절">
+                  <span class="el-icon" data-size="sm" data-library="project" data-name="draggable-line" aria-hidden="true"></span>
+                </button>
+              </div>
+
+              <div class="code-view__code-wrapper">
+                <div class="el-tabs" data-value="HTML" role="tablist" aria-label="Code">
+                  <button role="tab" type="button" value="HTML" aria-controls="tabs-html">HTML</button>
+                  <button role="tab" type="button" value="JS" aria-controls="tabs-1-work">JS</button>
+                </div>
+
+                <div role="tabpanel" id="tabs-html">
+                  <pre class="code-view__code"><code class="language-html"></code></pre>
+
+                  <button class="el-button"
+                    data-variant="outline"
+                    data-color="neutral"
+                    data-size="sm"
+                    data-shape="icon-square"
+                    data-theme="light"
+                    aria-label="Copy Code">
+                    <span class="el-icon" data-size="sm" data-library="project" data-name="copy-line" aria-hidden="true"></span>
+                  </button>
+                </div>
+
+                <div role="tabpanel" id="tabs-js">
+                  <pre class="code-view__code"><code class="language-js"></code></pre>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="component-preview__content">
+            <h2 class="component-preview__content-title" id="contentColor">Color</h2>
+            <p class="component-preview__content-description">
+              <code>data-color</code> 속성을 사용하여 버튼의 색상을 지정할 수 있습니다.<br>
+              <code>primary</code>, <code>secondary</code>, <code>neutral</code>, <code>positive</code>, <code>negative</code>, <code>warning</code>
+            </p>
+            <div class="code-view-wrapper">
+              <div class="code-view">
+                <div class="code-view__inner">
+                  <button type="button" class="el-button"><span class="label">Primary</span></button>
+                  <button type="button" class="el-button" data-color="secondary"><span class="label">Secondary</span></button>
+                  <button type="button" class="el-button" data-color="neutral"><span class="label">Neutral</span></button>
+                  <button type="button" class="el-button" data-color="positive"><span class="label">Positive</span></button>
+                  <button type="button" class="el-button" data-color="negative"><span class="label">Negative</span></button>
+                  <button type="button" class="el-button" data-color="warning"><span class="label">Warning</span></button>
+                </div>
+
+                <button class="el-button"
+                  data-variant="ghost"
+                  data-color="neutral"
+                  data-size="sm"
+                  data-shape="icon-square"
+                  aria-label="넓이 조절">
+                  <span class="el-icon" data-size="sm" data-library="project" data-name="draggable-line" aria-hidden="true"></span>
+                </button>
+              </div>
+
+              <div class="code-view__code-wrapper">
+                <div class="el-tabs" data-value="HTML" role="tablist" aria-label="Code">
+                  <button role="tab" type="button" value="HTML" aria-controls="tabs-html">HTML</button>
+                  <button role="tab" type="button" value="JS" aria-controls="tabs-1-work">JS</button>
+                </div>
+
+                <div role="tabpanel" id="tabs-html">
+                  <pre class="code-view__code"><code class="language-html"></code></pre>
+
+                  <button class="el-button"
+                    data-variant="outline"
+                    data-color="neutral"
+                    data-size="sm"
+                    data-shape="icon-square"
+                    data-theme="light"
+                    aria-label="Copy Code">
+                    <span class="el-icon" data-size="sm" data-library="project" data-name="copy-line" aria-hidden="true"></span>
+                  </button>
+                </div>
+
+                <div role="tabpanel" id="tabs-js">
+                  <pre class="code-view__code"><code class="language-js"></code></pre>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <aside class="component-preview-">
+          <strong class="component-preview-nav-title"><a href="#contentVariants">Button</a></strong>
+
+          <ul class="component-preview-nav-list">
+            <li><a href="#contentVariants">Variants</a></li>
+            <li><a href="#contentColor">Color</a></li>
+          </ul>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+</body>
+</html>

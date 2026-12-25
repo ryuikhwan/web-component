@@ -3,40 +3,25 @@
 
 :root {
   /* Element Size */
-  --el-size-2xs: 20px;
-  --el-size-xs:  24px;
-  --el-size-sm:  32px;
-  --el-size-md:  40px;
-  --el-size-lg:  48px;
-  --el-size-xl:  56px;
-
-  /* Icon Size */
-  --el-icon-size-2xs: 12px;
-  --el-icon-size-xs:  12px;
-  --el-icon-size-sm:  14px;
-  --el-icon-size-md:  16px;
-  --el-icon-size-lg:  20px;
-  --el-icon-size-xl:  20px;
-
-  /* Badge Size */
-  --el-badge-size-2xs: 14px;
-  --el-badge-size-xs: 16px;
-  --el-badge-size-sm: 18px;
-  --el-badge-size-md: 20px;
-  --el-badge-size-lg: 24px;
-  --el-badge-size-xl: 28px;
-  --el-badge-icon-2xs: 10px;
-  --el-badge-icon-xs: 10px;
-  --el-badge-icon-sm: 12px;
-  --el-badge-icon-md: 12px;
-  --el-badge-icon-lg: 14px;
-  --el-badge-icon-xl: 16px;
-  --el-badge-dot-2xs: 4px;
-  --el-badge-dot-xs: 6px;
-  --el-badge-dot-sm: 8px;
-  --el-badge-dot-md: 8px;
-  --el-badge-dot-lg: 10px;
-  --el-badge-dot-xl: 12px;
+  /*
+    Tiny (6~12px)
+    Small (16~28px)
+    Medium (32~36px)
+    Large (40~56px)
+  */
+  --el-size-t1: 6px;
+  --el-size-t2: 8px;
+  --el-size-t3: 10px;
+  --el-size-t4: 12px;
+  --el-size-s1: 16px;
+  --el-size-s2: 20px;
+  --el-size-s3: 24px;
+  --el-size-s4: 28px;
+  --el-size-m1: 32px;
+  --el-size-m2: 36px;
+  --el-size-l1: 40px;
+  --el-size-l2: 48px;
+  --el-size-l3: 56px;
 
   /* Spacing */
   --space-0:    0px;
@@ -71,14 +56,13 @@
   --radius-full: 9999px;
 
   /* Border Width */
-  --border-width-none: 0px;
-  --border-width-sm:   1px;
-  --border-width-md:   1.5px;
-  --border-width-lg:   2px;
+  --stroke-width-none: 0px;
+  --stroke-width-sm:   1px;
+  --stroke-width-md:   2px;
+  --stroke-width-lg:   3px;
 
   /* Typography - Primitive */
   --font-family-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --font-size-2xs: 11px;
   --font-size-xs:  12px;
