@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="../button/button.css">
   <link rel="stylesheet" href="../tooltip/tooltip.css">
   <link rel="stylesheet" href="./tabs.css">
-  <link rel="stylesheet" href="../../styles/preview.css">
+  <link rel="stylesheet" href="../../docs/styles/preview.css">
   <script src="../button/button.js" defer></script>
   <script src="../tooltip/tooltip.js" defer></script>
   <script src="./tabs.js" defer></script>
@@ -22,7 +22,7 @@
       padding: var(--space-600);
       background: var(--color-surface-100);
       color: var(--color-fg-100);
-      border: var(--border-width-sm) solid var(--color-stroke-100);
+      border: var(--stroke-width-sm) solid var(--color-stroke-100);
       border-radius: var(--radius-lg);
     }
     .preview dialog::backdrop { background: var(--color-neutral-ghost-active); }
@@ -30,6 +30,7 @@
   </style>
 </head>
 <body>
+  <nav class="preview-nav" aria-label="문서"><a href="../../docs/index.html">← YOUI Docs</a></nav>
   <main class="preview">
     <div class="block">
       <h1>Tabs</h1>

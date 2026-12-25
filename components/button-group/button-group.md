@@ -32,7 +32,7 @@
 | `data-orientation` | horizontal | vertical은 위에서 아래로 배치하며 일반 버튼의 너비를 맞춥니다. |
 | `data-button-variant` | solid | solid, outline, ghost, text, link 중 하나 |
 | `data-color` | primary | primary, secondary, neutral, positive, negative, warning |
-| `data-size` | md | 2xs, xs, sm, md, lg, xl |
+| `data-size` | md | Button과 동일하게 2xs 20px, xs 24px, sm 28px, md 32px, lg 36px, xl 40px |
 | `data-shape` | rounded | pill은 외곽을 완전히 둥글게 합니다. 아이콘 전용 모양은 버튼에서 지정합니다. |
 | `data-gap` | sm | separated에만 적용합니다. xs, sm, md, lg 순으로 4, 8, 12, 16px입니다. |
 | `data-full-width` | 없음 | 그룹이 가용 너비를 채우고 일반 버튼이 남은 공간을 나눕니다. |

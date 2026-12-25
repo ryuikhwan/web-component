@@ -124,7 +124,7 @@ HTML 단계의 툴팁 명세입니다. 이후 Shadow DOM Custom Element로 옮�
 - 위치는 `position-area`와 `position-try-fallbacks`
 - 화면 가장자리에서는 말풍선이 잘리지 않게 안쪽으로 옮깁니다
 
-미리보기 공통 레이아웃은 `styles/preview.css`, 이 페이지에만 필요한 스타일은 `tooltip.html`에 두고, 컴포넌트 CSS에 넣지 않습니다.
+미리보기 공통 레이아웃은 `docs/styles/preview.css`, 이 페이지에만 필요한 스타일은 `tooltip.html`에 두고, 컴포넌트 CSS에 넣지 않습니다.
 
 ## 연동과 상태 변경
 

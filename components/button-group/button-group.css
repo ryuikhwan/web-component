@@ -83,7 +83,7 @@
       &:nth-child(n+2 of :is(.el-button, .el-tooltip:has(> .el-button:not([hidden]))):not([hidden])) {
         --group-start: 0px;
         --group-divider: "";
-        --group-offset: calc(-1 * var(--border-width-sm));
+        --group-offset: calc(-1 * var(--stroke-width-sm));
       }
 
       &:nth-last-child(n+2 of :is(.el-button, .el-tooltip:has(> .el-button:not([hidden]))):not([hidden])) {
@@ -107,9 +107,9 @@
       > .el-tooltip > .el-button:not([data-variant]:not([data-variant="solid"]))::before {
         content: var(--group-divider);
         position: absolute;
-        inset-inline-start: calc(-1 * var(--border-width-sm));
+        inset-inline-start: calc(-1 * var(--stroke-width-sm));
         inset-block: 0;
-        inline-size: var(--border-width-sm);
+        inline-size: var(--stroke-width-sm);
         background: var(--el-button-content);
         opacity: var(--opacity-disabled);
         pointer-events: none;
@@ -119,9 +119,9 @@
         > .el-button::before,
         > .el-tooltip > .el-button::before {
           inset-inline: 0;
-          inset-block: calc(-1 * var(--border-width-sm)) auto;
+          inset-block: calc(-1 * var(--stroke-width-sm)) auto;
           inline-size: auto;
-          block-size: var(--border-width-sm);
+          block-size: var(--stroke-width-sm);
         }
       }
     }

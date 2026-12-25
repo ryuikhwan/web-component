@@ -38,7 +38,7 @@
 | `data-shape` | `rounded` | `rounded`, `pill`. 항목 배경의 모서리를 지정하며 이동선은 유지 |
 | `data-full-width` | 없음 | 항목이 남은 공간을 나눠 채움. 긴 라벨은 기존 넘침 처리 유지 |
 | `data-equal` | 없음 | 한 줄에서 균등 분할. 전체 너비와 조합 가능. 공간이 부족하면 라벨의 최소 필요 너비를 보존하며, 줄바꿈 옵션이 우선 |
-| `data-size` | `md` | Button과 동일한 최소 높이. 2xs 20px, xs 24px, sm 32px, md 40px, lg 48px, xl 56px |
+| `data-size` | `md` | Button과 동일한 최소 높이. 2xs 20px, xs 24px, sm 28px, md 32px, lg 36px, xl 40px. 공통 토큰은 순서대로 s2, s3, s4, m, l1, l2 |
 | `data-wrap` | 없음 | 여러 줄 허용. 스크롤 버튼보다 우선 |
 | `data-scroll-buttons` | 없음 | 한 줄 목록이 넘칠 때 이전·다음 버튼 표시 |
 

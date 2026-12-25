@@ -56,10 +56,10 @@
 ## 폴더 역할
 
 - `components/<name>/`: 컴포넌트 구현과 미리보기
-- `docs/`: 컴포넌트를 불러와 설명하는 문서
+- `docs/`: 컴포넌트 목록과 문서 전용 UI. 목록에서 각 컴포넌트의 HTML로 직접 연결하고 예제 사본을 만들지 않습니다.
 - `styles/color.css`, `styles/token.css`: 디자인 토큰
 - `styles/base.css`: 문서·페이지용 전역 스타일. 컴포넌트 내부 초기화는 각 컴포넌트 CSS가 가집니다.
-- `styles/preview.css`: 컴포넌트 미리보기 페이지의 공통 레이아웃
+- `docs/styles/preview.css`: 컴포넌트 미리보기 페이지의 공통 레이아웃
 
 ## CSS 로드 순서
 
@@ -100,6 +100,8 @@
 
 ## 공통 스타일 옵션
 
+- 공통 크기는 `--el-size-*`의 t1~t4, s1~s4, m, l1~l4 순으로 커집니다. 기준은 m(32px)이고 l1은 36px입니다. Button·Tabs·Segmented의 2xs, xs, sm, md, lg, xl은 각각 s2, s3, s4, m, l1, l2에 연결합니다.
+
 - `data-type`은 컴포넌트 안에서 용도와 내용 구조가 달라지는 유형을 구분합니다. 배지의 `label`, `dot`, `count`가 예입니다. HTML의 표준 `type` 속성을 대체하지 않습니다.
 - `data-variant`는 표현 방식, `data-color`는 시맨틱 색상, `data-shape`는 모양, `data-size`는 크기를 지정합니다. 모양을 바꾸기 위해 새로운 variant를 만들지 않습니다.
 - `data-color="secondary"`는 보조 액션이나 보조 정보에 사용합니다. Button·Badge와 Tabs·Segmented의 `solid` 선택 표시는 `--color-secondary-solid`와 `--color-secondary-on-solid`를 공유합니다. Button·Badge의 `outline`은 `--color-secondary-stroke`로 기존 `neutral`보다 옅은 테두리를 표시합니다.
@@ -138,7 +140,7 @@
 ## 아이콘
 
 아이콘 속성, 마크업, 접근성 규칙은 `components/icon/icon.md`를 따릅니다.
-생성 CSS는 직접 편집하지 않습니다. SVG 또는 매핑 설정을 변경하면 `node scripts/generate-icons.mjs`로 재생성하고 `node scripts/generate-icons.mjs --check`와 `node --test tests/icons.mjs`로 확인합니다.
+생성 CSS는 직접 편집하지 않습니다. SVG 또는 매핑 설정을 변경하면 `node assets/icons/generate-icons/generate-icons.mjs`로 재생성하고 `node assets/icons/generate-icons/generate-icons.mjs --check`와 `node --test tests/icons.mjs`로 확인합니다.
 
 ## 툴팁
 

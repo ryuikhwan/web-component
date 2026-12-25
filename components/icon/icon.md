@@ -30,7 +30,7 @@ HTML 단계의 아이콘 명세입니다. 이후 Shadow DOM Custom Element로 �
 
 ### data-size
 
-이름은 버튼 `data-size`와 같고, 값은 버튼 안 아이콘 크기와 맞춥니다. 토큰은 `--el-icon-size-*`입니다. `--el-size-*`는 컨트롤 높이라서 아이콘 한 변에 쓰지 않습니다.
+이름은 버튼 `data-size`와 같고, 값은 버튼 안 아이콘 크기와 맞춥니다. 공통 크기 토큰을 아이콘 크기에 맞춰 별도로 매핑합니다.
 
 - `2xs`: 12px
 - `xs`: 12px
@@ -108,10 +108,10 @@ HTML 단계의 아이콘 명세입니다. 이후 Shadow DOM Custom Element로 �
 
 - `box-sizing: border-box`
 - `margin: 0`
-- 크기는 `--el-icon-size-*`
+- 크기는 `--el-size-*`
 - 색은 `inherit`, SVG는 부모 크기를 채움
 
-미리보기 공통 레이아웃은 `styles/preview.css`, 이 페이지에만 필요한 스타일은 `icon.html`에 두고, 컴포넌트 CSS에 넣지 않습니다.
+미리보기 공통 레이아웃은 `docs/styles/preview.css`, 이 페이지에만 필요한 스타일은 `icon.html`에 두고, 컴포넌트 CSS에 넣지 않습니다.
 
 ## 연동과 상태 변경
 
@@ -136,12 +136,12 @@ icon.setAttribute("aria-label", statusLabel);
 공통 CSS와 icon.css 뒤에 필요한 매핑 CSS만 연결합니다. 다음 예시는 저장소 루트 기준입니다.
 
 ```html
-<link rel="stylesheet" href="./assets/icons/project-icon.css">
-<span class="el-icon" data-library="project" data-name="home" role="img" aria-label="홈"></span>
-<span class="el-icon" data-library="project" data-name="confirm" aria-hidden="true"></span>
+<link rel="stylesheet" href="./assets/icons/remix-icon.css">
+<span class="el-icon" data-library="remix" data-name="home-line" role="img" aria-label="홈"></span>
+<span class="el-icon" data-library="remix" data-name="check-line" aria-hidden="true"></span>
 ```
 
-전체 Remix 목록을 쓰려면 remix-icon.css를 연결하고 `data-library="remix" data-name="home-line"`처럼 지정합니다. 각 파일은 SVG를 직접 참조하므로 project만 쓸 때 remix-icon.css는 필요 없습니다. 배포할 때 CSS와 해당 SVG의 상대 경로를 유지하고 같은 출처의 HTTP 서버에서 제공합니다.
+현재 Remix Icon의 실제 파일명을 확장자 없이 사용합니다. 배포할 때 CSS와 해당 SVG의 상대 경로를 유지하고 같은 출처의 HTTP 서버에서 제공합니다.
 
 - `data-library` 생략은 직접 만든 original 전용입니다. original을 등록하기 전에는 인라인 SVG를 쓰거나 라이브러리를 명시합니다.
 - `data-name`은 확장자를 뺀 파일명 또는 별칭입니다. 영문, 숫자, 밑줄과 하이픈을 허용하고 대소문자를 구분합니다.
@@ -150,16 +150,15 @@ icon.setAttribute("aria-label", statusLabel);
 
 ### 생성과 관리
 
-Node.js 24에서 추가 패키지 없이 실행합니다. `scripts/icon-libraries.mjs` 배열에 실제 폴더가 있는 항목만 등록합니다. 아래는 설정 예시입니다.
+Node.js 24에서 추가 패키지 없이 실행합니다. `assets/icons/generate-icons/icon-libraries.mjs` 배열에 실제 폴더가 있는 항목만 등록합니다. 아래는 설정 예시입니다.
 
 ```js
 [
   { id: "original", source: "assets/icons/original", output: "assets/icons/original.css" },
   { id: "remix", source: "assets/icons/remixIcon", include: ["home-line", "check-line"], output: "assets/icons/remix-icon.css" },
-  { id: "project", icons: { home: "remix:home-line", logo: "original:logo" }, output: "assets/icons/project-icon.css" },
 ]
 ```
 
 1. SVG를 추가하거나 삭제합니다. 하위 폴더까지 검색합니다. include 생략 또는 "*"는 전체이며 배열은 선택 목록입니다. 파일명 충돌은 `getName: ({ file, stem }) => ...`으로 이름을 변경하거나 null을 반환해 제외합니다.
 2. 통합 목록의 icons에는 별칭과 원본 라이브러리의 이름을 연결합니다. 원본의 include와 무관하게 전체 원본에서 찾습니다. 원본 설정에서 output을 생략하면 통합용으로만 사용합니다.
-3. `node scripts/generate-icons.mjs`로 CSS를 재생성하고 `node scripts/generate-icons.mjs --check`로 일치 여부를 확인합니다. 삭제한 이름을 참조하는 목록도 갱신합니다. 설정에서 출력 파일을 제거한 경우 이전 CSS는 직접 정리합니다.
+3. `node assets/icons/generate-icons/generate-icons.mjs`로 CSS를 재생성하고 `node assets/icons/generate-icons/generate-icons.mjs --check`로 일치 여부를 확인합니다. 삭제한 이름을 참조하는 목록도 갱신합니다. 설정에서 출력 파일을 제거한 경우 이전 CSS는 직접 정리합니다.

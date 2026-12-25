@@ -3,7 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { generate } from "../scripts/generate-icons.mjs";
+import { generate } from "../assets/icons/generate-icons/generate-icons.mjs";
 
 test("separate libraries, custom paths, naming and collisions", t => {
   const base = fs.mkdtempSync(path.join(os.tmpdir(), "icon-map-"));
@@ -35,13 +35,13 @@ test("subset and mixed aliases resolve independently of loaded CSS", t => {
   const config = [
     { id: "original", source: "art", output: "own.css", include: ["logo"] },
     { id: "other", source: "art", getName: ({ stem }) => "new-" + stem },
-    { id: "project", output: "project.css", icons: { start: "other:new-home", brand: "original:logo" } },
+    { id: "mixed", output: "mixed.css", icons: { start: "other:new-home", brand: "original:logo" } },
   ];
   generate(config, base);
   const own = fs.readFileSync(path.join(base, "own.css"), "utf8");
   assert.match(own, /:not\(\[data-library\]\)/);
   assert.ok(!own.includes("home.svg"));
-  const mixed = fs.readFileSync(path.join(base, "project.css"), "utf8");
+  const mixed = fs.readFileSync(path.join(base, "mixed.css"), "utf8");
   assert.ok(mixed.includes("home.svg") && mixed.includes("logo.svg") && !mixed.includes("close.svg"));
   config[2].icons.start = "other:missing";
   assert.throws(() => generate(config, base), /Invalid mapping/);

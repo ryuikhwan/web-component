@@ -1,0 +1,15 @@
+.example-tools label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-200);
+}
+.example-tools input { inline-size: 100%; min-inline-size: 0; }
+.example-tools summary { padding-block: var(--space-300); cursor: pointer; }
+.example-tools pre {
+  margin-block: var(--space-300);
+  background: var(--color-bg-canvas);
+  padding: var(--space-400);
+  border-radius: var(--radius-md);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
