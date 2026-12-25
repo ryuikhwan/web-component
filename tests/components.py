@@ -1,9 +1,40 @@
 """Run from the repository root with Python Playwright."""
 import os
+import re
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
 
 from playwright.sync_api import expect, sync_playwright
+
+
+def check_docs(page, url):
+    page.goto(url)
+    page.get_by_role("link", name="Docs", exact=True).click()
+    scale = page.evaluate("""() => {
+      const css = getComputedStyle(document.documentElement);
+      return "t1 t2 t3 t4 s1 s2 s3 s4 m l1 l2 l3 l4".split(" ").map(key =>
+        css.getPropertyValue("--el-size-" + key).trim());
+    }""")
+    assert scale == [f"{n}px" for n in (6, 8, 10, 12, 16, 20, 24, 28, 32, 36, 40, 48, 56)]
+    theme = page.get_by_role("button", name="다크 모드")
+    theme.click()
+    expect(theme).to_have_attribute("aria-pressed", "true")
+    expect(theme.locator(".el-icon")).to_have_css("mask-image", re.compile("sun-line.svg"))
+    page.get_by_role("link", name="Button", exact=True).click()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    for name in ("Variants", "Color"):
+        row = page.locator(f'[data-example="{name}"]')
+        tools = page.locator(f'[data-example="{name}"] + .example-tools')
+        width = row.bounding_box()["width"]
+        tools.get_by_role("slider").press("Home")
+        assert row.bounding_box()["width"] < width
+        tools.get_by_role("slider").press("End")
+        tools.locator("summary").click()
+        assert tools.locator("code").inner_text().count("<button") == row.locator("button").count()
+        expect(tools.locator("button .el-icon")).to_have_css("mask-image", re.compile("file-copy-line.svg"))
+        expect(tools.locator("label .el-icon")).to_have_css("mask-image", re.compile("expand-left-right-line.svg"))
+    page.get_by_role("link", name="← YOUI Docs").click()
+    expect(page.get_by_role("heading", name="Native Components")).to_be_visible()
 
 
 def check_examples(page, url):
@@ -12,7 +43,8 @@ def check_examples(page, url):
 
     def preview(name):
         page.goto(url)
-        page.get_by_text(name + " 미리보기", exact=True).click()
+        page.get_by_role("link", name="Docs", exact=True).click()
+        page.get_by_role("link", name=name, exact=True).click()
         page.evaluate("document.fonts.ready.then(() => true)")
         assert page.locator(".el-icon[data-name]").evaluate_all("""icons => icons.every(icon =>
           getComputedStyle(icon).maskImage.includes("url("))"""), name
@@ -25,9 +57,9 @@ def check_examples(page, url):
     expect(page.locator("#save-demo")).to_be_enabled()
     preview("Icon")
     page.locator("#star").click()
-    expect(page.locator("#star .el-icon")).to_have_attribute("data-name", "favorited")
+    expect(page.locator("#star .el-icon")).to_have_attribute("data-name", "star-fill")
     page.locator("#star").click()
-    expect(page.locator("#star .el-icon")).to_have_attribute("data-name", "favorite")
+    expect(page.locator("#star .el-icon")).to_have_attribute("data-name", "star-line")
     preview("Badge")
     page.locator("#notify").click()
     expect(page.locator("#total")).to_have_text("99+")
@@ -47,7 +79,7 @@ def check_examples(page, url):
     expect(page.locator("#topics")).to_have_attribute("data-value", "디자인")
     preview("Button Group")
     sample = page.locator("#sample")
-    for size, height in zip(("2xs", "xs", "sm", "md", "lg", "xl"), (20, 24, 32, 40, 48, 56)):
+    for size, height in zip(("2xs", "xs", "sm", "md", "lg", "xl"), (20, 24, 28, 32, 36, 40)):
         page.locator('select[name="size"]').select_option(size)
         expect(sample.locator("a").first).to_have_css("height", f"{height}px")
     for gap, space in zip(("xs", "sm", "md", "lg"), (4, 8, 12, 16)):
@@ -99,7 +131,7 @@ def check_button_styles(page):
         expect(outline).not_to_have_css("background-color", "rgba(0, 0, 0, 0)")
         secondary.hover()
         expect(secondary).not_to_have_css("background-color", base)
-        text = theme.locator('[data-variant="text"]:not([aria-pressed])')
+        text = theme.locator('.row:not([data-example]) > [data-variant="text"]:not([aria-pressed])')
         text.hover()
         expect(text.locator(".label")).to_have_css("text-decoration-line", "none")
         link = theme.get_by_role("link", name="맨 위로")
@@ -136,7 +168,8 @@ def check(page, url):
     page.on("pageerror", lambda error: errors.append(str(error)))
     for name in ("Button", "Icon", "Tooltip"):
         page.goto(url)
-        page.get_by_text(f"{name} 미리보기").click()
+        page.get_by_role("link", name="Docs", exact=True).click()
+        page.get_by_role("link", name=name, exact=True).click()
         expect(page.locator(f".el-{name.lower()}").first).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         if name == "Icon":
@@ -152,7 +185,7 @@ def check(page, url):
             assert "url(" not in home.evaluate(mask)
             home.evaluate("el => delete el.dataset.library")
             assert "url(" not in home.evaluate(mask)
-            assert "check-line.svg" in page.locator('[data-library="project"][data-name="confirm"]').first.evaluate(mask)
+            assert "check-line.svg" in page.locator('[data-library="remix"][data-name="check-line"]').first.evaluate(mask)
         if name == "Button":
             check_button_styles(page)
             expect(page.locator("[data-loading]").first).to_have_accessible_name("저장 중")
@@ -227,6 +260,8 @@ def check(page, url):
          '<div class="content"></div></div>').repeat(1000);
     }""")
     trigger = page.locator("button").first
+    page.evaluate("window.scrollTo({top: 0, behavior: 'instant'})")
+    page.mouse.move(page.viewport_size["width"] - 2, 1)
     trigger.focus()
     page.wait_for_timeout(300)
     expect(opened).to_have_count(0)
@@ -253,11 +288,12 @@ def check_tabs(page, url):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(url)
-    page.get_by_text("Tabs 미리보기").click()
+    page.get_by_role("link", name="Docs", exact=True).click()
+    page.get_by_role("link", name="Tabs", exact=True).click()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     project = page.get_by_role("tablist", name="프로젝트")
     first = project.get_by_role("tab").first
-    assert first.bounding_box()["height"] == 40
+    assert first.bounding_box()["height"] == 32
     other = project.get_by_text("작업 목록")
     other.hover()
     expect(other).to_have_css("background-color", "rgba(0, 0, 0, 0)")
@@ -307,7 +343,9 @@ def check_tabs(page, url):
     assert page.evaluate("window.selections") == ["orders", "returns", "sales"]
 
     scroll = page.get_by_role("tablist", name="가로 스크롤")
+    scroll.evaluate("el => el.scrollIntoView({block: 'center', behavior: 'instant'})")
     scroll.hover()
+    assert scroll.evaluate("el => el.matches(':hover')")
     expect(scroll).to_have_attribute("data-right", "")
     page.mouse.wheel(0, 100)
     expect(scroll).to_have_attribute("data-left", "")
@@ -388,7 +426,8 @@ def check_segmented(page, url):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(url)
-    page.get_by_text("Segmented 미리보기").click()
+    page.get_by_role("link", name="Docs", exact=True).click()
+    page.get_by_role("link", name="Segmented", exact=True).click()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     group = page.get_by_role("radiogroup", name="조회 기간")
     daily, weekly, monthly = group.get_by_role("radio").all()
@@ -412,7 +451,7 @@ def check_segmented(page, url):
         "els => els.map(el => el.offsetWidth)")
     assert max(widths) - min(widths) <= 1
     sizes = page.locator(".el-segmented[data-size]").evaluate_all("els => els.map(el => el.offsetHeight)")
-    assert sizes == [20, 24, 32, 40, 48, 56]
+    assert sizes == [20, 24, 28, 32, 36, 40]
     expect(page.locator(".el-segmented > label:not(:has(> .label))")).to_have_count(0)
     page.get_by_role("tab", name="상세").click()
     page.get_by_text("주별", exact=True).click()
@@ -495,7 +534,8 @@ def check_style_options(page):
 
 def check_badge(page, url):
     page.goto(url)
-    page.get_by_text("Badge 미리보기").click()
+    page.get_by_role("link", name="Docs", exact=True).click()
+    page.get_by_role("link", name="Badge", exact=True).click()
     expect(page.get_by_role("img", name="접속 중")).to_be_visible()
     expect(page.get_by_role("img", name="승인됨")).to_be_visible()
     expect(page.get_by_role("button", name="받은 편지함")).to_have_accessible_description("읽지 않은 편지 3개")
@@ -539,7 +579,8 @@ def check_badge(page, url):
 
 def check_button_group(page, url):
     page.goto(url)
-    page.get_by_text("Button Group 미리보기", exact=True).click()
+    page.get_by_role("link", name="Docs", exact=True).click()
+    page.get_by_role("link", name="Button Group", exact=True).click()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.evaluate("""() => {
       window.changes = [];
@@ -610,12 +651,12 @@ def check_button_group(page, url):
       el.dir = "rtl";
       el.hidden = false;
     }""")
-    expect(middle).to_have_css("height", "32px")
+    expect(middle).to_have_css("height", "28px")
     expect(first).to_have_css("border-top-left-radius", "0px")
     expect(first).not_to_have_css("border-top-right-radius", "0px")
     expect(last).not_to_have_css("border-top-left-radius", "0px")
     last.evaluate("el => Object.assign(el.dataset, {size: 'md', variant: 'solid'})")
-    expect(last).to_have_css("height", "40px")
+    expect(last).to_have_css("height", "32px")
     expect(last).not_to_have_css("background-color", "rgba(0, 0, 0, 0)")
     links = page.get_by_role("group", name="관련 문서").get_by_role("link")
     expect(links.first).to_have_css("border-bottom-left-radius", "0px")
@@ -635,7 +676,7 @@ def check_button_group(page, url):
     expect(edit.get_by_role("button").first).to_have_css("border-top-right-radius", "0px")
     save = page.get_by_role("group", name="저장 작업")
     cancel, draft, submit = save.get_by_role("button").all()
-    expect(cancel).to_have_css("height", "32px")
+    expect(cancel).to_have_css("height", "28px")
     expect(draft).to_have_css("background-color", "rgba(0, 0, 0, 0)")
     assert cancel.evaluate("el => getComputedStyle(el).backgroundColor !== getComputedStyle(el.parentElement.lastElementChild).backgroundColor")
     save.evaluate("el => el.style.width = '110px'")
@@ -657,6 +698,7 @@ if __name__ == "__main__":
         try:
             for width in (390, 1280):
                 tab = browser.new_page(viewport={"width": width, "height": 600})
+                check_docs(tab, f"http://127.0.0.1:{server.server_port}/")
                 check_examples(tab, f"http://127.0.0.1:{server.server_port}/")
                 check(tab, f"http://127.0.0.1:{server.server_port}/")
                 check_button_group(tab, f"http://127.0.0.1:{server.server_port}/")

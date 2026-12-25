@@ -1,5 +1,5 @@
 .el-icon {
-  --el-icon-size: var(--el-icon-size-md);
+  --el-icon-size: var(--el-size-s1);
 
   box-sizing: border-box;
   display: inline-flex;
@@ -38,22 +38,22 @@
   }
 
   &[data-size="2xs"] {
-    --el-icon-size: var(--el-icon-size-2xs);
+    --el-icon-size: var(--el-size-t4);
   }
 
   &[data-size="xs"] {
-    --el-icon-size: var(--el-icon-size-xs);
+    --el-icon-size: var(--el-size-t4);
   }
 
   &[data-size="sm"] {
-    --el-icon-size: var(--el-icon-size-sm);
+    --el-icon-size: calc(var(--el-size-t4) + var(--space-50));
   }
 
   &[data-size="lg"] {
-    --el-icon-size: var(--el-icon-size-lg);
+    --el-icon-size: var(--el-size-s2);
   }
 
   &[data-size="xl"] {
-    --el-icon-size: var(--el-icon-size-xl);
+    --el-icon-size: var(--el-size-s2);
   }
 }

@@ -82,14 +82,14 @@ favorite.addEventListener("buttonchange", event => {
 
 `min-inline-size`는 해당 크기의 높이와 같습니다. 데이터 로딩 중 라벨이 비어도 이 너비를 유지합니다. 텍스트가 없을 때도 버튼의 접근 가능한 이름을 제공합니다.
 
-토큰 `--el-size-*`와 같은 이름을 사용합니다.
+공개 크기 2xs부터 xl까지 각각 공통 크기 s2, s3, s4, m, l1, l2에 연결합니다.
 
 - `2xs`: 20px
 - `xs`: 24px
-- `sm`: 32px
-- `md`: 40px
-- `lg`: 48px
-- `xl`: 56px
+- `sm`: 28px
+- `md`: 32px
+- `lg`: 36px
+- `xl`: 40px
 
 `2xs`는 짧은 라벨과 아이콘 전용에 적합합니다.
 
@@ -131,13 +131,13 @@ favorite.addEventListener("buttonchange", event => {
 </button>
 ```
 
-아래 아이콘 예제는 `icon.css` 뒤에 `assets/icons/project-icon.css`를 연결합니다.
+아래 아이콘 예제는 `icon.css` 뒤에 `assets/icons/remix-icon.css`를 연결합니다.
 
 아이콘 + 텍스트:
 
 ```html
 <button type="button" class="el-button" data-variant="solid" data-color="primary" data-size="md" data-icon="start">
-  <span class="el-icon" data-size="md" aria-hidden="true" data-library="project" data-name="add"></span>
+  <span class="el-icon" data-size="md" aria-hidden="true" data-library="remix" data-name="add-line"></span>
   <span class="label">추가</span>
 </button>
 ```
@@ -146,7 +146,7 @@ favorite.addEventListener("buttonchange", event => {
 
 ```html
 <button type="button" class="el-button" data-variant="ghost" data-color="neutral" data-size="md" data-shape="icon-square" aria-label="닫기">
-  <span class="el-icon" data-size="md" aria-hidden="true" data-library="project" data-name="close"></span>
+  <span class="el-icon" data-size="md" aria-hidden="true" data-library="remix" data-name="close-line"></span>
 </button>
 ```
 
@@ -200,7 +200,7 @@ neutral의 outline/ghost 글자색은 `--color-fg-100`을 사용합니다.
 - 글꼴은 토큰으로 지정
 - `<a>`는 밑줄 제거
 
-미리보기 공통 레이아웃은 `styles/preview.css`, 이 페이지에만 필요한 스타일은 `button.html`에 두고, 컴포넌트 CSS에 넣지 않습니다.
+미리보기 공통 레이아웃은 `docs/styles/preview.css`, 이 페이지에만 필요한 스타일은 `button.html`에 두고, 컴포넌트 CSS에 넣지 않습니다.
 
 ## 연동과 검증
 

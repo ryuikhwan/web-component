@@ -11,14 +11,14 @@
 
 ## 사용 방법
 
-저장소 루트 기준으로 다음 순서로 로드합니다. 아이콘이 없으면 icon.css와 project-icon.css를 생략할 수 있습니다. badge.js는 비어 있으며 초기화도 필요 없습니다.
+저장소 루트 기준으로 다음 순서로 로드합니다. 아이콘이 없으면 icon.css와 remix-icon.css를 생략할 수 있습니다. badge.js는 비어 있으며 초기화도 필요 없습니다.
 
 ```html
 <link rel="stylesheet" href="styles/color.css">
 <link rel="stylesheet" href="styles/token.css">
 <link rel="stylesheet" href="styles/base.css">
 <link rel="stylesheet" href="components/icon/icon.css">
-<link rel="stylesheet" href="assets/icons/project-icon.css">
+<link rel="stylesheet" href="assets/icons/remix-icon.css">
 <link rel="stylesheet" href="components/badge/badge.css">
 
 <span class="el-badge">기본</span>
@@ -59,7 +59,7 @@
 
 ```html
 <span class="el-badge" data-color="positive">
-  <span class="el-icon" aria-hidden="true" data-library="project" data-name="confirm"></span>
+  <span class="el-icon" aria-hidden="true" data-library="remix" data-name="check-line"></span>
   <span class="label">완료</span>
 </span>
 ```

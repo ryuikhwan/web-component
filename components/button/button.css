@@ -1,6 +1,6 @@
 .el-button {
-  --el-button-size: var(--el-size-md);
-  --el-button-icon-size: var(--el-icon-size-md);
+  --el-button-size: var(--el-size-m);
+  --el-button-icon-size: var(--el-size-s1);
   --el-button-gap: var(--space-200);
   --el-button-padding-inline: var(--space-300);
   --el-button-radius: var(--radius-md);
@@ -20,7 +20,7 @@
   --el-button-bg-selected: var(--el-button-solid-active);
   --el-button-border-selected: transparent;
   --el-button-selected-weight: var(--el-button-font-weight);
-  --el-button-selected-ring: var(--border-width-lg);
+  --el-button-selected-ring: var(--stroke-width-lg);
   --el-button-selected-active: color-mix(in srgb, var(--el-button-bg-selected) 85%, var(--el-button-content));
   --el-button-bg-hover: var(--el-button-solid-hover);
   --el-button-bg-active: var(--el-button-solid-active);
@@ -37,7 +37,7 @@
   block-size: var(--el-button-size);
   margin: 0;
   padding: 0 var(--el-button-padding-inline);
-  border: var(--border-width-sm) solid var(--el-button-border);
+  border: var(--stroke-width-sm) solid var(--el-button-border);
   border-radius: var(--el-button-radius);
   background: var(--el-button-bg);
   color: var(--el-button-content);
@@ -82,8 +82,8 @@
   &[data-size="2xs"],
   :where(.el-button-group[data-size="2xs"],
     .el-button-group[data-size="2xs"] > .el-tooltip) > &:not([data-size]) {
-    --el-button-size: var(--el-size-2xs);
-    --el-button-icon-size: var(--el-icon-size-2xs);
+    --el-button-size: var(--el-size-s2);
+    --el-button-icon-size: var(--el-size-t4);
     --el-button-gap: var(--space-100);
     --el-button-padding-inline: var(--space-150);
     --el-button-radius: var(--radius-xs);
@@ -93,8 +93,8 @@
   &[data-size="xs"],
   :where(.el-button-group[data-size="xs"],
     .el-button-group[data-size="xs"] > .el-tooltip) > &:not([data-size]) {
-    --el-button-size: var(--el-size-xs);
-    --el-button-icon-size: var(--el-icon-size-xs);
+    --el-button-size: var(--el-size-s3);
+    --el-button-icon-size: var(--el-size-t4);
     --el-button-gap: var(--space-100);
     --el-button-padding-inline: var(--space-200);
     --el-button-radius: var(--radius-xs);
@@ -104,8 +104,8 @@
   &[data-size="sm"],
   :where(.el-button-group[data-size="sm"],
     .el-button-group[data-size="sm"] > .el-tooltip) > &:not([data-size]) {
-    --el-button-size: var(--el-size-sm);
-    --el-button-icon-size: var(--el-icon-size-sm);
+    --el-button-size: var(--el-size-s4);
+    --el-button-icon-size: calc(var(--el-size-t4) + var(--space-50));
     --el-button-gap: var(--space-150);
     --el-button-padding-inline: var(--space-250);
     --el-button-radius: var(--radius-sm);
@@ -115,8 +115,8 @@
   &[data-size="lg"],
   :where(.el-button-group[data-size="lg"],
     .el-button-group[data-size="lg"] > .el-tooltip) > &:not([data-size]) {
-    --el-button-size: var(--el-size-lg);
-    --el-button-icon-size: var(--el-icon-size-lg);
+    --el-button-size: var(--el-size-l1);
+    --el-button-icon-size: var(--el-size-s2);
     --el-button-gap: var(--space-200);
     --el-button-padding-inline: var(--space-400);
     --el-button-radius: var(--radius-md);
@@ -126,8 +126,8 @@
   &[data-size="xl"],
   :where(.el-button-group[data-size="xl"],
     .el-button-group[data-size="xl"] > .el-tooltip) > &:not([data-size]) {
-    --el-button-size: var(--el-size-xl);
-    --el-button-icon-size: var(--el-icon-size-xl);
+    --el-button-size: var(--el-size-l2);
+    --el-button-icon-size: var(--el-size-s2);
     --el-button-gap: var(--space-250);
     --el-button-padding-inline: var(--space-500);
     --el-button-radius: var(--radius-lg);
@@ -266,13 +266,13 @@
     box-shadow: inset 0 0 0 var(--el-button-selected-ring) currentColor;
 
     &[aria-pressed="mixed"]:not(:focus-visible) {
-      outline: var(--border-width-lg) dashed currentColor;
+      outline: var(--stroke-width-lg) dashed currentColor;
       outline-offset: calc(-1 * var(--space-100));
     }
 
     @media (forced-colors: active) {
       border-color: Highlight;
-      border-width: var(--border-width-lg);
+      border-width: var(--stroke-width-lg);
     }
   }
 
@@ -315,7 +315,7 @@
       inline-size: var(--el-button-icon-size);
       block-size: var(--el-button-icon-size);
       margin: auto;
-      border: var(--border-width-lg) solid var(--el-button-content);
+      border: var(--stroke-width-lg) solid var(--el-button-content);
       border-right-color: transparent;
       border-radius: var(--radius-full);
       animation: el-button-spin var(--duration-slow) linear infinite;

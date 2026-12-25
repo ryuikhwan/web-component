@@ -1,7 +1,7 @@
 .el-badge {
-  --badge-size: var(--el-badge-size-md);
-  --badge-icon: var(--el-badge-icon-md);
-  --badge-dot: var(--el-badge-dot-md);
+  --badge-size: var(--el-size-s2);
+  --badge-icon: var(--el-size-t4);
+  --badge-dot: var(--el-size-t2);
   --badge-pad: var(--space-150);
   --badge-font: var(--font-size-xs);
   --badge-fg: var(--color-fg-100);
@@ -29,41 +29,41 @@
   &[hidden] { display: none; }
 
   &[data-size="2xs"] {
-    --badge-size: var(--el-badge-size-2xs);
-    --badge-icon: var(--el-badge-icon-2xs);
-    --badge-dot: var(--el-badge-dot-2xs);
+    --badge-size: calc(var(--el-size-t4) + var(--space-50));
+    --badge-icon: var(--el-size-t3);
+    --badge-dot: var(--space-100);
     --badge-pad: var(--space-100);
     --badge-font: var(--font-size-2xs);
   }
 
   &[data-size="xs"] {
-    --badge-size: var(--el-badge-size-xs);
-    --badge-icon: var(--el-badge-icon-xs);
-    --badge-dot: var(--el-badge-dot-xs);
+    --badge-size: var(--el-size-s1);
+    --badge-icon: var(--el-size-t3);
+    --badge-dot: var(--el-size-t1);
     --badge-pad: var(--space-100);
     --badge-font: var(--font-size-2xs);
   }
 
   &[data-size="sm"] {
-    --badge-size: var(--el-badge-size-sm);
-    --badge-icon: var(--el-badge-icon-sm);
-    --badge-dot: var(--el-badge-dot-sm);
+    --badge-size: calc(var(--el-size-s1) + var(--space-50));
+    --badge-icon: var(--el-size-t4);
+    --badge-dot: var(--el-size-t2);
     --badge-pad: var(--space-150);
     --badge-font: var(--font-size-xs);
   }
 
   &[data-size="lg"] {
-    --badge-size: var(--el-badge-size-lg);
-    --badge-icon: var(--el-badge-icon-lg);
-    --badge-dot: var(--el-badge-dot-lg);
+    --badge-size: var(--el-size-s3);
+    --badge-icon: calc(var(--el-size-t4) + var(--space-50));
+    --badge-dot: var(--el-size-t3);
     --badge-pad: var(--space-200);
     --badge-font: var(--font-size-sm);
   }
 
   &[data-size="xl"] {
-    --badge-size: var(--el-badge-size-xl);
-    --badge-icon: var(--el-badge-icon-xl);
-    --badge-dot: var(--el-badge-dot-xl);
+    --badge-size: var(--el-size-s4);
+    --badge-icon: var(--el-size-s1);
+    --badge-dot: var(--el-size-t4);
     --badge-pad: var(--space-250);
     --badge-font: var(--font-size-md);
   }
@@ -127,7 +127,7 @@
 
   &[data-variant="outline"] {
     background: transparent;
-    box-shadow: inset 0 0 0 var(--border-width-sm) var(--badge-stroke);
+    box-shadow: inset 0 0 0 var(--stroke-width-sm) var(--badge-stroke);
   }
 
   &[data-variant="text"]:not([data-type="dot"]) {
@@ -163,7 +163,7 @@
   @media (forced-colors: active) {
     &[data-type="dot"],
     &[data-dot]::before { background: CanvasText; }
-    &:not([data-variant="text"]) { outline: var(--border-width-sm) solid CanvasText; }
+    &:not([data-variant="text"]) { outline: var(--stroke-width-sm) solid CanvasText; }
   }
 }
 

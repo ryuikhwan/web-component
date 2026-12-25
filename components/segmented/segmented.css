@@ -1,5 +1,5 @@
 .el-segmented {
-  --seg-size: var(--el-size-md);
+  --seg-size: var(--el-size-m);
   --seg-accent: var(--color-fg-100);
   --seg-solid: var(--color-neutral-solid);
   --seg-on-solid: var(--color-neutral-on-solid);
@@ -28,7 +28,7 @@
   font: var(--font-weight-500) var(--seg-font)/1 var(--font-family-sans);
 
   &[data-size="2xs"] {
-    --seg-size: var(--el-size-2xs);
+    --seg-size: var(--el-size-s2);
     --seg-font: var(--font-size-2xs);
     --seg-pad: var(--space-150);
     --seg-inset: var(--space-50);
@@ -36,7 +36,7 @@
   }
 
   &[data-size="xs"] {
-    --seg-size: var(--el-size-xs);
+    --seg-size: var(--el-size-s3);
     --seg-font: var(--font-size-xs);
     --seg-pad: var(--space-200);
     --seg-inset: var(--space-50);
@@ -44,20 +44,20 @@
   }
 
   &[data-size="sm"] {
-    --seg-size: var(--el-size-sm);
+    --seg-size: var(--el-size-s4);
     --seg-pad: var(--space-250);
     --seg-inset: var(--space-50);
     --seg-corner: var(--radius-sm);
   }
 
   &[data-size="lg"] {
-    --seg-size: var(--el-size-lg);
+    --seg-size: var(--el-size-l1);
     --seg-font: var(--font-size-md);
     --seg-pad: var(--space-400);
   }
 
   &[data-size="xl"] {
-    --seg-size: var(--el-size-xl);
+    --seg-size: var(--el-size-l2);
     --seg-font: var(--font-size-md);
     --seg-pad: var(--space-500);
     --seg-corner: var(--radius-lg);
@@ -92,8 +92,8 @@
   &[data-variant="outline"] {
     --seg-track: transparent;
     --seg-selected: var(--color-surface-100);
-    --seg-shadow: inset 0 0 0 var(--border-width-sm) var(--seg-stroke);
-    box-shadow: inset 0 0 0 var(--border-width-sm) var(--color-stroke-100);
+    --seg-shadow: inset 0 0 0 var(--stroke-width-sm) var(--seg-stroke);
+    box-shadow: inset 0 0 0 var(--stroke-width-sm) var(--color-stroke-100);
   }
 
   &[data-shape="rounded"] { --seg-radius: var(--seg-corner); }
@@ -163,6 +163,6 @@
   }
 
   @media (forced-colors: active) {
-    > label > input:checked { border: var(--border-width-lg) solid Highlight; }
+    > label > input:checked { border: var(--stroke-width-lg) solid Highlight; }
   }
 }

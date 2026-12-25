@@ -10,7 +10,7 @@ from playwright.sync_api import expect, sync_playwright
 def check(page, url):
     page.goto(url)
     if not url.startswith("file:"):
-        page.get_by_text("Playground · 직접 편집").click()
+        page.get_by_text("Playground").click()
     frame = page.frame_locator("iframe")
     select = page.locator("#component")
     expect(select).to_be_enabled(timeout=30000)
@@ -42,7 +42,7 @@ def check(page, url):
             expect(frame.locator(".el-badge")).to_have_text("12")
     select.select_option("button")
     page.select_option('[name="data-size"]', "lg")
-    expect(frame.locator(".el-button")).to_have_css("height", "48px")
+    expect(frame.locator(".el-button")).to_have_css("height", "36px")
     page.click("#theme")
     page.click("#expand")
     expect(page.locator(".panel")).to_be_hidden()

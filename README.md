@@ -12,8 +12,8 @@
 ├── index.html
 ├── README.md
 ├── assets/
-│   ├── fonts/.gitkeep
-│   ├── icons/.gitkeep
+│   ├── fonts/
+│   ├── icons/generate-icons/
 │   └── images/.gitkeep
 ├── components/
 │   ├── badge/
@@ -53,21 +53,17 @@
 │       └── tooltip.js
 ├── docs/
 │   ├── index.html
-│   ├── components/
-│   │   ├── button.html
-│   │   ├── icon.html
-│   │   └── tooltip.html
 │   ├── scripts/
 │   │   ├── code-view.js
 │   │   └── docs.js
 │   └── styles/
 │       ├── code-view.css
+│       ├── preview.css
 │       └── docs.css
 └── styles/
     ├── color.css
     ├── token.css
-    ├── base.css
-    └── preview.css
+    └── base.css
 ```
 
 ## CSS 로드 순서
@@ -93,7 +89,11 @@
 
 ## 미리보기
 
-로컬 서버에서 루트 `index.html`, `components/button/button.html`, `components/button-group/button-group.html`, `components/icon/icon.html`, `components/tooltip/tooltip.html`, `components/tabs/tabs.html`, `components/segmented/segmented.html`, `components/badge/badge.html`을 엽니다.
+저장소 루트에서 `python -m http.server 8000`을 실행하고 [시작 페이지](http://localhost:8000/)의 Docs에서 컴포넌트를 선택합니다.
+
+[Docs](docs/index.html)는 각 컴포넌트 HTML로 직접 연결합니다. 예제는 `components/<name>/<name>.html`에서 한 번만 작성하며 Playground 소스 보기도 이 파일을 읽습니다. 서비스에는 사용하는 컴포넌트의 CSS와 필요한 JS만 추가합니다. 문서용 스타일과 스크립트는 배포 의존성에서 제외합니다.
+
+Button의 Variants와 Color는 예제 행에 `data-example`을 지정해 같은 마크업에서 HTML 보기와 복사, 너비 조절을 제공합니다. 복사에는 HTTPS 또는 localhost가 필요합니다.
 
 ### 직접 조작할 수 있는 예제
 
@@ -123,4 +123,4 @@ python tests/components.py
 
 ## 아이콘 매핑
 
-[Icon 명세](components/icon/icon.md#라이브러리와-이름-매핑)에 따라 `scripts/icon-libraries.mjs`를 설정하고 `node scripts/generate-icons.mjs`로 전체 또는 선택한 아이콘 CSS를 생성합니다.
+[Icon 명세](components/icon/icon.md#라이브러리와-이름-매핑)에 따라 `assets/icons/generate-icons/icon-libraries.mjs`를 설정하고 `node assets/icons/generate-icons/generate-icons.mjs`로 전체 또는 선택한 아이콘 CSS를 생성합니다.
