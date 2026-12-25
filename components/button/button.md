@@ -131,15 +131,13 @@ favorite.addEventListener("buttonchange", event => {
 </button>
 ```
 
+아래 아이콘 예제는 `icon.css` 뒤에 `assets/icons/project-icon.css`를 연결합니다.
+
 아이콘 + 텍스트:
 
 ```html
 <button type="button" class="el-button" data-variant="solid" data-color="primary" data-size="md" data-icon="start">
-  <span class="el-icon" data-size="md" aria-hidden="true">
-    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-    </svg>
-  </span>
+  <span class="el-icon" data-size="md" aria-hidden="true" data-library="project" data-name="add"></span>
   <span class="label">추가</span>
 </button>
 ```
@@ -148,11 +146,7 @@ favorite.addEventListener("buttonchange", event => {
 
 ```html
 <button type="button" class="el-button" data-variant="ghost" data-color="neutral" data-size="md" data-shape="icon-square" aria-label="닫기">
-  <span class="el-icon" data-size="md" aria-hidden="true">
-    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-    </svg>
-  </span>
+  <span class="el-icon" data-size="md" aria-hidden="true" data-library="project" data-name="close"></span>
 </button>
 ```
 
