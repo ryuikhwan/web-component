@@ -22,6 +22,12 @@
     --el-tooltip-gap: calc(var(--space-100) + var(--el-tooltip-arrow) / sqrt(2));
   }
 
+  &[data-size="sm"] > .content {
+    max-inline-size: min(180px, calc(100vw - var(--space-800)));
+    padding: var(--space-100) var(--space-150);
+    font-size: var(--font-size-2xs);
+  }
+
   > .content {
     position: fixed;
     inset: auto;
@@ -106,6 +112,16 @@
       &:focus-visible {
         outline: var(--focus-ring-width) solid var(--color-stroke-focus);
         outline-offset: var(--focus-ring-offset);
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          background: var(--color-neutral-ghost-hover);
+        }
+      }
+
+      &:active {
+        background: var(--color-neutral-ghost-active);
       }
     }
   }

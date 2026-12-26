@@ -19,7 +19,7 @@ test("separate libraries, custom paths, naming and collisions", t => {
   generate(configs, base);
   generate(configs, base, true);
   const css = fs.readFileSync(path.join(base, configs[1].output), "utf8");
-  assert.ok(css.includes('.el-icon[data-library="b"]'));
+  assert.ok(css.includes('.el-icon[data-icon-library="b"]'));
   assert.ok(css.includes('[data-name="home"]'));
   assert.ok(css.includes('../../two/set%20A/other-home.svg'));
   assert.throws(() => generate([configs[0], configs[0]], base), /Invalid library/);
@@ -39,7 +39,7 @@ test("subset and mixed aliases resolve independently of loaded CSS", t => {
   ];
   generate(config, base);
   const own = fs.readFileSync(path.join(base, "own.css"), "utf8");
-  assert.match(own, /:not\(\[data-library\]\)/);
+  assert.match(own, /:not\(\[data-icon-library\]\)/);
   assert.ok(!own.includes("home.svg"));
   const mixed = fs.readFileSync(path.join(base, "mixed.css"), "utf8");
   assert.ok(mixed.includes("home.svg") && mixed.includes("logo.svg") && !mixed.includes("close.svg"));

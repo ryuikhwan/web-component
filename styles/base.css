@@ -144,3 +144,8 @@ body {
   color: var(--color-fg-100);
   font: var(--typo-body-md);
 }
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-fg-500) transparent;
+}

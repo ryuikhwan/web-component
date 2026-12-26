@@ -8,19 +8,19 @@
   <link rel="stylesheet" href="../../styles/token.css">
   <link rel="stylesheet" href="../../styles/base.css">
   <link rel="stylesheet" href="../icon/icon.css">
+  <link rel="stylesheet" href="../badge/badge.css">
   <link rel="stylesheet" href="../button/button.css">
   <link rel="stylesheet" href="../tabs/tabs.css">
   <link rel="stylesheet" href="../tooltip/tooltip.css">
   <link rel="stylesheet" href="../../assets/icons/remix-icon.css">
   <link rel="stylesheet" href="../../docs/styles/docs.css">
-  <link rel="stylesheet" href="../../docs/styles/preview.css">
   <link rel="stylesheet" href="../../docs/styles/code-view.css">
   <script type="module" src="../../docs/scripts/docs.js"></script>
   <script type="module" src="../button/button.js"></script>
   <script type="module" src="../tabs/tabs.js"></script>
   <script type="module" src="../tooltip/tooltip.js"></script>
   <style>
-    .edge {
+    .docs-preview__tooltip-edge {
       display: flex;
       justify-content: space-between;
       gap: var(--space-300);
@@ -28,31 +28,43 @@
   </style>
 </head>
 <body>
-  <main class="preview" data-component="tooltip">
-    <header class="block">
+  <main class="docs-preview" data-component="tooltip">
+    <header class="docs-preview__block">
       <h1>Tooltip</h1>
       <p>HTML 툴팁 미리보기입니다. 호버가 기본이고, 클릭 팝오버와 화살표를 함께 확인합니다.</p>
     </header>
-    <section class="block">
+    <section class="docs-preview__block">
       <h2 id="options-guide">사용법과 속성</h2>
-      <dl class="options">
+      <dl class="docs-preview__options">
         <dt><code>data-trigger</code></dt>
-        <dd>hover(기본)는 호버와 키보드 포커스에, click은 버튼 조작에 반응합니다.</dd>
+        <dd><code>hover</code> <span class="el-badge" data-size="xs" data-color="positive">base</span> · <code>click</code>. <code>hover</code>는 호버와 키보드 포커스에, <code>click</code>은 버튼 조작에 반응합니다.</dd>
         <dt><code>data-position</code></dt>
-        <dd>top(기본) · right · bottom · left. 공간이 부족하면 위치를 조정합니다.</dd>
+        <dd><code>top</code> <span class="el-badge" data-size="xs" data-color="positive">base</span> · <code>right</code> · <code>bottom</code> · <code>left</code>. 공간이 부족하면 위치를 조정합니다.</dd>
         <dt><code>data-arrow</code></dt>
         <dd>속성을 추가하면 방향에 맞는 화살표가 나타납니다.</dd>
+        <dt><code>data-size</code></dt>
+        <dd>생략 <span class="el-badge" data-size="xs" data-color="positive">base</span>. <code>sm</code>은 짧은 안내용으로 더 작은 여백과 글자를 사용합니다.</dd>
         <dt><code>popover</code></dt>
-        <dd>설명은 hint, 클릭해서 여는 안내는 auto로 설정합니다.</dd>
+        <dd>설명은 <code>hint</code> <span class="el-badge" data-size="xs" data-color="positive">base</span>, 클릭해서 여는 안내는 <code>auto</code>로 설정합니다. <code>tooltip.js</code>를 불러오면 위치 계산, 지연 표시, <code>Escape</code> 닫기가 동작합니다.</dd>
       </dl>
     </section>
 
-    <section class="theme">
+    <section class="docs-preview__theme">
       <h2>기본 예제</h2>
-
-      <div class="block">
+      <div class="docs-preview__block">
+        <h3>기본 사용</h3>
+        <p>속성을 생략하면 hover, top입니다.</p>
+        <div class="el-tooltip">
+          <button type="button" class="el-button" data-variant="outline" data-color="neutral">
+            <span class="label">저장</span>
+          </button>
+          <div class="content" popover="hint" role="tooltip">변경 내용을 저장합니다</div>
+        </div>
+      </div>
+      <div class="docs-preview__block">
         <h3>Hover</h3>
-        <div class="row">
+        <p><code>data-trigger</code>를 생략하면 호버와 키보드 포커스에 반응합니다.</p>
+        <div class="docs-preview__row">
           <div class="el-tooltip">
             <button type="button" class="el-button" data-variant="outline" data-color="neutral">
               <span class="label">저장</span>
@@ -61,16 +73,16 @@
           </div>
           <div class="el-tooltip" data-arrow>
             <button type="button" class="el-button" data-shape="icon-square" aria-label="검색">
-              <span class="el-icon" data-size="md" aria-hidden="true" data-library="remix" data-name="search-line"></span>
+              <span class="el-icon" data-size="md" aria-hidden="true" data-icon-library="remix" data-name="search-line"></span>
             </button>
             <div class="content" popover="hint" role="tooltip">검색</div>
           </div>
         </div>
       </div>
-
-      <div class="block">
+      <div class="docs-preview__block">
         <h3>Position</h3>
-        <div class="row">
+        <p><code>data-position</code>으로 방향을 지정합니다. 기본값은 top입니다.</p>
+        <div class="docs-preview__row">
           <div class="el-tooltip" data-position="top" data-arrow>
             <button type="button" class="el-button" data-variant="ghost" data-color="neutral">
               <span class="label">Top</span>
@@ -97,10 +109,27 @@
           </div>
         </div>
       </div>
-
-      <div class="block">
+      <div class="docs-preview__block">
+        <h3>Size</h3>
+        <div class="docs-preview__row">
+          <div class="el-tooltip">
+            <button type="button" class="el-button" data-variant="outline" data-color="neutral">
+              <span class="label">기본</span>
+            </button>
+            <div class="content" popover="hint" role="tooltip">기본 크기 안내입니다</div>
+          </div>
+          <div class="el-tooltip" data-size="sm">
+            <button type="button" class="el-button" data-variant="outline" data-color="neutral">
+              <span class="label">Small</span>
+            </button>
+            <div class="content" popover="hint" role="tooltip">작은 안내</div>
+          </div>
+        </div>
+      </div>
+      <div class="docs-preview__block">
         <h3>Click</h3>
-        <div class="row">
+        <p><code>data-trigger="click"</code>이면 버튼을 눌러 안내를 엽니다.</p>
+        <div class="docs-preview__row">
           <div class="el-tooltip" data-trigger="click" data-position="bottom" data-arrow>
             <button type="button" class="el-button">
               <span class="label">도움말</span>
@@ -111,16 +140,15 @@
                 <p><a href="#tooltip-details">자세히 보기</a></p>
               </div>
               <button type="button" class="close" aria-label="닫기">
-                <span class="el-icon" data-size="2xs" aria-hidden="true" data-library="remix" data-name="close-line"></span>
+                <span class="el-icon" data-size="2xs" aria-hidden="true" data-icon-library="remix" data-name="close-line"></span>
               </button>
             </div>
           </div>
         </div>
       </div>
-
-      <div class="block">
+      <div class="docs-preview__block">
         <h3>Edge</h3>
-        <div class="edge">
+        <div class="docs-preview__tooltip-edge">
           <div class="el-tooltip" data-position="left" data-arrow>
             <button type="button" class="el-button" data-variant="outline" data-color="neutral">
               <span class="label">왼쪽 가장자리</span>
@@ -137,37 +165,10 @@
       </div>
     </section>
 
-    <section class="theme" data-theme="dark">
-      <h2>다크 테마</h2>
-      <div class="block">
-        <h3>Hover / Click</h3>
-        <div class="row">
-          <div class="el-tooltip" data-arrow>
-            <button type="button" class="el-button" data-variant="outline" data-color="neutral">
-              <span class="label">저장</span>
-            </button>
-            <div class="content" popover="hint" role="tooltip">변경 내용을 저장합니다</div>
-          </div>
-          <div class="el-tooltip" data-trigger="click" data-arrow>
-            <button type="button" class="el-button" data-color="neutral">
-              <span class="label">안내</span>
-            </button>
-            <div class="content" popover="auto">
-              <div class="body">
-                <p>다크 테마에서도 닫기 버튼으로 닫을 수 있습니다.</p>
-              </div>
-              <button type="button" class="close" aria-label="닫기">
-                <span class="el-icon" data-size="2xs" aria-hidden="true" data-library="remix" data-name="close-line"></span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="theme">
+    <section class="docs-preview__theme">
       <h2 id="tooltip-details" tabindex="-1">비동기 설명 · 저장 상태</h2>
       <p>버튼을 누르면 저장 결과가 도착하는 상황을 재현합니다. 포커스를 유지하면 설명이 바뀝니다.</p>
-      <div class="row">
+      <div class="docs-preview__row">
         <div class="el-tooltip" data-arrow data-trigger="hover">
           <button type="button" class="el-button" id="sync"><span class="label">저장 확인</span></button>
           <div class="content" popover="hint" role="tooltip">저장 상태를 확인합니다.</div>

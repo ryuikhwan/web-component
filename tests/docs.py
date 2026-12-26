@@ -13,46 +13,51 @@ def check(page, url, width):
     page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
     page.goto(url)
     page.get_by_role("link", name="Docs", exact=True).click()
-    names = page.locator("[data-library-nav] a").all_text_contents()
+    names = page.locator('[data-library-nav="native"] a').all_text_contents()
     assert len(names) == len(list(Path("components").glob("*/*.html")))
     for name in names:
         page.get_by_role("link", name=name, exact=True).click()
-        expect(page.locator(".side [aria-current]")).to_have_text(name)
+        expect(page.locator(".docs-layout__side [aria-current]")).to_have_text(name)
         assert page.evaluate("""() => {
           const ids = [...document.querySelectorAll("[id]")].map(el => el.id);
           return new Set(ids).size === ids.length && document.documentElement.scrollWidth <= innerWidth &&
-            [...document.querySelectorAll(".toc a")].every(a => ids.includes(a.hash.slice(1))) &&
-            [...document.querySelectorAll(".source [role=tab]")].every(t => {
+            [...document.querySelectorAll(".docs-layout__toc a")].every(a => ids.includes(a.hash.slice(1))) &&
+            [...document.querySelectorAll(".docs-source [role=tab]")].every(t => {
               const p = document.getElementById(t.getAttribute("aria-controls"));
               return p && p.textContent.trim() && p.getAttribute("aria-labelledby") === t.id;
             });
         }"""), name
-        assert page.locator(".source").count() > 0
-        assert page.locator(".source").evaluate_all("""sources => sources.every(source => {
+        assert page.locator(".docs-source").count() > 0
+        assert page.locator(".docs-source").evaluate_all("""sources => sources.every(source => {
           const html = source.querySelector("pre code").textContent;
           return html.includes("el-") && !html.includes("data-tabs-generated") &&
             source.querySelector("[role=tab]").textContent === "HTML";
         })"""), name
-        js = page.locator(".source").get_by_role("tab", name="JS", exact=True).first
+        js = page.locator(".docs-source").get_by_role("tab", name="JS", exact=True).first
         js.click()
-        source = js.locator("xpath=ancestor::div[@class='source']")
+        source = js.locator("xpath=ancestor::div[@class='docs-source']")
         expect(source.get_by_role("tabpanel", name="JS")).to_be_visible()
         source.get_by_role("button", name="코드 복사").click()
-        expect(source.get_by_role("status")).to_have_text("복사됨")
-        assert page.evaluate("navigator.clipboard.readText()") == source.locator("pre:visible").text_content()
-        page.locator(".spec summary").click()
+        expect(source.locator(".el-tooltip > .content")).to_have_text("복사됨")
+        copied = page.evaluate("navigator.clipboard.readText()")
+        shown = source.locator("pre:visible").evaluate(
+            "pre => [...pre.querySelectorAll('.docs-source__line-content')].map(line => line.textContent).join('\\n')"
+        )
+        assert copied == shown
+        assert source.locator("pre:visible .docs-source__line-number").first.text_content() == "1"
+        page.locator(".docs-spec summary").click()
         key = page.locator("main").get_attribute("data-component")
-        expect(page.locator(".spec pre")).to_have_text(Path(f"components/{key}/{key}.md").read_text())
+        expect(page.locator(".docs-spec pre")).to_have_text(Path(f"components/{key}/{key}.md").read_text())
         page.get_by_role("button", name="명세 복사").click()
-        expect(page.locator(".spec [role=status]")).to_have_text("복사됨")
+        expect(page.locator(".docs-spec .el-tooltip > .content")).to_have_text("복사됨")
         if name == "Button":
             if width < 1001:
-                page.locator(".menu").click()
-            page.locator('.toc [href="#variants"]').click()
+                page.locator(".docs-header__menu").click()
+            page.locator('.docs-layout__toc [href="#variants"]').click()
             page.wait_for_function("Math.abs(document.querySelector('#variants').getBoundingClientRect().top - 88) < 15")
-            stage = page.locator(".stage:has([data-example=Variants])")
+            stage = page.locator(".docs-example:has(#variants) .docs-example__stage")
             start = stage.bounding_box()
-            grip = stage.locator(".grip")
+            grip = stage.locator(".docs-example__grip")
             grip.hover()
             page.mouse.down()
             page.mouse.move(start["x"] + start["width"] * .6, start["y"] + 20, steps=5)
@@ -60,8 +65,8 @@ def check(page, url, width):
             assert stage.bounding_box()["width"] < start["width"] * .7
             grip.press("End")
             if width < 1001:
-                page.locator(".menu").click()
-            page.locator(".toc a").first.click()
+                page.locator(".docs-header__menu").click()
+            page.locator(".docs-layout__toc a").first.click()
             page.wait_for_function("scrollY === 0")
         page.get_by_role("link", name="YOUI Docs").click()
     assert not errors, errors

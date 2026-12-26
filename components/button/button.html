@@ -8,89 +8,70 @@
   <link rel="stylesheet" href="../../styles/token.css">
   <link rel="stylesheet" href="../../styles/base.css">
   <link rel="stylesheet" href="../icon/icon.css">
+  <link rel="stylesheet" href="../badge/badge.css">
   <link rel="stylesheet" href="../button/button.css">
   <link rel="stylesheet" href="../tabs/tabs.css">
+  <link rel="stylesheet" href="../tooltip/tooltip.css">
   <link rel="stylesheet" href="../../assets/icons/remix-icon.css">
   <link rel="stylesheet" href="../../docs/styles/docs.css">
-  <link rel="stylesheet" href="../../docs/styles/preview.css">
   <link rel="stylesheet" href="../../docs/styles/code-view.css">
   <script type="module" src="../../docs/scripts/docs.js"></script>
   <script type="module" src="../button/button.js"></script>
   <script type="module" src="../tabs/tabs.js"></script>
-  <style>
-    .full {
-      inline-size: min(100%, 320px);
-    }
-  </style>
 </head>
 <body>
-  <main class="preview" data-component="button">
-    <header class="block">
+  <main class="docs-preview" data-component="button">
+    <header class="docs-preview__block">
       <h1 id="button" tabindex="-1">Button</h1>
       <p>동작에는 button, 페이지 이동에는 href가 있는 a를 사용합니다.</p>
     </header>
-    <section class="block">
+    <section class="docs-preview__block">
       <h2 id="options-guide">사용법과 속성</h2>
-      <dl class="options">
+      <dl class="docs-preview__options">
         <dt><code>data-variant</code></dt>
-        <dd>solid(기본) · outline · ghost · text · link</dd>
+        <dd><code>solid</code> <span class="el-badge" data-size="xs" data-color="positive">base</span> · <code>outline</code> · <code>ghost</code> · <code>text</code> · <code>link</code></dd>
         <dt><code>data-color</code></dt>
-        <dd>primary(퍼플) · secondary(핑크) · muted(회색) · neutral(흑백) · positive · negative · warning</dd>
+        <dd><code>primary</code> <span class="el-badge" data-size="xs" data-color="positive">base</span> · <code>secondary</code> · <code>muted</code> · <code>neutral</code> · <code>positive</code> · <code>negative</code> · <code>warning</code></dd>
         <dt><code>data-size</code></dt>
-        <dd>2xs · xs · sm · md(기본 32px) · lg · xl</dd>
+        <dd><code>2xs</code> · <code>xs</code> · <code>sm</code> · <code>md</code> <span class="el-badge" data-size="xs" data-color="positive">base · 32px</span> · <code>lg</code> · <code>xl</code></dd>
         <dt><code>data-shape</code></dt>
-        <dd>rounded · pill · icon-square · icon-circle</dd>
+        <dd><code>rounded</code> <span class="el-badge" data-size="xs" data-color="positive">base</span> · <code>pill</code> · <code>icon-square</code> · <code>icon-circle</code></dd>
         <dt><code>data-icon</code></dt>
-        <dd>start 또는 end. 아이콘 전용 버튼에는 aria-label을 지정합니다.</dd>
+        <dd><code>start</code> 또는 <code>end</code>. 아이콘 전용 버튼에는 <code>aria-label</code>을 지정합니다.</dd>
         <dt><code>data-full-width</code></dt>
         <dd>텍스트 버튼을 부모 너비에 맞춥니다.</dd>
         <dt><code>data-loading</code></dt>
-        <dd>처리 중에는 aria-busy와 disabled를 함께 갱신합니다.</dd>
+        <dd>처리 중에는 <code>aria-busy</code>와 <code>disabled</code>를 함께 갱신합니다. <code>button.js</code>가 없어도 표시는 유지됩니다.</dd>
+        <dt><code>disabled</code> / <code>aria-disabled</code></dt>
+        <dd><code>button</code>은 <code>disabled</code>, 링크 버튼은 <code>aria-disabled="true"</code>와 <code>tabindex="-1"</code>을 사용합니다.</dd>
         <dt><code>aria-pressed</code></dt>
-        <dd>토글 상태는 true, false, mixed로 나타냅니다.</dd>
+        <dd>토글 상태는 <code>true</code>, <code>false</code>, <code>mixed</code>로 나타냅니다. <code>button.js</code>를 불러오면 클릭 시 값이 바뀌고 <code>buttonchange</code>가 발생합니다.</dd>
       </dl>
     </section>
 
-    <section class="theme">
+    <section class="docs-preview__theme">
       <h2>기본 예제</h2>
-
-      <div class="block">
-        <h3>토글 · 선택 및 부분 적용</h3>
-        <div class="row">
-          <button type="button" class="el-button" value="favorite" aria-pressed="false"><span class="label">즐겨찾기</span></button>
-          <button type="button" class="el-button" data-variant="outline" value="pin" aria-pressed="true"><span class="label">고정</span></button>
-          <button type="button" class="el-button" data-variant="ghost" value="bold" aria-pressed="mixed"><span class="label">굵게</span></button>
-          <button type="button" class="el-button" data-variant="text" value="mark" aria-pressed="true"><span class="label">중요</span></button>
-        </div>
+      <div class="docs-preview__block">
+        <h3>기본 사용</h3>
+        <p>속성을 생략하면 solid, primary, md입니다.</p>
+        <button type="button" class="el-button"><span class="label">저장</span></button>
       </div>
-      <div class="block">
-        <h3>Text</h3>
-        <div class="row">
-          <button type="button" class="el-button" data-variant="text"><span class="label">Text</span></button>
-        </div>
-      </div>
-
-      <div class="block">
-        <h3>Link</h3>
-        <div class="row">
-          <a class="el-button" href="#button" data-variant="link"><span class="label">맨 위로</span></a>
-          <button type="button" class="el-button" data-variant="link" data-color="secondary"><span class="label">자세히</span></button>
-          <button type="button" class="el-button" data-variant="link" disabled><span class="label">비활성</span></button>
-        </div>
-      </div>
-      <div class="block">
+      <div class="docs-preview__block">
         <h3 id="variants">Variants</h3>
+
         <p><code>data-variant</code>로 버튼 모양을 지정합니다. 기본값은 solid입니다.</p>
-        <div class="row" data-example="Variants">
-          <button type="button" class="el-button" data-variant="solid"><span class="label">Solid</span></button>
+        <div class="docs-preview__row">
+          <button type="button" class="el-button"><span class="label">Solid</span></button>
           <button type="button" class="el-button" data-variant="outline"><span class="label">Outline</span></button>
           <button type="button" class="el-button" data-variant="ghost"><span class="label">Ghost</span></button>
-          <button type="button" class="el-button" data-variant="link"><span class="label">Link</span></button>
           <button type="button" class="el-button" data-variant="text"><span class="label">Text</span></button>
+          <button type="button" class="el-button" data-variant="link"><span class="label">Link</span></button>
         </div>
+      </div>
+      <div class="docs-preview__block">
         <h3 id="color">Color</h3>
         <p><code>data-color</code>로 색상을 지정합니다. 기본값은 primary입니다.</p>
-        <div class="row" data-example="Color">
+        <div class="docs-preview__row">
           <button type="button" class="el-button"><span class="label">Primary</span></button>
           <button type="button" class="el-button" data-color="secondary"><span class="label">Secondary</span></button>
           <button type="button" class="el-button" data-color="muted"><span class="label">Muted</span></button>
@@ -99,7 +80,7 @@
           <button type="button" class="el-button" data-color="negative"><span class="label">Negative</span></button>
           <button type="button" class="el-button" data-color="warning"><span class="label">Warning</span></button>
         </div>
-        <div class="row">
+        <div class="docs-preview__row">
           <button type="button" class="el-button" data-variant="outline"><span class="label">Primary</span></button>
           <button type="button" class="el-button" data-variant="outline" data-color="secondary"><span class="label">Secondary</span></button>
           <button type="button" class="el-button" data-variant="outline" data-color="muted"><span class="label">Muted</span></button>
@@ -108,7 +89,7 @@
           <button type="button" class="el-button" data-variant="outline" data-color="negative"><span class="label">Negative</span></button>
           <button type="button" class="el-button" data-variant="outline" data-color="warning"><span class="label">Warning</span></button>
         </div>
-        <div class="row">
+        <div class="docs-preview__row">
           <button type="button" class="el-button" data-variant="ghost"><span class="label">Primary</span></button>
           <button type="button" class="el-button" data-variant="ghost" data-color="secondary"><span class="label">Secondary</span></button>
           <button type="button" class="el-button" data-variant="ghost" data-color="muted"><span class="label">Muted</span></button>
@@ -118,10 +99,9 @@
           <button type="button" class="el-button" data-variant="ghost" data-color="warning"><span class="label">Warning</span></button>
         </div>
       </div>
-
-      <div class="block">
+      <div class="docs-preview__block">
         <h3>Size</h3>
-        <div class="row">
+        <div class="docs-preview__row">
           <button type="button" class="el-button" data-size="2xs"><span class="label">2xs</span></button>
           <button type="button" class="el-button" data-size="xs"><span class="label">xs</span></button>
           <button type="button" class="el-button" data-size="sm"><span class="label">sm</span></button>
@@ -130,55 +110,85 @@
           <button type="button" class="el-button" data-size="xl"><span class="label">xl</span></button>
         </div>
       </div>
+      <div class="docs-preview__block">
+        <h3>Shape</h3>
+        <p><code>data-shape</code>로 모양을 지정합니다. 기본값은 라운드입니다.</p>
+        <div class="docs-preview__row">
+          <button type="button" class="el-button"><span class="label">Rounded</span></button>
+          <button type="button" class="el-button" data-shape="pill"><span class="label">Pill</span></button>
+          <button type="button" class="el-button" data-shape="icon-square" aria-label="추가">
+            <span class="el-icon" data-size="md" aria-hidden="true" data-icon-library="remix" data-name="add-line"></span>
+          </button>
+          <button type="button" class="el-button" data-shape="icon-circle" aria-label="검색">
+            <span class="el-icon" data-size="md" aria-hidden="true" data-icon-library="remix" data-name="search-line"></span>
+          </button>
+        </div>
+      </div>
+      <div class="docs-preview__block">
+        <h3>토글 · 선택 및 부분 적용</h3>
+        <p><code>button.js</code>를 불러오면 <code>aria-pressed</code>가 클릭마다 바뀌고 <code>buttonchange</code>가 발생합니다.</p>
+        <div class="docs-preview__row">
+          <button type="button" class="el-button" value="favorite" aria-pressed="false"><span class="label">즐겨찾기</span></button>
+          <button type="button" class="el-button" data-variant="outline" value="pin" aria-pressed="true"><span class="label">고정</span></button>
+          <button type="button" class="el-button" data-variant="ghost" value="bold" aria-pressed="mixed"><span class="label">굵게</span></button>
+          <button type="button" class="el-button" data-variant="text" value="mark" aria-pressed="true"><span class="label">중요</span></button>
+        </div>
+      </div>
+      <div class="docs-preview__block">
+        <h3>Link</h3>
+        <div class="docs-preview__row">
+          <a class="el-button" href="#button" data-variant="link"><span class="label">맨 위로</span></a>
+          <button type="button" class="el-button" data-variant="link" data-color="secondary"><span class="label">자세히</span></button>
+          <button type="button" class="el-button" data-variant="link" disabled><span class="label">비활성</span></button>
+        </div>
+      </div>
 
-      <div class="block">
+      <div class="docs-preview__block">
         <h3>Icon</h3>
-        <div class="row">
+        <div class="docs-preview__row">
           <button type="button" class="el-button" data-icon="start">
-            <span class="el-icon" data-size="md" aria-hidden="true" data-library="remix" data-name="add-line"></span>
+            <span class="el-icon" data-size="md" aria-hidden="true" data-icon-library="remix" data-name="add-line"></span>
             <span class="label">추가</span>
           </button>
           <button type="button" class="el-button" data-variant="outline" data-color="neutral" data-icon="end">
             <span class="label">다음</span>
-            <span class="el-icon" data-size="md" aria-hidden="true" data-library="remix" data-name="arrow-right-s-line"></span>
+            <span class="el-icon" data-size="md" aria-hidden="true" data-icon-library="remix" data-name="arrow-right-s-line"></span>
           </button>
           <button type="button" class="el-button" data-variant="ghost" data-color="primary" data-shape="pill" data-icon="start">
-            <span class="el-icon" data-size="md" aria-hidden="true" data-library="remix" data-name="search-line"></span>
+            <span class="el-icon" data-size="md" aria-hidden="true" data-icon-library="remix" data-name="search-line"></span>
             <span class="label">검색</span>
           </button>
         </div>
       </div>
 
-      <div class="block">
+      <div class="docs-preview__block">
         <h3>Icon only</h3>
-        <div class="row">
+        <div class="docs-preview__row">
           <button type="button" class="el-button" data-size="2xs" data-shape="icon-square" aria-label="추가">
-            <span class="el-icon" data-size="2xs" aria-hidden="true" data-library="remix" data-name="add-line"></span>
+            <span class="el-icon" data-size="2xs" aria-hidden="true" data-icon-library="remix" data-name="add-line"></span>
           </button>
           <button type="button" class="el-button" data-variant="outline" data-color="neutral" data-size="sm" data-shape="icon-square" aria-label="검색">
-            <span class="el-icon" data-size="sm" aria-hidden="true" data-library="remix" data-name="search-line"></span>
+            <span class="el-icon" data-size="sm" aria-hidden="true" data-icon-library="remix" data-name="search-line"></span>
           </button>
           <button type="button" class="el-button" data-variant="ghost" data-color="negative" data-size="md" data-shape="icon-circle" aria-label="닫기">
-            <span class="el-icon" data-size="md" aria-hidden="true" data-library="remix" data-name="close-line"></span>
+            <span class="el-icon" data-size="md" aria-hidden="true" data-icon-library="remix" data-name="close-line"></span>
           </button>
           <button type="button" class="el-button" data-color="positive" data-size="lg" data-shape="icon-circle" aria-label="완료">
-            <span class="el-icon" data-size="lg" aria-hidden="true" data-library="remix" data-name="check-line"></span>
+            <span class="el-icon" data-size="lg" aria-hidden="true" data-icon-library="remix" data-name="check-line"></span>
           </button>
         </div>
       </div>
 
-      <div class="block">
+      <div class="docs-preview__block">
         <h3>Full width</h3>
-        <div class="full">
-          <button type="button" class="el-button" data-full-width>
-            <span class="label">전체 너비</span>
-          </button>
-        </div>
+        <button type="button" class="el-button" data-full-width>
+          <span class="label">전체 너비</span>
+        </button>
       </div>
 
-      <div class="block">
+      <div class="docs-preview__block">
         <h3>Disabled</h3>
-        <div class="row">
+        <div class="docs-preview__row">
           <button type="button" class="el-button" disabled><span class="label">Disabled</span></button>
           <button type="button" class="el-button" data-variant="outline" data-color="neutral" disabled>
             <span class="label">Disabled</span>
@@ -189,119 +199,40 @@
         </div>
       </div>
 
-      <div class="block">
+      <div class="docs-preview__block">
         <h3>Loading</h3>
-        <div class="row">
+        <div class="docs-preview__row">
           <button type="button" class="el-button" data-loading aria-busy="true" disabled>
             <span class="label">저장 중</span>
           </button>
           <button type="button" class="el-button" data-variant="outline" data-color="neutral" data-icon="start" data-loading aria-busy="true" disabled>
-            <span class="el-icon" data-size="md" aria-hidden="true" data-library="remix" data-name="add-line"></span>
+            <span class="el-icon" data-size="md" aria-hidden="true" data-icon-library="remix" data-name="add-line"></span>
             <span class="label">추가 중</span>
           </button>
           <button type="button" class="el-button" data-variant="ghost" data-color="primary" data-shape="icon-circle" data-loading aria-busy="true" disabled aria-label="불러오는 중">
-            <span class="el-icon" data-size="md" aria-hidden="true" data-library="remix" data-name="close-line"></span>
+            <span class="el-icon" data-size="md" aria-hidden="true" data-icon-library="remix" data-name="close-line"></span>
           </button>
         </div>
       </div>
 
-      <div class="block">
+      <div class="docs-preview__block">
         <h3>Solid / Outline · 페이지 이동 예제</h3>
-        <div class="row">
-          <a class="el-button" href="#dark"><span class="label">다크 테마로 이동</span></a>
+        <div class="docs-preview__row">
           <a class="el-button" href="./button.md" data-variant="outline" data-color="neutral">
             <span class="label">Button 명세</span>
           </a>
         </div>
       </div>
     </section>
-
-    <section class="theme" data-theme="dark">
-      <h2 id="dark" tabindex="-1">다크 테마</h2>
-
-      <div class="block">
-        <h3>토글 · 선택 및 부분 적용</h3>
-        <div class="row">
-          <button type="button" class="el-button" value="favorite" aria-pressed="false"><span class="label">즐겨찾기</span></button>
-          <button type="button" class="el-button" data-variant="outline" value="pin" aria-pressed="true"><span class="label">고정</span></button>
-          <button type="button" class="el-button" data-variant="ghost" value="bold" aria-pressed="mixed"><span class="label">굵게</span></button>
-          <button type="button" class="el-button" data-variant="text" value="mark" aria-pressed="true"><span class="label">중요</span></button>
-        </div>
-      </div>
-      <div class="block">
-        <h3>Text</h3>
-        <div class="row">
-          <button type="button" class="el-button" data-variant="text"><span class="label">Text</span></button>
-        </div>
-      </div>
-
-      <div class="block">
-        <h3>Link</h3>
-        <div class="row">
-          <a class="el-button" href="#button" data-variant="link"><span class="label">맨 위로</span></a>
-          <button type="button" class="el-button" data-variant="link" data-color="secondary"><span class="label">자세히</span></button>
-          <button type="button" class="el-button" data-variant="link" disabled><span class="label">비활성</span></button>
-        </div>
-      </div>
-      <div class="block">
-        <h3>Variant / Color</h3>
-        <div class="row">
-          <button type="button" class="el-button"><span class="label">Primary</span></button>
-          <button type="button" class="el-button" data-color="secondary"><span class="label">Secondary</span></button>
-          <button type="button" class="el-button" data-color="muted"><span class="label">Muted</span></button>
-          <button type="button" class="el-button" data-color="neutral"><span class="label">Neutral</span></button>
-          <button type="button" class="el-button" data-color="positive"><span class="label">Positive</span></button>
-          <button type="button" class="el-button" data-color="negative"><span class="label">Negative</span></button>
-          <button type="button" class="el-button" data-color="warning"><span class="label">Warning</span></button>
-        </div>
-        <div class="row">
-          <button type="button" class="el-button" data-variant="outline"><span class="label">Primary</span></button>
-          <button type="button" class="el-button" data-variant="outline" data-color="secondary"><span class="label">Secondary</span></button>
-          <button type="button" class="el-button" data-variant="outline" data-color="muted"><span class="label">Muted</span></button>
-          <button type="button" class="el-button" data-variant="outline" data-color="neutral"><span class="label">Neutral</span></button>
-          <button type="button" class="el-button" data-variant="outline" data-color="positive"><span class="label">Positive</span></button>
-          <button type="button" class="el-button" data-variant="outline" data-color="negative"><span class="label">Negative</span></button>
-          <button type="button" class="el-button" data-variant="outline" data-color="warning"><span class="label">Warning</span></button>
-        </div>
-        <div class="row">
-          <button type="button" class="el-button" data-variant="ghost"><span class="label">Primary</span></button>
-          <button type="button" class="el-button" data-variant="ghost" data-color="secondary"><span class="label">Secondary</span></button>
-          <button type="button" class="el-button" data-variant="ghost" data-color="muted"><span class="label">Muted</span></button>
-          <button type="button" class="el-button" data-variant="ghost" data-color="neutral"><span class="label">Neutral</span></button>
-          <button type="button" class="el-button" data-variant="ghost" data-color="positive"><span class="label">Positive</span></button>
-          <button type="button" class="el-button" data-variant="ghost" data-color="negative"><span class="label">Negative</span></button>
-          <button type="button" class="el-button" data-variant="ghost" data-color="warning"><span class="label">Warning</span></button>
-        </div>
-      </div>
-
-      <div class="block">
-        <h3>Size / Icon / Loading</h3>
-        <div class="row">
-          <button type="button" class="el-button" data-size="sm" data-icon="start">
-            <span class="el-icon" data-size="sm" aria-hidden="true" data-library="remix" data-name="add-line"></span>
-            <span class="label">추가</span>
-          </button>
-          <button type="button" class="el-button" data-variant="outline" data-color="warning" data-shape="icon-square" aria-label="검색">
-            <span class="el-icon" data-size="md" aria-hidden="true" data-library="remix" data-name="search-line"></span>
-          </button>
-          <button type="button" class="el-button" data-loading aria-busy="true" disabled>
-            <span class="label">저장 중</span>
-          </button>
-          <button type="button" class="el-button" data-color="neutral" data-shape="icon-circle" data-loading aria-busy="true" disabled aria-label="불러오는 중">
-            <span class="el-icon" data-size="md" aria-hidden="true" data-library="remix" data-name="close-line"></span>
-          </button>
-        </div>
-      </div>
-    </section>
-    <section class="theme">
+    <section class="docs-preview__theme">
       <h2>로딩 전환과 선택 상태</h2>
-      <div class="row">
+      <div class="docs-preview__row">
         <button type="button" id="save-demo" class="el-button" data-variant="solid" data-shape="rounded">
           <span class="label">저장 실행</span>
         </button>
         <output id="save-status">대기 중</output>
       </div>
-      <div class="row">
+      <div class="docs-preview__row">
         <button type="button" class="el-button" aria-pressed="true" disabled><span class="label">선택 잠김</span></button>
         <button type="button" class="el-button" aria-pressed="false" aria-disabled="true" data-variant="outline"><span class="label">권한 없음</span></button>
         <a class="el-button" data-variant="link" role="link" aria-disabled="true" tabindex="-1"><span class="label">이동 불가</span></a>

@@ -139,13 +139,13 @@ Docs에서 테마 전환 동작은 라이트 모드에서 `moon-line`, 다크 �
 
 ```html
 <link rel="stylesheet" href="./assets/icons/remix-icon.css">
-<span class="el-icon" data-library="remix" data-name="home-line" role="img" aria-label="홈"></span>
-<span class="el-icon" data-library="remix" data-name="check-line" aria-hidden="true"></span>
+<span class="el-icon" data-icon-library="remix" data-name="home-line" role="img" aria-label="홈"></span>
+<span class="el-icon" data-icon-library="remix" data-name="check-line" aria-hidden="true"></span>
 ```
 
 현재 Remix Icon의 실제 파일명을 확장자 없이 사용합니다. 배포할 때 CSS와 해당 SVG의 상대 경로를 유지하고 같은 출처의 HTTP 서버에서 제공합니다.
 
-- `data-library` 생략은 직접 만든 original 전용입니다. original을 등록하기 전에는 인라인 SVG를 쓰거나 라이브러리를 명시합니다.
+- `data-icon-library` 생략은 직접 만든 original 전용입니다. original을 등록하기 전에는 인라인 SVG를 쓰거나 라이브러리를 명시합니다.
 - `data-name`은 확장자를 뺀 파일명 또는 별칭입니다. 영문, 숫자, 밑줄과 하이픈을 허용하고 대소문자를 구분합니다.
 - 단색 SVG는 CSS mask와 currentColor로 표시합니다. 다색이나 별도 스타일이 필요한 경우 인라인 SVG를 사용합니다. 직접 자식 SVG가 우선합니다.
 - 속성을 바꾸면 즉시 다시 매핑됩니다. 매핑이 없으면 빈 영역이 남습니다. 의미가 바뀌면 접근 가능한 이름도 함께 변경합니다.

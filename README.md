@@ -54,13 +54,12 @@
 │       ├── tooltip.css
 │       └── tooltip.js
 ├── docs/
-│   ├── index.html
+│   ├── pages/
 │   ├── scripts/
 │   │   ├── code-view.js
 │   │   └── docs.js
 │   └── styles/
 │       ├── code-view.css
-│       ├── preview.css
 │       └── docs.css
 └── styles/
     ├── color.css
@@ -103,13 +102,13 @@ CSS @import와 ES Module은 원본 파일을 각각 요청합니다. Button Grou
 
 ## 미리보기
 
-저장소 루트에서 `python -m http.server 8000`을 실행하고 [시작 페이지](http://localhost:8000/)의 Docs에서 컴포넌트를 선택합니다.
+저장소 루트에서 `python -m http.server 8000`을 실행하고 [시작 페이지](http://localhost:8000/)에서 컴포넌트를 선택합니다.
 
-[Docs](docs/index.html)는 각 컴포넌트 HTML로 직접 연결합니다. 예제는 `components/<name>/<name>.html`에서 한 번만 작성하며 Playground 소스 보기도 이 파일을 읽습니다. 서비스에는 사용하는 컴포넌트의 CSS와 필요한 JS만 추가합니다. 문서용 스타일과 스크립트는 배포 의존성에서 제외합니다.
+[overview.html](docs/pages/overview.html)는 각 컴포넌트 HTML로 직접 연결합니다. 루트 [index.html](index.html)는 overview로 이동합니다. 예제는 `components/<name>/<name>.html`에서 한 번만 작성하며 Playground 소스 보기도 이 파일을 읽습니다. 서비스에는 사용하는 컴포넌트의 CSS와 필요한 JS만 추가합니다. 문서용 스타일과 스크립트는 배포 의존성에서 제외합니다.
 
-[Docs 목록](docs/index.html)의 분류별 링크가 좌측 메뉴의 원본입니다. 우측 목차는 페이지의 제목과 id를 읽습니다. 작은 화면에서는 헤더의 문서 탐색 버튼으로 두 메뉴를 엽니다.
+overview 목록의 분류별 링크가 좌측 메뉴의 원본입니다. overview에는 좌측 메뉴와 우측 목차를 두지 않습니다. 우측 목차는 페이지의 제목과 id를 읽습니다. 작은 화면에서는 헤더의 문서 탐색 버튼으로 두 메뉴를 엽니다.
 
-각 예제는 .theme 안의 제목별로 나누고, 한 행만 따로 보여줄 때 data-example을 사용합니다. HTML은 초기 마크업에서 읽고, script 모듈의 data-for에 대응하는 예제 선택자를 지정하면 JS 탭이 추가됩니다. 코드와 상세 명세 복사는 HTTPS 또는 localhost에서 동작합니다. 손잡이를 드래그하거나 방향키와 Home, End로 너비를 변경합니다.
+각 예제는 .docs-theme 안의 제목별로 나누고, 한 행만 따로 보여줄 때 data-example을 사용합니다. HTML은 초기 마크업에서 읽고, script 모듈의 data-for에 대응하는 예제 선택자를 지정하면 JS 탭이 추가됩니다. 코드는 처음에 95px까지 보이고, 넘치면 가운데 코드 더 보기로 최대 300px까지 펼친 뒤 스크롤합니다. 펼치면 같은 버튼이 오른쪽 아래로 이동하고 코드 접기로 바뀝니다. 복사 왼쪽의 코드 다 보기는 높이 제한 없이 전체를 열고, 다시 누르면 95px로 접습니다. 코드와 상세 명세 복사는 HTTPS 또는 localhost에서 동작합니다. 손잡이를 드래그하거나 방향키와 Home, End로 너비를 변경합니다.
 
 기존 회색 secondary를 유지하려면 data-color를 muted로 변경합니다. primary는 퍼플, secondary는 핑크, neutral은 흑백입니다.
 

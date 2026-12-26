@@ -19,21 +19,21 @@ def check_docs(page, url):
     theme = page.get_by_role("button", name="다크 모드")
     theme.click()
     expect(theme).to_have_attribute("aria-pressed", "true")
-    expect(theme.locator(".el-icon")).to_have_css("mask-image", re.compile("sun-line.svg"))
+    expect(theme.locator(".docs-icon")).to_have_css("mask-image", re.compile("sun-line.svg"))
     theme.click()
     page.get_by_role("link", name="Button", exact=True).click()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     for name in ("Variants", "Color"):
-        row = page.locator(f'[data-example="{name}"]')
-        tools = row.locator("xpath=ancestor::div[@class='example']")
-        width = row.bounding_box()["width"]
-        tools.get_by_role("slider").press("Home")
-        assert row.bounding_box()["width"] < width
-        tools.get_by_role("slider").press("End")
-        expect(tools.get_by_role("tab", name="HTML")).to_be_visible()
-        assert tools.locator("code").inner_text().count("<button") == row.locator("button").count()
-        expect(tools.locator(".copy button .el-icon")).to_have_css("mask-image", re.compile("file-copy-line.svg"))
-        expect(tools.locator(".grip .el-icon")).to_have_css("mask-image", re.compile("expand-left-right-line.svg"))
+        example = page.locator(".docs-example").filter(has=page.get_by_role("heading", name=name, exact=True))
+        demo = example.locator(".docs-example__demo")
+        width = demo.bounding_box()["width"]
+        example.get_by_role("slider").press("Home")
+        assert demo.bounding_box()["width"] < width
+        example.get_by_role("slider").press("End")
+        expect(example.get_by_role("tab", name="HTML")).to_be_visible()
+        assert example.locator("code").inner_text().count("<button") == demo.locator("button").count()
+        expect(example.get_by_role("button", name="코드 복사").locator(".docs-icon")).to_have_css("mask-image", re.compile("file-copy-line.svg"))
+        expect(example.locator(".docs-example__grip .docs-icon")).to_have_css("mask-image", re.compile("expand-left-right-line.svg"))
     page.get_by_role("link", name="YOUI Docs").click()
     expect(page.get_by_role("heading", name="Native Components")).to_be_visible()
 
@@ -95,7 +95,7 @@ def check_examples(page, url):
 
 
 def check_button_styles(page):
-    for theme in page.locator("section.theme:has([value=favorite])").all():
+    for theme in page.locator("section.docs-preview__theme:has([value=favorite])").all():
         toggle = theme.get_by_role("button", name="즐겨찾기")
         bg = "el => getComputedStyle(el).backgroundColor"
         page.mouse.move(0, 0)
@@ -132,7 +132,7 @@ def check_button_styles(page):
         expect(outline).not_to_have_css("background-color", "rgba(0, 0, 0, 0)")
         secondary.hover()
         expect(secondary).not_to_have_css("background-color", base)
-        text = theme.locator('.row:not([data-example]) > [data-variant="text"]:not([aria-pressed])')
+        text = theme.locator('.docs-preview__row:not([data-example]) > [data-variant="text"]:not([aria-pressed])')
         text.hover()
         expect(text.locator(".label")).to_have_css("text-decoration-line", "none")
         link = theme.get_by_role("link", name="맨 위로")
@@ -176,19 +176,19 @@ def check(page, url):
         expect(page.locator(f".el-{name.lower()}").first).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         if name == "Icon":
-            home = page.get_by_role("img", name="홈", exact=True)
+            home = page.get_by_role("img", name="홈", exact=True).first
             mask = "el => getComputedStyle(el).maskImage"
             assert "/assets/icons/remixIcon/Buildings/home-line.svg" in home.evaluate(mask)
-            for icon in page.locator("[data-library][data-name]").all():
+            for icon in page.locator("[data-icon-library][data-name]").all():
                 src = icon.evaluate(mask).split('"')[1]
                 assert page.request.get(src).ok, src
             home.evaluate("el => el.dataset.name = 'home-fill'")
             assert "home-fill.svg" in home.evaluate(mask)
-            home.evaluate("el => el.dataset.library = 'other'")
+            home.evaluate("el => el.dataset.iconLibrary = 'other'")
             assert "url(" not in home.evaluate(mask)
-            home.evaluate("el => delete el.dataset.library")
+            home.evaluate("el => delete el.dataset.iconLibrary")
             assert "url(" not in home.evaluate(mask)
-            assert "check-line.svg" in page.locator('[data-library="remix"][data-name="check-line"]').first.evaluate(mask)
+            assert "check-line.svg" in page.locator('[data-icon-library="remix"][data-name="check-line"]').first.evaluate(mask)
         if name == "Button":
             check_button_styles(page)
             expect(page.locator("[data-loading]").first).to_have_accessible_name("저장 중")
@@ -544,9 +544,9 @@ def check_badge(page, url):
     expect(page.get_by_role("button", name="받은 편지함")).to_have_accessible_description("읽지 않은 편지 3개")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     for selector, expected in [
-        ('.el-badge[data-size]:not([data-type])', [14, 16, 18, 20, 24, 28]),
-        ('.el-badge[data-size] .el-icon', [10, 10, 12, 12, 14, 16]),
-        ('.el-badge[data-size][data-type="dot"]', [4, 6, 8, 8, 10, 12]),
+        ('.docs-example .el-badge[data-size]:not([data-type])', [14, 16, 18, 20, 24, 28]),
+        ('.docs-example .el-badge[data-size] .el-icon', [10, 10, 12, 12, 14, 16]),
+        ('.docs-example .el-badge[data-size][data-type="dot"]', [4, 6, 8, 8, 10, 12]),
     ]:
         assert page.locator(selector).evaluate_all("els => els.map(el => el.offsetHeight)") == expected
     assert page.locator('.el-badge[data-size][data-type="count"]').evaluate_all(
@@ -555,21 +555,21 @@ def check_badge(page, url):
     expect(text).to_have_css("padding-left", "0px")
     expect(text).to_have_css("background-color", "rgba(0, 0, 0, 0)")
     assert text.evaluate("el => getComputedStyle(el, '::before').width") == "8px"
-    for section in page.locator(".theme").all()[:2]:
-        badges = section.locator(".el-badge")
-        expect(badges).to_have_count(28)
-        for variant, prop in (("solid", "backgroundColor"), ("outline", "boxShadow")):
-            pair = section.locator(f'.el-badge[data-variant="{variant}"]:is([data-color="neutral"], [data-color="secondary"])')
-            colors = pair.evaluate_all("(els, key) => els.map(el => getComputedStyle(el)[key])", prop)
-            assert len(set(colors)) == 2
-        assert badges.evaluate_all("""els => els.every(el => {
-          const style = getComputedStyle(el);
-          switch (el.dataset.variant) {
-            case "text": return style.backgroundColor === "rgba(0, 0, 0, 0)" && style.boxShadow === "none";
-            case "outline": return style.boxShadow.includes("inset");
-            default: return style.backgroundColor !== "rgba(0, 0, 0, 0)" && style.backgroundColor !== style.color;
-          }
-        })""")
+    section = page.locator(".docs-example").filter(has=page.get_by_role("heading", name="Color", exact=True))
+    badges = section.locator(".el-badge")
+    expect(badges).to_have_count(28)
+    for variant, prop in (("solid", "backgroundColor"), ("outline", "boxShadow")):
+        pair = section.locator(f'.el-badge[data-variant="{variant}"]:is([data-color="neutral"], [data-color="secondary"])')
+        colors = pair.evaluate_all("(els, key) => els.map(el => getComputedStyle(el)[key])", prop)
+        assert len(set(colors)) == 2
+    assert badges.evaluate_all("""els => els.every(el => {
+      const style = getComputedStyle(el);
+      switch (el.dataset.variant) {
+        case "text": return style.backgroundColor === "rgba(0, 0, 0, 0)" && style.boxShadow === "none";
+        case "outline": return style.boxShadow.includes("inset");
+        default: return style.backgroundColor !== "rgba(0, 0, 0, 0)" && style.backgroundColor !== style.color;
+      }
+    })""")
     count = page.locator('.el-badge-anchor > [data-type="count"]')
     expect(count).to_have_css("pointer-events", "none")
     count.evaluate('el => el.textContent = "99+"')

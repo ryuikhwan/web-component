@@ -10,248 +10,216 @@
   <link rel="stylesheet" href="../icon/icon.css">
   <link rel="stylesheet" href="../button/button.css">
   <link rel="stylesheet" href="../tabs/tabs.css">
+  <link rel="stylesheet" href="../tooltip/tooltip.css">
   <link rel="stylesheet" href="../badge/badge.css">
   <link rel="stylesheet" href="../../assets/icons/remix-icon.css">
   <link rel="stylesheet" href="../../docs/styles/docs.css">
-  <link rel="stylesheet" href="../../docs/styles/preview.css">
   <link rel="stylesheet" href="../../docs/styles/code-view.css">
   <script type="module" src="../../docs/scripts/docs.js"></script>
   <script type="module" src="../button/button.js"></script>
   <script type="module" src="../tabs/tabs.js"></script>
   <style>
-    .preview .theme, .preview { grid-template-columns: minmax(0, 1fr); }
-    .preview .anchors { gap: var(--space-800); padding: var(--space-400); }
+    .docs-preview .docs-preview__theme, .docs-preview { grid-template-columns: minmax(0, 1fr); }
+    .docs-preview .docs-preview__anchors { gap: var(--space-800); padding: var(--space-400); }
   </style>
 </head>
 <body>
-  <main class="preview" data-component="badge">
-    <div class="block">
+  <main class="docs-preview" data-component="badge">
+    <header class="docs-preview__block">
       <h1>Badge</h1>
       <p>상태와 개수를 짧게 표시합니다. 배지 자체는 클릭하거나 선택할 수 없습니다.</p>
-    </div>
-    <section class="block">
+    </header>
+    <section class="docs-preview__block">
       <h2 id="options-guide">사용법과 속성</h2>
-      <dl class="options">
+      <dl class="docs-preview__options">
         <dt><code>data-type</code></dt>
-        <dd>label(기본) · count · dot. 수량이 바뀌면 텍스트와 접근 가능한 이름도 갱신합니다.</dd>
+        <dd><code>label</code> <span class="el-badge" data-size="xs" data-color="positive">base</span> · <code>count</code> · <code>dot</code>. 수량이 바뀌면 텍스트와 접근 가능한 이름도 갱신합니다.</dd>
         <dt><code>data-variant</code></dt>
-        <dd>soft(기본) · solid · outline · text</dd>
+        <dd><code>soft</code> <span class="el-badge" data-size="xs" data-color="positive">base</span> · <code>solid</code> · <code>outline</code> · <code>text</code></dd>
         <dt><code>data-color</code></dt>
-        <dd>primary(퍼플) · secondary(핑크) · muted(회색) · neutral(흑백) · positive · negative · warning · 기본은 neutral입니다.</dd>
+        <dd><code>neutral</code> <span class="el-badge" data-size="xs" data-color="positive">base</span> · <code>primary</code> · <code>secondary</code> · <code>muted</code> · <code>positive</code> · <code>negative</code> · <code>warning</code></dd>
         <dt><code>data-shape</code></dt>
-        <dd>rounded(기본) · pill</dd>
+        <dd><code>rounded</code> <span class="el-badge" data-size="xs" data-color="positive">base</span> · <code>pill</code>. <code>count</code>는 생략 시 <code>pill</code> <span class="el-badge" data-size="xs" data-color="positive">base</span>입니다.</dd>
         <dt><code>data-dot</code></dt>
         <dd>라벨 앞에 장식용 점을 붙입니다.</dd>
         <dt><code>data-size</code></dt>
-        <dd>2xs부터 xl까지 높이는 14 · 16 · 18 · 20 · 24 · 28px입니다.</dd>
+        <dd><code>2xs</code> · <code>xs</code> · <code>sm</code> · <code>md</code> <span class="el-badge" data-size="xs" data-color="positive">base · 20px</span> · <code>lg</code> · <code>xl</code>. 높이는 <code>14</code> · <code>16</code> · <code>18</code> · <code>20</code> · <code>24</code> · <code>28px</code>입니다.</dd>
+        <dt><code>hidden</code></dt>
+        <dd>표준 숨김 속성입니다. 알림 수가 0이면 숨기는 예시는 아래 갱신 예제를 참고합니다. <code>badge.js</code>는 비어 있습니다.</dd>
       </dl>
     </section>
-    <section class="theme">
-      <h2>라이트 · 색상과 표현 방식</h2>
-      <div class="block">
-        <h3>soft</h3>
-        <div class="row">
-          <span class="el-badge" data-variant="soft" data-color="secondary">보조</span>
-          <span class="el-badge" data-variant="soft" data-color="muted">회색</span>
-          <span class="el-badge" data-variant="soft" data-color="neutral">대기</span>
-          <span class="el-badge" data-variant="soft" data-color="primary">신규</span>
-          <span class="el-badge" data-variant="soft" data-color="positive">완료</span>
-          <span class="el-badge" data-variant="soft" data-color="negative">오류</span>
-          <span class="el-badge" data-variant="soft" data-color="warning">주의</span>
-        </div>
-      </div>
-      <div class="block">
-        <h3>solid</h3>
-        <div class="row">
-          <span class="el-badge" data-variant="solid" data-color="secondary">보조</span>
-          <span class="el-badge" data-variant="solid" data-color="muted">회색</span>
-          <span class="el-badge" data-variant="solid" data-color="neutral">대기</span>
-          <span class="el-badge" data-variant="solid" data-color="primary">신규</span>
-          <span class="el-badge" data-variant="solid" data-color="positive">완료</span>
-          <span class="el-badge" data-variant="solid" data-color="negative">오류</span>
-          <span class="el-badge" data-variant="solid" data-color="warning">주의</span>
-        </div>
-      </div>
-      <div class="block">
-        <h3>outline</h3>
-        <div class="row">
-          <span class="el-badge" data-variant="outline" data-color="secondary">보조</span>
-          <span class="el-badge" data-variant="outline" data-color="muted">회색</span>
-          <span class="el-badge" data-variant="outline" data-color="neutral">대기</span>
-          <span class="el-badge" data-variant="outline" data-color="primary">신규</span>
-          <span class="el-badge" data-variant="outline" data-color="positive">완료</span>
-          <span class="el-badge" data-variant="outline" data-color="negative">오류</span>
-          <span class="el-badge" data-variant="outline" data-color="warning">주의</span>
-        </div>
-      </div>
-      <div class="block">
-        <h3>text</h3>
-        <div class="row">
-          <span class="el-badge" data-variant="text" data-color="secondary">보조</span>
-          <span class="el-badge" data-variant="text" data-color="muted">회색</span>
-          <span class="el-badge" data-variant="text" data-color="neutral">대기</span>
-          <span class="el-badge" data-variant="text" data-color="primary">신규</span>
-          <span class="el-badge" data-variant="text" data-color="positive">완료</span>
-          <span class="el-badge" data-variant="text" data-color="negative">오류</span>
-          <span class="el-badge" data-variant="text" data-color="warning">주의</span>
-        </div>
-      </div>
-    </section>
-    <section class="theme" data-theme="dark">
-      <h2>다크 · 색상과 표현 방식</h2>
-      <div class="block">
-        <h3>soft</h3>
-        <div class="row">
-          <span class="el-badge" data-variant="soft" data-color="secondary">보조</span>
-          <span class="el-badge" data-variant="soft" data-color="muted">회색</span>
-          <span class="el-badge" data-variant="soft" data-color="neutral">대기</span>
-          <span class="el-badge" data-variant="soft" data-color="primary">신규</span>
-          <span class="el-badge" data-variant="soft" data-color="positive">완료</span>
-          <span class="el-badge" data-variant="soft" data-color="negative">오류</span>
-          <span class="el-badge" data-variant="soft" data-color="warning">주의</span>
-        </div>
-      </div>
-      <div class="block">
-        <h3>solid</h3>
-        <div class="row">
-          <span class="el-badge" data-variant="solid" data-color="secondary">보조</span>
-          <span class="el-badge" data-variant="solid" data-color="muted">회색</span>
-          <span class="el-badge" data-variant="solid" data-color="neutral">대기</span>
-          <span class="el-badge" data-variant="solid" data-color="primary">신규</span>
-          <span class="el-badge" data-variant="solid" data-color="positive">완료</span>
-          <span class="el-badge" data-variant="solid" data-color="negative">오류</span>
-          <span class="el-badge" data-variant="solid" data-color="warning">주의</span>
-        </div>
-      </div>
-      <div class="block">
-        <h3>outline</h3>
-        <div class="row">
-          <span class="el-badge" data-variant="outline" data-color="secondary">보조</span>
-          <span class="el-badge" data-variant="outline" data-color="muted">회색</span>
-          <span class="el-badge" data-variant="outline" data-color="neutral">대기</span>
-          <span class="el-badge" data-variant="outline" data-color="primary">신규</span>
-          <span class="el-badge" data-variant="outline" data-color="positive">완료</span>
-          <span class="el-badge" data-variant="outline" data-color="negative">오류</span>
-          <span class="el-badge" data-variant="outline" data-color="warning">주의</span>
-        </div>
-      </div>
-      <div class="block">
-        <h3>text</h3>
-        <div class="row">
-          <span class="el-badge" data-variant="text" data-color="secondary">보조</span>
-          <span class="el-badge" data-variant="text" data-color="muted">회색</span>
-          <span class="el-badge" data-variant="text" data-color="neutral">대기</span>
-          <span class="el-badge" data-variant="text" data-color="primary">신규</span>
-          <span class="el-badge" data-variant="text" data-color="positive">완료</span>
-          <span class="el-badge" data-variant="text" data-color="negative">오류</span>
-          <span class="el-badge" data-variant="text" data-color="warning">주의</span>
-        </div>
-      </div>
-    </section>
-    <section class="theme">
-      <h2>모양과 아이콘</h2>
-      <div class="row">
+    <section class="docs-preview__theme">
+      <h2>기본 예제</h2>
+      <div class="docs-preview__block">
+        <h3>기본 사용</h3>
+        <p>속성을 생략하면 label, soft, neutral, md입니다.</p>
         <span class="el-badge">기본</span>
-        <span class="el-badge" data-shape="pill" data-color="primary">신규</span>
-        <span class="el-badge" data-color="positive">
-          <span class="el-icon" aria-hidden="true" data-library="remix" data-name="check-line"></span>
-          <span class="label">완료</span>
-        </span>
-        <span class="el-badge" data-color="positive" role="img" aria-label="승인됨">
-          <span class="el-icon" aria-hidden="true" data-library="remix" data-name="check-line"></span>
-        </span>
-        <span class="el-badge" data-variant="text" data-color="positive">
-          <span class="el-icon" aria-hidden="true" data-library="remix" data-name="check-line"></span>
-          <span class="label">확인</span>
-        </span>
       </div>
-      <h2>상태와 알림 수</h2>
-      <div class="row">
-        <span class="el-badge" data-type="dot" data-color="positive" role="img" aria-label="접속 중"></span>
-        <span class="el-badge" data-color="positive" data-variant="text" data-dot>온라인</span>
-        <span class="el-badge" data-color="warning" data-shape="pill" data-dot>처리 중</span>
-        <span class="el-badge" data-color="negative" data-type="count">3</span>
-        <span class="el-badge" data-type="count" data-shape="rounded">12</span>
-        <span class="el-badge" data-color="primary" data-type="count">99+</span>
-        <span class="el-badge" data-type="count" data-variant="text">120</span>
+      <div class="docs-preview__block">
+        <h3>Type</h3>
+        <p><code>data-type</code>으로 라벨, 수량, 점을 구분합니다. 기본값은 label입니다.</p>
+        <div class="docs-preview__row">
+          <span class="el-badge">라벨</span>
+          <span class="el-badge" data-type="count">3</span>
+          <span class="el-badge" data-type="dot" data-color="positive" role="img" aria-label="접속 중"></span>
+        </div>
       </div>
-      <h2>컨트롤 위에 겹쳐 표시</h2>
-      <div class="row anchors">
-        <span class="el-badge-anchor">
-          <button type="button" class="el-button" data-variant="outline" data-color="neutral" aria-describedby="unread">
-            <span class="label">받은 편지함</span>
-          </button>
-          <span class="el-badge" data-type="count" data-color="negative" aria-hidden="true">3</span>
-        </span>
-        <span id="unread" hidden>읽지 않은 편지 3개</span>
-        <span class="el-badge-anchor">
-          <button type="button" class="el-button" data-variant="outline" aria-label="알림, 새 소식 있음">
-            <span class="label">알림</span>
-          </button>
-          <span class="el-badge" data-type="dot" data-color="negative" aria-hidden="true"></span>
-        </span>
+      <div class="docs-preview__block">
+        <h3 id="variants">Variants</h3>
+        <p><code>data-variant</code>로 표현 방식을 지정합니다. 기본값은 soft입니다.</p>
+        <div class="docs-preview__row">
+          <span class="el-badge">Soft</span>
+          <span class="el-badge" data-variant="solid">Solid</span>
+          <span class="el-badge" data-variant="outline">Outline</span>
+          <span class="el-badge" data-variant="text">Text</span>
+        </div>
+      </div>
+      <div class="docs-preview__block">
+        <h3 id="color">Color</h3>
+        <p><code>data-color</code>로 색상을 지정합니다. 기본값은 neutral입니다.</p>
+        <div class="docs-preview__row">
+          <span class="el-badge" data-variant="soft" data-color="neutral">대기</span>
+          <span class="el-badge" data-variant="soft" data-color="primary">신규</span>
+          <span class="el-badge" data-variant="soft" data-color="secondary">보조</span>
+          <span class="el-badge" data-variant="soft" data-color="muted">회색</span>
+          <span class="el-badge" data-variant="soft" data-color="positive">완료</span>
+          <span class="el-badge" data-variant="soft" data-color="negative">오류</span>
+          <span class="el-badge" data-variant="soft" data-color="warning">주의</span>
+        </div>
+        <div class="docs-preview__row">
+          <span class="el-badge" data-variant="solid" data-color="neutral">대기</span>
+          <span class="el-badge" data-variant="solid" data-color="primary">신규</span>
+          <span class="el-badge" data-variant="solid" data-color="secondary">보조</span>
+          <span class="el-badge" data-variant="solid" data-color="muted">회색</span>
+          <span class="el-badge" data-variant="solid" data-color="positive">완료</span>
+          <span class="el-badge" data-variant="solid" data-color="negative">오류</span>
+          <span class="el-badge" data-variant="solid" data-color="warning">주의</span>
+        </div>
+        <div class="docs-preview__row">
+          <span class="el-badge" data-variant="outline" data-color="neutral">대기</span>
+          <span class="el-badge" data-variant="outline" data-color="primary">신규</span>
+          <span class="el-badge" data-variant="outline" data-color="secondary">보조</span>
+          <span class="el-badge" data-variant="outline" data-color="muted">회색</span>
+          <span class="el-badge" data-variant="outline" data-color="positive">완료</span>
+          <span class="el-badge" data-variant="outline" data-color="negative">오류</span>
+          <span class="el-badge" data-variant="outline" data-color="warning">주의</span>
+        </div>
+        <div class="docs-preview__row">
+          <span class="el-badge" data-variant="text" data-color="neutral">대기</span>
+          <span class="el-badge" data-variant="text" data-color="primary">신규</span>
+          <span class="el-badge" data-variant="text" data-color="secondary">보조</span>
+          <span class="el-badge" data-variant="text" data-color="muted">회색</span>
+          <span class="el-badge" data-variant="text" data-color="positive">완료</span>
+          <span class="el-badge" data-variant="text" data-color="negative">오류</span>
+          <span class="el-badge" data-variant="text" data-color="warning">주의</span>
+        </div>
+      </div>
+      <div class="docs-preview__block">
+        <h3>Size</h3>
+        <div class="docs-preview__row">
+          <span class="el-badge" data-size="2xs" data-color="positive">
+            <span class="el-icon" aria-hidden="true" data-icon-library="remix" data-name="check-line"></span>
+            <span class="label">2xs</span>
+          </span>
+          <span class="el-badge" data-size="2xs" data-type="count">5</span>
+          <span class="el-badge" data-size="2xs" data-type="dot" data-color="primary" aria-hidden="true"></span>
+          <span class="el-badge" data-size="xs" data-color="positive">
+            <span class="el-icon" aria-hidden="true" data-icon-library="remix" data-name="check-line"></span>
+            <span class="label">xs</span>
+          </span>
+          <span class="el-badge" data-size="xs" data-type="count">5</span>
+          <span class="el-badge" data-size="xs" data-type="dot" data-color="primary" aria-hidden="true"></span>
+          <span class="el-badge" data-size="sm" data-color="positive">
+            <span class="el-icon" aria-hidden="true" data-icon-library="remix" data-name="check-line"></span>
+            <span class="label">sm</span>
+          </span>
+          <span class="el-badge" data-size="sm" data-type="count">5</span>
+          <span class="el-badge" data-size="sm" data-type="dot" data-color="primary" aria-hidden="true"></span>
+          <span class="el-badge" data-size="md" data-color="positive">
+            <span class="el-icon" aria-hidden="true" data-icon-library="remix" data-name="check-line"></span>
+            <span class="label">md</span>
+          </span>
+          <span class="el-badge" data-size="md" data-type="count">5</span>
+          <span class="el-badge" data-size="md" data-type="dot" data-color="primary" aria-hidden="true"></span>
+          <span class="el-badge" data-size="lg" data-color="positive">
+            <span class="el-icon" aria-hidden="true" data-icon-library="remix" data-name="check-line"></span>
+            <span class="label">lg</span>
+          </span>
+          <span class="el-badge" data-size="lg" data-type="count">5</span>
+          <span class="el-badge" data-size="lg" data-type="dot" data-color="primary" aria-hidden="true"></span>
+          <span class="el-badge" data-size="xl" data-color="positive">
+            <span class="el-icon" aria-hidden="true" data-icon-library="remix" data-name="check-line"></span>
+            <span class="label">xl</span>
+          </span>
+          <span class="el-badge" data-size="xl" data-type="count">5</span>
+          <span class="el-badge" data-size="xl" data-type="dot" data-color="primary" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="docs-preview__block">
+        <h3>Shape</h3>
+        <p><code>data-shape</code>로 모양을 지정합니다. 기본값은 라운드이고, count는 생략 시 pill입니다.</p>
+        <div class="docs-preview__row">
+          <span class="el-badge">Rounded</span>
+          <span class="el-badge" data-shape="pill">Pill</span>
+          <span class="el-badge" data-type="count">3</span>
+          <span class="el-badge" data-type="count" data-shape="rounded">12</span>
+        </div>
+      </div>
+      <div class="docs-preview__block">
+        <h3>아이콘과 점</h3>
+        <div class="docs-preview__row">
+          <span class="el-badge" data-color="positive">
+            <span class="el-icon" aria-hidden="true" data-icon-library="remix" data-name="check-line"></span>
+            <span class="label">완료</span>
+          </span>
+          <span class="el-badge" data-color="positive" role="img" aria-label="승인됨">
+            <span class="el-icon" aria-hidden="true" data-icon-library="remix" data-name="check-line"></span>
+          </span>
+          <span class="el-badge" data-variant="text" data-color="positive">
+            <span class="el-icon" aria-hidden="true" data-icon-library="remix" data-name="check-line"></span>
+            <span class="label">확인</span>
+          </span>
+          <span class="el-badge" data-color="positive" data-variant="text" data-dot>온라인</span>
+          <span class="el-badge" data-color="warning" data-shape="pill" data-dot>처리 중</span>
+        </div>
+      </div>
+      <div class="docs-preview__block">
+        <h3>상태와 알림 수</h3>
+        <div class="docs-preview__row">
+          <span class="el-badge" data-color="negative" data-type="count">3</span>
+          <span class="el-badge" data-type="count" data-shape="rounded">12</span>
+          <span class="el-badge" data-color="primary" data-type="count">99+</span>
+          <span class="el-badge" data-type="count" data-variant="text">120</span>
+        </div>
+      </div>
+      <div class="docs-preview__block">
+        <h3>컨트롤 위에 겹쳐 표시</h3>
+        <div class="docs-preview__row docs-preview__anchors">
+          <span class="el-badge-anchor">
+            <button type="button" class="el-button" data-variant="outline" data-color="neutral" aria-describedby="unread">
+              <span class="label">받은 편지함</span>
+            </button>
+            <span class="el-badge" data-type="count" data-color="negative" aria-hidden="true">3</span>
+          </span>
+          <span id="unread" hidden>읽지 않은 편지 3개</span>
+          <span class="el-badge-anchor">
+            <button type="button" class="el-button" data-variant="outline" aria-label="알림, 새 소식 있음">
+              <span class="label">알림</span>
+            </button>
+            <span class="el-badge" data-type="dot" data-color="negative" aria-hidden="true"></span>
+          </span>
+        </div>
       </div>
     </section>
-    <section class="theme">
-      <h2>크기</h2>
-      <div class="row">
-        <span class="el-badge" data-size="2xs" data-color="positive">
-          <span class="el-icon" aria-hidden="true" data-library="remix" data-name="check-line"></span>
-          <span class="label">2xs</span>
-        </span>
-        <span class="el-badge" data-size="2xs" data-type="count">5</span>
-        <span class="el-badge" data-size="2xs" data-type="dot" data-color="primary" aria-hidden="true"></span>
-      </div>
-      <div class="row">
-        <span class="el-badge" data-size="xs" data-color="positive">
-          <span class="el-icon" aria-hidden="true" data-library="remix" data-name="check-line"></span>
-          <span class="label">xs</span>
-        </span>
-        <span class="el-badge" data-size="xs" data-type="count">5</span>
-        <span class="el-badge" data-size="xs" data-type="dot" data-color="primary" aria-hidden="true"></span>
-      </div>
-      <div class="row">
-        <span class="el-badge" data-size="sm" data-color="positive">
-          <span class="el-icon" aria-hidden="true" data-library="remix" data-name="check-line"></span>
-          <span class="label">sm</span>
-        </span>
-        <span class="el-badge" data-size="sm" data-type="count">5</span>
-        <span class="el-badge" data-size="sm" data-type="dot" data-color="primary" aria-hidden="true"></span>
-      </div>
-      <div class="row">
-        <span class="el-badge" data-size="md" data-color="positive">
-          <span class="el-icon" aria-hidden="true" data-library="remix" data-name="check-line"></span>
-          <span class="label">md</span>
-        </span>
-        <span class="el-badge" data-size="md" data-type="count">5</span>
-        <span class="el-badge" data-size="md" data-type="dot" data-color="primary" aria-hidden="true"></span>
-      </div>
-      <div class="row">
-        <span class="el-badge" data-size="lg" data-color="positive">
-          <span class="el-icon" aria-hidden="true" data-library="remix" data-name="check-line"></span>
-          <span class="label">lg</span>
-        </span>
-        <span class="el-badge" data-size="lg" data-type="count">5</span>
-        <span class="el-badge" data-size="lg" data-type="dot" data-color="primary" aria-hidden="true"></span>
-      </div>
-      <div class="row">
-        <span class="el-badge" data-size="xl" data-color="positive">
-          <span class="el-icon" aria-hidden="true" data-library="remix" data-name="check-line"></span>
-          <span class="label">xl</span>
-        </span>
-        <span class="el-badge" data-size="xl" data-type="count">5</span>
-        <span class="el-badge" data-size="xl" data-type="dot" data-color="primary" aria-hidden="true"></span>
-      </div>
-    </section>
-    <section class="theme">
+    <section class="docs-preview__theme">
       <h2>알림 수 갱신 · 0개일 때 숨김</h2>
-      <div class="row">
+      <div class="docs-preview__row">
         <button type="button" class="el-button" id="notify" data-size="sm"><span class="label">알림 추가</span></button>
         <button type="button" class="el-button" id="clear" data-size="sm" data-color="secondary"><span class="label">모두 읽기</span></button>
         <span class="el-badge" data-type="count" data-color="negative" id="total" aria-hidden="true">99</span>
       </div>
       <output id="notice">읽지 않은 알림 99개</output>
-      <div class="row">
+      <div class="docs-preview__row">
         <span class="el-badge" data-type="label" data-color="secondary" data-shape="pill">
           <span class="label">첨부 파일과 결재 내용을 모두 확인한 후 승인 대기 중인 요청</span>
         </span>

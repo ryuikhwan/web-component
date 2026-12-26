@@ -69,7 +69,7 @@
       pointer-events: none;
       left: 0;
       top: 0;
-      block-size: var(--stroke-width-lg);
+      block-size: var(--stroke-width-md);
       inline-size: var(--line-size, 0px);
       transform: translate(var(--line-x, 0px), calc(var(--line-y, 0px) - 100%));
       background: var(--tabs-line);
@@ -168,8 +168,9 @@
 
   > [data-tabs-control] {
     inline-size: var(--control-size);
+    block-size: var(--control-size);
     padding: 0;
-    border-radius: var(--control-radius);
+    border-radius: var(--radius-full);
 
     &::before {
       content: "";
@@ -203,7 +204,9 @@
   font: var(--font-weight-500) var(--tabs-font, var(--font-size-sm))/var(--line-height-normal) var(--font-family-sans);
   cursor: pointer;
   @media (prefers-reduced-motion: no-preference) {
-    transition: color var(--duration-fast), background-color var(--duration-fast);
+    transition:
+      color var(--duration-fast) var(--ease-standard),
+      background-color var(--duration-fast) var(--ease-standard);
   }
 
   &:focus-visible {
@@ -219,6 +222,10 @@
   &:hover:enabled:where(:not([aria-disabled="true"], [aria-selected="true"], [aria-pressed="true"])) {
     color: var(--color-fg-100);
     background: var(--tabs-hover-bg, var(--color-neutral-ghost-hover));
+  }
+
+  &:active:enabled:where(:not([aria-disabled="true"])) {
+    background: var(--color-neutral-ghost-active);
   }
 
   &[hidden] { display: none; }

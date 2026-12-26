@@ -8,293 +8,347 @@
   <link rel="stylesheet" href="../../styles/token.css">
   <link rel="stylesheet" href="../../styles/base.css">
   <link rel="stylesheet" href="../icon/icon.css">
+  <link rel="stylesheet" href="../badge/badge.css">
   <link rel="stylesheet" href="../button/button.css">
   <link rel="stylesheet" href="../tabs/tabs.css">
+  <link rel="stylesheet" href="../tooltip/tooltip.css">
   <link rel="stylesheet" href="../segmented/segmented.css">
   <link rel="stylesheet" href="../../assets/icons/remix-icon.css">
   <link rel="stylesheet" href="../../docs/styles/docs.css">
-  <link rel="stylesheet" href="../../docs/styles/preview.css">
   <link rel="stylesheet" href="../../docs/styles/code-view.css">
   <script type="module" src="../../docs/scripts/docs.js"></script>
   <script type="module" src="../button/button.js"></script>
   <script type="module" src="../tabs/tabs.js"></script>
   <script type="module" src="../segmented/segmented.js"></script>
   <style>
-    .preview, .preview .theme, .preview .block { grid-template-columns: minmax(0, 1fr); }
-    .preview [role="tabpanel"] { padding-block-start: var(--space-400); }
+    .docs-preview, .docs-preview .docs-preview__theme, .docs-preview .docs-preview__block { grid-template-columns: minmax(0, 1fr); }
+    .docs-preview [role="tabpanel"] { padding-block-start: var(--space-400); }
   </style>
 </head>
 <body>
-  <main class="preview" data-component="segmented">
-    <div class="block">
+  <main class="docs-preview" data-component="segmented">
+    <header class="docs-preview__block">
       <h1>Segmented</h1>
       <p>하나의 값을 선택합니다. 방향키로 선택을 바꾸거나 폼을 초기화해 보세요.</p>
-    </div>
-    <section class="block">
+    </header>
+    <section class="docs-preview__block">
       <h2 id="options-guide">사용법과 속성</h2>
-      <dl class="options">
-        <dt><code>name / value</code></dt>
-        <dd>같은 그룹의 라디오에 같은 name과 서로 다른 value를 지정합니다. checked로 기본값을 정합니다.</dd>
+      <dl class="docs-preview__options">
+        <dt><code>name</code> / <code>value</code></dt>
+        <dd>같은 그룹의 라디오에 같은 <code>name</code>과 서로 다른 <code>value</code>를 지정합니다. <code>checked</code>로 기본값을 정합니다.</dd>
         <dt><code>data-variant</code></dt>
-        <dd>surface(기본) · soft · solid · outline</dd>
+        <dd><code>surface</code> <span class="el-badge" data-size="xs" data-color="positive">base</span> · <code>soft</code> · <code>solid</code> · <code>outline</code></dd>
         <dt><code>data-color</code></dt>
-        <dd>neutral(기본) · primary · secondary · muted(회색 solid)</dd>
+        <dd><code>neutral</code> <span class="el-badge" data-size="xs" data-color="positive">base</span> · <code>primary</code> · <code>secondary</code> · <code>muted</code></dd>
         <dt><code>data-shape</code></dt>
-        <dd>pill(기본) · rounded</dd>
+        <dd><code>pill</code> <span class="el-badge" data-size="xs" data-color="positive">base</span> · <code>rounded</code></dd>
         <dt><code>data-size</code></dt>
-        <dd>2xs · xs · sm · md(기본 32px) · lg · xl</dd>
-        <dt><code>data-full-width / data-equal</code></dt>
+        <dd><code>2xs</code> · <code>xs</code> · <code>sm</code> · <code>md</code> <span class="el-badge" data-size="xs" data-color="positive">base · 32px</span> · <code>lg</code> · <code>xl</code></dd>
+        <dt><code>data-full-width</code> / <code>data-equal</code></dt>
         <dd>전체 너비와 균등 분할을 각각 적용합니다.</dd>
-        <dt><code>required / disabled</code></dt>
+        <dt><code>required</code> / <code>disabled</code></dt>
         <dd>필수 입력과 비활성 상태는 라디오 속성으로 지정합니다.</dd>
+        <dt>스크립트</dt>
+        <dd>선택은 네이티브 <code>radio</code>와 <code>change</code>로 처리합니다. <code>segmented.js</code>는 선택 이동 효과만 보완하며 없어도 값은 바뀝니다.</dd>
       </dl>
     </section>
-    <form class="theme">
-      <h2>기본형 · Pill</h2>
-      <div class="el-segmented" role="radiogroup" aria-label="조회 기간">
-        <label>
-          <input type="radio" name="period" value="일간" checked>
-          <span class="label">일간</span>
-        </label>
-        <label>
-          <input type="radio" name="period" value="주간">
-          <span class="label">주간</span>
-        </label>
-        <label>
-          <input type="radio" name="period" value="월간">
-          <span class="label">월간</span>
-        </label>
+    <section class="docs-preview__theme">
+      <h2>기본 예제</h2>
+      <div class="docs-preview__block">
+        <h3>기본 사용</h3>
+        <p>속성을 생략하면 surface, neutral, pill, md입니다.</p>
+        <form>
+          <div class="el-segmented" role="radiogroup" aria-label="조회 기간">
+            <label>
+              <input type="radio" name="period" value="일간" checked>
+              <span class="label">일간</span>
+            </label>
+            <label>
+              <input type="radio" name="period" value="주간">
+              <span class="label">주간</span>
+            </label>
+            <label>
+              <input type="radio" name="period" value="월간">
+              <span class="label">월간</span>
+            </label>
+          </div>
+          <div class="docs-preview__row">
+            <button type="reset" class="el-button" data-color="neutral" data-variant="outline"><span class="label">초기화</span></button>
+          </div>
+        </form>
       </div>
-      <h2>사각형 · Rounded</h2>
-      <div class="el-segmented" role="radiogroup" aria-label="작업 상태" data-shape="rounded">
-        <label>
-          <input type="radio" name="status" value="전체">
-          <span class="label">전체</span>
-        </label>
-        <label>
-          <input type="radio" name="status" value="진행중" checked>
-          <span class="label">진행중</span>
-        </label>
-        <label>
-          <input type="radio" name="status" value="완료">
-          <span class="label">완료</span>
-        </label>
-        <label>
-          <input type="radio" name="status" value="보류" disabled>
-          <span class="label">보류</span>
-        </label>
+      <div class="docs-preview__block">
+        <h3 id="variants">Variants</h3>
+        <p><code>data-variant</code>로 선택 표시를 지정합니다. 기본값은 surface입니다.</p>
+        <div class="el-segmented" role="radiogroup" aria-label="surface">
+          <label>
+            <input type="radio" name="variant-surface" value="day" checked>
+            <span class="label">Surface</span>
+          </label>
+          <label>
+            <input type="radio" name="variant-surface" value="week">
+            <span class="label">항목</span>
+          </label>
+        </div>
+        <div class="el-segmented" role="radiogroup" aria-label="soft" data-variant="soft">
+          <label>
+            <input type="radio" name="variant-soft" value="day" checked>
+            <span class="label">Soft</span>
+          </label>
+          <label>
+            <input type="radio" name="variant-soft" value="week">
+            <span class="label">항목</span>
+          </label>
+        </div>
+        <div class="el-segmented" role="radiogroup" aria-label="solid" data-variant="solid">
+          <label>
+            <input type="radio" name="variant-solid" value="day" checked>
+            <span class="label">Solid</span>
+          </label>
+          <label>
+            <input type="radio" name="variant-solid" value="week">
+            <span class="label">항목</span>
+          </label>
+        </div>
+        <div class="el-segmented" role="radiogroup" aria-label="outline" data-variant="outline">
+          <label>
+            <input type="radio" name="variant-outline" value="day" checked>
+            <span class="label">Outline</span>
+          </label>
+          <label>
+            <input type="radio" name="variant-outline" value="week">
+            <span class="label">항목</span>
+          </label>
+        </div>
       </div>
-      <div class="row">
-        <button type="reset" class="el-button" data-color="neutral" data-variant="outline"><span class="label">초기화</span></button>
+      <div class="docs-preview__block">
+        <h3 id="color">Color</h3>
+        <p><code>data-color</code>로 색상을 지정합니다. 기본값은 neutral입니다.</p>
+        <div class="el-segmented" role="radiogroup" aria-label="neutral 색">
+          <label>
+            <input type="radio" name="color-neutral" value="일간" checked>
+            <span class="label">Neutral</span>
+          </label>
+          <label>
+            <input type="radio" name="color-neutral" value="주간">
+            <span class="label">항목</span>
+          </label>
+        </div>
+        <div class="el-segmented" role="radiogroup" aria-label="primary 색" data-color="primary">
+          <label>
+            <input type="radio" name="color-primary" value="일간" checked>
+            <span class="label">Primary</span>
+          </label>
+          <label>
+            <input type="radio" name="color-primary" value="주간">
+            <span class="label">항목</span>
+          </label>
+        </div>
+        <div class="el-segmented" role="radiogroup" aria-label="secondary 색" data-color="secondary">
+          <label>
+            <input type="radio" name="color-secondary" value="일간" checked>
+            <span class="label">Secondary</span>
+          </label>
+          <label>
+            <input type="radio" name="color-secondary" value="주간">
+            <span class="label">항목</span>
+          </label>
+        </div>
+        <div class="el-segmented" role="radiogroup" aria-label="muted 색" data-variant="solid" data-color="muted">
+          <label>
+            <input type="radio" name="color-muted" value="일간" checked>
+            <span class="label">Muted</span>
+          </label>
+          <label>
+            <input type="radio" name="color-muted" value="주간">
+            <span class="label">항목</span>
+          </label>
+        </div>
       </div>
-    </form>
-    <section class="theme">
-      <h2>선택 스타일</h2>
-      <h3>solid · secondary</h3>
-      <div class="el-segmented" role="radiogroup" aria-label="정렬" data-variant="solid" data-color="secondary">
-        <label>
-          <input type="radio" name="sort" value="recent" checked>
-          <span class="label">최신순</span>
-        </label>
-        <label>
-          <input type="radio" name="sort" value="popular">
-          <span class="label">인기순</span>
-        </label>
+      <div class="docs-preview__block">
+        <h3>Size</h3>
+        <div class="el-segmented" role="radiogroup" aria-label="2xs" data-size="2xs">
+          <label>
+            <input type="radio" name="2xs" value="일간" checked>
+            <span class="label">일간</span>
+          </label>
+          <label>
+            <input type="radio" name="2xs" value="주간">
+            <span class="label">주간</span>
+          </label>
+          <label>
+            <input type="radio" name="2xs" value="월간">
+            <span class="label">월간</span>
+          </label>
+        </div>
+        <div class="el-segmented" role="radiogroup" aria-label="xs" data-size="xs" data-shape="rounded">
+          <label>
+            <input type="radio" name="xs" value="일간">
+            <span class="label">일간</span>
+          </label>
+          <label>
+            <input type="radio" name="xs" value="주간" checked>
+            <span class="label">주간</span>
+          </label>
+          <label>
+            <input type="radio" name="xs" value="월간">
+            <span class="label">월간</span>
+          </label>
+        </div>
+        <div class="el-segmented" role="radiogroup" aria-label="sm" data-size="sm">
+          <label>
+            <input type="radio" name="sm" value="일간">
+            <span class="label">일간</span>
+          </label>
+          <label>
+            <input type="radio" name="sm" value="주간">
+            <span class="label">주간</span>
+          </label>
+          <label>
+            <input type="radio" name="sm" value="월간" checked>
+            <span class="label">월간</span>
+          </label>
+        </div>
+        <div class="el-segmented" role="radiogroup" aria-label="md" data-size="md" data-shape="rounded">
+          <label>
+            <input type="radio" name="md" value="일간" checked>
+            <span class="label">일간</span>
+          </label>
+          <label>
+            <input type="radio" name="md" value="주간">
+            <span class="label">주간</span>
+          </label>
+          <label>
+            <input type="radio" name="md" value="월간">
+            <span class="label">월간</span>
+          </label>
+        </div>
+        <div class="el-segmented" role="radiogroup" aria-label="lg" data-size="lg" data-color="primary" data-variant="solid">
+          <label>
+            <input type="radio" name="lg" value="일간">
+            <span class="label">일간</span>
+          </label>
+          <label>
+            <input type="radio" name="lg" value="주간" checked>
+            <span class="label">주간</span>
+          </label>
+          <label>
+            <input type="radio" name="lg" value="월간">
+            <span class="label">월간</span>
+          </label>
+        </div>
+        <div class="el-segmented" role="radiogroup" aria-label="xl" data-size="xl" data-color="primary" data-variant="outline" data-shape="rounded">
+          <label>
+            <input type="radio" name="xl" value="일간">
+            <span class="label">일간</span>
+          </label>
+          <label>
+            <input type="radio" name="xl" value="주간">
+            <span class="label">주간</span>
+          </label>
+          <label>
+            <input type="radio" name="xl" value="월간" checked>
+            <span class="label">월간</span>
+          </label>
+        </div>
       </div>
-      <h3>solid · muted</h3>
-      <div class="el-segmented" role="radiogroup" aria-label="회색 정렬" data-variant="solid" data-color="muted">
-        <label>
-          <input type="radio" name="sort-muted" value="recent" checked>
-          <span class="label">최신순</span>
-        </label>
-        <label>
-          <input type="radio" name="sort-muted" value="popular">
-          <span class="label">인기순</span>
-        </label>
+      <div class="docs-preview__block">
+        <h3>Shape</h3>
+        <p><code>data-shape</code>로 모양을 지정합니다. 기본값은 pill입니다.</p>
+        <div class="el-segmented" role="radiogroup" aria-label="pill 모양">
+          <label>
+            <input type="radio" name="shape-pill" value="일간" checked>
+            <span class="label">Pill</span>
+          </label>
+          <label>
+            <input type="radio" name="shape-pill" value="주간">
+            <span class="label">항목</span>
+          </label>
+        </div>
+        <div class="el-segmented" role="radiogroup" aria-label="rounded 모양" data-shape="rounded">
+          <label>
+            <input type="radio" name="shape-rounded" value="일간" checked>
+            <span class="label">Rounded</span>
+          </label>
+          <label>
+            <input type="radio" name="shape-rounded" value="주간">
+            <span class="label">항목</span>
+          </label>
+        </div>
       </div>
-      <h3>surface · primary · pill</h3>
-      <div class="el-segmented" role="radiogroup" aria-label="surface" data-variant="surface" data-shape="pill" data-color="primary" data-equal data-full-width>
-        <label>
-          <input type="radio" name="range-surface" value="day">
-          <span class="label">오늘</span>
-        </label>
-        <label>
-          <input type="radio" name="range-surface" value="week" checked>
-          <span class="label">최근 7일</span>
-        </label>
-        <label>
-          <input type="radio" name="range-surface" value="month">
-          <span class="label">최근 30일</span>
-        </label>
+      <div class="docs-preview__block">
+        <h3>전체 너비 · 균등 분할</h3>
+        <div class="el-segmented" role="radiogroup" aria-label="조회 범위" data-equal data-full-width>
+          <label>
+            <input type="radio" name="range" value="오늘">
+            <span class="label">오늘</span>
+          </label>
+          <label>
+            <input type="radio" name="range" value="최근7일" checked>
+            <span class="label">최근7일</span>
+          </label>
+          <label>
+            <input type="radio" name="range" value="최근30일">
+            <span class="label">최근30일</span>
+          </label>
+        </div>
       </div>
-      <h3>soft · primary · rounded</h3>
-      <div class="el-segmented" role="radiogroup" aria-label="soft" data-variant="soft" data-shape="rounded" data-color="primary" data-equal data-full-width>
-        <label>
-          <input type="radio" name="range-soft" value="day">
-          <span class="label">오늘</span>
-        </label>
-        <label>
-          <input type="radio" name="range-soft" value="week" checked>
-          <span class="label">최근 7일</span>
-        </label>
-        <label>
-          <input type="radio" name="range-soft" value="month">
-          <span class="label">최근 30일</span>
-        </label>
+      <div class="docs-preview__block">
+        <h3>초기 선택 없음 · 필수</h3>
+        <div class="el-segmented" role="radiogroup" aria-label="배송 방식" data-shape="rounded">
+          <label>
+            <input type="radio" name="delivery" value="일반배송" required>
+            <span class="label">일반배송</span>
+          </label>
+          <label>
+            <input type="radio" name="delivery" value="빠른배송">
+            <span class="label">빠른배송</span>
+          </label>
+        </div>
       </div>
-      <h3>solid · primary · pill</h3>
-      <div class="el-segmented" role="radiogroup" aria-label="solid" data-variant="solid" data-shape="pill" data-color="primary" data-equal data-full-width>
-        <label>
-          <input type="radio" name="range-solid" value="day">
-          <span class="label">오늘</span>
-        </label>
-        <label>
-          <input type="radio" name="range-solid" value="week" checked>
-          <span class="label">최근 7일</span>
-        </label>
-        <label>
-          <input type="radio" name="range-solid" value="month">
-          <span class="label">최근 30일</span>
-        </label>
+      <div class="docs-preview__block">
+        <h3>Disabled</h3>
+        <div class="el-segmented" role="radiogroup" aria-label="비활성 항목">
+          <label>
+            <input type="radio" name="disabled-item" value="가능" checked>
+            <span class="label">가능</span>
+          </label>
+          <label>
+            <input type="radio" name="disabled-item" value="불가" disabled>
+            <span class="label">불가</span>
+          </label>
+        </div>
+        <fieldset disabled>
+          <div class="el-segmented" role="radiogroup" aria-label="전체 비활성">
+            <label>
+              <input type="radio" name="disabled-group" value="일간" checked>
+              <span class="label">일간</span>
+            </label>
+            <label>
+              <input type="radio" name="disabled-group" value="주간">
+              <span class="label">주간</span>
+            </label>
+          </div>
+        </fieldset>
       </div>
-      <h3>outline · primary · rounded</h3>
-      <div class="el-segmented" role="radiogroup" aria-label="outline" data-variant="outline" data-shape="rounded" data-color="primary" data-equal data-full-width>
-        <label>
-          <input type="radio" name="range-outline" value="day">
-          <span class="label">오늘</span>
-        </label>
-        <label>
-          <input type="radio" name="range-outline" value="week" checked>
-          <span class="label">최근 7일</span>
-        </label>
-        <label>
-          <input type="radio" name="range-outline" value="month">
-          <span class="label">최근 30일</span>
-        </label>
+      <div class="docs-preview__block">
+        <h3>아이콘과 라벨 · 보기 방식</h3>
+        <div class="el-segmented" data-color="neutral" role="radiogroup" aria-label="보기 방식">
+          <label>
+            <input type="radio" name="view" value="목록" checked>
+            <span class="el-icon" aria-hidden="true" data-icon-library="remix" data-name="menu-line"></span>
+            <span class="label">목록</span>
+          </label>
+          <label>
+            <input type="radio" name="view" value="격자">
+            <span class="el-icon" aria-hidden="true" data-icon-library="remix" data-name="grid-line"></span>
+            <span class="label">격자</span>
+          </label>
+        </div>
+        <output id="view-result">보기 방식 · 목록</output>
       </div>
     </section>
-    <section class="theme">
-      <h2>전체 너비 · 균등 분할</h2>
-      <div class="el-segmented" role="radiogroup" aria-label="조회 범위" data-equal data-full-width>
-        <label>
-          <input type="radio" name="range" value="오늘">
-          <span class="label">오늘</span>
-        </label>
-        <label>
-          <input type="radio" name="range" value="최근7일" checked>
-          <span class="label">최근7일</span>
-        </label>
-        <label>
-          <input type="radio" name="range" value="최근30일">
-          <span class="label">최근30일</span>
-        </label>
-      </div>
-      <h2>초기 선택 없음 · 필수</h2>
-      <div class="el-segmented" role="radiogroup" aria-label="배송 방식" data-shape="rounded">
-        <label>
-          <input type="radio" name="delivery" value="일반배송" required>
-          <span class="label">일반배송</span>
-        </label>
-        <label>
-          <input type="radio" name="delivery" value="빠른배송">
-          <span class="label">빠른배송</span>
-        </label>
-      </div>
-    </section>
-    <section class="theme" data-theme="dark">
-      <h2>크기 · 다크 테마</h2>
-      <h3>2xs</h3>
-      <div class="el-segmented" role="radiogroup" aria-label="2xs" data-size="2xs">
-        <label>
-          <input type="radio" name="2xs" value="일간" checked>
-          <span class="label">일간</span>
-        </label>
-        <label>
-          <input type="radio" name="2xs" value="주간">
-          <span class="label">주간</span>
-        </label>
-        <label>
-          <input type="radio" name="2xs" value="월간">
-          <span class="label">월간</span>
-        </label>
-      </div>
-      <h3>xs</h3>
-      <div class="el-segmented" role="radiogroup" aria-label="xs" data-size="xs" data-shape="rounded">
-        <label>
-          <input type="radio" name="xs" value="일간">
-          <span class="label">일간</span>
-        </label>
-        <label>
-          <input type="radio" name="xs" value="주간" checked>
-          <span class="label">주간</span>
-        </label>
-        <label>
-          <input type="radio" name="xs" value="월간">
-          <span class="label">월간</span>
-        </label>
-      </div>
-      <h3>sm</h3>
-      <div class="el-segmented" role="radiogroup" aria-label="sm" data-size="sm">
-        <label>
-          <input type="radio" name="sm" value="일간">
-          <span class="label">일간</span>
-        </label>
-        <label>
-          <input type="radio" name="sm" value="주간">
-          <span class="label">주간</span>
-        </label>
-        <label>
-          <input type="radio" name="sm" value="월간" checked>
-          <span class="label">월간</span>
-        </label>
-      </div>
-      <h3>md</h3>
-      <div class="el-segmented" role="radiogroup" aria-label="md" data-size="md" data-shape="rounded">
-        <label>
-          <input type="radio" name="md" value="일간" checked>
-          <span class="label">일간</span>
-        </label>
-        <label>
-          <input type="radio" name="md" value="주간">
-          <span class="label">주간</span>
-        </label>
-        <label>
-          <input type="radio" name="md" value="월간">
-          <span class="label">월간</span>
-        </label>
-      </div>
-      <h3>lg</h3>
-      <div class="el-segmented" role="radiogroup" aria-label="lg" data-size="lg" data-color="primary" data-variant="solid">
-        <label>
-          <input type="radio" name="lg" value="일간">
-          <span class="label">일간</span>
-        </label>
-        <label>
-          <input type="radio" name="lg" value="주간" checked>
-          <span class="label">주간</span>
-        </label>
-        <label>
-          <input type="radio" name="lg" value="월간">
-          <span class="label">월간</span>
-        </label>
-      </div>
-      <h3>xl</h3>
-      <div class="el-segmented" role="radiogroup" aria-label="xl" data-size="xl" data-color="primary" data-variant="outline" data-shape="rounded">
-        <label>
-          <input type="radio" name="xl" value="일간">
-          <span class="label">일간</span>
-        </label>
-        <label>
-          <input type="radio" name="xl" value="주간">
-          <span class="label">주간</span>
-        </label>
-        <label>
-          <input type="radio" name="xl" value="월간" checked>
-          <span class="label">월간</span>
-        </label>
-      </div>
-    </section>
-    <section class="theme">
+    <section class="docs-preview__theme">
       <h2>탭 안에서 사용</h2>
       <div class="el-tabs" role="tablist" aria-label="통계">
         <button type="button" role="tab" aria-controls="summary">요약</button>
@@ -317,22 +371,6 @@
           </label>
         </div>
       </div>
-    </section>
-    <section class="theme">
-      <h2>아이콘과 라벨 · 보기 방식</h2>
-      <div class="el-segmented" data-color="neutral" role="radiogroup" aria-label="보기 방식">
-        <label>
-          <input type="radio" name="view" value="목록" checked>
-          <span class="el-icon" aria-hidden="true" data-library="remix" data-name="menu-line"></span>
-          <span class="label">목록</span>
-        </label>
-        <label>
-          <input type="radio" name="view" value="격자">
-          <span class="el-icon" aria-hidden="true" data-library="remix" data-name="grid-line"></span>
-          <span class="label">격자</span>
-        </label>
-      </div>
-      <output id="view-result">보기 방식 · 목록</output>
     </section>
   </main>
   <script type="module" data-for="#view-result">

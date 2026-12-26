@@ -126,10 +126,10 @@
   --z-tooltip: 700;
 
   /* Motion */
-  --duration-fast: 120ms;
-  --duration-normal: 200ms;
-  --duration-slow: 300ms;
-  --duration-slower: 450ms;
+  --duration-fast: 200ms;
+  --duration-normal: 320ms;
+  --duration-slow: 450ms;
+  --duration-slower: 600ms;
 
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-in: cubic-bezier(0.4, 0, 1, 1);

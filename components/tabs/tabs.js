@@ -166,7 +166,6 @@
       if (prev) {
         const style = getComputedStyle(list);
         header.style.setProperty("--control-size", style.getPropertyValue("--tabs-size"));
-        header.style.setProperty("--control-radius", style.getPropertyValue("--tabs-radius"));
       }
       if (!user) {
         resize.disconnect();

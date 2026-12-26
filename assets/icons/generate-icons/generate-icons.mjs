@@ -44,8 +44,8 @@ export function generate(config, base = path.resolve(root), check = false) {
     if (!lib.output && lib.source) continue;
     const out = resolvePath(base, lib.output);
     if (!out.endsWith(".css") || outputs.has(out)) throw new Error("Invalid output: " + out);
-    const selector = '[data-library="' + lib.id + '"]';
-    const fallback = lib.id === "original" ? ", .el-icon:not([data-library])" : "";
+    const selector = '[data-icon-library="' + lib.id + '"]';
+    const fallback = lib.id === "original" ? ", .el-icon:not([data-icon-library])" : "";
     const lines = [header, ".el-icon" + selector + fallback + " {"];
     const selected = new Map();
     if (lib.source) {

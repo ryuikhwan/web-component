@@ -8,31 +8,32 @@
   <link rel="stylesheet" href="../../styles/token.css">
   <link rel="stylesheet" href="../../styles/base.css">
   <link rel="stylesheet" href="../icon/icon.css">
+  <link rel="stylesheet" href="../badge/badge.css">
   <link rel="stylesheet" href="../button/button.css">
   <link rel="stylesheet" href="../tabs/tabs.css">
+  <link rel="stylesheet" href="../tooltip/tooltip.css">
   <link rel="stylesheet" href="../../assets/icons/remix-icon.css">
   <link rel="stylesheet" href="../../docs/styles/docs.css">
-  <link rel="stylesheet" href="../../docs/styles/preview.css">
   <link rel="stylesheet" href="../../docs/styles/code-view.css">
   <script type="module" src="../../docs/scripts/docs.js"></script>
   <script type="module" src="../button/button.js"></script>
   <script type="module" src="../tabs/tabs.js"></script>
   <style>
-    .stack {
+    .docs-preview__icon-stack {
       display: flex;
       flex-direction: column;
       gap: var(--space-300);
     }
 
-    .size-item,
-    .with-text,
-    .tone {
+    .docs-preview__icon-size,
+    .docs-preview__icon-text,
+    .docs-preview__icon-tone {
       display: inline-flex;
       align-items: center;
       gap: var(--space-200);
     }
 
-    .size-item {
+    .docs-preview__icon-size {
       flex-direction: column;
       gap: var(--space-150);
       min-inline-size: 48px;
@@ -40,193 +41,191 @@
       font: var(--typo-caption-md);
     }
 
-    .size-item .el-icon {
+    .docs-preview__icon-size .el-icon {
       color: var(--color-fg-100);
     }
 
-    .tone-primary {
+    .docs-preview__icon-tone[data-tone="primary"] {
       color: var(--color-primary-fg);
     }
 
-    .tone-neutral {
+    .docs-preview__icon-tone[data-tone="neutral"] {
       color: var(--color-fg-100);
     }
 
-    .tone-positive {
+    .docs-preview__icon-tone[data-tone="positive"] {
       color: var(--color-positive-fg);
     }
 
-    .tone-negative {
+    .docs-preview__icon-tone[data-tone="negative"] {
       color: var(--color-negative-fg);
     }
 
-    .tone-warning {
+    .docs-preview__icon-tone[data-tone="warning"] {
       color: var(--color-warning-fg);
     }
   </style>
 </head>
 <body>
-  <main class="preview" data-component="icon">
-    <header class="block">
+  <main class="docs-preview" data-component="icon">
+    <header class="docs-preview__block">
       <h1>Icon</h1>
       <p>아이콘은 부모의 글자색을 따릅니다. 이름 매핑과 인라인 SVG를 지원합니다.</p>
     </header>
-    <section class="block">
+    <section class="docs-preview__block">
       <h2 id="options-guide">사용법과 속성</h2>
-      <dl class="options">
-        <dt><code>data-library</code></dt>
-        <dd>Remix Icon을 사용할 때 remix를 지정하고 remix-icon.css를 연결합니다.</dd>
+      <dl class="docs-preview__options">
+        <dt><code>data-icon-library</code></dt>
+        <dd>Remix Icon을 사용할 때 <code>remix</code>를 지정하고 <code>remix-icon.css</code>를 연결합니다.</dd>
         <dt><code>data-name</code></dt>
-        <dd>확장자를 제외한 SVG 이름입니다. 예를 들어 search-line을 사용합니다.</dd>
+        <dd>확장자를 제외한 SVG 이름입니다. 예를 들어 <code>search-line</code>을 사용합니다.</dd>
         <dt><code>data-size</code></dt>
-        <dd>2xs · xs · sm · md(기본 16px) · lg · xl. 버튼과 배지 안에서는 부모가 크기를 정합니다.</dd>
+        <dd><code>2xs</code> · <code>xs</code> · <code>sm</code> · <code>md</code> <span class="el-badge" data-size="xs" data-color="positive">base · 16px</span> · <code>lg</code> · <code>xl</code>. 버튼과 배지 안에서는 부모가 크기를 정합니다.</dd>
         <dt><code>aria-hidden</code></dt>
-        <dd>장식은 true로 숨기고 의미를 전달할 때는 role="img"와 aria-label을 지정합니다.</dd>
+        <dd>장식은 <code>true</code> <span class="el-badge" data-size="xs" data-color="positive">base</span>로 숨기고 의미를 전달할 때는 <code>role="img"</code>와 <code>aria-label</code>을 지정합니다.</dd>
+        <dt>인라인 SVG</dt>
+        <dd><code>data-name</code> 없이 루트 안에 SVG를 넣을 수 있습니다. <code>icon.js</code>는 비어 있으며 초기화가 필요 없습니다.</dd>
       </dl>
     </section>
 
-    <section class="theme">
+    <section class="docs-preview__theme">
       <h2>기본 예제</h2>
-      <div class="block">
-        <h3>Remix Icon · data-name</h3>
-        <div class="row">
-          <span class="el-icon" data-library="remix" data-name="home-line" data-size="xl" role="img" aria-label="홈"></span>
-          <span class="el-icon tone-primary" data-library="remix" data-name="home-fill" data-size="xl" role="img" aria-label="선택한 홈"></span>
+      <div class="docs-preview__block">
+        <h3>기본 사용</h3>
+        <p>속성을 생략하면 md 크기이고, 부모 글자색을 따릅니다.</p>
+        <span class="el-icon" data-icon-library="remix" data-name="home-line" role="img" aria-label="홈"></span>
+      </div>
+      <div class="docs-preview__block">
+        <h3>이름</h3>
+        <p><code>data-icon-library</code>와 <code>data-name</code>으로 아이콘을 지정합니다.</p>
+        <div class="docs-preview__row">
+          <span class="el-icon" data-icon-library="remix" data-name="home-line" data-size="xl" role="img" aria-label="홈"></span>
+          <span class="el-icon docs-preview__icon-tone" data-tone="primary" data-icon-library="remix" data-name="home-fill" data-size="xl" role="img" aria-label="선택한 홈"></span>
           <button type="button" class="el-button" data-icon="start">
-            <span class="el-icon" data-library="remix" data-name="check-line" aria-hidden="true"></span>
+            <span class="el-icon" data-icon-library="remix" data-name="check-line" aria-hidden="true"></span>
             <span class="label">확인</span>
           </button>
         </div>
       </div>
-
-      <div class="block">
+      <div class="docs-preview__block">
+        <h3 id="color">Color</h3>
+        <p>아이콘 색은 부모의 <code>color</code>를 따릅니다.</p>
+        <div class="docs-preview__row">
+          <span class="docs-preview__icon-tone" data-tone="primary">
+            <span class="el-icon" aria-hidden="true" data-icon-library="remix" data-name="add-line"></span>
+            Primary
+          </span>
+          <span class="docs-preview__icon-tone" data-tone="neutral">
+            <span class="el-icon" aria-hidden="true" data-icon-library="remix" data-name="search-line"></span>
+            Neutral
+          </span>
+          <span class="docs-preview__icon-tone" data-tone="positive">
+            <span class="el-icon" aria-hidden="true" data-icon-library="remix" data-name="check-line"></span>
+            Positive
+          </span>
+          <span class="docs-preview__icon-tone" data-tone="negative">
+            <span class="el-icon" aria-hidden="true" data-icon-library="remix" data-name="close-line"></span>
+            Negative
+          </span>
+          <span class="docs-preview__icon-tone" data-tone="warning">
+            <span class="el-icon" aria-hidden="true" data-icon-library="remix" data-name="alert-line"></span>
+            Warning
+          </span>
+        </div>
+      </div>
+      <div class="docs-preview__block">
         <h3>Size</h3>
-        <div class="row">
-          <div class="size-item">
-            <span class="el-icon" data-size="2xs" aria-hidden="true" data-library="remix" data-name="add-line"></span>
+        <div class="docs-preview__row">
+          <div class="docs-preview__icon-size">
+            <span class="el-icon" data-size="2xs" aria-hidden="true" data-icon-library="remix" data-name="add-line"></span>
             2xs
           </div>
-          <div class="size-item">
-            <span class="el-icon" data-size="xs" aria-hidden="true" data-library="remix" data-name="add-line"></span>
+          <div class="docs-preview__icon-size">
+            <span class="el-icon" data-size="xs" aria-hidden="true" data-icon-library="remix" data-name="add-line"></span>
             xs
           </div>
-          <div class="size-item">
-            <span class="el-icon" data-size="sm" aria-hidden="true" data-library="remix" data-name="add-line"></span>
+          <div class="docs-preview__icon-size">
+            <span class="el-icon" data-size="sm" aria-hidden="true" data-icon-library="remix" data-name="add-line"></span>
             sm
           </div>
-          <div class="size-item">
-            <span class="el-icon" data-size="md" aria-hidden="true" data-library="remix" data-name="add-line"></span>
+          <div class="docs-preview__icon-size">
+            <span class="el-icon" data-size="md" aria-hidden="true" data-icon-library="remix" data-name="add-line"></span>
             md
           </div>
-          <div class="size-item">
-            <span class="el-icon" aria-hidden="true" data-library="remix" data-name="add-line"></span>
+          <div class="docs-preview__icon-size">
+            <span class="el-icon" aria-hidden="true" data-icon-library="remix" data-name="add-line"></span>
             default
           </div>
-          <div class="size-item">
-            <span class="el-icon" data-size="lg" aria-hidden="true" data-library="remix" data-name="add-line"></span>
+          <div class="docs-preview__icon-size">
+            <span class="el-icon" data-size="lg" aria-hidden="true" data-icon-library="remix" data-name="add-line"></span>
             lg
           </div>
-          <div class="size-item">
-            <span class="el-icon" data-size="xl" aria-hidden="true" data-library="remix" data-name="add-line"></span>
+          <div class="docs-preview__icon-size">
+            <span class="el-icon" data-size="xl" aria-hidden="true" data-icon-library="remix" data-name="add-line"></span>
             xl
           </div>
         </div>
       </div>
-
-      <div class="block">
-        <h3>Color</h3>
-        <div class="row">
-          <span class="tone tone-primary">
-            <span class="el-icon" aria-hidden="true" data-library="remix" data-name="add-line"></span>
-            Primary
-          </span>
-          <span class="tone tone-neutral">
-            <span class="el-icon" aria-hidden="true" data-library="remix" data-name="search-line"></span>
-            Neutral
-          </span>
-          <span class="tone tone-positive">
-            <span class="el-icon" aria-hidden="true" data-library="remix" data-name="check-line"></span>
-            Positive
-          </span>
-          <span class="tone tone-negative">
-            <span class="el-icon" aria-hidden="true" data-library="remix" data-name="close-line"></span>
-            Negative
-          </span>
-          <span class="tone tone-warning">
-            <span class="el-icon" aria-hidden="true" data-library="remix" data-name="alert-line"></span>
-            Warning
-          </span>
-        </div>
-      </div>
-
-      <div class="block">
+      <div class="docs-preview__block">
         <h3>With text</h3>
-        <div class="stack">
-          <p class="with-text">
-            <span class="el-icon" data-size="sm" aria-hidden="true" data-library="remix" data-name="search-line"></span>
+        <div class="docs-preview__icon-stack">
+          <p class="docs-preview__icon-text">
+            <span class="el-icon" data-size="sm" aria-hidden="true" data-icon-library="remix" data-name="search-line"></span>
             검색 결과가 없습니다.
           </p>
-          <p class="with-text">
-            <span class="el-icon" data-size="md" aria-hidden="true" data-library="remix" data-name="check-line"></span>
+          <p class="docs-preview__icon-text">
+            <span class="el-icon" data-size="md" aria-hidden="true" data-icon-library="remix" data-name="check-line"></span>
             저장했습니다.
           </p>
         </div>
       </div>
-
-      <div class="block">
+      <div class="docs-preview__block">
         <h3>Standalone meaning</h3>
-        <div class="row">
-          <span class="el-icon tone-warning" data-size="lg" role="img" aria-label="경고" data-library="remix" data-name="alert-line"></span>
-          <span class="el-icon tone-positive" data-size="lg" role="img" aria-label="완료" data-library="remix" data-name="check-line"></span>
+        <div class="docs-preview__row">
+          <span class="el-icon docs-preview__icon-tone" data-tone="warning" data-size="lg" role="img" aria-label="경고" data-icon-library="remix" data-name="alert-line"></span>
+          <span class="el-icon docs-preview__icon-tone" data-tone="positive" data-size="lg" role="img" aria-label="완료" data-icon-library="remix" data-name="check-line"></span>
         </div>
       </div>
-
-      <div class="block">
+      <div class="docs-preview__block">
+        <h3>Inline SVG</h3>
+        <div class="docs-preview__row">
+          <span class="el-icon" data-size="md" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="el-icon" data-size="md" role="img" aria-label="경고">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 3.5 14 13.5H2L8 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M8 7v3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="8" cy="12" r="0.75" fill="currentColor"/>
+            </svg>
+          </span>
+        </div>
+      </div>
+      <div class="docs-preview__block">
         <h3>In button</h3>
-        <div class="row">
+        <div class="docs-preview__row">
           <button type="button" class="el-button" data-size="sm" data-icon="start">
-            <span class="el-icon" data-size="sm" aria-hidden="true" data-library="remix" data-name="add-line"></span>
+            <span class="el-icon" data-size="sm" aria-hidden="true" data-icon-library="remix" data-name="add-line"></span>
             <span class="label">추가</span>
           </button>
           <button type="button" class="el-button" data-variant="outline" data-color="neutral" data-icon="end">
             <span class="label">다음</span>
-            <span class="el-icon" data-size="md" aria-hidden="true" data-library="remix" data-name="arrow-right-s-line"></span>
+            <span class="el-icon" data-size="md" aria-hidden="true" data-icon-library="remix" data-name="arrow-right-s-line"></span>
           </button>
           <button type="button" class="el-button" data-variant="ghost" data-color="negative" data-shape="icon-circle" aria-label="닫기">
-            <span class="el-icon" data-size="md" aria-hidden="true" data-library="remix" data-name="close-line"></span>
+            <span class="el-icon" data-size="md" aria-hidden="true" data-icon-library="remix" data-name="close-line"></span>
           </button>
         </div>
       </div>
     </section>
 
-    <section class="theme" data-theme="dark">
-      <h2>다크 테마</h2>
-
-      <div class="block">
-        <h3>Size / Color / Button</h3>
-        <div class="row">
-          <span class="el-icon" data-size="sm" aria-hidden="true" data-library="remix" data-name="add-line"></span>
-          <span class="el-icon" data-size="md" aria-hidden="true" data-library="remix" data-name="search-line"></span>
-          <span class="el-icon" data-size="lg" aria-hidden="true" data-library="remix" data-name="close-line"></span>
-          <span class="tone tone-primary">
-            <span class="el-icon" aria-hidden="true" data-library="remix" data-name="check-line"></span>
-            Primary
-          </span>
-          <span class="tone tone-warning">
-            <span class="el-icon" role="img" aria-label="경고" data-library="remix" data-name="alert-line"></span>
-            Warning
-          </span>
-          <button type="button" class="el-button" data-variant="outline" data-color="warning" data-shape="icon-square" aria-label="검색">
-            <span class="el-icon" data-size="md" aria-hidden="true" data-library="remix" data-name="search-line"></span>
-          </button>
-        </div>
-      </div>
-    </section>
-    <section class="theme">
+    <section class="docs-preview__theme">
       <h2>상태에 따라 바뀌는 아이콘</h2>
-      <div class="row">
+      <div class="docs-preview__row">
         <button type="button" class="el-button" id="star" data-variant="outline" aria-pressed="false" aria-label="즐겨찾기" data-shape="icon-square">
-          <span class="el-icon" aria-hidden="true" data-library="remix" data-name="star-line"></span>
+          <span class="el-icon" aria-hidden="true" data-icon-library="remix" data-name="star-line"></span>
         </button>
         <output id="star-state">즐겨찾기 해제됨</output>
       </div>

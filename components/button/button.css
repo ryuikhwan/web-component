@@ -20,7 +20,6 @@
   --el-button-bg-selected: var(--el-button-solid-active);
   --el-button-border-selected: transparent;
   --el-button-selected-weight: var(--el-button-font-weight);
-  --el-button-selected-ring: var(--stroke-width-lg);
   --el-button-selected-active: color-mix(in srgb, var(--el-button-bg-selected) 85%, var(--el-button-content));
   --el-button-bg-hover: var(--el-button-solid-hover);
   --el-button-bg-active: var(--el-button-solid-active);
@@ -54,6 +53,11 @@
   appearance: none;
   user-select: none;
   position: relative;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
 
   *,
   *::before,
@@ -247,7 +251,6 @@
     --el-button-bg: transparent;
     --el-button-bg-selected: transparent;
     --el-button-selected-weight: var(--font-weight-700);
-    --el-button-selected-ring: 0px;
     --el-button-selected-active: transparent;
     --el-button-bg-hover: transparent;
     --el-button-bg-active: transparent;
@@ -278,12 +281,6 @@
     --el-button-border: var(--el-button-border-selected);
     --el-button-bg-active: var(--el-button-selected-active);
     font-weight: var(--el-button-selected-weight);
-    box-shadow: inset 0 0 0 var(--el-button-selected-ring) currentColor;
-
-    &[aria-pressed="mixed"]:not(:focus-visible) {
-      outline: var(--stroke-width-lg) dashed currentColor;
-      outline-offset: calc(-1 * var(--space-100));
-    }
 
     @media (forced-colors: active) {
       border-color: Highlight;
@@ -306,6 +303,7 @@
 
     &:active {
       background: var(--el-button-bg-active);
+      transform: scale(0.98);
     }
   }
 
@@ -345,6 +343,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .el-button {
+    transition: none;
+  }
+
+  .el-button:not(:disabled, [aria-disabled="true"], [data-loading]):active {
+    transform: none;
+  }
+
   .el-button[data-loading]::after {
     animation: none;
     border-right-color: var(--el-button-content);

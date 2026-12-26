@@ -126,6 +126,9 @@
     border-radius: calc(var(--seg-radius) - var(--seg-inset));
     color: var(--color-fg-200);
     cursor: pointer;
+    transition:
+      color var(--duration-fast) var(--ease-standard),
+      background-color var(--duration-fast) var(--ease-standard);
 
     > .label {
       overflow: hidden;
@@ -157,7 +160,16 @@
       }
     }
 
-    &:hover { color: var(--color-fg-100); }
+    @media (hover: hover) {
+      &:hover:not(:has(> input:disabled, > input:checked)) {
+        color: var(--color-fg-100);
+        background: var(--color-neutral-ghost-hover);
+      }
+    }
+
+    &:active:not(:has(> input:disabled)) {
+      background: var(--color-neutral-ghost-active);
+    }
 
     &:has(> input:checked) {
       color: var(--seg-accent);
@@ -173,4 +185,8 @@
   @media (forced-colors: active) {
     > label > input:checked { border: var(--stroke-width-lg) solid Highlight; }
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .el-segmented > label { transition: none; }
 }

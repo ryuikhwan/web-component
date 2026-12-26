@@ -18,7 +18,7 @@ HTML 단계의 버튼 명세입니다. 이후 Shadow DOM Custom Element로 옮�
 
 - `aria-pressed` 생략 시 일반 버튼입니다. 토글은 명시적인 `button type="button"`에 사용하고 같은 레이블을 유지합니다. 링크와 제출 버튼에는 사용하지 않습니다.
 - `false`는 해제, `true`는 선택, `mixed`는 일부 적용입니다. 일부 적용은 앱이 지정하며 다음 조작에서 true로 바뀝니다. `aria-selected`나 별도 data 속성을 동기화할 필요가 없습니다.
-- `:active`는 누르는 동안만 적용됩니다. 선택 후 solid는 기본적으로 누름 색을 유지하고 outline은 강조 테두리, ghost는 옅은 배경을 사용합니다. 세 표현은 안쪽 선으로도 선택을 구별합니다. `--el-button-bg-selected`와 `--el-button-selected-active`로 선택 배경과 선택 중 누름 배경을 조정합니다. text는 투명한 배경과 굵은 글자로 표시합니다. link는 이동용으로 권장합니다.
+- `:active`는 누르는 동안만 적용됩니다. 선택 후 solid는 누름 색을 유지하고, outline과 ghost는 옅은 배경으로 표시합니다. 선택 상태에 별도 그림자나 추가 테두리는 두지 않습니다. `--el-button-bg-selected`와 `--el-button-selected-active`로 선택 배경과 선택 중 누름 배경을 조정합니다. text는 투명한 배경과 굵은 글자로 표시합니다. link는 이동용으로 권장합니다.
 - `button.js`를 한 번 로드하면 클릭과 키보드의 네이티브 click으로 동작합니다. 변경 직후 해당 버튼에서 `buttonchange`가 한 번 발생합니다. 이 이벤트는 버블링하고 composed가 true입니다. `detail.value`는 누른 버튼의 문자열 value, `selected`는 변경 후 boolean, `values`는 선택된 값의 배열입니다. 단독 토글은 선택 시 한 값, 해제 시 빈 배열입니다.
 - React·Vue 등에서 앱이 직접 제어하면 버튼의 click 핸들러에서 `event.preventDefault()` 후 상태를 갱신하고 `aria-pressed`를 렌더링합니다. 문서의 위임 핸들러는 취소된 클릭을 무시합니다. 외부 속성 변경은 이벤트를 만들지 않습니다.
 
@@ -138,7 +138,7 @@ favorite.addEventListener("buttonchange", event => {
 
 ```html
 <button type="button" class="el-button" data-variant="solid" data-color="primary" data-size="md" data-icon="start">
-  <span class="el-icon" data-size="md" aria-hidden="true" data-library="remix" data-name="add-line"></span>
+  <span class="el-icon" data-size="md" aria-hidden="true" data-icon-library="remix" data-name="add-line"></span>
   <span class="label">추가</span>
 </button>
 ```
@@ -147,7 +147,7 @@ favorite.addEventListener("buttonchange", event => {
 
 ```html
 <button type="button" class="el-button" data-variant="ghost" data-color="neutral" data-size="md" data-shape="icon-square" aria-label="닫기">
-  <span class="el-icon" data-size="md" aria-hidden="true" data-library="remix" data-name="close-line"></span>
+  <span class="el-icon" data-size="md" aria-hidden="true" data-icon-library="remix" data-name="close-line"></span>
 </button>
 ```
 
@@ -201,7 +201,7 @@ neutral의 outline/ghost 글자색은 `--color-fg-100`을 사용합니다.
 - 글꼴은 토큰으로 지정
 - `<a>`는 밑줄 제거
 
-미리보기 공통 레이아웃은 `docs/styles/preview.css`, 이 페이지에만 필요한 스타일은 `button.html`에 두고, 컴포넌트 CSS에 넣지 않습니다.
+미리보기 공통 레이아웃은 `docs/styles/docs.css`, 이 페이지에만 필요한 스타일은 `button.html`에 두고, 컴포넌트 CSS에 넣지 않습니다.
 
 ## 연동과 검증
 

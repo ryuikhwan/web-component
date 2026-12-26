@@ -59,7 +59,7 @@
 
 ```html
 <span class="el-badge" data-color="positive">
-  <span class="el-icon" aria-hidden="true" data-library="remix" data-name="check-line"></span>
+  <span class="el-icon" aria-hidden="true" data-icon-library="remix" data-name="check-line"></span>
   <span class="label">완료</span>
 </span>
 ```
