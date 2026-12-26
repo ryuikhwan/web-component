@@ -57,6 +57,7 @@
 
 - `components/<name>/`: 컴포넌트 구현과 미리보기
 - `docs/`: 문서 전용 UI와 기초 페이지. 컴포넌트 목록은 루트 `index.html`에 두고, 각 컴포넌트의 HTML로 직접 연결하며 예제 사본을 만들지 않습니다.
+- Foundation 문서 데이터는 `docs/scripts/generate-foundation.mjs`가 `styles/token.css`, `styles/color.css`, 아이콘 설정과 SVG에서 만듭니다. 변수명·값·아이콘 목록을 페이지에 하드코딩하지 않습니다. 원본을 바꾸면 재생성하고 `--check`로 확인합니다.
 - `styles/color.css`, `styles/token.css`: 디자인 토큰
 - `styles/base.css`: 문서·페이지용 전역 스타일. 컴포넌트 내부 초기화는 각 컴포넌트 CSS가 가집니다.
 - `docs/styles/docs.css`: 컴포넌트 미리보기 페이지의 공통 레이아웃
@@ -66,6 +67,7 @@
 - 문서마다 해당 컴포넌트 CSS, JS, 명세를 대조해 실제 지원하는 속성과 기본값을 설명합니다. 공통 옵션을 일괄 복제하지 않습니다.
 - Docs 목차는 본문의 h2와 h3를 읽습니다. 영구 링크로 사용할 제목에 고유 id를 지정합니다. 새 컴포넌트는 루트 `index.html`의 해당 분류에 한 번만 등록합니다.
 - docs.js와 code-view.js는 문서 전용입니다. 컴포넌트 모듈보다 먼저 로드해 초기 예제와 관련된 script[data-for]만 표시합니다. 적용 범위가 겹치는 코드를 중복 실행하지 않습니다.
+- Foundation 페이지는 `foundation.js`가 생성 데이터를 그린 뒤 `docs.js`가 목차를 만듭니다. 전체 아이콘 매핑 CSS는 Icons 페이지에서만 사용합니다.
 - 새 컴포넌트는 통합 진입점에도 등록합니다. CSS는 components/components.css, 동작 모듈은 components/components.js에서 관리합니다. 예제 페이지는 의존하는 파일만 개별 로드합니다.
 
 ## CSS 로드 순서

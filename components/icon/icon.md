@@ -133,7 +133,7 @@ icon.setAttribute("aria-label", statusLabel);
 
 ## 라이브러리와 이름 매핑
 
-Docs에서 테마 전환 동작은 라이트 모드에서 `moon-line`, 다크 모드에서 `sun-line`을 표시합니다. 버튼에 접근 가능한 이름과 `aria-pressed`를 제공하고 아이콘은 장식으로 숨깁니다. 문서 공통 UI와 컴포넌트 미리보기는 `remix-docs.css`를 쓰고, 전체 목록이 필요한 Icons 페이지만 `remix-icon.css`를 씁니다. 같은 페이지에서 두 파일을 함께 불러오지 않습니다.
+Docs에서 테마 전환 동작은 라이트 모드에서 `moon-line`, 다크 모드에서 `sun-line`을 표시합니다. 버튼에 접근 가능한 이름과 `aria-pressed`를 제공하고 아이콘은 장식으로 숨깁니다. 문서 공통 UI와 컴포넌트 미리보기는 `remix-docs.css`를 쓰고, 전체 목록이 필요한 Icons 페이지만 `remix-icon.css`를 씁니다. 같은 페이지에서 두 파일을 함께 불러오지 않습니다. Foundation Icons 페이지의 목록과 검색 데이터는 `docs/scripts/generate-foundation.mjs`가 SVG와 라이브러리 설정에서 만듭니다.
 
 공통 CSS와 icon.css 뒤에 필요한 매핑 CSS만 연결합니다. 전체 매핑과 선택 매핑은 같은 마크업을 사용합니다. 다음 예시는 저장소 루트 기준입니다.
 

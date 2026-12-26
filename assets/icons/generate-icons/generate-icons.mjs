@@ -25,7 +25,7 @@ function outputsOf(lib) {
   return [{ output: lib.output, include: lib.include }];
 }
 
-function scanLibrary(lib, base, cache) {
+export function scanLibrary(lib, base, cache) {
   const dir = resolvePath(base, lib.source);
   const key = dir + "\0" + (lib.getName ? lib.id : "");
   if (cache.has(key) && !lib.getName) return cache.get(key);

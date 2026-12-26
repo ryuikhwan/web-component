@@ -9,8 +9,11 @@
   <link rel="stylesheet" href="../../styles/base.css">
   <link rel="stylesheet" href="../../components/icon/icon.css">
   <link rel="stylesheet" href="../../components/button/button.css">
+  <link rel="stylesheet" href="../../components/tooltip/tooltip.css">
   <link rel="stylesheet" href="../../assets/icons/remix-docs.css">
   <link rel="stylesheet" href="../styles/docs.css">
+  <link rel="stylesheet" href="../styles/foundation.css">
+  <script type="module" src="../scripts/foundation.js"></script>
   <script type="module" src="../scripts/docs.js"></script>
   <script type="module" src="../../components/button/button.js"></script>
 </head>
@@ -18,8 +21,18 @@
   <main class="docs-preview" data-docs="tokens">
     <header class="docs-preview__block">
       <h1 id="tokens" tabindex="-1">Tokens</h1>
-      <p>크기, 간격, 반경, 타이포, 모션 토큰을 확인합니다.</p>
+      <p>크기, 간격, 반경, 그림자, 모션 토큰을 확인합니다. 타이포그래피와 색상은 별도 페이지에서 다룹니다.</p>
     </header>
+    <section class="docs-preview__block">
+      <h2 id="usage">사용법</h2>
+      <p>컴포넌트 CSS에서는 <code>styles/token.css</code>의 변수를 사용합니다. 변수명을 누르면 <code>var(--변수명)</code> 형식으로 복사됩니다.</p>
+      <pre><code>.card {
+  padding: var(--space-400);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}</code></pre>
+      <p>기본 컨트롤 높이의 기준은 md이며 <code>--el-size-m</code> 32px입니다. 타이포그래피는 <a href="typography.html">Typography</a>, 색상은 <a href="colors.html">Colors</a>를 참고합니다.</p>
+    </section>
   </main>
 </body>
 </html>

@@ -190,6 +190,9 @@
     &::-webkit-details-marker { display: none; }
   }
   details[open] > summary .el-icon { rotate: 90deg; }
+  .el-tooltip {
+    margin-left: auto;
+  }
   pre {
     margin-block-start: var(--space-200);
     padding: var(--space-400);

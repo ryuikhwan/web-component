@@ -176,14 +176,20 @@ function buildPage() {
   const top = link(title.textContent, "#" + title.id);
   toc.append(top);
   if (name) addSpec(main, new URL("./" + name + ".md", location.href));
-  const headings = [...main.querySelectorAll("h2, h3")];
-  const links = headings.map((heading, i) => {
-    heading.id ||= "section-" + (i + 1);
-    const a = link(heading.textContent, "#" + heading.id);
-    if (heading.tagName === "H3") a.className = "docs-layout__toc-subheading";
-    toc.append(a);
-    return a;
-  });
+  let headings = [];
+  let links = [];
+  function fillToc() {
+    toc.querySelectorAll("a:not(:first-child)").forEach(anchor => anchor.remove());
+    headings = [...main.querySelectorAll("h2, h3")];
+    links = headings.map((heading, i) => {
+      heading.id ||= "section-" + (i + 1);
+      const a = link(heading.textContent, "#" + heading.id);
+      if (heading.tagName === "H3") a.className = "docs-layout__toc-subheading";
+      toc.append(a);
+      return a;
+    });
+  }
+  fillToc();
   toc.addEventListener("click", event => {
     const anchor = event.target.closest("a");
     if (!anchor) return;
@@ -219,7 +225,26 @@ function buildPage() {
   highlight();
   watchNavFade(side);
   watchNavFade(toc);
+  const iconList = main.querySelector("[data-icon-list]");
+  if (iconList) {
+    let tocFrame;
+    new MutationObserver(() => {
+      cancelAnimationFrame(tocFrame);
+      tocFrame = requestAnimationFrame(() => {
+        fillToc();
+        highlight();
+      });
+    }).observe(iconList, {childList: true, subtree: true});
+  }
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior: "instant"});
 }
 
-if (docsPage) buildPage();
+async function startDocs() {
+  if (!docsPage) return;
+  if (main.dataset.docs && main.dataset.ready !== "true") {
+    await new Promise(resolve => main.addEventListener("docs-ready", resolve, { once: true }));
+  }
+  buildPage();
+}
+
+startDocs();

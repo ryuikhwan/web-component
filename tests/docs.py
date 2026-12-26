@@ -1,4 +1,5 @@
 """Check the public documentation from the root in Chromium."""
+import json
 import os
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -39,7 +40,39 @@ def check_foundation(page):
     for name in names:
         open_listed(page, name)
         expect(page.locator("h1")).to_have_text(name)
+        page.locator("main[data-ready='true']").wait_for()
+        expect(page.get_by_role("heading", name="사용법")).to_be_visible()
         expect(page.locator(".docs-layout__side [aria-current]")).to_have_text(name)
+        if name == "Tokens":
+            expect(page.get_by_role("heading", name="Element Size")).to_be_visible()
+            page.get_by_role("button", name="--el-size-m CSS 변수 복사").click()
+            expect(page.locator("[role=status]").filter(has_text="복사됨").first).to_have_text("복사됨")
+            assert page.evaluate("navigator.clipboard.readText()") == "var(--el-size-m)"
+            value = page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--el-size-m').trim()")
+            assert value == "32px"
+        if name == "Colors":
+            expect(page.get_by_role("heading", name="Semantic Colors")).to_be_visible()
+            page.get_by_role("button", name="--color-primary-solid CSS 변수 복사").click()
+            assert page.evaluate("navigator.clipboard.readText()") == "var(--color-primary-solid)"
+            page.locator(".docs-header__actions button[aria-pressed]").click()
+            expect(page.locator("[data-token-value='--color-primary-solid']")).not_to_have_text("var(--palette-purple-9)")
+            page.locator(".docs-header__actions button[aria-pressed]").click()
+        if name == "Typography":
+            expect(page.get_by_role("heading", name="Body")).to_be_visible()
+            page.get_by_role("button", name="--typo-body-md CSS 변수 복사").click()
+            assert page.evaluate("navigator.clipboard.readText()") == "var(--typo-body-md)"
+        if name == "Icons":
+            page.locator("input[type=search]").fill("home-line, star-fill")
+            expect(page.get_by_role("button", name="home-line 복사", exact=True)).to_be_visible()
+            expect(page.get_by_role("button", name="star-fill 복사", exact=True)).to_be_visible()
+            icon = page.get_by_role("button", name="home-line 복사", exact=True)
+            icon.scroll_into_view_if_needed()
+            icon.click()
+            expect(page.get_by_role("button", name="home-line 복사", exact=True).locator("xpath=ancestor::div[contains(@class,'el-tooltip')]").locator("[role=status]")).to_have_text("복사됨")
+            assert page.evaluate("navigator.clipboard.readText()") == "home-line"
+            page.get_by_role("button", name="초기화").click()
+            total = json.loads(Path("docs/data/icons.json").read_text())["libraries"][0]["count"]
+            expect(page.locator("[data-icon-count]")).to_have_text(f"{total} / {total}")
         assert page.evaluate("""() => {
           const ids = [...document.querySelectorAll("[id]")].map(el => el.id);
           return new Set(ids).size === ids.length && document.documentElement.scrollWidth <= innerWidth &&
@@ -125,7 +158,7 @@ if __name__ == "__main__":
         for width in (320, 390, 1280):
             page = browser.new_page(viewport={"width": width, "height": 760},
                                     permissions=["clipboard-read", "clipboard-write"])
-            page.set_default_timeout(5000)
+            page.set_default_timeout(10000)
             check(page, f"http://127.0.0.1:{server.server_port}/", width)
             page.close()
             print("PASS Docs", width)

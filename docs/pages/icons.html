@@ -9,17 +9,101 @@
   <link rel="stylesheet" href="../../styles/base.css">
   <link rel="stylesheet" href="../../components/icon/icon.css">
   <link rel="stylesheet" href="../../components/button/button.css">
+  <link rel="stylesheet" href="../../components/tooltip/tooltip.css">
+  <link rel="stylesheet" href="../../components/segmented/segmented.css">
   <link rel="stylesheet" href="../../assets/icons/remix-icon.css">
   <link rel="stylesheet" href="../styles/docs.css">
+  <link rel="stylesheet" href="../styles/foundation.css">
+  <script type="module" src="../scripts/foundation.js"></script>
   <script type="module" src="../scripts/docs.js"></script>
   <script type="module" src="../../components/button/button.js"></script>
+  <script type="module" src="../../components/segmented/segmented.js"></script>
 </head>
 <body>
   <main class="docs-preview" data-docs="icons">
     <header class="docs-preview__block">
       <h1 id="icons" tabindex="-1">Icons</h1>
-      <p>아이콘 라이브러리와 이름을 확인합니다.</p>
+      <p>아이콘 라이브러리, 생성 방법, 이름 검색을 확인합니다.</p>
     </header>
+    <section class="docs-preview__block">
+      <h2 id="usage">사용법</h2>
+      <p>아이콘은 <code>.el-icon</code>에 <code>data-icon-library</code>와 <code>data-name</code>을 지정합니다. 카드를 누르면 확장자와 마크업 없이 이름만 복사됩니다. 장식 아이콘은 <code>aria-hidden="true"</code>로 숨기고, 아이콘만으로 의미를 전달하면 컨트롤에 접근 가능한 이름을 둡니다.</p>
+      <pre><code>&lt;span
+  class="el-icon"
+  data-icon-library="remix"
+  data-name="home-line"
+  aria-hidden="true"
+&gt;&lt;/span&gt;</code></pre>
+      <p>
+        <span class="el-icon" data-icon-library="remix" data-name="home-line" aria-hidden="true"></span>
+        홈
+      </p>
+    </section>
+    <section class="docs-preview__block">
+      <h2 id="icon-generator">Icon Generator</h2>
+      <p>SVG를 <code>assets/icons/</code> 아래 라이브러리 폴더에 추가하고 <code>assets/icons/generate-icons/icon-libraries.mjs</code>에 등록합니다. 같은 라이브러리에서 전체 매핑과 선택 매핑을 함께 만들 수 있습니다. 생성된 CSS는 직접 편집하지 않습니다.</p>
+      <pre><code>[
+  {
+    id: "remix",
+    source: "assets/icons/remixIcon",
+    outputs: [
+      { output: "assets/icons/remix-icon.css", include: "*" },
+      { output: "assets/icons/remix-docs.css", include: ["home-line", "check-line"] },
+    ],
+  },
+]</code></pre>
+      <pre><code>node assets/icons/generate-icons/generate-icons.mjs
+node assets/icons/generate-icons/generate-icons.mjs --check
+node --test tests/icons.mjs</code></pre>
+      <p>공통 CSS와 <code>icon.css</code> 뒤에 필요한 매핑 CSS만 연결합니다. 문서 공통 UI는 선택 매핑을 쓰고, 이 목록 페이지만 전체 매핑을 사용합니다.</p>
+      <pre><code>&lt;link rel="stylesheet" href="./assets/icons/remix-docs.css"&gt;
+&lt;span class="el-icon" data-icon-library="remix" data-name="home-line" role="img" aria-label="홈"&gt;&lt;/span&gt;</code></pre>
+    </section>
+    <section class="docs-preview__block">
+      <h2 id="icon-search">아이콘 검색 및 필터</h2>
+      <p>이름과 카테고리를 대소문자 없이 부분 검색합니다. 쉼표나 줄바꿈으로 여러 이름을 한 번에 찾을 수 있습니다.</p>
+      <form class="docs-foundation__filters" data-icon-filters>
+        <div class="docs-foundation__fields">
+          <label>라이브러리
+            <select name="library"></select>
+          </label>
+          <label>검색
+            <input type="search" name="q" placeholder="home-line, star-fill, search-line" autocomplete="off">
+          </label>
+        </div>
+        <div class="docs-foundation__toolbar">
+          <div class="el-segmented" role="radiogroup" aria-label="아이콘 스타일">
+            <label>
+              <input type="radio" name="style" value="all" checked>
+              <span class="label">전체</span>
+            </label>
+            <label>
+              <input type="radio" name="style" value="line">
+              <span class="label">Line</span>
+            </label>
+            <label>
+              <input type="radio" name="style" value="solid">
+              <span class="label">Solid</span>
+            </label>
+            <label>
+              <input type="radio" name="style" value="other">
+              <span class="label">기타</span>
+            </label>
+          </div>
+          <button type="reset" class="el-button" data-color="neutral" data-variant="outline"><span class="label">초기화</span></button>
+        </div>
+        <p data-icon-count role="status">0 / 0</p>
+      </form>
+      <p data-icon-empty hidden>검색 결과가 없습니다. 검색어를 바꾸거나 초기화하세요.</p>
+    </section>
+    <section class="docs-preview__block">
+      <h2 id="icon-list">카테고리별 아이콘 목록</h2>
+      <p>실제 SVG 폴더와 생성 매핑을 기준으로 분류합니다. 처음에는 일부 카테고리만 그리고, 스크롤하거나 더 보기로 이어서 불러옵니다.</p>
+      <div data-icon-list></div>
+      <button type="button" class="el-button" data-color="neutral" data-variant="outline" data-icon-more hidden>
+        <span class="label">아이콘 더 보기</span>
+      </button>
+    </section>
   </main>
 </body>
 </html>

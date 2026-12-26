@@ -1,0 +1,308 @@
+.docs-preview[data-docs] {
+  .docs-foundation__jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-200);
+    a {
+      padding: var(--space-100) var(--space-300);
+      border: var(--docs-rule);
+      border-radius: var(--radius-full);
+      background: var(--color-surface-100);
+      color: var(--color-fg-100);
+      text-decoration: none;
+      font: var(--typo-label-sm);
+    }
+  }
+
+  .docs-foundation__table-wrap {
+    overflow-x: auto;
+    min-inline-size: 0;
+    border: var(--docs-rule);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-100);
+  }
+
+  .docs-foundation__table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font: var(--typo-body-sm);
+    th, td {
+      padding: var(--space-300);
+      text-align: start;
+      vertical-align: middle;
+      border-block-end: var(--docs-rule);
+    }
+    th {
+      color: var(--color-fg-300);
+      font: var(--typo-label-sm);
+      background: var(--color-surface-200);
+    }
+    tr:last-child td { border-block-end: 0; }
+  }
+
+  .docs-foundation__preview {
+    inline-size: 7.5rem;
+  }
+
+  .docs-foundation__copy {
+    display: inline-flex;
+    max-inline-size: 100%;
+    padding: var(--space-50) var(--space-150);
+    border-radius: var(--radius-sm);
+    color: var(--color-primary-fg);
+    text-align: start;
+    overflow-wrap: anywhere;
+    code {
+      font: var(--typo-label-sm);
+      font-weight: var(--font-weight-500);
+    }
+    &:hover { background: var(--color-primary-soft); }
+  }
+
+  .docs-foundation__value {
+    overflow-wrap: anywhere;
+    color: var(--color-fg-200);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .docs-foundation__meta {
+    margin-block-start: var(--space-50);
+    color: var(--color-fg-400);
+    font: var(--typo-caption-md);
+  }
+
+  .docs-foundation__bar {
+    display: block;
+    max-inline-size: 100%;
+    block-size: var(--space-200);
+    border-radius: var(--radius-full);
+    background: var(--color-primary-solid);
+  }
+
+  .docs-foundation__bar--space {
+    background: var(--color-secondary-solid);
+  }
+
+  .docs-foundation__radius,
+  .docs-foundation__stroke,
+  .docs-foundation__shadow,
+  .docs-foundation__focus,
+  .docs-foundation__opacity,
+  .docs-foundation__swatch {
+    display: block;
+    inline-size: var(--el-size-l2);
+    block-size: var(--el-size-l2);
+    background: var(--color-surface-elevated);
+  }
+
+  .docs-foundation__radius {
+    border: var(--stroke-width-md) solid var(--color-primary-solid);
+    background: var(--color-primary-soft);
+  }
+
+  .docs-foundation__stroke {
+    border-style: solid;
+    border-color: var(--color-fg-100);
+    background: var(--color-surface-200);
+  }
+
+  .docs-foundation__shadow {
+    border-radius: var(--radius-md);
+    background: var(--color-surface-100);
+  }
+
+  .docs-foundation__focus {
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-200);
+    outline: var(--focus-ring-width) solid var(--color-stroke-focus);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .docs-foundation__opacity {
+    border-radius: var(--radius-sm);
+    background: var(--color-primary-solid);
+  }
+
+  .docs-foundation__swatch {
+    overflow: hidden;
+    border: var(--stroke-width-sm) solid var(--color-stroke-300);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-100);
+    background-image:
+      linear-gradient(45deg, var(--color-stroke-200) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--color-stroke-200) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--color-stroke-200) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--color-stroke-200) 75%);
+    background-size: var(--space-200) var(--space-200);
+    background-position: 0 0, 0 var(--space-100), var(--space-100) calc(-1 * var(--space-100)), calc(-1 * var(--space-100)) 0;
+  }
+
+  .docs-foundation__swatch-fill {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .docs-foundation__motion {
+    display: block;
+    position: relative;
+    inline-size: 100%;
+    max-inline-size: 7.5rem;
+    block-size: var(--space-300);
+    border-radius: var(--radius-full);
+    background: var(--color-neutral-soft);
+  }
+
+  .docs-foundation__motion-thumb {
+    display: block;
+    inline-size: var(--space-300);
+    block-size: var(--space-300);
+    border-radius: var(--radius-full);
+    background: var(--color-primary-solid);
+    transition-property: translate;
+    transition-duration: var(--duration-normal);
+    transition-timing-function: var(--ease-standard);
+  }
+
+  .docs-foundation__motion:hover .docs-foundation__motion-thumb,
+  .docs-foundation__table tr:focus-within .docs-foundation__motion-thumb {
+    translate: calc(7.5rem - var(--space-300)) 0;
+  }
+
+  .docs-foundation__z {
+    color: var(--color-fg-300);
+    font: var(--typo-caption-md);
+  }
+
+  .docs-foundation__type-options {
+    grid-template-columns: minmax(12rem, 1.4fr) minmax(12rem, 1fr);
+    overflow: visible;
+    overflow-wrap: break-word;
+    dt {
+      color: inherit;
+      min-inline-size: 0;
+    }
+    dd {
+      display: grid;
+      align-content: center;
+      gap: var(--space-100);
+      min-inline-size: 0;
+    }
+  }
+
+  .docs-foundation__type {
+    margin: 0;
+    max-inline-size: 100%;
+    overflow-wrap: break-word;
+    color: var(--color-fg-100);
+  }
+
+  .docs-foundation__type--lines {
+    white-space: pre-line;
+  }
+
+  .docs-foundation__filters {
+    display: grid;
+    gap: var(--space-300);
+    padding: var(--space-400);
+    border: var(--docs-rule);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-100);
+  }
+
+  .docs-foundation__fields {
+    display: grid;
+    grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr);
+    gap: var(--space-300);
+  }
+
+  .docs-foundation__filters label {
+    display: grid;
+    gap: var(--space-100);
+    font: var(--typo-label-sm);
+    color: var(--color-fg-200);
+  }
+
+  .docs-foundation__filters select,
+  .docs-foundation__filters input[type="search"] {
+    min-block-size: var(--el-size-m);
+    padding-inline: var(--space-300);
+    border: var(--stroke-width-sm) solid var(--color-stroke-300);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-100);
+    color: var(--color-fg-100);
+  }
+
+  .docs-foundation__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-300);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .docs-foundation__icons {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+    gap: var(--space-200);
+  }
+
+  .docs-foundation__icon {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-200);
+    inline-size: 100%;
+    min-block-size: 5.5rem;
+    padding: var(--space-300) var(--space-200);
+    border: var(--docs-rule);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-100);
+    color: var(--color-fg-100);
+    text-align: center;
+    &:hover { background: var(--color-neutral-soft); }
+  }
+
+  .docs-foundation__icon-name {
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+    font: var(--typo-caption-md);
+    color: var(--color-fg-300);
+  }
+
+  .docs-foundation__icons .el-tooltip {
+    display: grid;
+  }
+
+  .docs-foundation__error {
+    padding: var(--space-400);
+    border: var(--docs-rule);
+    border-radius: var(--radius-lg);
+  }
+
+  pre {
+    overflow: auto;
+    padding: var(--space-400);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-200);
+    font: var(--typo-caption-md);
+  }
+}
+
+@media (max-width: 540px) {
+  .docs-preview[data-docs] {
+    .docs-foundation__fields { grid-template-columns: minmax(0, 1fr); }
+    .docs-foundation__table {
+      th, td { padding: var(--space-200); }
+    }
+    .docs-foundation__preview { inline-size: 5.5rem; }
+    .docs-foundation__type-options {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .docs-preview[data-docs] .docs-foundation__motion-thumb {
+    transition: none;
+  }
+}

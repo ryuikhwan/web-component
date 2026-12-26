@@ -1,0 +1,503 @@
+{
+  "groups": [
+    {
+      "id": "display",
+      "title": "Display",
+      "tokens": [
+        {
+          "name": "--typo-display-lg",
+          "light": "var(--font-weight-700) var(--font-size-4xl)/var(--line-height-tight) var(--font-family-sans)",
+          "dark": "var(--font-weight-700) var(--font-size-4xl)/var(--line-height-tight) var(--font-family-sans)",
+          "refs": {
+            "light": [
+              "--font-weight-700",
+              "--font-size-4xl",
+              "--line-height-tight",
+              "--font-family-sans"
+            ],
+            "dark": [
+              "--font-weight-700",
+              "--font-size-4xl",
+              "--line-height-tight",
+              "--font-family-sans"
+            ]
+          }
+        },
+        {
+          "name": "--typo-display-md",
+          "light": "var(--font-weight-700) var(--font-size-3xl)/var(--line-height-tight) var(--font-family-sans)",
+          "dark": "var(--font-weight-700) var(--font-size-3xl)/var(--line-height-tight) var(--font-family-sans)",
+          "refs": {
+            "light": [
+              "--font-weight-700",
+              "--font-size-3xl",
+              "--line-height-tight",
+              "--font-family-sans"
+            ],
+            "dark": [
+              "--font-weight-700",
+              "--font-size-3xl",
+              "--line-height-tight",
+              "--font-family-sans"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "heading",
+      "title": "Heading",
+      "tokens": [
+        {
+          "name": "--typo-heading-lg",
+          "light": "var(--font-weight-700) var(--font-size-2xl)/var(--line-height-tight) var(--font-family-sans)",
+          "dark": "var(--font-weight-700) var(--font-size-2xl)/var(--line-height-tight) var(--font-family-sans)",
+          "refs": {
+            "light": [
+              "--font-weight-700",
+              "--font-size-2xl",
+              "--line-height-tight",
+              "--font-family-sans"
+            ],
+            "dark": [
+              "--font-weight-700",
+              "--font-size-2xl",
+              "--line-height-tight",
+              "--font-family-sans"
+            ]
+          }
+        },
+        {
+          "name": "--typo-heading-md",
+          "light": "var(--font-weight-600) var(--font-size-xl)/var(--line-height-tight) var(--font-family-sans)",
+          "dark": "var(--font-weight-600) var(--font-size-xl)/var(--line-height-tight) var(--font-family-sans)",
+          "refs": {
+            "light": [
+              "--font-weight-600",
+              "--font-size-xl",
+              "--line-height-tight",
+              "--font-family-sans"
+            ],
+            "dark": [
+              "--font-weight-600",
+              "--font-size-xl",
+              "--line-height-tight",
+              "--font-family-sans"
+            ]
+          }
+        },
+        {
+          "name": "--typo-heading-sm",
+          "light": "var(--font-weight-600) var(--font-size-lg)/var(--line-height-tight) var(--font-family-sans)",
+          "dark": "var(--font-weight-600) var(--font-size-lg)/var(--line-height-tight) var(--font-family-sans)",
+          "refs": {
+            "light": [
+              "--font-weight-600",
+              "--font-size-lg",
+              "--line-height-tight",
+              "--font-family-sans"
+            ],
+            "dark": [
+              "--font-weight-600",
+              "--font-size-lg",
+              "--line-height-tight",
+              "--font-family-sans"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "body",
+      "title": "Body",
+      "tokens": [
+        {
+          "name": "--typo-body-lg",
+          "light": "var(--font-weight-400) var(--font-size-lg)/var(--line-height-normal) var(--font-family-sans)",
+          "dark": "var(--font-weight-400) var(--font-size-lg)/var(--line-height-normal) var(--font-family-sans)",
+          "refs": {
+            "light": [
+              "--font-weight-400",
+              "--font-size-lg",
+              "--line-height-normal",
+              "--font-family-sans"
+            ],
+            "dark": [
+              "--font-weight-400",
+              "--font-size-lg",
+              "--line-height-normal",
+              "--font-family-sans"
+            ]
+          }
+        },
+        {
+          "name": "--typo-body-md",
+          "light": "var(--font-weight-400) var(--font-size-md)/var(--line-height-normal) var(--font-family-sans)",
+          "dark": "var(--font-weight-400) var(--font-size-md)/var(--line-height-normal) var(--font-family-sans)",
+          "refs": {
+            "light": [
+              "--font-weight-400",
+              "--font-size-md",
+              "--line-height-normal",
+              "--font-family-sans"
+            ],
+            "dark": [
+              "--font-weight-400",
+              "--font-size-md",
+              "--line-height-normal",
+              "--font-family-sans"
+            ]
+          }
+        },
+        {
+          "name": "--typo-body-sm",
+          "light": "var(--font-weight-400) var(--font-size-sm)/var(--line-height-normal) var(--font-family-sans)",
+          "dark": "var(--font-weight-400) var(--font-size-sm)/var(--line-height-normal) var(--font-family-sans)",
+          "refs": {
+            "light": [
+              "--font-weight-400",
+              "--font-size-sm",
+              "--line-height-normal",
+              "--font-family-sans"
+            ],
+            "dark": [
+              "--font-weight-400",
+              "--font-size-sm",
+              "--line-height-normal",
+              "--font-family-sans"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "label",
+      "title": "Label",
+      "tokens": [
+        {
+          "name": "--typo-label-md",
+          "light": "var(--font-weight-500) var(--font-size-md)/var(--line-height-tight) var(--font-family-sans)",
+          "dark": "var(--font-weight-500) var(--font-size-md)/var(--line-height-tight) var(--font-family-sans)",
+          "refs": {
+            "light": [
+              "--font-weight-500",
+              "--font-size-md",
+              "--line-height-tight",
+              "--font-family-sans"
+            ],
+            "dark": [
+              "--font-weight-500",
+              "--font-size-md",
+              "--line-height-tight",
+              "--font-family-sans"
+            ]
+          }
+        },
+        {
+          "name": "--typo-label-sm",
+          "light": "var(--font-weight-500) var(--font-size-sm)/var(--line-height-tight) var(--font-family-sans)",
+          "dark": "var(--font-weight-500) var(--font-size-sm)/var(--line-height-tight) var(--font-family-sans)",
+          "refs": {
+            "light": [
+              "--font-weight-500",
+              "--font-size-sm",
+              "--line-height-tight",
+              "--font-family-sans"
+            ],
+            "dark": [
+              "--font-weight-500",
+              "--font-size-sm",
+              "--line-height-tight",
+              "--font-family-sans"
+            ]
+          }
+        },
+        {
+          "name": "--typo-label-xs",
+          "light": "var(--font-weight-500) var(--font-size-xs)/var(--line-height-tight) var(--font-family-sans)",
+          "dark": "var(--font-weight-500) var(--font-size-xs)/var(--line-height-tight) var(--font-family-sans)",
+          "refs": {
+            "light": [
+              "--font-weight-500",
+              "--font-size-xs",
+              "--line-height-tight",
+              "--font-family-sans"
+            ],
+            "dark": [
+              "--font-weight-500",
+              "--font-size-xs",
+              "--line-height-tight",
+              "--font-family-sans"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "caption",
+      "title": "Caption",
+      "tokens": [
+        {
+          "name": "--typo-caption-md",
+          "light": "var(--font-weight-400) var(--font-size-xs)/var(--line-height-normal) var(--font-family-sans)",
+          "dark": "var(--font-weight-400) var(--font-size-xs)/var(--line-height-normal) var(--font-family-sans)",
+          "refs": {
+            "light": [
+              "--font-weight-400",
+              "--font-size-xs",
+              "--line-height-normal",
+              "--font-family-sans"
+            ],
+            "dark": [
+              "--font-weight-400",
+              "--font-size-xs",
+              "--line-height-normal",
+              "--font-family-sans"
+            ]
+          }
+        },
+        {
+          "name": "--typo-caption-sm",
+          "light": "var(--font-weight-400) var(--font-size-2xs)/var(--line-height-normal) var(--font-family-sans)",
+          "dark": "var(--font-weight-400) var(--font-size-2xs)/var(--line-height-normal) var(--font-family-sans)",
+          "refs": {
+            "light": [
+              "--font-weight-400",
+              "--font-size-2xs",
+              "--line-height-normal",
+              "--font-family-sans"
+            ],
+            "dark": [
+              "--font-weight-400",
+              "--font-size-2xs",
+              "--line-height-normal",
+              "--font-family-sans"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "font-family",
+      "title": "Font Family",
+      "tokens": [
+        {
+          "name": "--font-family-sans",
+          "light": "\"Pretendard Variable\", \"Pretendard\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "dark": "\"Pretendard Variable\", \"Pretendard\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "refs": {
+            "light": [],
+            "dark": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "font-size",
+      "title": "Font Size",
+      "tokens": [
+        {
+          "name": "--font-size-2xs",
+          "light": "11px",
+          "dark": "11px",
+          "refs": {
+            "light": [],
+            "dark": []
+          }
+        },
+        {
+          "name": "--font-size-xs",
+          "light": "12px",
+          "dark": "12px",
+          "refs": {
+            "light": [],
+            "dark": []
+          }
+        },
+        {
+          "name": "--font-size-sm",
+          "light": "14px",
+          "dark": "14px",
+          "refs": {
+            "light": [],
+            "dark": []
+          }
+        },
+        {
+          "name": "--font-size-md",
+          "light": "16px",
+          "dark": "16px",
+          "refs": {
+            "light": [],
+            "dark": []
+          }
+        },
+        {
+          "name": "--font-size-lg",
+          "light": "18px",
+          "dark": "18px",
+          "refs": {
+            "light": [],
+            "dark": []
+          }
+        },
+        {
+          "name": "--font-size-xl",
+          "light": "20px",
+          "dark": "20px",
+          "refs": {
+            "light": [],
+            "dark": []
+          }
+        },
+        {
+          "name": "--font-size-2xl",
+          "light": "24px",
+          "dark": "24px",
+          "refs": {
+            "light": [],
+            "dark": []
+          }
+        },
+        {
+          "name": "--font-size-3xl",
+          "light": "32px",
+          "dark": "32px",
+          "refs": {
+            "light": [],
+            "dark": []
+          }
+        },
+        {
+          "name": "--font-size-4xl",
+          "light": "40px",
+          "dark": "40px",
+          "refs": {
+            "light": [],
+            "dark": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "font-weight",
+      "title": "Font Weight",
+      "tokens": [
+        {
+          "name": "--font-weight-100",
+          "light": "100",
+          "dark": "100",
+          "refs": {
+            "light": [],
+            "dark": []
+          }
+        },
+        {
+          "name": "--font-weight-200",
+          "light": "200",
+          "dark": "200",
+          "refs": {
+            "light": [],
+            "dark": []
+          }
+        },
+        {
+          "name": "--font-weight-300",
+          "light": "300",
+          "dark": "300",
+          "refs": {
+            "light": [],
+            "dark": []
+          }
+        },
+        {
+          "name": "--font-weight-400",
+          "light": "400",
+          "dark": "400",
+          "refs": {
+            "light": [],
+            "dark": []
+          }
+        },
+        {
+          "name": "--font-weight-500",
+          "light": "500",
+          "dark": "500",
+          "refs": {
+            "light": [],
+            "dark": []
+          }
+        },
+        {
+          "name": "--font-weight-600",
+          "light": "600",
+          "dark": "600",
+          "refs": {
+            "light": [],
+            "dark": []
+          }
+        },
+        {
+          "name": "--font-weight-700",
+          "light": "700",
+          "dark": "700",
+          "refs": {
+            "light": [],
+            "dark": []
+          }
+        },
+        {
+          "name": "--font-weight-800",
+          "light": "800",
+          "dark": "800",
+          "refs": {
+            "light": [],
+            "dark": []
+          }
+        },
+        {
+          "name": "--font-weight-900",
+          "light": "900",
+          "dark": "900",
+          "refs": {
+            "light": [],
+            "dark": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "line-height",
+      "title": "Line Height",
+      "tokens": [
+        {
+          "name": "--line-height-tight",
+          "light": "1.25",
+          "dark": "1.25",
+          "refs": {
+            "light": [],
+            "dark": []
+          }
+        },
+        {
+          "name": "--line-height-normal",
+          "light": "1.5",
+          "dark": "1.5",
+          "refs": {
+            "light": [],
+            "dark": []
+          }
+        },
+        {
+          "name": "--line-height-relaxed",
+          "light": "1.65",
+          "dark": "1.65",
+          "refs": {
+            "light": [],
+            "dark": []
+          }
+        }
+      ]
+    }
+  ]
+}
