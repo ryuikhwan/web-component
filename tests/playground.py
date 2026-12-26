@@ -7,10 +7,24 @@ from threading import Thread
 from playwright.sync_api import expect, sync_playwright
 
 
+def watch(page):
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error))
+            if "Blocked a frame with origin" not in str(error) else None)
+    page.on("response", lambda response: errors.append(f"{response.status} {response.url}")
+            if response.status >= 400 and not response.url.endswith("/favicon.ico") else None)
+    return errors
+
+
 def check(page, url):
+    errors = watch(page)
     page.goto(url)
     if not url.startswith("file:"):
-        page.get_by_text("Playground").click()
+        if page.viewport_size and page.viewport_size["width"] <= 1000:
+            menu = page.locator(".docs-header__menu")
+            menu.click()
+            expect(menu).to_have_attribute("aria-expanded", "true")
+        page.get_by_role("link", name="Playground").click()
     frame = page.frame_locator("iframe")
     select = page.locator("#component")
     expect(select).to_be_enabled(timeout=30000)
@@ -103,6 +117,7 @@ def check(page, url):
     page.select_option("#component", "button")
     page.click('[data-mode="css"]')
     assert editor.input_value().count("color: red; }") == 1
+    assert not errors, errors
 
 
 if __name__ == "__main__":

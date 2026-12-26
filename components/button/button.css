@@ -299,6 +299,19 @@
       &:hover {
         background: var(--el-button-bg-hover);
       }
+
+      &:is([aria-pressed="true"], [aria-pressed="mixed"]):hover {
+        background: var(--el-button-bg-selected);
+      }
+
+      &:is([aria-pressed="true"], [aria-pressed="mixed"]):not(
+        [data-variant="text"],
+        [data-variant="link"],
+        :where(.el-button-group:is([data-button-variant="text"], [data-button-variant="link"]),
+          .el-button-group:is([data-button-variant="text"], [data-button-variant="link"]) > .el-tooltip) > &:not([data-variant])
+      ):hover {
+        background: color-mix(in srgb, var(--el-button-bg-selected) 82%, var(--el-button-content));
+      }
     }
 
     &:active {

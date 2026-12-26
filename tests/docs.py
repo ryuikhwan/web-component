@@ -7,16 +7,60 @@ from threading import Thread
 from playwright.sync_api import expect, sync_playwright
 
 
-def check(page, url, width):
+def watch(page):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
-    page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
+    page.on("response", lambda response: errors.append(f"{response.status} {response.url}")
+            if response.status >= 400 and not response.url.endswith("/favicon.ico") else None)
+    return errors
+
+
+def open_menu(page):
+    if page.viewport_size["width"] <= 1000:
+        menu = page.locator(".docs-header__menu")
+        if menu.get_attribute("aria-expanded") != "true":
+            menu.click()
+            expect(menu).to_have_attribute("aria-expanded", "true")
+
+
+def go_catalog(page):
+    open_menu(page)
+    page.get_by_role("link", name="YOUI Docs").click()
+    expect(page.get_by_role("heading", name="Native Components")).to_be_visible()
+
+
+def open_listed(page, name):
+    page.locator("main.docs").get_by_role("link", name=name, exact=True).click()
+
+
+def check_foundation(page):
+    names = page.locator('[data-library-nav="foundation"] a').all_text_contents()
+    assert names == ["Tokens", "Colors", "Icons", "Typography"]
+    for name in names:
+        open_listed(page, name)
+        expect(page.locator("h1")).to_have_text(name)
+        expect(page.locator(".docs-layout__side [aria-current]")).to_have_text(name)
+        assert page.evaluate("""() => {
+          const ids = [...document.querySelectorAll("[id]")].map(el => el.id);
+          return new Set(ids).size === ids.length && document.documentElement.scrollWidth <= innerWidth &&
+            [...document.querySelectorAll(".docs-layout__toc a")].every(a => ids.includes(a.hash.slice(1)));
+        }"""), name
+        loaded = page.evaluate("""() => [...document.querySelectorAll("link[rel=stylesheet], script[src]")].map(el => el.href || el.src)""")
+        for src in loaded:
+            assert page.request.get(src).ok, src
+        go_catalog(page)
+
+
+def check(page, url, width):
+    errors = watch(page)
     page.goto(url)
-    page.get_by_role("link", name="Docs", exact=True).click()
+    expect(page.get_by_role("heading", name="Foundation")).to_be_visible()
+    expect(page.get_by_role("heading", name="Native Components")).to_be_visible()
+    check_foundation(page)
     names = page.locator('[data-library-nav="native"] a').all_text_contents()
     assert len(names) == len(list(Path("components").glob("*/*.html")))
     for name in names:
-        page.get_by_role("link", name=name, exact=True).click()
+        open_listed(page, name)
         expect(page.locator(".docs-layout__side [aria-current]")).to_have_text(name)
         assert page.evaluate("""() => {
           const ids = [...document.querySelectorAll("[id]")].map(el => el.id);
@@ -39,6 +83,7 @@ def check(page, url, width):
         expect(source.get_by_role("tabpanel", name="JS")).to_be_visible()
         source.get_by_role("button", name="코드 복사").click()
         expect(source.locator(".el-tooltip > .content")).to_have_text("복사됨")
+        expect(source.locator("[role=status]")).to_have_text("복사됨")
         copied = page.evaluate("navigator.clipboard.readText()")
         shown = source.locator("pre:visible").evaluate(
             "pre => [...pre.querySelectorAll('.docs-source__line-content')].map(line => line.textContent).join('\\n')"
@@ -50,12 +95,13 @@ def check(page, url, width):
         expect(page.locator(".docs-spec pre")).to_have_text(Path(f"components/{key}/{key}.md").read_text())
         page.get_by_role("button", name="명세 복사").click()
         expect(page.locator(".docs-spec .el-tooltip > .content")).to_have_text("복사됨")
+        expect(page.locator(".docs-spec [role=status]")).to_have_text("복사됨")
         if name == "Button":
             if width < 1001:
                 page.locator(".docs-header__menu").click()
             page.locator('.docs-layout__toc [href="#variants"]').click()
             page.wait_for_function("Math.abs(document.querySelector('#variants').getBoundingClientRect().top - 88) < 15")
-            stage = page.locator(".docs-example:has(#variants) .docs-example__stage")
+            stage = page.locator(".docs-preview__block:has(#variants) .docs-example__stage")
             start = stage.bounding_box()
             grip = stage.locator(".docs-example__grip")
             grip.hover()
@@ -68,7 +114,7 @@ def check(page, url, width):
                 page.locator(".docs-header__menu").click()
             page.locator(".docs-layout__toc a").first.click()
             page.wait_for_function("scrollY === 0")
-        page.get_by_role("link", name="YOUI Docs").click()
+        go_catalog(page)
     assert not errors, errors
 
 

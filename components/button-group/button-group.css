@@ -137,6 +137,11 @@
       margin-inline-start: var(--group-offset);
     }
 
+    > .el-button:not(:disabled, [aria-disabled="true"], [data-loading]):active,
+    > .el-tooltip > .el-button:not(:disabled, [aria-disabled="true"], [data-loading]):active {
+      transform: none;
+    }
+
     &[data-orientation="vertical"] {
       > :is(.el-button, .el-tooltip) {
         margin-block-start: var(--group-offset);

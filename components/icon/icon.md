@@ -111,7 +111,7 @@ HTML 단계의 아이콘 명세입니다. 이후 Shadow DOM Custom Element로 �
 - 크기는 `--el-size-*`
 - 색은 `inherit`, SVG는 부모 크기를 채움
 
-미리보기 공통 레이아웃은 `docs/styles/preview.css`, 이 페이지에만 필요한 스타일은 `icon.html`에 두고, 컴포넌트 CSS에 넣지 않습니다.
+미리보기 공통 레이아웃은 `docs/styles/docs.css`와 `docs/styles/code-view.css`, 이 페이지에만 필요한 스타일은 `icon.html`에 두고, 컴포넌트 CSS에 넣지 않습니다.
 
 ## 연동과 상태 변경
 
@@ -133,12 +133,12 @@ icon.setAttribute("aria-label", statusLabel);
 
 ## 라이브러리와 이름 매핑
 
-Docs에서 테마 전환 동작은 라이트 모드에서 `moon-line`, 다크 모드에서 `sun-line`을 표시합니다. 버튼에 접근 가능한 이름과 `aria-pressed`를 제공하고 아이콘은 장식으로 숨깁니다.
+Docs에서 테마 전환 동작은 라이트 모드에서 `moon-line`, 다크 모드에서 `sun-line`을 표시합니다. 버튼에 접근 가능한 이름과 `aria-pressed`를 제공하고 아이콘은 장식으로 숨깁니다. 문서 공통 UI와 컴포넌트 미리보기는 `remix-docs.css`를 쓰고, 전체 목록이 필요한 Icons 페이지만 `remix-icon.css`를 씁니다. 같은 페이지에서 두 파일을 함께 불러오지 않습니다.
 
-공통 CSS와 icon.css 뒤에 필요한 매핑 CSS만 연결합니다. 다음 예시는 저장소 루트 기준입니다.
+공통 CSS와 icon.css 뒤에 필요한 매핑 CSS만 연결합니다. 전체 매핑과 선택 매핑은 같은 마크업을 사용합니다. 다음 예시는 저장소 루트 기준입니다.
 
 ```html
-<link rel="stylesheet" href="./assets/icons/remix-icon.css">
+<link rel="stylesheet" href="./assets/icons/remix-docs.css">
 <span class="el-icon" data-icon-library="remix" data-name="home-line" role="img" aria-label="홈"></span>
 <span class="el-icon" data-icon-library="remix" data-name="check-line" aria-hidden="true"></span>
 ```
@@ -157,10 +157,19 @@ Node.js 24에서 추가 패키지 없이 실행합니다. `assets/icons/generate
 ```js
 [
   { id: "original", source: "assets/icons/original", output: "assets/icons/original.css" },
-  { id: "remix", source: "assets/icons/remixIcon", include: ["home-line", "check-line"], output: "assets/icons/remix-icon.css" },
+  {
+    id: "remix",
+    source: "assets/icons/remixIcon",
+    outputs: [
+      { output: "assets/icons/remix-icon.css", include: "*" },
+      { output: "assets/icons/remix-docs.css", include: ["home-line", "check-line"] },
+    ],
+  },
 ]
 ```
 
-1. SVG를 추가하거나 삭제합니다. 하위 폴더까지 검색합니다. include 생략 또는 "*"는 전체이며 배열은 선택 목록입니다. 파일명 충돌은 `getName: ({ file, stem }) => ...`으로 이름을 변경하거나 null을 반환해 제외합니다.
-2. 통합 목록의 icons에는 별칭과 원본 라이브러리의 이름을 연결합니다. 원본의 include와 무관하게 전체 원본에서 찾습니다. 원본 설정에서 output을 생략하면 통합용으로만 사용합니다.
-3. `node assets/icons/generate-icons/generate-icons.mjs`로 CSS를 재생성하고 `node assets/icons/generate-icons/generate-icons.mjs --check`로 일치 여부를 확인합니다. 삭제한 이름을 참조하는 목록도 갱신합니다. 설정에서 출력 파일을 제거한 경우 이전 CSS는 직접 정리합니다.
+라이브러리 `id`와 출력 파일 이름은 따로 관리합니다. 한 라이브러리에서 전체 매핑과 여러 선택 매핑을 만들 수 있습니다. 이전처럼 `output`과 `include`를 라이브러리에 직접 적어도 됩니다.
+
+1. SVG를 추가하거나 삭제합니다. 하위 폴더까지 검색하며 같은 원본은 한 번만 읽습니다. include 생략 또는 "*"는 전체이며 배열은 선택 목록입니다. 파일명 충돌은 `getName: ({ file, stem }) => ...`으로 이름을 변경하거나 null을 반환해 제외합니다.
+2. 통합 목록의 icons에는 별칭과 원본 라이브러리의 이름을 연결합니다. 원본의 include와 무관하게 전체 원본에서 찾습니다. 원본 설정에서 output과 outputs를 생략하면 통합용으로만 사용합니다.
+3. `node assets/icons/generate-icons/generate-icons.mjs`로 CSS를 재생성하고 `node assets/icons/generate-icons/generate-icons.mjs --check`로 일치 여부를 확인합니다. 없는 이름, 중복 출력 경로, 잘못된 상대 경로는 생성 전에 실패합니다. 삭제한 이름을 참조하는 목록도 갱신합니다. 설정에서 출력 파일을 제거한 경우 이전 CSS는 직접 정리합니다.

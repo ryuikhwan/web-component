@@ -11,7 +11,7 @@
 
 ## 사용 방법
 
-저장소 루트 기준으로 다음 순서로 로드합니다. 아이콘이 없으면 icon.css와 remix-icon.css를 생략할 수 있습니다. badge.js는 비어 있으며 초기화도 필요 없습니다.
+저장소 루트 기준으로 다음 순서로 로드합니다. 아이콘이 없으면 icon.css와 매핑 CSS를 생략할 수 있습니다. badge.js는 비어 있으며 초기화도 필요 없습니다.
 
 ```html
 <link rel="stylesheet" href="styles/color.css">

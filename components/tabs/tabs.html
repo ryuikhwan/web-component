@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="../button/button.css">
   <link rel="stylesheet" href="../tabs/tabs.css">
   <link rel="stylesheet" href="../tooltip/tooltip.css">
-  <link rel="stylesheet" href="../../assets/icons/remix-icon.css">
+  <link rel="stylesheet" href="../../assets/icons/remix-docs.css">
   <link rel="stylesheet" href="../../docs/styles/docs.css">
   <link rel="stylesheet" href="../../docs/styles/code-view.css">
   <script type="module" src="../../docs/scripts/docs.js"></script>
@@ -21,7 +21,7 @@
   <script type="module" src="../tooltip/tooltip.js"></script>
   <style>
     .docs-preview, .docs-preview .docs-preview__theme, .docs-preview .docs-preview__block { grid-template-columns: minmax(0, 1fr); }
-    .docs-preview .el-tabs-scroll, .docs-preview .docs-preview__tabs-sample { max-inline-size: 420px; }
+    .docs-preview .el-tabs-scroll, .docs-preview .docs-preview__tabs-sample { max-inline-size: min(420px, 100%); }
     .docs-preview dialog {
       inline-size: min(420px, 70vw);
       padding: var(--space-600);

@@ -57,7 +57,8 @@
 
 - 각 항목에 고유한 value와 초기 aria-pressed를 제공합니다. 생략한 일반 버튼, 링크, 툴팁 본문은 선택 대상에서 제외합니다. none에서 명시적으로 선언한 토글은 서로 독립적입니다.
 - single은 선택된 버튼을 다시 누르면 해제합니다. 새 항목 선택 시 기존 선택을 해제하며 이벤트는 누른 버튼에서 한 번만 발생합니다. multiple은 누른 항목만 전환합니다. 폼 전송이 필요한 라디오 입력은 Segmented를 사용합니다.
-- `buttonchange`의 `detail.values`는 DOM 순서로 aria-pressed가 true인 항목만 포함합니다. mixed는 포함하지 않습니다. 비활성·로딩 버튼은 직접 누를 수 없습니다.
+- `buttonchange`의 `detail.values`는 DOM 순서로 aria-pressed가 true인 항목만 포함합니다. mixed는 포함하지 않습니다. 그룹은 일부 항목이 선택됐다는 이유로 다른 버튼에 mixed를 넣지 않습니다. mixed는 앱이 실제 데이터에 따라 지정합니다. 비활성·로딩 버튼은 직접 누를 수 없습니다.
+- 연결형 그룹에서는 누르는 동안의 scale을 적용하지 않아 맞닿은 버튼 사이에 틈이 생기지 않습니다. 분리형과 단독 버튼의 눌림 효과는 유지합니다. 선택 상태에서도 hover, active, focus-visible이 동작합니다.
 - 초기 렌더링, 비동기 데이터 반영, 선택 모드 변경 시 single에 최대 한 개의 true만 지정하는 것은 앱의 책임입니다. 외부 제어 및 이벤트 규칙은 [Button 명세](../button/button.md)를 따릅니다.
 
 ```js

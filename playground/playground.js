@@ -114,7 +114,7 @@ let runID = 0;
 let dark = matchMedia("(prefers-color-scheme: dark)").matches;
 const current = () => drafts.get(component.value);
 const names = Object.keys(examples);
-const common = ["styles/color.css", "styles/token.css", "styles/base.css", "docs/styles/preview.css"];
+const common = ["styles/color.css", "styles/token.css", "styles/base.css", "docs/styles/docs.css", "docs/styles/code-view.css"];
 const pathFor = (name, ext) => `components/${name}/${name}.${ext}`;
 const original = (name, ext) => assets.get(pathFor(name, ext));
 const files = $("#files");

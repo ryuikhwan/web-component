@@ -17,8 +17,10 @@ HTML 단계의 버튼 명세입니다. 이후 Shadow DOM Custom Element로 옮�
 ```
 
 - `aria-pressed` 생략 시 일반 버튼입니다. 토글은 명시적인 `button type="button"`에 사용하고 같은 레이블을 유지합니다. 링크와 제출 버튼에는 사용하지 않습니다.
-- `false`는 해제, `true`는 선택, `mixed`는 일부 적용입니다. 일부 적용은 앱이 지정하며 다음 조작에서 true로 바뀝니다. `aria-selected`나 별도 data 속성을 동기화할 필요가 없습니다.
-- `:active`는 누르는 동안만 적용됩니다. 선택 후 solid는 누름 색을 유지하고, outline과 ghost는 옅은 배경으로 표시합니다. 선택 상태에 별도 그림자나 추가 테두리는 두지 않습니다. `--el-button-bg-selected`와 `--el-button-selected-active`로 선택 배경과 선택 중 누름 배경을 조정합니다. text는 투명한 배경과 굵은 글자로 표시합니다. link는 이동용으로 권장합니다.
+- `aria-pressed="false"`는 해제, `"true"`는 선택, `"mixed"`는 여러 대상의 상태가 섞인 경우입니다. `aria-pressed`가 없는 일반 버튼은 토글하지 않습니다. 선택 상태는 `aria-pressed`만 사용하며 `data-selected`, `data-active`, `data-mixed`를 두지 않습니다. `aria-selected`를 맞출 필요도 없습니다.
+- `mixed`는 텍스트 편집기의 굵게처럼 여러 대상의 값이 다를 때 앱이 직접 지정합니다. 컴포넌트와 Button Group은 일부 버튼이 선택됐다는 이유로 mixed를 계산하지 않습니다. mixed에서 누르면 `true`가 되고, 이후에는 `true`와 `false`만 전환합니다. mixed 전용 API나 스크립트는 없습니다. 현재 mixed는 selected와 같은 스타일을 쓰며 두꺼운 테두리, 점선, 별도 아이콘을 추가하지 않습니다. 혼합 상태를 알려야 하는 화면에서는 보조 설명으로 상태를 전달합니다.
+- `:active`는 누르는 동안만 적용되고, selected는 `aria-pressed="true"` 또는 `"mixed"`가 유지되는 상태입니다. 선택 중에도 hover, active, focus-visible이 동작합니다. 선택 후 solid는 누름 색을 유지하고, outline과 ghost는 옅은 배경으로 표시합니다. 선택 상태에 별도 그림자나 추가 테두리는 두지 않습니다. `--el-button-bg-selected`와 `--el-button-selected-active`로 선택 배경과 선택 중 누름 배경을 조정합니다. text는 투명한 배경과 굵은 글자로 표시합니다. link는 이동용으로 권장하며 hover 시에만 밑줄을 표시하고 배경색을 넣지 않습니다.
+- 외부에서 `aria-pressed`를 바꾸면 스타일이 즉시 반영됩니다. 비활성·로딩 중에는 선택이 바뀌지 않습니다.
 - `button.js`를 한 번 로드하면 클릭과 키보드의 네이티브 click으로 동작합니다. 변경 직후 해당 버튼에서 `buttonchange`가 한 번 발생합니다. 이 이벤트는 버블링하고 composed가 true입니다. `detail.value`는 누른 버튼의 문자열 value, `selected`는 변경 후 boolean, `values`는 선택된 값의 배열입니다. 단독 토글은 선택 시 한 값, 해제 시 빈 배열입니다.
 - React·Vue 등에서 앱이 직접 제어하면 버튼의 click 핸들러에서 `event.preventDefault()` 후 상태를 갱신하고 `aria-pressed`를 렌더링합니다. 문서의 위임 핸들러는 취소된 클릭을 무시합니다. 외부 속성 변경은 이벤트를 만들지 않습니다.
 
@@ -72,7 +74,7 @@ favorite.addEventListener("buttonchange", event => {
 - `negative`
 - `warning`
 
-`primary`는 퍼플, `secondary`는 핑크입니다. `muted`는 회색 바탕의 보조 동작으로 사용하고, `neutral`은 테마에 따라 흑백의 강한 대비를 제공합니다. `muted`의 outline은 neutral보다 옅은 테두리를 사용합니다.
+`primary`는 퍼플, `secondary`는 핑크입니다. `muted`는 회색 바탕의 보조 동작으로 사용하고, `neutral`은 테마에 따라 흑백의 강한 대비를 제공합니다. outline 테두리는 배경과 3:1 이상 대비되는 `--color-*-stroke`를 사용합니다.
 
 ```html
 <button type="button" class="el-button" data-color="muted"><span class="label">취소</span></button>
@@ -132,7 +134,7 @@ favorite.addEventListener("buttonchange", event => {
 </button>
 ```
 
-아래 아이콘 예제는 `icon.css` 뒤에 `assets/icons/remix-icon.css`를 연결합니다.
+아래 아이콘 예제는 `icon.css` 뒤에 필요한 매핑 CSS를 연결합니다. 문서 미리보기는 `assets/icons/remix-docs.css`를 사용합니다.
 
 아이콘 + 텍스트:
 

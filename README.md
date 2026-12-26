@@ -13,7 +13,10 @@
 ├── README.md
 ├── assets/
 │   ├── fonts/
-│   ├── icons/generate-icons/
+│   ├── icons/
+│   │   ├── generate-icons/
+│   │   ├── remix-icon.css
+│   │   └── remix-docs.css
 │   └── images/.gitkeep
 ├── components/
 │   ├── components.css
@@ -81,7 +84,7 @@
 
 ```html
 <link rel="stylesheet" href="components/components.css">
-<link rel="stylesheet" href="assets/icons/remix-icon.css">
+<link rel="stylesheet" href="assets/icons/remix-docs.css">
 <script type="module" src="components/components.js"></script>
 ```
 
@@ -104,11 +107,11 @@ CSS @import와 ES Module은 원본 파일을 각각 요청합니다. Button Grou
 
 저장소 루트에서 `python -m http.server 8000`을 실행하고 [시작 페이지](http://localhost:8000/)에서 컴포넌트를 선택합니다.
 
-[overview.html](docs/pages/overview.html)는 각 컴포넌트 HTML로 직접 연결합니다. 루트 [index.html](index.html)는 overview로 이동합니다. 예제는 `components/<name>/<name>.html`에서 한 번만 작성하며 Playground 소스 보기도 이 파일을 읽습니다. 서비스에는 사용하는 컴포넌트의 CSS와 필요한 JS만 추가합니다. 문서용 스타일과 스크립트는 배포 의존성에서 제외합니다.
+루트 [index.html](index.html)는 Foundation과 Native Components 목록을 두고 각 HTML로 직접 연결합니다. 예제는 `components/<name>/<name>.html`에서 한 번만 작성하며 Playground 소스 보기도 이 파일을 읽습니다. 서비스에는 사용하는 컴포넌트의 CSS와 필요한 JS만 추가합니다. 문서용 스타일과 스크립트는 배포 의존성에서 제외합니다.
 
-overview 목록의 분류별 링크가 좌측 메뉴의 원본입니다. overview에는 좌측 메뉴와 우측 목차를 두지 않습니다. 우측 목차는 페이지의 제목과 id를 읽습니다. 작은 화면에서는 헤더의 문서 탐색 버튼으로 두 메뉴를 엽니다.
+목록의 분류별 링크가 좌측 메뉴의 원본입니다. 시작 페이지에는 좌측 메뉴와 우측 목차를 두지 않습니다. 우측 목차는 페이지의 제목과 id를 읽습니다. 작은 화면에서는 헤더의 문서 탐색 버튼으로 헤더 메뉴와 좌우 탐색을 엽니다.
 
-각 예제는 .docs-theme 안의 제목별로 나누고, 한 행만 따로 보여줄 때 data-example을 사용합니다. HTML은 초기 마크업에서 읽고, script 모듈의 data-for에 대응하는 예제 선택자를 지정하면 JS 탭이 추가됩니다. 코드는 처음에 95px까지 보이고, 넘치면 가운데 코드 더 보기로 최대 300px까지 펼친 뒤 스크롤합니다. 펼치면 같은 버튼이 오른쪽 아래로 이동하고 코드 접기로 바뀝니다. 복사 왼쪽의 코드 다 보기는 높이 제한 없이 전체를 열고, 다시 누르면 95px로 접습니다. 코드와 상세 명세 복사는 HTTPS 또는 localhost에서 동작합니다. 손잡이를 드래그하거나 방향키와 Home, End로 너비를 변경합니다.
+각 예제는 `.docs-preview__theme` 안의 제목별로 나누고, 한 행만 따로 보여줄 때 `data-example`을 사용합니다. HTML은 초기 마크업에서 읽고, script 모듈의 data-for에 대응하는 예제 선택자를 지정하면 JS 탭이 추가됩니다. 코드는 처음에 95px까지 보이고, 넘치면 가운데 코드 더 보기로 최대 300px까지 펼친 뒤 스크롤합니다. 펼치면 같은 버튼이 오른쪽 아래로 이동하고 코드 접기로 바뀝니다. 복사 왼쪽의 코드 다 보기는 높이 제한 없이 전체를 열고, 다시 누르면 95px로 접습니다. 코드와 상세 명세 복사는 HTTPS 또는 localhost에서 동작합니다. 손잡이를 드래그하거나 방향키와 Home, End로 너비를 변경합니다.
 
 기존 회색 secondary를 유지하려면 data-color를 muted로 변경합니다. primary는 퍼플, secondary는 핑크, neutral은 흑백입니다.
 
@@ -135,10 +138,13 @@ python -m pip install playwright
 python -m playwright install chromium
 python tests/components.py
 python tests/docs.py
+python tests/playground.py
+python tests/contrast.py
+node --test tests/icons.mjs
 ```
 
 기존 Chromium 실행 파일은 `CHROMIUM_PATH` 환경 변수로 지정할 수 있습니다. 테스트는 임시 로컬 서버를 열고 루트 미리보기에서 시작합니다.
 
 ## 아이콘 매핑
 
-[Icon 명세](components/icon/icon.md#라이브러리와-이름-매핑)에 따라 `assets/icons/generate-icons/icon-libraries.mjs`를 설정하고 `node assets/icons/generate-icons/generate-icons.mjs`로 전체 또는 선택한 아이콘 CSS를 생성합니다.
+[Icon 명세](components/icon/icon.md#라이브러리와-이름-매핑)에 따라 `assets/icons/generate-icons/icon-libraries.mjs`를 설정하고 `node assets/icons/generate-icons/generate-icons.mjs`로 전체 매핑 `remix-icon.css`와 문서용 선택 매핑 `remix-docs.css`를 생성합니다. 두 파일은 같은 `.el-icon` 마크업을 사용합니다.

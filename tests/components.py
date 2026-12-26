@@ -7,9 +7,44 @@ from threading import Thread
 from playwright.sync_api import expect, sync_playwright
 
 
+def watch(page):
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("response", lambda response: errors.append(f"{response.status} {response.url}")
+            if response.status >= 400 and not response.url.endswith("/favicon.ico") else None)
+    return errors
+
+
+def open_menu(page):
+    if page.viewport_size["width"] <= 1000:
+        menu = page.locator(".docs-header__menu")
+        if menu.get_attribute("aria-expanded") != "true":
+            menu.click()
+            expect(menu).to_have_attribute("aria-expanded", "true")
+
+
+def open_listed(page, name):
+    page.locator("main.docs").get_by_role("link", name=name, exact=True).click()
+
+
+def go_catalog(page):
+    open_menu(page)
+    page.get_by_role("link", name="YOUI Docs").click()
+    expect(page.get_by_role("heading", name="Native Components")).to_be_visible()
+
+
+def example_for(page, heading_id):
+    return page.locator(f".docs-preview__block:has(#{heading_id}) .docs-example")
+
+
+def demo(page):
+    return page.locator(".docs-example__demo")
+
+
 def check_docs(page, url):
+    errors = watch(page)
     page.goto(url)
-    page.get_by_role("link", name="Docs", exact=True).click()
+    expect(page.get_by_role("heading", name="Foundation")).to_be_visible()
     scale = page.evaluate("""() => {
       const css = getComputedStyle(document.documentElement);
       return "t1 t2 t3 t4 s1 s2 s3 s4 m l1 l2 l3 l4".split(" ").map(key =>
@@ -19,33 +54,31 @@ def check_docs(page, url):
     theme = page.get_by_role("button", name="다크 모드")
     theme.click()
     expect(theme).to_have_attribute("aria-pressed", "true")
-    expect(theme.locator(".docs-icon")).to_have_css("mask-image", re.compile("sun-line.svg"))
+    expect(theme.locator(".el-icon")).to_have_css("mask-image", re.compile("sun-line.svg"))
     theme.click()
-    page.get_by_role("link", name="Button", exact=True).click()
+    open_listed(page, "Button")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    for name in ("Variants", "Color"):
-        example = page.locator(".docs-example").filter(has=page.get_by_role("heading", name=name, exact=True))
-        demo = example.locator(".docs-example__demo")
-        width = demo.bounding_box()["width"]
+    for name, heading_id in (("Variants", "variants"), ("Color", "color")):
+        example = example_for(page, heading_id)
+        sample = example.locator(".docs-example__demo")
+        width = sample.bounding_box()["width"]
         example.get_by_role("slider").press("Home")
-        assert demo.bounding_box()["width"] < width
+        assert sample.bounding_box()["width"] < width
         example.get_by_role("slider").press("End")
         expect(example.get_by_role("tab", name="HTML")).to_be_visible()
-        assert example.locator("code").inner_text().count("<button") == demo.locator("button").count()
-        expect(example.get_by_role("button", name="코드 복사").locator(".docs-icon")).to_have_css("mask-image", re.compile("file-copy-line.svg"))
-        expect(example.locator(".docs-example__grip .docs-icon")).to_have_css("mask-image", re.compile("expand-left-right-line.svg"))
-    page.get_by_role("link", name="YOUI Docs").click()
-    expect(page.get_by_role("heading", name="Native Components")).to_be_visible()
+        assert example.locator("code").inner_text().count("<button") == sample.locator("button").count()
+        expect(example.get_by_role("button", name="코드 복사").locator(".el-icon")).to_have_css("mask-image", re.compile("file-copy-line.svg"))
+        expect(example.locator(".docs-example__grip .el-icon")).to_have_css("mask-image", re.compile("expand-left-right-line.svg"))
+    go_catalog(page)
+    assert not errors, errors
 
 
 def check_examples(page, url):
-    errors = []
-    page.on("pageerror", lambda error: errors.append(str(error)))
+    errors = watch(page)
 
     def preview(name):
         page.goto(url)
-        page.get_by_role("link", name="Docs", exact=True).click()
-        page.get_by_role("link", name=name, exact=True).click()
+        open_listed(page, name)
         page.evaluate("document.fonts.ready.then(() => true)")
         assert page.locator(".el-icon[data-name]").evaluate_all("""icons => icons.every(icon =>
           getComputedStyle(icon).maskImage.includes("url("))"""), name
@@ -70,11 +103,11 @@ def check_examples(page, url):
     page.locator("#sync").click()
     expect(page.locator("#sync + .content:popover-open")).to_have_text("모든 변경 사항이 저장되었습니다.")
     preview("Segmented")
-    page.get_by_text("격자", exact=True).click()
+    demo(page).get_by_text("격자", exact=True).click()
     expect(page.locator("#view-result")).to_have_text("보기 방식 · 격자")
     preview("Tabs")
     page.locator("#topic-toggle").click()
-    page.locator("#topics").get_by_text("기획").click()
+    demo(page).locator("#topics").get_by_text("기획").click()
     expect(page.locator("#topic-value")).to_have_text("선택 · 기획")
     page.locator("#topic-toggle").click()
     expect(page.locator("#topics")).to_have_attribute("data-value", "디자인")
@@ -94,30 +127,42 @@ def check_examples(page, url):
     assert not errors, errors
 
 
+def settled_bg(locator):
+    return locator.evaluate("""el => Promise.all(el.getAnimations().map(animation => animation.finished.catch(() => {})))
+      .then(() => getComputedStyle(el).backgroundColor)""")
+
+
 def check_button_styles(page):
     for theme in page.locator("section.docs-preview__theme:has([value=favorite])").all():
         toggle = theme.get_by_role("button", name="즐겨찾기")
-        bg = "el => getComputedStyle(el).backgroundColor"
         page.mouse.move(0, 0)
-        initial = toggle.evaluate(bg)
+        initial = settled_bg(toggle)
         toggle.hover()
-        hover = toggle.evaluate(bg)
+        hover = settled_bg(toggle)
         page.mouse.down()
-        active = toggle.evaluate(bg)
+        active = settled_bg(toggle)
         assert active != hover
         expect(toggle).to_have_attribute("aria-pressed", "false")
         page.mouse.up()
         page.mouse.move(0, 0)
         expect(toggle).to_have_attribute("aria-pressed", "true")
-        assert toggle.evaluate(bg) == active != initial
+        assert settled_bg(toggle) == active != initial
         toggle.hover()
         page.mouse.down()
-        assert toggle.evaluate(bg) != active
+        assert settled_bg(toggle) != active
         page.mouse.up()
         expect(toggle).to_have_attribute("aria-pressed", "false")
         toggle.press("Space")
         expect(toggle).to_have_attribute("aria-pressed", "true")
         expect(theme.get_by_role("button", name="중요")).to_have_css("font-weight", "700")
+        mixed = theme.get_by_role("button", name="굵게")
+        expect(mixed).to_have_attribute("aria-pressed", "mixed")
+        mixed.click()
+        expect(mixed).to_have_attribute("aria-pressed", "true")
+        mixed.evaluate('el => el.setAttribute("aria-pressed", "mixed")')
+        expect(mixed).to_have_attribute("aria-pressed", "mixed")
+        mixed.click()
+        expect(mixed).to_have_attribute("aria-pressed", "true")
         secondary = theme.locator('button[data-color="secondary"]:not([data-variant])')
         neutral = theme.locator('button[data-color="neutral"]:not([data-variant])').first
         background = "el => getComputedStyle(el).backgroundColor"
@@ -144,7 +189,7 @@ def check_button_styles(page):
         expect(label).to_have_css("text-decoration-line", "underline")
         page.mouse.move(0, 0)
         text.focus()
-        for _ in range(7):
+        for _ in range(80):
             if link.evaluate("el => el === document.activeElement"): break
             page.keyboard.press("Tab")
         expect(link).to_be_focused()
@@ -167,12 +212,10 @@ def check_button_styles(page):
 
 
 def check(page, url):
-    errors = []
-    page.on("pageerror", lambda error: errors.append(str(error)))
+    errors = watch(page)
     for name in ("Button", "Icon", "Tooltip"):
         page.goto(url)
-        page.get_by_role("link", name="Docs", exact=True).click()
-        page.get_by_role("link", name=name, exact=True).click()
+        open_listed(page, name)
         expect(page.locator(f".el-{name.lower()}").first).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         if name == "Icon":
@@ -288,11 +331,9 @@ def check(page, url):
 
 
 def check_tabs(page, url):
-    errors = []
-    page.on("pageerror", lambda error: errors.append(str(error)))
+    errors = watch(page)
     page.goto(url)
-    page.get_by_role("link", name="Docs", exact=True).click()
-    page.get_by_role("link", name="Tabs", exact=True).click()
+    open_listed(page, "Tabs")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     project = page.get_by_role("tablist", name="프로젝트", exact=True)
     first = project.get_by_role("tab").first
@@ -307,7 +348,7 @@ def check_tabs(page, url):
     page.keyboard.press("ArrowRight")
     nested = page.get_by_role("tablist", name="작업 상태", exact=True)
     nested.get_by_text("완료").click()
-    expect(page.get_by_text("완료한 작업 12개", exact=True)).to_be_visible()
+    expect(demo(page).get_by_text("완료한 작업 12개", exact=True)).to_be_visible()
     project.get_by_text("작업 목록").press("ArrowRight")
     expect(project.get_by_text("참여자")).to_be_focused()
     page.keyboard.press("Home")
@@ -426,11 +467,9 @@ def check_tabs(page, url):
 
 
 def check_segmented(page, url):
-    errors = []
-    page.on("pageerror", lambda error: errors.append(str(error)))
+    errors = watch(page)
     page.goto(url)
-    page.get_by_role("link", name="Docs", exact=True).click()
-    page.get_by_role("link", name="Segmented", exact=True).click()
+    open_listed(page, "Segmented")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     group = page.get_by_role("radiogroup", name="조회 기간")
     daily, weekly, monthly = group.get_by_role("radio").all()
@@ -440,15 +479,15 @@ def check_segmented(page, url):
     expect(weekly).to_be_checked()
     expect(weekly).to_be_focused()
     assert page.locator("form").evaluate("form => new FormData(form).get('period')") == "주간"
-    page.get_by_text("초기화", exact=True).click()
+    demo(page).get_by_text("초기화", exact=True).click()
     expect(daily).to_be_checked()
     monthly.evaluate("el => el.checked = true")
     expect(monthly).to_be_checked()
     assert monthly.evaluate("el => getComputedStyle(el).boxShadow !== 'none'")
-    expect(page.get_by_role("radio", name="보류")).to_be_disabled()
+    expect(demo(page).get_by_role("radio", name="불가")).to_be_disabled()
     required = page.locator("input[required]")
     assert not required.evaluate("el => el.checkValidity()")
-    page.get_by_text("빠른배송", exact=True).click()
+    demo(page).get_by_text("빠른배송", exact=True).click()
     assert required.evaluate("el => el.checkValidity()")
     widths = page.get_by_role("radiogroup", name="조회 범위").locator("label").evaluate_all(
         "els => els.map(el => el.offsetWidth)")
@@ -457,7 +496,7 @@ def check_segmented(page, url):
     assert sizes == [20, 24, 28, 32, 36, 40]
     expect(page.locator(".el-segmented > label:not(:has(> .label))")).to_have_count(0)
     page.get_by_role("tab", name="상세").click()
-    page.get_by_text("주별", exact=True).click()
+    demo(page).get_by_text("주별", exact=True).click()
     expect(page.get_by_role("radio", name="주별")).to_be_checked()
     group.evaluate("""el => el.insertAdjacentHTML('beforeend',
       '<label><input type="radio" name="period" value="year"><span class="label">연간</span></label>')""")
@@ -536,9 +575,9 @@ def check_style_options(page):
 
 
 def check_badge(page, url):
+    errors = watch(page)
     page.goto(url)
-    page.get_by_role("link", name="Docs", exact=True).click()
-    page.get_by_role("link", name="Badge", exact=True).click()
+    open_listed(page, "Badge")
     expect(page.get_by_role("img", name="접속 중")).to_be_visible()
     expect(page.get_by_role("img", name="승인됨")).to_be_visible()
     expect(page.get_by_role("button", name="받은 편지함")).to_have_accessible_description("읽지 않은 편지 3개")
@@ -551,11 +590,11 @@ def check_badge(page, url):
         assert page.locator(selector).evaluate_all("els => els.map(el => el.offsetHeight)") == expected
     assert page.locator('.el-badge[data-size][data-type="count"]').evaluate_all(
         "els => els.every(el => el.offsetWidth === el.offsetHeight)")
-    text = page.get_by_text("온라인", exact=True)
+    text = demo(page).get_by_text("온라인", exact=True)
     expect(text).to_have_css("padding-left", "0px")
     expect(text).to_have_css("background-color", "rgba(0, 0, 0, 0)")
     assert text.evaluate("el => getComputedStyle(el, '::before').width") == "8px"
-    section = page.locator(".docs-example").filter(has=page.get_by_role("heading", name="Color", exact=True))
+    section = example_for(page, "color")
     badges = section.locator(".el-badge")
     expect(badges).to_have_count(28)
     for variant, prop in (("solid", "backgroundColor"), ("outline", "boxShadow")):
@@ -578,12 +617,13 @@ def check_badge(page, url):
     expect(count).to_be_hidden()
     count.evaluate("el => el.hidden = false")
     expect(count).to_be_visible()
+    assert not errors, errors
 
 
 def check_button_group(page, url):
+    errors = watch(page)
     page.goto(url)
-    page.get_by_role("link", name="Docs", exact=True).click()
-    page.get_by_role("link", name="Button Group", exact=True).click()
+    open_listed(page, "Button Group")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.evaluate("""() => {
       window.changes = [];
@@ -692,6 +732,7 @@ def check_button_group(page, url):
     expect(page.locator("#options")).to_be_visible()
     page.keyboard.press("Escape")
     expect(page.locator("#options")).to_be_hidden()
+    assert not errors, errors
 
 
 if __name__ == "__main__":

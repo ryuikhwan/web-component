@@ -4,22 +4,6 @@
   color-scheme: light;
   scroll-padding-block-start: calc(var(--docs-header-height) + var(--space-400));
 }
-.docs-icon {
-  display: inline-block;
-  flex-shrink: 0;
-  inline-size: 1.25em;
-  block-size: 1.25em;
-  background: currentColor;
-  mask: var(--docs-icon) center / contain no-repeat;
-}
-.docs-icon[data-icon="moon"] { --docs-icon: url("../../assets/icons/remixIcon/Weather/moon-line.svg"); }
-.docs-icon[data-icon="sun"] { --docs-icon: url("../../assets/icons/remixIcon/Weather/sun-line.svg"); }
-.docs-icon[data-icon="menu"] { --docs-icon: url("../../assets/icons/remixIcon/System/menu-line.svg"); }
-.docs-icon[data-icon="close"] { --docs-icon: url("../../assets/icons/remixIcon/System/close-line.svg"); }
-.docs-icon[data-icon="copy"] { --docs-icon: url("../../assets/icons/remixIcon/Document/file-copy-line.svg"); }
-.docs-icon[data-icon="code"] { --docs-icon: url("../../assets/icons/remixIcon/Development/code-line.svg"); }
-.docs-icon[data-icon="resize"] { --docs-icon: url("../../assets/icons/remixIcon/Arrows/expand-left-right-line.svg"); }
-.docs-icon[data-icon="arrow"] { --docs-icon: url("../../assets/icons/remixIcon/Arrows/arrow-right-s-line.svg"); }
 :root[data-theme="dark"], [data-theme="dark"] { color-scheme: dark; }
 html:focus-within { scroll-behavior: auto; }
 @keyframes docs-header-edge { to { opacity: 1; } }

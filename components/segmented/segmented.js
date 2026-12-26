@@ -3,6 +3,13 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const origins = new WeakMap();
 
+  function stop(group, onlyUnchecked = false) {
+    for (const radio of group.querySelectorAll(':scope > label > input[type="radio"]')) {
+      if (onlyUnchecked && radio.checked) continue;
+      for (const animation of radio.getAnimations()) animation.cancel();
+    }
+  }
+
   // 네이티브 선택이 바뀌기 전 위치만 저장합니다. 선택 상태는 항상 :checked가 결정합니다.
   function remember(event) {
     const group = event.target.closest?.(".el-segmented");
@@ -18,6 +25,7 @@
     const radio = event.target;
     if (!radio.matches?.(selector) || !radio.checked) return;
     const group = radio.closest(".el-segmented");
+    stop(group);
     const from = origins.get(group);
     origins.delete(group);
     if (!from || !from.width || reduced.matches || !radio.animate) return;
@@ -34,4 +42,14 @@
       { transform: "none" },
     ], { duration, easing: style.getPropertyValue("--ease-standard").trim() || "ease" });
   }, true);
+  document.addEventListener("change", event => {
+    if (event.target.matches?.(selector)) stop(event.target.closest(".el-segmented"), true);
+  }, true);
+  document.addEventListener("reset", event => {
+    for (const group of event.target.querySelectorAll?.(".el-segmented") || []) stop(group);
+  }, true);
+  reduced.addEventListener("change", () => {
+    if (!reduced.matches) return;
+    for (const group of document.querySelectorAll(".el-segmented")) stop(group);
+  });
 })();
