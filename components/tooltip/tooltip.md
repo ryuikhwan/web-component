@@ -8,6 +8,16 @@ HTML 단계의 툴팁 명세입니다. 이후 Shadow DOM Custom Element로 옮�
 
 ## 파일
 
+저장소 루트의 HTML에서 다음 순서로 한 번만 연결합니다. 공통 CSS가 이미 있다면 중복 연결하지 않습니다.
+
+```html
+<link rel="stylesheet" href="styles/color.css">
+<link rel="stylesheet" href="styles/token.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="components/tooltip/tooltip.css">
+<script type="module" src="components/tooltip/tooltip.js"></script>
+```
+
 - 구현과 미리보기는 `components/tooltip/`에 둡니다.
 - `docs/`는 이 컴포넌트를 불러와 설명합니다.
 

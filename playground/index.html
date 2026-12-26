@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+  <link rel="icon" href="../assets/icons/remixIcon/Design/grid-line.svg" type="image/svg+xml">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>Playground · Web Components</title>
@@ -9,27 +10,24 @@
   <link rel="stylesheet" href="../styles/base.css">
   <link rel="stylesheet" href="../components/icon/icon.css">
   <link rel="stylesheet" href="../assets/icons/remix-docs.css">
-  <link rel="stylesheet" href="playground.css?v=3">
-  <script src="playground.js?v=2" defer></script>
+  <link rel="stylesheet" href="../components/button/button.css">
+  <link rel="stylesheet" href="../docs/styles/docs.css">
+  <link rel="stylesheet" href="playground.css">
+  <script type="module" src="../docs/scripts/docs.js"></script>
+  <script type="module" src="../components/button/button.js"></script>
+  <script type="module" src="playground.js"></script>
 </head>
 <body>
-  <header>
-    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="9" fill="currentColor"/>
-      <path d="M7 12 16 7l9 5-9 5zM7 17l9 5 9-5M7 22l9 5 9-5" stroke="white" fill="none" stroke-width="1.7" stroke-linejoin="round"/>
-    </svg>
-    <h1>Playground</h1>
-    <select id="component" aria-label="컴포넌트"></select>
-  </header>
-  <main inert>
+  <main inert aria-busy="true">
+    <div class="playground-title">
+      <h1>Playground</h1>
+      <select id="component" aria-label="컴포넌트" disabled></select>
+    </div>
     <section class="canvas" aria-label="미리보기">
       <div class="tools">
         <strong>미리보기</strong>
         <span id="size"></span>
-        <button id="theme" aria-label="다크 테마" title="다크 테마" aria-pressed="false">
-          <span class="el-icon" data-size="lg" data-icon-library="remix" data-name="moon-line" aria-hidden="true"></span>
-        </button>
-        <button id="expand" aria-label="미리보기 확대" title="미리보기 확대" aria-pressed="false">
+        <button type="button" class="el-button" data-variant="ghost" data-shape="icon-square" data-color="neutral" id="expand" aria-label="미리보기 확대" title="미리보기 확대" aria-pressed="false">
           <span class="el-icon" data-size="lg" data-icon-library="remix" data-name="fullscreen-line" aria-hidden="true"></span>
         </button>
       </div>
@@ -38,12 +36,12 @@
     </section>
     <section class="panel" aria-label="편집">
       <nav aria-label="편집 모드">
-        <button data-mode="options" aria-pressed="true">옵션</button>
-        <button data-mode="html" aria-pressed="false">HTML</button>
-        <button data-mode="css" aria-pressed="false">CSS</button>
-        <button data-mode="js" aria-pressed="false">JS</button>
-        <button data-mode="source" aria-pressed="false">소스</button>
-        <button id="run" title="JS 실행" hidden>▷ 실행</button>
+        <button type="button" class="el-button" data-variant="ghost" data-mode="options" aria-pressed="true">옵션</button>
+        <button type="button" class="el-button" data-variant="ghost" data-mode="html" aria-pressed="false">HTML</button>
+        <button type="button" class="el-button" data-variant="ghost" data-mode="css" aria-pressed="false">CSS</button>
+        <button type="button" class="el-button" data-variant="ghost" data-mode="js" aria-pressed="false">JS</button>
+        <button type="button" class="el-button" data-variant="ghost" data-mode="source" aria-pressed="false">소스</button>
+        <button type="button" class="el-button" data-variant="solid" id="run" title="JS 실행" hidden>실행</button>
       </nav>
       <div id="options"></div>
       <select id="files" aria-label="원본 파일" hidden></select>
@@ -51,23 +49,23 @@
       <div id="suggestions" aria-label="자동완성 후보" hidden></div>
       <div id="keys" aria-label="코드 입력 도구" hidden></div>
       <div class="actions">
-        <button id="reset">초기화</button>
-        <button id="export" title="전체 코드 내보내기" aria-label="전체 코드 내보내기">
+        <button type="button" class="el-button" data-variant="ghost" data-color="neutral" id="reset">초기화</button>
+        <button type="button" class="el-button" data-variant="ghost" data-shape="icon-square" data-color="neutral" id="export" title="전체 코드 내보내기" aria-label="전체 코드 내보내기">
           <span class="el-icon" data-size="lg" data-icon-library="remix" data-name="download-line" aria-hidden="true"></span>
         </button>
-        <button id="copy">복사</button>
-        <button id="save">기기 저장</button>
+        <button type="button" class="el-button" data-variant="outline" id="copy">복사</button>
+        <button type="button" class="el-button" data-variant="solid" id="save">기기 저장</button>
       </div>
       <output id="status">컴포넌트 불러오는 중…</output>
     </section>
   </main>
   <dialog>
     <form method="dialog">
-      <h2>기본 예제로 되돌릴까?</h2>
-      <p>이 컴포넌트의 편집 내용과 기기에 저장한 코드가 삭제돼.</p>
+      <h2>기본 예제로 되돌릴까요?</h2>
+      <p>이 컴포넌트의 편집 내용과 기기에 저장한 코드가 삭제됩니다.</p>
       <div class="actions">
-        <button value="cancel" autofocus>취소</button>
-        <button value="reset">초기화</button>
+        <button class="el-button" data-variant="outline" data-color="neutral" value="cancel" autofocus>취소</button>
+        <button class="el-button" data-color="negative" value="reset">초기화</button>
       </div>
     </form>
   </dialog>

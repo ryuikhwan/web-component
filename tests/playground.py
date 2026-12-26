@@ -57,7 +57,17 @@ def check(page, url):
     select.select_option("button")
     page.select_option('[name="data-size"]', "lg")
     expect(frame.locator(".el-button")).to_have_css("height", "36px")
-    page.click("#theme")
+    if not url.startswith("file:"):
+        expect(page.locator(".docs-header")).to_have_count(1)
+        expect(page.locator(".docs-header__nav [aria-current]")).to_have_text("Playground")
+        if page.viewport_size["width"] <= 1000:
+            page.locator(".docs-header__menu").tap()
+            expect(page.locator("main")).to_have_attribute("inert", "")
+            page.keyboard.press("Escape")
+            expect(page.locator("main")).not_to_have_attribute("inert", "")
+        page.locator(".docs-header__actions button[aria-pressed]").click()
+        expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+        expect(frame.locator("html")).to_have_attribute("data-theme", "dark")
     page.click("#expand")
     expect(page.locator(".panel")).to_be_hidden()
     page.click("#expand")
@@ -74,6 +84,9 @@ def check(page, url):
     assert editor.input_value().endswith("el-button")
     editor.fill('<button class="el-button">수정</button>')
     expect(frame.locator("button")).to_have_text("수정")
+    if not url.startswith("file:"):
+        page.locator("#copy").click()
+        assert page.evaluate("navigator.clipboard.readText()") == editor.input_value()
     page.click('[data-mode="css"]')
     editor.fill(".el-button { color: var(--color-primary-f")
     page.locator("#suggestions").get_by_text("--color-primary-fg", exact=True).click()
@@ -127,7 +140,8 @@ if __name__ == "__main__":
         url = f"http://127.0.0.1:{server.server_port}/"
         for width, height in [(320, 568), (390, 844), (1280, 800)]:
             page = browser.new_page(viewport={"width": width, "height": height},
-                                    has_touch=width < 800, is_mobile=width < 800)
+                                    has_touch=width < 800, is_mobile=width < 800,
+                                    permissions=["clipboard-read", "clipboard-write"])
             page.set_default_timeout(5000)
             check(page, url)
             print("PASS", width)

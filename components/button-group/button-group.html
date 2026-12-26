@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+  <link rel="icon" href="../../assets/icons/remixIcon/Design/grid-line.svg" type="image/svg+xml">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Button Group · Web Components</title>
@@ -27,6 +28,37 @@
       <h1>Button Group</h1>
       <p>서로 관련된 작업을 한 줄이나 한 열에 배치합니다.</p>
     </header>
+    <section class="docs-preview__block" data-quick-start>
+      <h2 id="quick-start">빠른 시작</h2>
+      <p>배치는 CSS만 사용합니다. 아래 단일 선택 예제는 button.js가 필요합니다.</p>
+      <dl class="docs-preview__options">
+        <dt>초기값</dt><dd>각 버튼의 value는 고유해야 합니다. single에서는 처음부터 true를 최대 하나만 지정합니다.</dd>
+        <dt>결과</dt><dd>buttonchange의 detail.values는 선택된 값의 배열입니다. 모두 해제하면 빈 배열입니다.</dd>
+      </dl>
+      <p>전체 HTML은 저장소 루트에 저장해 HTTP로 엽니다. 이미 파일을 연결한 화면에서는 마크업만 복사하세요.</p>
+      <div class="docs-quick-actions"></div>
+      <pre><code data-language="html" data-setup>&lt;link rel="stylesheet" href="styles/color.css"&gt;
+&lt;link rel="stylesheet" href="styles/token.css"&gt;
+&lt;link rel="stylesheet" href="styles/base.css"&gt;
+&lt;link rel="stylesheet" href="components/button/button.css"&gt;
+&lt;link rel="stylesheet" href="components/button-group/button-group.css"&gt;
+&lt;script type="module" src="components/button/button.js"&gt;&lt;/script&gt;</code></pre>
+      <pre><code data-language="html" data-markup>&lt;div class="el-button-group" role="group" aria-label="정렬" data-selection="single"&gt;
+  &lt;button type="button" class="el-button" value="left" aria-pressed="true"&gt;
+    &lt;span class="label"&gt;왼쪽&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;button type="button" class="el-button" value="right" aria-pressed="false"&gt;
+    &lt;span class="label"&gt;오른쪽&lt;/span&gt;
+  &lt;/button&gt;
+&lt;/div&gt;</code></pre>
+      <p>선택값을 저장할 때 각 버튼의 aria-pressed를 함께 갱신합니다. 폼에 한 값을 제출하려면 Segmented를 사용하세요.</p>
+      <details>
+        <summary>기존 프로젝트에 적용하기 · MPA / SPA</summary>
+        <p>공통 레이아웃의 head에 첫 블록을 한 번만 연결하고 본문에 두 번째 블록을 넣습니다. CSS와 JS는 서버 경로에 맞게 조정하세요. styles와 assets/fonts의 상대 경로를 유지하세요. base.css는 페이지 전체의 기본 스타일을 바꾸므로 기존 초기화 규칙과 함께 확인하세요.</p>
+        <p>MPA는 서버가 초기값을 HTML에 출력합니다. SPA는 앱 진입점에서 필요한 파일을 한 번만 로드하고 화면에서는 마크업과 상태만 바꿉니다. 화면마다 init을 호출하지 않습니다. 앱이 등록한 이벤트는 화면을 제거할 때 해제하세요.</p>
+        <p>문서용 파일, 외부 CDN, Node.js는 필요 없습니다. 모듈을 사용하는 경우 파일을 직접 여는 대신 서버가 JS를 JavaScript MIME 형식으로 제공하는지 확인하세요. <a href="#script">Script 설명</a></p>
+      </details>
+    </section>
     <section class="docs-preview__block">
       <h2 id="options-guide">사용법과 속성</h2>
       <dl class="docs-preview__options">
@@ -50,9 +82,13 @@
         <dd>가로 분리형에서 줄바꿈을 허용합니다.</dd>
         <dt><code>data-full-width</code> / <code>data-equal</code></dt>
         <dd>전체 너비와 균등 분할을 각각 적용합니다.</dd>
-        <dt>스크립트</dt>
-        <dd>배치에는 JS가 필요 없습니다. 토글 선택은 <code>button.js</code>, 툴팁은 <code>tooltip.js</code>를 한 번 로드하면 됩니다. <code>button-group.js</code>는 선택 모드를 처리합니다.</dd>
       </dl>
+    </section>
+    <section class="docs-preview__block" lang="en">
+      <h2 id="script">Script</h2>
+      <p>Layout needs only CSS. Load the Button module once to handle <code>data-selection</code>. The empty <code>button-group.js</code> file has no runtime role. For tooltips, also load <code>components/tooltip/tooltip.css</code> and <code>components/tooltip/tooltip.js</code>.</p>
+      <p>Set a unique <code>value</code> and an explicit <code>aria-pressed</code> on each toggle button. In <code>single</code> mode, clicking the selected button clears it. In <code>multiple</code> mode, only the clicked button changes. Read <code>event.detail.values</code> from the bubbling <code>buttonchange</code> event. Only buttons with <code>aria-pressed="true"</code> are included.</p>
+      <p>Use either the module in Quick Start or <code>components/components.js</code> once per page. No initialization call is needed.</p>
     </section>
     <section class="docs-preview__theme">
       <h2>기본 예제</h2>

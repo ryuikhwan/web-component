@@ -8,9 +8,19 @@ HTML 단계의 아이콘 명세입니다. 이후 Shadow DOM Custom Element로 �
 
 ## 파일
 
+저장소 루트의 HTML에서 다음 순서로 한 번만 연결합니다. 공통 CSS가 이미 있다면 중복 연결하지 않습니다.
+
+```html
+<link rel="stylesheet" href="styles/color.css">
+<link rel="stylesheet" href="styles/token.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="components/icon/icon.css">
+<link rel="stylesheet" href="assets/icons/remix-docs.css">
+```
+
 - 구현과 미리보기는 `components/icon/`에 둡니다.
 - `docs/`는 이 컴포넌트를 불러와 설명합니다.
-- SVG 원본이 생기면 `assets/icons/`에 둡니다.
+- Remix 원본은 `assets/icons/remixIcon/`에 있습니다. 인라인 SVG만 사용하면 매핑 CSS를 생략합니다.
 
 ## 요소
 
@@ -152,20 +162,13 @@ Docs에서 테마 전환 동작은 라이트 모드에서 `moon-line`, 다크 �
 
 ### 생성과 관리
 
-Node.js 24에서 추가 패키지 없이 실행합니다. `assets/icons/generate-icons/icon-libraries.mjs` 배열에 실제 폴더가 있는 항목만 등록합니다. 아래는 설정 예시입니다.
+추가 패키지 없이 Node.js로 실행합니다. 설정 파일은 `assets/icons/generate-icons/icon-libraries.mjs`입니다. 기존 Remix의 `outputs` 배열에 다음 객체를 추가하면 앱 전용 선택 매핑을 만들 수 있습니다. 기존 문서용 이름 목록을 덮어쓰지 않습니다.
 
 ```js
-[
-  { id: "original", source: "assets/icons/original", output: "assets/icons/original.css" },
-  {
-    id: "remix",
-    source: "assets/icons/remixIcon",
-    outputs: [
-      { output: "assets/icons/remix-icon.css", include: "*" },
-      { output: "assets/icons/remix-docs.css", include: ["home-line", "check-line"] },
-    ],
-  },
-]
+{
+  output: "assets/icons/remix-app.css",
+  include: ["home-line", "check-line"],
+}
 ```
 
 라이브러리 `id`와 출력 파일 이름은 따로 관리합니다. 한 라이브러리에서 전체 매핑과 여러 선택 매핑을 만들 수 있습니다. 이전처럼 `output`과 `include`를 라이브러리에 직접 적어도 됩니다.
@@ -173,3 +176,4 @@ Node.js 24에서 추가 패키지 없이 실행합니다. `assets/icons/generate
 1. SVG를 추가하거나 삭제합니다. 하위 폴더까지 검색하며 같은 원본은 한 번만 읽습니다. include 생략 또는 "*"는 전체이며 배열은 선택 목록입니다. 파일명 충돌은 `getName: ({ file, stem }) => ...`으로 이름을 변경하거나 null을 반환해 제외합니다.
 2. 통합 목록의 icons에는 별칭과 원본 라이브러리의 이름을 연결합니다. 원본의 include와 무관하게 전체 원본에서 찾습니다. 원본 설정에서 output과 outputs를 생략하면 통합용으로만 사용합니다.
 3. `node assets/icons/generate-icons/generate-icons.mjs`로 CSS를 재생성하고 `node assets/icons/generate-icons/generate-icons.mjs --check`로 일치 여부를 확인합니다. 없는 이름, 중복 출력 경로, 잘못된 상대 경로는 생성 전에 실패합니다. 삭제한 이름을 참조하는 목록도 갱신합니다. 설정에서 출력 파일을 제거한 경우 이전 CSS는 직접 정리합니다.
+4. `node docs/scripts/generate-foundation.mjs`로 문서 데이터를 갱신합니다. `node docs/scripts/generate-foundation.mjs --check`와 `node --test tests/icons.mjs tests/foundation.mjs`로 검증합니다. 전체 목록을 표시하는 라이브러리에는 전체 매핑도 생성하세요.

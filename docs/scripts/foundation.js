@@ -3,13 +3,17 @@ const page = main?.dataset.docs;
 const SAMPLE = "오늘의 기록 YOUI 123";
 const LINES = "오늘의 기록 YOUI 123\n여러 줄 문장으로 행간을 비교합니다.\nThe quick brown fox 456";
 const copies = new WeakMap();
-const CHUNK = 1;
+const CHUNK = 24;
 
 function theme() {
   return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }
 
 function tokenValue(token) {
+  if (page === "colors") {
+    const value = getComputedStyle(main).getPropertyValue(token.name).trim();
+    if (value) return value;
+  }
   return token[theme()] ?? token.light;
 }
 
@@ -75,8 +79,19 @@ async function copyFrom(button) {
     await navigator.clipboard.writeText(state.getText());
     content.textContent = status.textContent = "복사됨";
   } catch {
-    content.textContent = status.textContent = "복사하지 못했습니다. 값을 직접 선택해 복사하세요.";
+    const field = el("input", { readonly: true, value: state.getText(), "aria-label": "복사할 값" });
+    const close = el("button", { type: "button", class: "el-button", text: "닫기" });
+    const message = "자동 복사에 실패했습니다. 선택된 값을 직접 복사하세요.";
+    const dialog = el("dialog", { class: "docs-foundation__fallback", "aria-label": "직접 복사" },
+      [el("p", { text: message }), field, close]);
+    main.append(dialog);
+    close.onclick = () => dialog.close();
+    dialog.onclose = () => dialog.remove();
+    dialog.showModal();
+    field.select();
+    return;
   }
+  if (!content.isConnected) return;
   content.showPopover();
   clearTimeout(state.timer);
   state.timer = setTimeout(() => {
@@ -264,16 +279,15 @@ function typePreview(token, groupId) {
   return sample;
 }
 
-function typeMeta(token) {
-  const probe = document.createElement("span");
-  applyType(probe, token);
-  probe.style.position = "absolute";
-  probe.style.visibility = "hidden";
-  document.body.append(probe);
-  const style = getComputedStyle(probe);
-  const meta = [style.fontWeight, style.fontSize, style.lineHeight, style.fontFamily.split(",")[0].replaceAll('"', "")].join(" · ");
-  probe.remove();
-  return meta;
+function syncTypeMeta() {
+  const samples = main.querySelectorAll(".docs-foundation__type");
+  const values = Array.from(samples, sample => {
+    const style = getComputedStyle(sample);
+    return [style.fontWeight, style.fontSize, style.lineHeight, style.fontFamily.split(",")[0].replaceAll('"', "")].join(" · ");
+  });
+  main.querySelectorAll("[data-token-meta]").forEach((node, i) => {
+    node.textContent = values[i];
+  });
 }
 
 function typeOptions(group) {
@@ -281,7 +295,7 @@ function typeOptions(group) {
   for (const token of group.tokens) {
     const declared = el("div", { class: "docs-foundation__value" });
     declared.append(el("div", { dataset: { tokenValue: token.name }, text: tokenValue(token) }));
-    declared.append(el("div", { class: "docs-foundation__meta", dataset: { tokenMeta: token.name }, text: typeMeta(token) }));
+    declared.append(el("div", { class: "docs-foundation__meta", dataset: { tokenMeta: token.name } }));
     list.append(
       el("dt", {}, typePreview(token, group.id)),
       el("dd", {}, [copyControl(() => "var(" + token.name + ")", token.name + " CSS 변수 복사"), declared]),
@@ -295,7 +309,7 @@ function syncThemeValues() {
   for (const node of main.querySelectorAll("[data-token-value]")) {
     const token = tokenIndex.get(node.dataset.tokenValue);
     if (!token) continue;
-    node.textContent = token[mode] ?? token.light;
+    node.textContent = tokenValue(token);
   }
   for (const node of main.querySelectorAll("[data-token-ref]")) {
     const token = tokenIndex.get(node.dataset.tokenRef);
@@ -308,10 +322,7 @@ function syncThemeValues() {
       node.append(el("code", { text: "var(" + ref + ")" }));
     });
   }
-  for (const node of main.querySelectorAll("[data-token-meta]")) {
-    const token = tokenIndex.get(node.dataset.tokenMeta);
-    if (token) node.textContent = typeMeta(token);
-  }
+  if (page === "typography") syncTypeMeta();
 }
 
 const tokenIndex = new Map();
@@ -333,7 +344,7 @@ const TOKEN_HELP = {
   "border-width": "테두리 두께입니다.",
   shadow: "표면 위에 올리는 그림자입니다. 테마의 그림자 색을 함께 사용합니다.",
   "z-index": "겹침 순서입니다.",
-  motion: "전환 시간과 가속 곡선입니다. 견본에 마우스를 올리거나 포커스하면 미리 볼 수 있습니다.",
+  motion: "전환 시간과 가속 곡선입니다. 견본에 마우스를 올리거나 같은 행의 변수명 버튼에 포커스하면 미리 볼 수 있습니다.",
   "focus-ring": "키보드 포커스 링의 두께와 간격입니다.",
   opacity: "비활성 등 투명도입니다.",
 };
@@ -374,7 +385,7 @@ async function renderColors() {
   }
   const palette = el("section", { class: "docs-preview__block" });
   palette.append(el("h2", { id: "palette-colors", text: "Palette Colors" }));
-  palette.append(el("p", { text: "팔레트는 시맨틱 토큰의 원본입니다. 투명도 색상도 포함합니다." }));
+  palette.append(el("p", { text: "시맨틱 토큰은 팔레트를 참조하거나 색상값을 직접 지정합니다. 투명도 색상도 포함합니다." }));
   for (const group of data.palette) {
     const block = el("div", { class: "docs-preview__block" });
     block.append(el("h3", { id: "palette-" + group.id, text: group.title }));
@@ -395,6 +406,7 @@ async function renderTypography() {
         : "실제 CSS 변수를 적용한 예시와 원본 선언값입니다.";
     main.append(section(group.id, group.title, help, typeOptions(group)));
   }
+  syncTypeMeta();
 }
 
 function parseQueries(value) {
@@ -414,7 +426,7 @@ function rankIcon(icon, category, queries) {
   return best;
 }
 
-function iconCard(library, icon) {
+function iconCard(library, icon, observer) {
   const tip = el("div", { class: "el-tooltip", "data-size": "sm" });
   const button = el("button", {
     type: "button",
@@ -422,46 +434,49 @@ function iconCard(library, icon) {
     "aria-label": icon.name + " 복사",
   });
   button.append(
-    el("span", { class: "el-icon", "data-icon-library": library, "data-name": icon.name, "aria-hidden": "true" }),
+    el("span", { class: "el-icon", "data-icon-library": library, "data-pending-name": icon.name, "aria-hidden": "true" }),
     el("span", { class: "docs-foundation__icon-name", text: icon.name }),
   );
   tip.append(button, el("div", { class: "content", popover: "hint", role: "tooltip" }), el("span", { class: "visually-hidden", role: "status" }));
+  observer.observe(button.firstElementChild);
   copies.set(button, { getText: () => icon.name, timer: 0 });
   return tip;
 }
 
-async function ensureMaps(libraries) {
-  await Promise.all(libraries.map(lib => {
-    if (!lib.map) return null;
-    const href = new URL("../../" + lib.map, import.meta.url).href;
-    if ([...document.querySelectorAll("link[rel=stylesheet]")].some(link => link.href === href)) return null;
-    return new Promise((resolve, reject) => {
-      const link = el("link", { rel: "stylesheet", href });
-      link.onload = resolve;
-      link.onerror = reject;
-      document.head.append(link);
-    });
-  }));
+function loadMap(lib) {
+  if (!lib.map) return;
+  const href = new URL("../../" + lib.map, import.meta.url).href;
+  if ([...document.styleSheets].some(sheet => sheet.href === href)) return;
+  const link = el("link", { rel: "stylesheet", href });
+  link.onerror = () => {
+    link.remove();
+    showError(new Error("아이콘 CSS 로드 실패: " + lib.id));
+  };
+  document.head.append(link);
 }
 
 async function renderIcons() {
   const data = await loadJson("icons.json");
-  await ensureMaps(data.libraries);
   const form = main.querySelector("[data-icon-filters]");
   const library = form.elements.library;
   const search = form.elements.q;
   const count = main.querySelector("[data-icon-count]");
   const list = main.querySelector("[data-icon-list]");
   const empty = main.querySelector("[data-icon-empty]");
-  const more = main.querySelector("[data-icon-more]");
+
   library.replaceChildren(...data.libraries.map(lib => el("option", { value: lib.id, text: lib.id })));
   if (data.libraries.some(lib => lib.id === "remix")) library.value = "remix";
 
-  let filtered = [];
-  let shown = 0;
-  let observer;
-  let loadArmed = true;
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting || !target.isConnected || !target.dataset.pendingName) continue;
+      target.dataset.name = target.dataset.pendingName;
+      delete target.dataset.pendingName;
+      observer.unobserve(target);
+    }
+  }, { rootMargin: "240px" });
   let applied = "";
+  let activeLibrary;
 
   function currentLibrary() {
     return data.libraries.find(lib => lib.id === library.value) || data.libraries[0];
@@ -469,6 +484,10 @@ async function renderIcons() {
 
   function apply() {
     const lib = currentLibrary();
+    if (activeLibrary !== lib) {
+      loadMap(lib);
+      activeLibrary = lib;
+    }
     const queries = parseQueries(search.value);
     const style = form.elements.style.value;
     const key = [lib.id, queries.join("\0"), style].join("|");
@@ -483,64 +502,54 @@ async function renderIcons() {
         .map(item => item.icon);
       if (icons.length) next.push({ ...category, icons });
     }
-    filtered = next;
-    shown = 0;
-    loadArmed = true;
-    list.replaceChildren();
-    const total = lib.count;
+    observer.disconnect();
     const matched = next.reduce((sum, category) => sum + category.icons.length, 0);
-    count.textContent = matched + " / " + total;
+    count.textContent = matched + " / " + lib.count;
     empty.hidden = matched > 0;
-    more.hidden = true;
-    renderMore();
+    list.replaceChildren(...next.map(category => categoryBlock(lib, category, matched)));
   }
 
-  function chunkSize() {
-    const matched = filtered.reduce((sum, category) => sum + category.icons.length, 0);
-    return matched <= 120 ? filtered.length : CHUNK;
-  }
-
-  function renderMore() {
-    const slice = filtered.slice(shown, shown + chunkSize());
-    for (const category of slice) {
-      const block = el("section", { class: "docs-preview__block" });
-      block.append(el("h3", { id: "icon-" + currentLibrary().id + "-" + category.id, text: category.title + " (" + category.icons.length + ")" }));
-      const grid = el("div", { class: "docs-foundation__icons" });
-      category.icons.forEach(icon => grid.append(iconCard(currentLibrary().id, icon)));
-      block.append(grid);
-      list.append(block);
+  function categoryBlock(lib, category, matched) {
+    const { icons, title } = category;
+    const id = "icon-" + lib.id + "-" + category.id;
+    const grid = el("div", { class: "docs-foundation__icons", id: id + "-grid" });
+    const more = el("button", {
+      type: "button", class: "el-button", "data-color": "neutral", "data-variant": "outline",
+      "data-icon-more": true, "aria-controls": grid.id, "aria-label": title + " 아이콘 더 보기",
+    }, el("span", { class: "label", text: "아이콘 더 보기" }));
+    const block = el("section", { class: "docs-preview__block" }, [
+      el("h3", { id, text: title + " (" + icons.length + ")" }), grid, more,
+    ]);
+    function appendBatch(focus) {
+      const start = grid.childElementCount;
+      const batch = icons.slice(start, matched <= 120 ? icons.length : start + CHUNK);
+      grid.append(...batch.map(icon => iconCard(lib.id, icon, observer)));
+      if (focus) grid.children[start]?.querySelector("button").focus();
+      more.hidden = grid.childElementCount >= icons.length;
     }
-    shown += slice.length;
-    more.hidden = shown >= filtered.length;
-    observe();
+    more.addEventListener("click", () => appendBatch(true));
+    appendBatch(false);
+    return block;
   }
 
-  function observe() {
-    observer?.disconnect();
-    if (more.hidden) return;
-    observer = new IntersectionObserver(entries => {
-      const visible = entries.some(entry => entry.isIntersecting);
-      if (!visible) {
-        loadArmed = true;
-        return;
-      }
-      if (!loadArmed) return;
-      loadArmed = false;
-      renderMore();
-    }, { rootMargin: "120px" });
-    observer.observe(more);
-  }
-
+  form.addEventListener("submit", event => event.preventDefault());
+  search.addEventListener("paste", event => {
+    const text = event.clipboardData?.getData("text/plain");
+    if (!text || !/[\r\n]/.test(text)) return;
+    event.preventDefault();
+    search.setRangeText(text.replace(/[\r\n]+/g, ", "), search.selectionStart, search.selectionEnd, "end");
+    search.dispatchEvent(new Event("input", { bubbles: true }));
+  });
   form.addEventListener("input", apply);
   form.addEventListener("change", event => {
     if (event.target === search) return;
     apply();
   });
-  form.addEventListener("reset", () => requestAnimationFrame(() => {
-    applied = "";
-    apply();
-  }));
-  more.addEventListener("click", renderMore);
+  form.addEventListener("reset", () => {
+    const selected = library.value;
+    for (const option of library.options) option.defaultSelected = option.value === selected;
+    requestAnimationFrame(apply);
+  });
   apply();
 }
 
@@ -568,6 +577,9 @@ async function start() {
     if (button) copyFrom(button);
   });
   new MutationObserver(syncThemeValues).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  const loading = el("p", { role: "status", text: "문서 데이터를 불러오는 중입니다." });
+  main.prepend(loading);
+  main.setAttribute("aria-busy", "true");
   try {
     if (page === "tokens") await renderTokens();
     else if (page === "colors") await renderColors();
@@ -577,6 +589,8 @@ async function start() {
   } catch (error) {
     showError(error);
   }
+  loading.remove();
+  main.removeAttribute("aria-busy");
   markReady();
 }
 

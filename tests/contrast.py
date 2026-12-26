@@ -98,6 +98,8 @@ def main():
         for name in ("--color-fg-100", "--color-fg-200", "--color-fg-400", "--color-fg-500"):
             check(rows, theme, name + " / canvas", contrast(paint(name, theme, canvas), canvas), TEXT)
             check(rows, theme, name + " / surface", contrast(paint(name, theme, surface), surface), TEXT)
+        for name in ("--color-primary-fg", "--color-secondary-fg", "--color-positive-fg"):
+            check(rows, theme, name + " / code surface", contrast(paint(name, theme, surface), surface), TEXT)
         focus = paint("--color-stroke-focus", theme, canvas)
         check(rows, theme, "focus / canvas", contrast(focus, canvas), NONTEXT)
         check(rows, theme, "focus / surface", contrast(focus, surface), NONTEXT)

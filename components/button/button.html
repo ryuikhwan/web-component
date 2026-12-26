@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+  <link rel="icon" href="../../assets/icons/remixIcon/Design/grid-line.svg" type="image/svg+xml">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Button</title>
@@ -25,6 +26,31 @@
       <h1 id="button" tabindex="-1">Button</h1>
       <p>동작에는 button, 페이지 이동에는 href가 있는 a를 사용합니다.</p>
     </header>
+    <section class="docs-preview__block" data-quick-start>
+      <h2 id="quick-start">빠른 시작</h2>
+      <p>일반 버튼은 CSS만 사용합니다. 아래 토글 예제는 button.js가 필요합니다.</p>
+      <dl class="docs-preview__options">
+        <dt>초기값</dt><dd>서버에서 value와 aria-pressed를 지정합니다. 일반 버튼에는 aria-pressed를 생략합니다.</dd>
+        <dt>결과</dt><dd>buttonchange의 detail.selected가 변경된 값입니다. 토글 상태는 폼으로 자동 전송되지 않습니다.</dd>
+      </dl>
+      <p>전체 HTML은 저장소 루트에 저장해 HTTP로 엽니다. 이미 파일을 연결한 화면에서는 마크업만 복사하세요.</p>
+      <div class="docs-quick-actions"></div>
+      <pre><code data-language="html" data-setup>&lt;link rel="stylesheet" href="styles/color.css"&gt;
+&lt;link rel="stylesheet" href="styles/token.css"&gt;
+&lt;link rel="stylesheet" href="styles/base.css"&gt;
+&lt;link rel="stylesheet" href="components/button/button.css"&gt;
+&lt;script type="module" src="components/button/button.js"&gt;&lt;/script&gt;</code></pre>
+      <pre><code data-language="html" data-markup>&lt;button class="el-button" type="button" value="favorite" aria-pressed="false"&gt;
+  &lt;span class="label"&gt;즐겨찾기&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+      <p>비동기 응답은 aria-pressed에 반영합니다. 직접 변경해도 buttonchange는 발생하지 않습니다.</p>
+      <details>
+        <summary>기존 프로젝트에 적용하기 · MPA / SPA</summary>
+        <p>공통 레이아웃의 head에 첫 블록을 한 번만 연결하고 본문에 두 번째 블록을 넣습니다. CSS와 JS는 서버 경로에 맞게 조정하세요. styles와 assets/fonts의 상대 경로를 유지하세요. base.css는 페이지 전체의 기본 스타일을 바꾸므로 기존 초기화 규칙과 함께 확인하세요.</p>
+        <p>MPA는 서버가 초기값을 HTML에 출력합니다. SPA는 앱 진입점에서 필요한 파일을 한 번만 로드하고 화면에서는 마크업과 상태만 바꿉니다. 화면마다 init을 호출하지 않습니다. 앱이 등록한 이벤트는 화면을 제거할 때 해제하세요.</p>
+        <p>문서용 파일, 외부 CDN, Node.js는 필요 없습니다. 모듈을 사용하는 경우 파일을 직접 여는 대신 서버가 JS를 JavaScript MIME 형식으로 제공하는지 확인하세요. <a href="#script">Script 설명</a></p>
+      </details>
+    </section>
     <section class="docs-preview__block">
       <h2 id="options-guide">사용법과 속성</h2>
       <dl class="docs-preview__options">
@@ -41,12 +67,18 @@
         <dt><code>data-full-width</code></dt>
         <dd>텍스트 버튼을 부모 너비에 맞춥니다.</dd>
         <dt><code>data-loading</code></dt>
-        <dd>처리 중에는 <code>aria-busy</code>와 <code>disabled</code>를 함께 갱신합니다. <code>button.js</code>가 없어도 표시는 유지됩니다.</dd>
+        <dd>처리 중에는 <code>aria-busy</code>와 <code>disabled</code>를 함께 갱신합니다.</dd>
         <dt><code>disabled</code> / <code>aria-disabled</code></dt>
         <dd><code>button</code>은 <code>disabled</code>, 링크 버튼은 <code>aria-disabled="true"</code>와 <code>tabindex="-1"</code>을 사용합니다.</dd>
         <dt><code>aria-pressed</code></dt>
-        <dd>토글 상태는 <code>true</code>, <code>false</code>, <code>mixed</code>로 나타냅니다. <code>mixed</code>는 앱이 지정하며 누르면 <code>true</code>가 됩니다. <code>button.js</code>를 불러오면 클릭 시 값이 바뀌고 <code>buttonchange</code>가 발생합니다.</dd>
+        <dd>토글 상태는 <code>true</code>, <code>false</code>, <code>mixed</code>로 나타냅니다. <code>mixed</code>는 앱이 지정하며 누르면 <code>true</code>가 됩니다.</dd>
       </dl>
+    </section>
+    <section class="docs-preview__block" lang="en">
+      <h2 id="script">Script</h2>
+      <p>Load once for toggle buttons and to block clicks on disabled or loading controls. Use <code>type="button"</code> and set <code>aria-pressed</code> explicitly. The app sets <code>mixed</code>. A click changes it to <code>true</code>.</p>
+      <p>Listen for <code>buttonchange</code> on the button or an ancestor. Its <code>detail</code> contains <code>value</code>, <code>selected</code> and <code>values</code>. Setting the attribute directly does not emit this event.</p>
+      <p>Use either the module in Quick Start or <code>components/components.js</code> once per page. No initialization call is needed.</p>
     </section>
 
     <section class="docs-preview__theme">

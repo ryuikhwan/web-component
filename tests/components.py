@@ -255,7 +255,7 @@ def check(page, url):
     for selector in [".el-tooltip:not([data-arrow])"] + [
         f'.el-tooltip[data-position="{side}"][data-arrow]' for side in ("top", "bottom", "left", "right")
     ]:
-        root = page.locator(selector).first
+        root = demo(page).locator(selector).first
         root.evaluate("el => el.scrollIntoView({block: 'center'})")
         root.locator("button").first.focus()
         content = root.locator(".content:popover-open")
@@ -273,7 +273,7 @@ def check(page, url):
         root.locator("button").first.blur()
 
     opened = page.locator(".el-tooltip > .content:popover-open")
-    trigger = page.locator(".el-tooltip > button").first
+    trigger = demo(page).locator(".el-tooltip > button").first
     trigger.focus()
     expect(opened).to_have_count(1)
     trigger.hover()
@@ -740,7 +740,7 @@ if __name__ == "__main__":
         Thread(target=server.serve_forever, daemon=True).start()
         browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
         try:
-            for width in (390, 1280):
+            for width in (320, 390, 1280):
                 tab = browser.new_page(viewport={"width": width, "height": 600})
                 check_docs(tab, f"http://127.0.0.1:{server.server_port}/")
                 check_examples(tab, f"http://127.0.0.1:{server.server_port}/")

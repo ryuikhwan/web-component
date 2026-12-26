@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+  <link rel="icon" href="../../assets/icons/remixIcon/Design/grid-line.svg" type="image/svg+xml">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Icon</title>
@@ -72,6 +73,30 @@
       <h1>Icon</h1>
       <p>아이콘은 부모의 글자색을 따릅니다. 이름 매핑과 인라인 SVG를 지원합니다.</p>
     </header>
+    <section class="docs-preview__block" data-quick-start>
+      <h2 id="quick-start">빠른 시작</h2>
+      <p>JS 없이 표시합니다. 이름 방식은 매핑 CSS와 SVG가 필요합니다.</p>
+      <dl class="docs-preview__options">
+        <dt>초기값</dt><dd>data-name에는 매핑에 포함된 이름을 지정합니다. CSS와 SVG의 상대 경로를 유지합니다.</dd>
+        <dt>결과</dt><dd>아이콘 자체에 클릭을 연결하지 말고 버튼이나 링크에서 동작을 처리합니다.</dd>
+      </dl>
+      <p>전체 HTML은 저장소 루트에 저장해 HTTP로 엽니다. 이미 파일을 연결한 화면에서는 마크업만 복사하세요.</p>
+      <div class="docs-quick-actions"></div>
+      <pre><code data-language="html" data-setup>&lt;link rel="stylesheet" href="styles/color.css"&gt;
+&lt;link rel="stylesheet" href="styles/token.css"&gt;
+&lt;link rel="stylesheet" href="styles/base.css"&gt;
+&lt;link rel="stylesheet" href="components/icon/icon.css"&gt;
+&lt;link rel="stylesheet" href="assets/icons/remix-docs.css"&gt;</code></pre>
+      <pre><code data-language="html" data-markup>&lt;span class="el-icon" data-icon-library="remix" data-name="home-line" role="img" aria-label="홈"&gt;&lt;/span&gt;</code></pre>
+      <p>data-name을 바꿔 표시를 갱신합니다. 아이콘의 의미가 바뀌면 접근 가능한 이름도 갱신합니다.</p>
+      <p><a href="../../docs/pages/icons.html#icon-generator">아이콘 매핑 생성 방법</a>과 <a href="../../docs/pages/icons.html#icon-search">전체 아이콘 검색</a>을 참고하세요.</p>
+      <details>
+        <summary>기존 프로젝트에 적용하기 · MPA / SPA</summary>
+        <p>공통 레이아웃의 head에 첫 블록을 한 번만 연결하고 본문에 두 번째 블록을 넣습니다. CSS와 JS는 서버 경로에 맞게 조정하세요. styles와 assets/fonts의 상대 경로를 유지하세요. base.css는 페이지 전체의 기본 스타일을 바꾸므로 기존 초기화 규칙과 함께 확인하세요.</p>
+        <p>MPA는 서버가 초기값을 HTML에 출력합니다. SPA는 앱 진입점에서 필요한 파일을 한 번만 로드하고 화면에서는 마크업과 상태만 바꿉니다. 화면마다 init을 호출하지 않습니다. 앱이 등록한 이벤트는 화면을 제거할 때 해제하세요.</p>
+        <p>문서용 파일, 외부 CDN, Node.js는 필요 없습니다. 모듈을 사용하는 경우 파일을 직접 여는 대신 서버가 JS를 JavaScript MIME 형식으로 제공하는지 확인하세요. <a href="#script">Script 설명</a></p>
+      </details>
+    </section>
     <section class="docs-preview__block">
       <h2 id="options-guide">사용법과 속성</h2>
       <dl class="docs-preview__options">
@@ -84,8 +109,21 @@
         <dt><code>aria-hidden</code></dt>
         <dd>장식은 <code>true</code> <span class="el-badge" data-size="xs" data-color="positive">base</span>로 숨기고 의미를 전달할 때는 <code>role="img"</code>와 <code>aria-label</code>을 지정합니다.</dd>
         <dt>인라인 SVG</dt>
-        <dd><code>data-name</code> 없이 루트 안에 SVG를 넣을 수 있습니다. <code>icon.js</code>는 비어 있으며 초기화가 필요 없습니다.</dd>
+        <dd><code>data-name</code> 없이 루트 안에 SVG를 넣을 수 있습니다.</dd>
       </dl>
+    </section>
+    <section class="docs-preview__block" lang="en">
+      <h2 id="script">Script</h2>
+      <p>No JavaScript is required. Load <code>components/icon/icon.css</code> and one mapping stylesheet for the named icons you use. Inline SVG needs no mapping.</p>
+      <p>Change <code>data-name</code> to switch icons. Keep the accessible name on the control when the icon is decorative.</p>
+      <h3 id="generate-icons">Generate mappings</h3>
+      <p>For new icons, add SVG files under the configured source directory. Edit <code>assets/icons/generate-icons/icon-libraries.mjs</code> to include the new names in the desired subset. Keep the existing Docs names. Use one mapping per library on each page and preserve the relative paths from CSS to SVG.</p>
+      <p>Run these commands from the repository root to rebuild CSS and documentation data, check for stale files and run both test suites. These steps are for maintainers only.</p>
+      <pre><code data-language="shell">node assets/icons/generate-icons/generate-icons.mjs
+node docs/scripts/generate-foundation.mjs
+node assets/icons/generate-icons/generate-icons.mjs --check
+node docs/scripts/generate-foundation.mjs --check
+node --test tests/icons.mjs tests/foundation.mjs</code></pre>
     </section>
 
     <section class="docs-preview__theme">

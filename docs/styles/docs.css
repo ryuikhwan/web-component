@@ -209,14 +209,23 @@ html:focus-within { scroll-behavior: auto; }
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
     gap: var(--space-300);
     margin-block-start: var(--space-600);
-    a {
+    > a, .docs-choice {
       padding: var(--space-600);
       border: var(--docs-rule);
       border-radius: var(--radius-lg);
       background: var(--color-surface-100);
       text-decoration: none;
       font-weight: 600;
-      &:hover { border-color: currentColor; }
+      &:hover { border-color: var(--color-primary-fg); }
+    }
+    .docs-choice {
+      position: relative;
+      display: grid;
+      align-content: start;
+      gap: var(--space-100);
+      a { text-decoration: none; }
+      a::after { content: ""; position: absolute; inset: 0; }
+      span { color: var(--color-fg-200); font: var(--typo-body-sm); }
     }
   }
 }
@@ -426,4 +435,37 @@ html:focus-within { scroll-behavior: auto; }
   }
   .docs-preview { gap: var(--space-600); }
   .docs { padding: var(--space-800) var(--space-400); }
+}
+
+.docs-preview pre:has(> code[data-language]) {
+  max-inline-size: 100%;
+  padding: var(--space-400);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-100);
+  border: var(--docs-rule);
+  color: var(--color-fg-100);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  code { font: var(--font-size-sm)/var(--line-height-normal) ui-monospace, monospace; }
+  .docs-source__keyword { color: var(--color-primary-fg); font-weight: 600; }
+  .docs-source__attribute { color: var(--color-secondary-fg); }
+  .docs-source__string { color: var(--color-positive-fg); }
+  .docs-source__comment { color: var(--color-fg-200); }
+}
+
+.docs-quick-actions { display: flex; flex-wrap: wrap; gap: var(--space-200); }
+.docs-preview [data-quick-start] {
+  summary { cursor: pointer; color: var(--color-primary-fg); }
+  details p { margin-block-start: var(--space-200); }
+}
+
+.docs-manual-copy {
+  margin: auto;
+  inline-size: min(90vw, 36rem);
+  padding: var(--space-400);
+  background: var(--color-surface-100);
+  color: var(--color-fg-100);
+  border: var(--docs-rule);
+  border-radius: var(--radius-md);
+  textarea { inline-size: 100%; block-size: 40vh; margin-block: var(--space-300); }
 }

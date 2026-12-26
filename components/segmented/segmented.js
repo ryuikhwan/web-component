@@ -1,12 +1,19 @@
 (() => {
+  // 같은 문서에서 서로 다른 번들이 다시 실행되어도 이벤트를 한 번만 연결합니다.
+  const installed = Symbol.for("youi.segmented");
+  if (document[installed]) return;
+  Object.defineProperty(document, installed, { value: true });
+
   const selector = '.el-segmented > label > input[type="radio"]';
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const origins = new WeakMap();
+  const motions = new WeakMap();
 
   function stop(group, onlyUnchecked = false) {
     for (const radio of group.querySelectorAll(':scope > label > input[type="radio"]')) {
       if (onlyUnchecked && radio.checked) continue;
-      for (const animation of radio.getAnimations()) animation.cancel();
+      motions.get(radio)?.cancel();
+      motions.delete(radio);
     }
   }
 
@@ -37,10 +44,11 @@
     const duration = parseFloat(time) * (time.endsWith("ms") ? 1 : 1000);
     if (!(duration > 0)) return;
     const dx = from.left + from.width / 2 - to.left - to.width / 2;
-    radio.animate([
+    const motion = radio.animate([
       { transform: `translateX(${dx}px) scaleX(${from.width / to.width})` },
       { transform: "none" },
     ], { duration, easing: style.getPropertyValue("--ease-standard").trim() || "ease" });
+    motions.set(radio, motion);
   }, true);
   document.addEventListener("change", event => {
     if (event.target.matches?.(selector)) stop(event.target.closest(".el-segmented"), true);

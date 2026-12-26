@@ -66,7 +66,7 @@ function setMenu(open, restoreFocus = false) {
   menu.setAttribute("aria-expanded", String(next));
   menu.firstElementChild.dataset.name = next ? "close-line" : "menu-line";
   syncMenuOffset();
-  main.inert = next;
+  main.inert = next || (onPlayground && main.getAttribute("aria-busy") === "true");
   if (layout) layout.classList.toggle("open", next);
   if (!next && restoreFocus) {
     if (compact.matches) menu.focus();
@@ -234,9 +234,17 @@ function buildPage() {
         fillToc();
         highlight();
       });
-    }).observe(iconList, {childList: true, subtree: true});
+    }).observe(iconList, {childList: true});
   }
-  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior: "instant"});
+  const initialHash = location.hash;
+  if (initialHash) {
+    // 아이콘 목록은 글꼴 적용 후 행 높이가 달라질 수 있습니다.
+    document.fonts.ready.then(() => requestAnimationFrame(() => {
+      if (location.hash === initialHash) {
+        document.getElementById(initialHash.slice(1))?.scrollIntoView({behavior: "instant"});
+      }
+    }));
+  }
 }
 
 async function startDocs() {

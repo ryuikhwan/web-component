@@ -8,6 +8,18 @@ HTML 단계의 버튼 명세입니다. 이후 Shadow DOM Custom Element로 옮�
 스타일: `components/button/button.css`  
 동작 스크립트: `components/button/button.js`
 
+## 시작하기
+
+저장소 루트의 HTML에서 다음 순서로 한 번만 연결합니다. 공통 CSS가 이미 있다면 중복 연결하지 않습니다.
+
+```html
+<link rel="stylesheet" href="styles/color.css">
+<link rel="stylesheet" href="styles/token.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="components/button/button.css">
+<script type="module" src="components/button/button.js"></script>
+```
+
 ## 토글과 선택 상태
 
 ```html
@@ -25,6 +37,7 @@ HTML 단계의 버튼 명세입니다. 이후 Shadow DOM Custom Element로 옮�
 - React·Vue 등에서 앱이 직접 제어하면 버튼의 click 핸들러에서 `event.preventDefault()` 후 상태를 갱신하고 `aria-pressed`를 렌더링합니다. 문서의 위임 핸들러는 취소된 클릭을 무시합니다. 외부 속성 변경은 이벤트를 만들지 않습니다.
 
 ```js
+const isFavorite = true; // 앱에서 받은 초기값 예시
 const favorite = document.querySelector('button[value="favorite"]');
 favorite.setAttribute("aria-pressed", String(isFavorite));
 favorite.addEventListener("buttonchange", event => {

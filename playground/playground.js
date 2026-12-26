@@ -111,7 +111,7 @@ let mode = "options";
 let assets;
 let timer;
 let runID = 0;
-let dark = matchMedia("(prefers-color-scheme: dark)").matches;
+
 const current = () => drafts.get(component.value);
 const names = Object.keys(examples);
 const common = ["styles/color.css", "styles/token.css", "styles/base.css", "docs/styles/docs.css", "docs/styles/code-view.css"];
@@ -295,7 +295,7 @@ function render(execute = false) {
     css: current().css,
     scripts: names.map(id => execute && id === name ? current().js : original(id, "js")).filter(Boolean)
   }).replaceAll("<", "\\u003c");
-  frame.srcdoc = `<!doctype html><html lang="ko" data-theme="${dark ? "dark" : "light"}">
+  frame.srcdoc = `<!doctype html><html lang="ko" data-theme="${document.documentElement.dataset.theme || "light"}">
     <meta charset="utf-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-${nonce}'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
     <style>${common.slice(0, 3).map(path => assets.get(path)).join("\n").replace(/^@import .*$/gm, "")}
@@ -364,17 +364,17 @@ function choose() {
   render();
 }
 
-function theme() {
-  document.documentElement.dataset.theme = dark ? "dark" : "light";
-  document.documentElement.style.colorScheme = dark ? "dark" : "light";
-  $("#theme").setAttribute("aria-pressed", String(dark));
-  render();
-}
+new MutationObserver(() => render()).observe(document.documentElement, {
+  attributeFilter: ["data-theme"],
+});
 
 for (const [name, example] of Object.entries(examples)) component.add(new Option(example.name, name));
 component.disabled = true;
 component.onchange = choose;
-for (const button of document.querySelectorAll("[data-mode]")) button.onclick = () => show(button.dataset.mode);
+for (const button of document.querySelectorAll("[data-mode]")) button.onclick = event => {
+  event.preventDefault();
+  show(button.dataset.mode);
+};
 editor.oninput = () => {
   current()[mode] = editor.value;
   info();
@@ -382,16 +382,17 @@ editor.oninput = () => {
   if (mode !== "js") timer = setTimeout(render, 220);
 };
 $("#run").onclick = () => render(true);
-$("#theme").onclick = () => { dark = !dark; theme(); };
-$("#expand").onclick = () => {
-  const expanded = $("main").classList.toggle("expanded");
-  $("#expand").setAttribute("aria-pressed", String(expanded));
-};
+$("#expand").addEventListener("buttonchange", event => {
+  $("main").classList.toggle("expanded", event.detail.selected);
+});
 new ResizeObserver(() => {
   $("#size").textContent = frame.clientWidth + " × " + frame.clientHeight;
 }).observe(frame);
 for (const symbol of ["<", ">", "/", '"', "=", "{", "}", ":", ";", ".", "#", "(", ")", "  "]) {
   const button = document.createElement("button");
+  button.type = "button";
+  button.className = "el-button";
+  button.dataset.variant = "ghost";
   button.textContent = symbol.trim() || "들여쓰기";
   button.onmousedown = event => event.preventDefault();
   button.onclick = () => {
@@ -444,12 +445,12 @@ dialog.onclose = () => {
   saved.delete(component.value);
   choose();
 };
-theme();
 loadAssets().then(result => {
   assets = result;
   tokens = [...new Set([...assets.values()].flatMap(text => text.match(/--[\w-]+(?=\s*:)/g) || []))];
   component.disabled = false;
-  $("main").inert = false;
+  $("main").removeAttribute("aria-busy");
+  $("main").inert = document.body.classList.contains("docs-header-menu-open");
   choose();
 }).catch(error => {
   errorLine.textContent = "파일을 불러오지 못했어요. HTTP 서버에서 열어 주세요. " + error.message;
@@ -498,6 +499,9 @@ function complete() {
   const tail = editor.value.slice(end).match(mode === "js" ? /^\w*/ : /^[\w-]*/)[0];
   for (const value of matches) {
     const button = document.createElement("button");
+    button.type = "button";
+    button.className = "el-button";
+    button.dataset.variant = "ghost";
     button.textContent = value;
     button.onmousedown = event => event.preventDefault();
     button.onclick = () => {

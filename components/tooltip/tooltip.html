@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+  <link rel="icon" href="../../assets/icons/remixIcon/Design/grid-line.svg" type="image/svg+xml">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tooltip</title>
@@ -33,6 +34,32 @@
       <h1>Tooltip</h1>
       <p>HTML 툴팁 미리보기입니다. 호버가 기본이고, 클릭 팝오버와 화살표를 함께 확인합니다.</p>
     </header>
+    <section class="docs-preview__block" data-quick-start>
+      <h2 id="quick-start">빠른 시작</h2>
+      <p>도움말을 열려면 tooltip.js와 브라우저의 Popover API가 필요합니다.</p>
+      <dl class="docs-preview__options">
+        <dt>초기값</dt><dd>서버에서 트리거와 설명을 한 쌍으로 렌더링합니다. 빈 설명은 열리지 않습니다.</dd>
+        <dt>결과</dt><dd>열림 상태는 .content의 :popover-open으로 확인합니다. 폼 제출값은 없습니다.</dd>
+      </dl>
+      <p>전체 HTML은 저장소 루트에 저장해 HTTP로 엽니다. 이미 파일을 연결한 화면에서는 마크업만 복사하세요.</p>
+      <div class="docs-quick-actions"></div>
+      <pre><code data-language="html" data-setup>&lt;link rel="stylesheet" href="styles/color.css"&gt;
+&lt;link rel="stylesheet" href="styles/token.css"&gt;
+&lt;link rel="stylesheet" href="styles/base.css"&gt;
+&lt;link rel="stylesheet" href="components/tooltip/tooltip.css"&gt;
+&lt;script type="module" src="components/tooltip/tooltip.js"&gt;&lt;/script&gt;</code></pre>
+      <pre><code data-language="html" data-markup>&lt;div class="el-tooltip"&gt;
+  &lt;button type="button"&gt;저장&lt;/button&gt;
+  &lt;div class="content" popover="hint" role="tooltip"&gt;변경 사항을 저장합니다.&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      <p>내용을 갱신할 때는 .content의 설명 텍스트를 바꿉니다. 필수 안내는 툴팁 밖에도 표시하세요.</p>
+      <details>
+        <summary>기존 프로젝트에 적용하기 · MPA / SPA</summary>
+        <p>공통 레이아웃의 head에 첫 블록을 한 번만 연결하고 본문에 두 번째 블록을 넣습니다. CSS와 JS는 서버 경로에 맞게 조정하세요. styles와 assets/fonts의 상대 경로를 유지하세요. base.css는 페이지 전체의 기본 스타일을 바꾸므로 기존 초기화 규칙과 함께 확인하세요.</p>
+        <p>MPA는 서버가 초기값을 HTML에 출력합니다. SPA는 앱 진입점에서 필요한 파일을 한 번만 로드하고 화면에서는 마크업과 상태만 바꿉니다. 화면마다 init을 호출하지 않습니다. 앱이 등록한 이벤트는 화면을 제거할 때 해제하세요.</p>
+        <p>문서용 파일, 외부 CDN, Node.js는 필요 없습니다. 모듈을 사용하는 경우 파일을 직접 여는 대신 서버가 JS를 JavaScript MIME 형식으로 제공하는지 확인하세요. <a href="#script">Script 설명</a></p>
+      </details>
+    </section>
     <section class="docs-preview__block">
       <h2 id="options-guide">사용법과 속성</h2>
       <dl class="docs-preview__options">
@@ -45,8 +72,14 @@
         <dt><code>data-size</code></dt>
         <dd>생략 <span class="el-badge" data-size="xs" data-color="positive">base</span>. <code>sm</code>은 짧은 안내용으로 더 작은 여백과 글자를 사용합니다.</dd>
         <dt><code>popover</code></dt>
-        <dd>설명은 <code>hint</code> <span class="el-badge" data-size="xs" data-color="positive">base</span>, 클릭해서 여는 안내는 <code>auto</code>로 설정합니다. <code>tooltip.js</code>를 불러오면 위치 계산, 지연 표시, <code>Escape</code> 닫기가 동작합니다.</dd>
+        <dd>설명은 <code>hint</code> <span class="el-badge" data-size="xs" data-color="positive">base</span>, 클릭해서 여는 안내는 <code>auto</code>로 설정합니다.</dd>
       </dl>
+    </section>
+    <section class="docs-preview__block" lang="en">
+      <h2 id="script">Script</h2>
+      <p>Load once for hover and focus hints, trigger association and positioning. The module requires the browser Popover API. Keep essential instructions visible outside the tooltip.</p>
+      <p>Use a direct child button with <code>type="button"</code> for <code>data-trigger="click"</code>. Keep the popover content in a direct child with class <code>content</code>. Press Escape to dismiss an open hint.</p>
+      <p>Use either the module in Quick Start or <code>components/components.js</code> once per page. No initialization call is needed.</p>
     </section>
 
     <section class="docs-preview__theme">

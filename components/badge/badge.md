@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="styles/token.css">
 <link rel="stylesheet" href="styles/base.css">
 <link rel="stylesheet" href="components/icon/icon.css">
-<link rel="stylesheet" href="assets/icons/remix-icon.css">
+<link rel="stylesheet" href="assets/icons/remix-docs.css">
 <link rel="stylesheet" href="components/badge/badge.css">
 
 <span class="el-badge">기본</span>

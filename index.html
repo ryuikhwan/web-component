@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+  <link rel="icon" href="assets/icons/remixIcon/Design/grid-line.svg" type="image/svg+xml">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>YOUI DOCS</title>
@@ -18,6 +19,8 @@
 </head>
 <body>
   <main class="docs">
+    <h1>YOUI</h1>
+    <p>컴포넌트를 선택하고 ‘빠른 시작’에서 HTML을 복사하세요. 사내 웹 서버에서 정적 파일로 실행할 수 있습니다. 패키지 설치와 빌드가 필요 없습니다.</p>
     <h2 id="foundation">Foundation</h2>
     <nav data-library-nav="foundation" aria-label="Foundation">
       <a href="./docs/pages/tokens.html">Tokens</a>
@@ -28,13 +31,13 @@
 
     <h2 id="native">Native Components</h2>
     <nav data-library-nav="native" aria-label="Native Components">
-      <a href="./components/button/button.html">Button</a>
-      <a href="./components/button-group/button-group.html">Button Group</a>
-      <a href="./components/badge/badge.html">Badge</a>
-      <a href="./components/icon/icon.html">Icon</a>
-      <a href="./components/segmented/segmented.html">Segmented</a>
-      <a href="./components/tabs/tabs.html">Tabs</a>
-      <a href="./components/tooltip/tooltip.html">Tooltip</a>
+      <div class="docs-choice"><a aria-describedby="use-button" href="./components/button/button.html">Button</a><span id="use-button">동작 실행 · 켜기와 끄기</span></div>
+      <div class="docs-choice"><a aria-describedby="use-button-group" href="./components/button-group/button-group.html">Button Group</a><span id="use-button-group">관련 작업 묶기 · 단일 또는 다중 선택</span></div>
+      <div class="docs-choice"><a aria-describedby="use-badge" href="./components/badge/badge.html">Badge</a><span id="use-badge">상태나 개수 표시</span></div>
+      <div class="docs-choice"><a aria-describedby="use-icon" href="./components/icon/icon.html">Icon</a><span id="use-icon">이름 또는 인라인 SVG로 아이콘 표시</span></div>
+      <div class="docs-choice"><a aria-describedby="use-segmented" href="./components/segmented/segmented.html">Segmented</a><span id="use-segmented">폼에서 한 값 선택</span></div>
+      <div class="docs-choice"><a aria-describedby="use-tabs" href="./components/tabs/tabs.html">Tabs</a><span id="use-tabs">같은 화면에서 패널 전환</span></div>
+      <div class="docs-choice"><a aria-describedby="use-tooltip" href="./components/tooltip/tooltip.html">Tooltip</a><span id="use-tooltip">호버나 포커스로 보조 설명 표시</span></div>
     </nav>
   </main>
 </body>

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+  <link rel="icon" href="../../assets/icons/remixIcon/Design/grid-line.svg" type="image/svg+xml">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tabs · Web Components</title>
@@ -40,6 +41,35 @@
       <h1>Tabs</h1>
       <p>좌우 방향키로 이동하고 Home과 End로 처음과 끝을 선택하세요.</p>
     </header>
+    <section class="docs-preview__block" data-quick-start>
+      <h2 id="quick-start">빠른 시작</h2>
+      <p>패널 전환과 키보드 이동에 tabs.js가 필요합니다.</p>
+      <dl class="docs-preview__options">
+        <dt>초기값</dt><dd>data-value에 선택할 탭의 value를 넣고 처음에 숨길 패널에는 hidden을 지정합니다.</dd>
+        <dt>결과</dt><dd>tabchange의 detail.value가 새 값이고 detail.previous가 이전 값입니다. 폼 제출값은 없습니다.</dd>
+      </dl>
+      <p>전체 HTML은 저장소 루트에 저장해 HTTP로 엽니다. 이미 파일을 연결한 화면에서는 마크업만 복사하세요.</p>
+      <div class="docs-quick-actions"></div>
+      <pre><code data-language="html" data-setup>&lt;link rel="stylesheet" href="styles/color.css"&gt;
+&lt;link rel="stylesheet" href="styles/token.css"&gt;
+&lt;link rel="stylesheet" href="styles/base.css"&gt;
+&lt;link rel="stylesheet" href="components/tabs/tabs.css"&gt;
+&lt;script type="module" src="components/tabs/tabs.js"&gt;&lt;/script&gt;</code></pre>
+      <pre><code data-language="html" data-markup>&lt;div class="el-tabs" role="tablist" aria-label="상품" data-value="info"&gt;
+  &lt;button type="button" role="tab" value="info" aria-selected="true" aria-controls="product-info"&gt;상세 정보&lt;/button&gt;
+  &lt;button type="button" role="tab" value="reviews" aria-selected="false" tabindex="-1" aria-controls="product-reviews"&gt;후기&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;section role="tabpanel" id="product-info" tabindex="0"&gt;상품 설명&lt;/section&gt;
+&lt;section role="tabpanel" id="product-reviews" tabindex="0" hidden&gt;구매 후기&lt;/section&gt;</code></pre>
+      <p>data-value를 바꾸면 DOM 변경 감지 후 패널이 갱신됩니다. tabchange는 발생하지 않습니다. 프레임워크가 목록 위치를 관리한다면 스크롤 버튼 사용 시 .el-tabs-scroll 래퍼를 미리 렌더링하세요.</p>
+      <details>
+        <summary>기존 프로젝트에 적용하기 · MPA / SPA</summary>
+        <p>공통 레이아웃의 head에 첫 블록을 한 번만 연결하고 본문에 두 번째 블록을 넣습니다. CSS와 JS는 서버 경로에 맞게 조정하세요. styles와 assets/fonts의 상대 경로를 유지하세요. base.css는 페이지 전체의 기본 스타일을 바꾸므로 기존 초기화 규칙과 함께 확인하세요.</p>
+        <p>MPA는 서버가 초기값을 HTML에 출력합니다. SPA는 앱 진입점에서 필요한 파일을 한 번만 로드하고 화면에서는 마크업과 상태만 바꿉니다. 화면마다 init을 호출하지 않습니다. 앱이 등록한 이벤트는 화면을 제거할 때 해제하세요.</p>
+        <p>문서용 파일, 외부 CDN, Node.js는 필요 없습니다. 모듈을 사용하는 경우 파일을 직접 여는 대신 서버가 JS를 JavaScript MIME 형식으로 제공하는지 확인하세요. <a href="#script">Script 설명</a></p>
+      </details>
+    </section>
     <section class="docs-preview__block">
       <h2 id="options-guide">사용법과 속성</h2>
       <dl class="docs-preview__options">
@@ -63,9 +93,13 @@
         <dd>전체 너비와 균등 분할을 각각 적용합니다.</dd>
         <dt><code>disabled</code></dt>
         <dd>비활성 탭은 선택과 방향키 이동에서 제외합니다.</dd>
-        <dt>스크립트</dt>
-        <dd><code>tabs.js</code>를 한 번 로드하면 선택, 패널 연결, 스크롤 버튼, <code>tabchange</code>가 초기화 호출 없이 동작합니다.</dd>
       </dl>
+    </section>
+    <section class="docs-preview__block" lang="en">
+      <h2 id="script">Script</h2>
+      <p>Load once for keyboard navigation, panel visibility and overflow controls. Set <code>data-value</code> on the tablist to select a tab by its value. Use <code>aria-controls</code> to identify its panel.</p>
+      <p>A user selection change emits <code>tabchange</code> from the tablist. Read <code>event.detail.value</code> and <code>event.detail.previous</code>. Updating <code>data-value</code> from application code does not emit this event.</p>
+      <p>Use either the module in Quick Start or <code>components/components.js</code> once per page. No initialization call is needed.</p>
     </section>
     <section class="docs-preview__theme">
       <h2>기본 예제</h2>

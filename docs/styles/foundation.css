@@ -1,4 +1,15 @@
 .docs-preview[data-docs] {
+  .docs-foundation__fallback {
+    margin: auto;
+    max-inline-size: min(90vw, 28rem);
+    padding: var(--space-400);
+    background: var(--color-surface-100);
+    color: var(--color-fg-100);
+    border: var(--docs-rule);
+    border-radius: var(--radius-md);
+    input { inline-size: 100%; margin-block: var(--space-300); }
+  }
+
   .docs-foundation__jump {
     display: flex;
     flex-wrap: wrap;
@@ -279,13 +290,6 @@
     border-radius: var(--radius-lg);
   }
 
-  pre {
-    overflow: auto;
-    padding: var(--space-400);
-    border-radius: var(--radius-md);
-    background: var(--color-surface-200);
-    font: var(--typo-caption-md);
-  }
 }
 
 @media (max-width: 540px) {

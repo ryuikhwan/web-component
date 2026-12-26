@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+  <link rel="icon" href="../../assets/icons/remixIcon/Design/grid-line.svg" type="image/svg+xml">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tokens</title>
@@ -25,13 +26,26 @@
     </header>
     <section class="docs-preview__block">
       <h2 id="usage">사용법</h2>
+      <p>저장소 루트의 HTML을 기준으로 다음 순서대로 한 번만 연결합니다. 다른 경로에서는 상대 경로를 조정하세요.</p>
+      <pre><code data-language="html">&lt;link rel="stylesheet" href="styles/color.css"&gt;
+&lt;link rel="stylesheet" href="styles/token.css"&gt;
+&lt;link rel="stylesheet" href="styles/base.css"&gt;</code></pre>
       <p>컴포넌트 CSS에서는 <code>styles/token.css</code>의 변수를 사용합니다. 변수명을 누르면 <code>var(--변수명)</code> 형식으로 복사됩니다.</p>
-      <pre><code>.card {
+      <p>그림자 토큰은 color.css의 색상 변수를 참조합니다. 크기, 간격, 반경은 각각 block-size, padding, border-radius 등 해당 CSS 속성에 적용합니다.</p>
+      <pre><code data-language="css">.card {
   padding: var(--space-400);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
 }</code></pre>
       <p>기본 컨트롤 높이의 기준은 md이며 <code>--el-size-m</code> 32px입니다. 타이포그래피는 <a href="typography.html">Typography</a>, 색상은 <a href="colors.html">Colors</a>를 참고합니다.</p>
+    </section>
+    <section class="docs-preview__block" lang="en">
+      <h2 id="script">Script</h2>
+      <p>No JavaScript is required to use these CSS variables. After editing <code>styles/token.css</code>, run the following commands from the repository root with Node.js.</p>
+      <pre><code data-language="shell">node docs/scripts/generate-foundation.mjs
+node docs/scripts/generate-foundation.mjs --check
+node --test tests/foundation.mjs</code></pre>
+      <p>The generator refreshes all four Foundation JSON files. This page reads <code>docs/data/tokens.json</code>. The check fails if any generated file is stale. Include the updated JSON with the source changes.</p>
     </section>
   </main>
 </body>

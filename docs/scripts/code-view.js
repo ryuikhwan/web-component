@@ -70,8 +70,14 @@ function formatHTML(nodes) {
   return nodes.map(node => serialize(node)).filter(Boolean).join("\n");
 }
 
-function highlight(code, source) {
-  const tokens = /("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`[^`]*`)|(\/\/[^\n]*|<!--[\s\S]*?-->)|(<\/?[\w-]+|\b(?:const|let|new|function|if|else|return|for|of|true|false|async|await)\b)|([\w-]+(?==|\())/g;
+const syntax = {
+  css: /("[^"]*"|'[^']*')|(\/\*[\s\S]*?\*\/)|(\.[\w-]+(?::[\w-]+)?|\bvar(?=\())|(--[\w-]+|[\w-]+(?=\s*:))/g,
+  shell: /("[^"]*"|'[^']*')|(#[^\n]*)|(^node\b)|(--[\w-]+)/gm,
+  js: /("[^"]*"|'[^']*')|(\/\/[^\n]*)|(\b(?:export|default|const|true|false)\b)|([\w-]+(?=\s*:))/g,
+};
+
+function highlight(code, source, language) {
+  const tokens = syntax[language] ?? /("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`[^`]*`)|(\/\/[^\n]*|<!--[\s\S]*?-->)|(<\/?[\w-]+|\b(?:const|let|new|function|if|else|return|for|of|true|false|async|await)\b)|([\w-]+(?==|\())/g;
   let start = 0;
   for (const match of source.matchAll(tokens)) {
     code.append(source.slice(start, match.index));
@@ -82,6 +88,14 @@ function highlight(code, source) {
     start = match.index + match[0].length;
   }
   code.append(source.slice(start));
+}
+
+function highlightSnippets(main) {
+  for (const code of main.querySelectorAll("pre > code[data-language]")) {
+    const source = code.textContent;
+    code.replaceChildren();
+    highlight(code, source, code.dataset.language);
+  }
 }
 
 function renderLines(code, source) {
@@ -140,8 +154,19 @@ async function copyFrom(button) {
     await navigator.clipboard.writeText(state.getText());
     content.textContent = status.textContent = "복사됨";
   } catch {
-    content.textContent = status.textContent = "직접 선택해 복사하세요";
+    const dialog = document.createElement("dialog");
+    dialog.className = "docs-manual-copy";
+    dialog.setAttribute("aria-label", "직접 복사");
+    dialog.innerHTML = '<p>선택한 코드를 직접 복사하세요.</p><textarea readonly aria-label="복사할 코드"></textarea><form method="dialog"><button class="el-button">닫기</button></form>';
+    const field = dialog.querySelector("textarea");
+    field.value = state.getText();
+    dialog.onclose = () => dialog.remove();
+    document.body.append(dialog);
+    dialog.showModal();
+    field.select();
+    return;
   }
+  if (!content.isConnected || !content.showPopover) return;
   content.showPopover();
   clearTimeout(state.timer);
   state.timer = setTimeout(() => {
@@ -424,7 +449,35 @@ function watch(main) {
   }).observe(main, {childList: true, subtree: true});
 }
 
+function setupQuickStart(main) {
+  const actions = main.querySelector(".docs-quick-actions");
+  if (!actions || actions.childElementCount) return;
+  const head = main.querySelector("[data-setup]").textContent;
+  const body = main.querySelector("[data-markup]").textContent;
+  const title = main.querySelector("h1").textContent;
+  const page = `<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escapeHTML(title)}</title>
+${head}
+</head>
+<body>
+${body}
+</body>
+</html>`;
+  for (const [label, text] of [["전체 HTML 복사", page], ["마크업 복사", body]]) {
+    const tip = copyButton(() => text, label);
+    tip.querySelector(".label").textContent = label;
+    actions.append(tip);
+  }
+}
+
 export function setupExamples(main) {
+  setupQuickStart(main);
+  highlightSnippets(main);
   mount(main);
   watch(main);
 }

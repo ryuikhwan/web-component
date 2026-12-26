@@ -74,6 +74,30 @@
     └── base.css
 ```
 
+## 빠른 시작
+
+프로젝트의 정적 파일 서버만 있으면 됩니다. 앱에서 npm, Node.js, CDN, Docs 서버를 실행할 필요가 없습니다. Node.js는 SVG 매핑과 문서 데이터를 바꾸는 유지보수 작업에 사용합니다.
+
+1. [시작 페이지](index.html)에서 용도에 맞는 컴포넌트를 선택합니다. **빠른 시작 → 전체 HTML 복사**로 얻은 코드를 저장소 루트에 HTML 파일로 저장해 HTTP 또는 HTTPS로 엽니다. 복사한 HTML은 로컬 CSS, JS와 자산을 참조합니다.
+2. 기존 프로젝트에서는 첫 코드 블록의 파일을 공통 레이아웃의 head에 한 번만 연결하고 **마크업 복사**로 본문만 추가합니다. `styles/`와 `assets/fonts/`의 상대 경로를 유지합니다. 이름 기반 Icon은 매핑 CSS와 참조 SVG도 필요합니다. `base.css`의 전역 초기화가 기존 화면에 미치는 영향을 확인하세요.
+3. 서버에서 CSS, JS, SVG, 폰트의 경로와 응답 형식을 확인합니다. SPA의 경로 대체 규칙이 모듈 요청에 HTML을 반환하면 로드되지 않습니다. CSP를 사용하는 환경에서는 사내 정책에 맞는 정적 파일 경로를 사용하세요.
+
+| 용도 | 컴포넌트 | 추가 JS | 읽을 값 |
+|---|---|---|---|
+| 동작 또는 토글 | Button | 일반 동작은 생략, 토글은 button.js | buttonchange의 detail.selected |
+| 관련 작업 또는 다중 선택 | Button Group | 배치는 생략, 토글은 button.js | buttonchange의 detail.values |
+| 상태나 개수 | Badge | 없음 | 앱이 텍스트와 hidden을 관리 |
+| 아이콘 | Icon | 없음 | 앱이 data-name을 관리 |
+| 단일 값 제출 | Segmented | 애니메이션만 segmented.js | change의 target.value 또는 FormData |
+| 패널 전환 | Tabs | tabs.js | tabchange의 detail.value |
+| 보조 설명 | Tooltip | tooltip.js와 브라우저 Popover API | .content의 :popover-open |
+
+### 서버 렌더링과 화면 교체
+
+- MPA에서는 서버가 초기 상태를 HTML에 출력합니다. 예를 들어 폼에 제출할 값은 radio의 name과 value로 연결합니다. 토글과 탭의 선택 상태를 서버에 보낼 때는 앱에서 요청 데이터에 넣습니다.
+- SPA에서는 앱 진입점에서 모듈을 불러오고 화면에 마크업을 렌더링합니다. 동적으로 넣은 HTML 안의 script 실행에 의존하지 않습니다. 프레임워크가 DOM을 관리하면 이벤트를 앱 상태에 반영하고 화면 해제 시 앱이 등록한 리스너도 해제하세요. 서버 렌더링 결과를 이어받는 경우 DOM을 변경하는 모듈의 로드 시점과 프레임워크의 초기 렌더링 순서를 확인합니다.
+- 각 문서에 한 버전만 로드합니다. 같은 문서에서 중복 실행되면 먼저 연결한 컴포넌트 모듈을 유지합니다. 모듈을 교체한 뒤에는 전체 새로고침으로 확인하세요. iframe은 별도 문서입니다. 현재 자동 연결 대상은 일반 DOM입니다.
+
 ## CSS 로드 순서
 
 1. `styles/color.css`
@@ -81,6 +105,8 @@
 3. `styles/base.css`
 4. 컴포넌트 CSS
 5. 미리보기 또는 docs 스타일
+
+## 컴포넌트 적용 방법
 
 ## 전체 로드와 개별 로드
 
@@ -96,7 +122,7 @@ CSS @import와 ES Module은 원본 파일을 각각 요청합니다. Button Grou
 
 ## Playground
 
-[Playground](playground/index.html)는 루트에서 HTTP 서버를 실행하고 엽니다. 컴포넌트 7종의 CSS와 동작 파일을 직접 불러옵니다. 모바일은 상하 배치, 넓은 화면은 좌우 배치입니다.
+[Playground](playground/index.html)는 루트에서 HTTP 서버를 실행하고 엽니다. 컴포넌트 7종의 CSS와 동작 파일을 직접 불러옵니다. 모바일은 상하 배치, 넓은 화면은 좌우 배치입니다. Docs와 같은 헤더에서 테마를 변경하면 미리보기에도 적용됩니다. 다른 페이지로 이동하기 전에 필요한 수정은 기기에 저장하세요.
 
 - 옵션은 예제 HTML의 첫 번째 해당 컴포넌트를 편집합니다. HTML과 CSS는 자동으로 반영합니다. CSS는 선택한 컴포넌트의 실제 파일을 대체하므로 기존 선언을 삭제한 결과도 확인할 수 있습니다.
 - JS는 현재 컴포넌트의 원본으로 시작하며 실행을 눌러 편집한 버전으로 교체합니다. 다른 편집이나 테마 전환은 원본 JS로 다시 시작합니다. 별도 동작이 없는 컴포넌트는 JS 파일이 비어 있습니다. Button Group의 선택 처리는 Button에 있습니다.
@@ -123,7 +149,9 @@ node docs/scripts/generate-foundation.mjs --check
 node --test tests/foundation.mjs
 ```
 
-Tokens, Colors, Typography에서는 변수명을 누르면 `var(--변수명)`을 복사합니다. Icons에서는 카드에서 `data-name` 값만 복사합니다.
+Tokens, Colors, Typography에서는 변수명을 누르면 `var(--변수명)`을 복사합니다. Colors의 Value는 현재 테마의 실제 색상이고 Reference는 원본 참조입니다. 색상값을 눌러도 해당 행의 CSS 변수를 복사합니다. 자동 복사가 차단되면 대화상자에서 직접 복사할 수 있습니다.
+
+Icons에서는 카드를 눌러 `data-name` 값만 복사합니다. 쉼표나 여러 줄로 붙여 넣은 검색어 중 하나라도 일치하는 항목을 표시합니다. 초기화하면 선택한 라이브러리는 유지됩니다. 카테고리 제목은 처음부터 목차에 표시하고 SVG는 화면 가까이에서 불러옵니다. 카테고리별 더 보기를 누르면 추가된 첫 아이콘으로 포커스가 이동합니다.
 
 각 예제는 `.docs-preview__theme` 안의 제목별로 나누고, 한 행만 따로 보여줄 때 `data-example`을 사용합니다. HTML은 초기 마크업에서 읽고, script 모듈의 data-for에 대응하는 예제 선택자를 지정하면 JS 탭이 추가됩니다. 코드는 처음에 95px까지 보이고, 넘치면 가운데 코드 더 보기로 최대 300px까지 펼친 뒤 스크롤합니다. 펼치면 같은 버튼이 오른쪽 아래로 이동하고 코드 접기로 바뀝니다. 복사 왼쪽의 코드 다 보기는 높이 제한 없이 전체를 열고, 다시 누르면 95px로 접습니다. 코드와 상세 명세 복사는 HTTPS 또는 localhost에서 동작합니다. 손잡이를 드래그하거나 방향키와 Home, End로 너비를 변경합니다.
 
