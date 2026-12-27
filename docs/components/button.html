@@ -130,7 +130,7 @@
 
   <div class="docs-block">
     <h3 class="docs-heading" id="size">Size</h3>
-    <p class="docs-desc">기본 md 높이는 32px입니다.</p>
+    <p class="docs-desc">2xs부터 xl까지 높이는 20 · 24 · 28 · 32 · 40 · 48px입니다. 기본값은 md입니다.</p>
 
     <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="el-button" data-size="2xs"&gt;2xs&lt;/button&gt;
 &lt;button type="button" class="el-button" data-size="xs"&gt;xs&lt;/button&gt;
@@ -154,7 +154,7 @@
 
   <div class="docs-block">
     <h3 class="docs-heading" id="icon">Icon</h3>
-    <p class="docs-desc">components/icon/icon.css와 assets/icons/library/remixIcon/remix-selected.css를 추가합니다.</p>
+    <p class="docs-desc">components/icon/icon.css와 assets/icons/library/remixIcon/remix-selected.css를 추가합니다. <a href="?page=icon-component">Icon의 data-size</a>는 버튼과 같은 단계로 지정하세요.</p>
 
     <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="el-button"&gt;&lt;span class="el-icon" data-icon-library="remix" data-name="add-line" aria-hidden="true"&gt;&lt;/span&gt; 추가&lt;/button&gt;</code></pre></article>
   </div>
@@ -168,14 +168,14 @@
 
   <div class="docs-block">
     <h3 class="docs-heading" id="loading">Loading</h3>
-    <p class="docs-desc">처리 시작 시 세 속성을 함께 추가하고 완료하거나 실패하면 모두 제거합니다.</p>
+    <p class="docs-desc">처리 중에는 data-loading으로 진행 표시를 켜고 aria-busy="true"로 상태를 알립니다. 중복 실행은 disabled로 막습니다. 완료하거나 실패하면 기존 비활성 조건을 복원하세요.</p>
 
     <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="el-button" data-loading aria-busy="true" disabled&gt;저장 중&lt;/button&gt;</code></pre></article>
   </div>
 
   <div class="docs-block">
     <h3 class="docs-heading" id="disabled">Disabled</h3>
-    <p class="docs-desc">다시 활성화할 때는 disabled 속성을 제거합니다.</p>
+    <p class="docs-desc">disabled="false"도 비활성 상태입니다. 다시 활성화할 때는 속성을 제거하거나 버튼의 disabled 프로퍼티를 false로 바꾸세요.</p>
 
     <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="el-button" disabled&gt;저장&lt;/button&gt;</code></pre></article>
   </div>

@@ -40,7 +40,7 @@ const nav = createNavigation()
 setupDrawer(nav, toc)
 
 function buildToc() {
-  const headings = [...content.querySelectorAll('h2, h3')]
+  const headings = [...content.querySelectorAll('h2, h3:not(.docs-icon-title)')]
   const links = headings.map((heading, i) => {
     heading.id ||= 'section-' + i
     const link = append(list, 'a', 'docs-toc__link', heading.textContent)
@@ -77,12 +77,273 @@ function buildToc() {
     active?.removeAttribute('aria-current')
     active = links[index]
     active?.setAttribute('aria-current', 'location')
+    if (active && toc.parentElement.matches('.docs-layout')) {
+      const bounds = active.getBoundingClientRect()
+      const panel = toc.getBoundingClientRect()
+      if (bounds.top < panel.top) toc.scrollTop += bounds.top - panel.top
+      if (bounds.bottom > panel.bottom) toc.scrollTop += bounds.bottom - panel.bottom
+    }
   }
-  addEventListener('scroll', update, { passive: true })
+  let scheduled = false
+  addEventListener('scroll', () => {
+    if (scheduled) return
+    scheduled = true
+    requestAnimationFrame(() => {
+      scheduled = false
+      update()
+    })
+  }, { passive: true })
   addEventListener('resize', update)
   const target = headings.find(h => '#' + encodeURIComponent(h.id) === location.hash)
   target?.scrollIntoView()
   update()
+}
+
+// CSSOM에서 실제 선언을 읽고 활성 테마의 계산값을 함께 표시합니다.
+const tokenSections = [
+  ['el-size', '컨트롤 크기', '버튼과 입력 요소의 높이 기준입니다. 기본 md는 --el-size-m을 사용합니다.'],
+  ['space', '간격', '패딩과 요소 사이 간격에 씁니다. 숫자 100은 4px입니다. 공통 레이아웃은 용도별 변수부터 선택하세요.'],
+  ['radius', '모서리', '버튼과 카드의 border-radius에 적용합니다. full은 양 끝을 둥글게 만듭니다.'],
+  ['stroke', '선 두께', '테두리 두께입니다. 색상은 시맨틱 stroke 변수를 함께 사용합니다.'],
+  ['focus', '포커스', '키보드 포커스 윤곽선의 두께와 요소에서 떨어진 거리입니다.'],
+  ['opacity', '불투명도', '요소 전체의 투명도를 조정합니다. 실제 비활성화에는 disabled도 필요합니다.'],
+  ['shadow', '그림자', '표면의 깊이를 나타내는 box-shadow 값입니다. 테마에 따라 그림자 색도 바뀝니다.'],
+  ['z', '쌓임 순서', '같은 쌓임 맥락 안에서 앞뒤 순서를 정합니다. 브라우저 최상위 레이어에는 적용되지 않습니다.'],
+  ['duration', '전환 시간', '색 변화, 일반 동작, 큰 영역 전환 순으로 선택하세요. 동작 줄이기 설정에서는 모두 0ms가 됩니다.'],
+  ['ease', '가속 곡선', '전환 속도의 변화를 정합니다. 미리보기에 포인터를 올리거나 복사 버튼에 초점을 맞춰 보세요.'],
+  ['static-size', '고정 크기', '다른 크기 토큰이 참조하는 픽셀 원본입니다. 컴포넌트에는 용도가 맞는 역할 변수를 우선합니다.']
+]
+
+const typeSections = [
+  ['typo-display', 'Display', '페이지 대표 문구와 큰 제목에 사용합니다. 조합 변수는 font 속성에 그대로 넣으세요.'],
+  ['typo-heading', 'Heading', '문서 섹션과 카드 제목에 사용합니다. 제목 단계는 HTML 구조에 맞춰 정하세요.'],
+  ['typo-body', 'Body', '설명과 긴 본문에 사용합니다. compact는 공간이 좁은 목록에 적합합니다.'],
+  ['typo-label', 'Label', '버튼과 입력 항목을 식별하는 짧은 문구입니다.'],
+  ['typo-caption', 'Caption', '날짜와 단위처럼 내용을 보충하는 작은 문구에 적용합니다.'],
+  ['font-family', '글꼴', '첫 번째 글꼴을 불러오지 못하면 뒤에 적힌 글꼴을 순서대로 사용합니다.'],
+  ['font-size', '글자 크기', 'rem은 브라우저의 루트 글자 크기를 기준으로 합니다.'],
+  ['font-weight', '글자 굵기', '기본 본문부터 강조 문구까지 필요한 굵기를 선택하세요.'],
+  ['line-height', '줄 높이', '단위 없는 배수입니다. 글자 크기가 바뀌어도 줄 간격 비율이 유지됩니다.']
+]
+
+const colorRoles = {
+  static: '테마와 관계없이 유지할 흰색과 검정입니다. 이미지 위 문구처럼 배경이 고정된 곳에서 사용하세요.',
+  bg: '페이지 바탕과 선택·비활성 영역의 배경입니다. overlay는 화면 위에 겹치는 반투명 배경입니다.',
+  surface: '카드와 패널처럼 바탕 위에 놓이는 면입니다. recessed는 안쪽 영역, elevated는 떠 있는 영역에 사용합니다.',
+  fg: '본문, 보조 문구와 아이콘의 전경색입니다. disabled는 조작할 수 없는 요소에만 적용합니다.',
+  stroke: '경계선과 포커스 표시입니다. 장식용 구분선과 조작 영역의 테두리를 구분하세요.',
+  muted: '강조가 적은 보조 동작에 쓰는 회색 계열입니다.',
+  neutral: '색상 의미를 부여하지 않는 기본 컨트롤에 사용합니다. 테마에 맞춰 명암이 바뀝니다.',
+  brand: '프로젝트의 대표 색상입니다. 브랜드 변경 시 주요 동작에 미치는 영향도 함께 확인하세요.',
+  primary: '저장과 제출처럼 화면에서 우선하는 동작입니다. 기본값은 브랜드 색을 참조합니다.',
+  secondary: '주요 동작과 구분해야 하는 두 번째 강조색입니다.',
+  positive: '작업 성공이나 정상 상태를 나타냅니다. 결과를 설명하는 문구를 함께 제공하세요.',
+  negative: '오류와 삭제처럼 주의가 필요한 동작에 사용합니다.',
+  warning: '진행하기 전에 확인해야 하는 조건이나 경고에 사용합니다.',
+  informative: '오류나 성공과 구분되는 일반 안내에 사용합니다.',
+  shadow: '그림자를 구성하는 외곽선과 빛의 농도입니다. 일반적인 표면에는 shadow 조합 토큰을 사용하세요.'
+}
+
+function variables(sheet) {
+  const names = new Set()
+  for (const rule of sheet.cssRules) {
+    if (!rule.style) continue
+    for (const key of rule.style) if (key.startsWith('--')) names.add(key)
+  }
+  return [...names]
+}
+
+function copyButton(parent, label, value) {
+  const button = append(parent, 'button', 'docs-copy', label)
+  button.type = 'button'
+  button.dataset.copy = value
+  button.setAttribute('aria-label', label + ' 복사')
+  return button
+}
+
+// 클립보드 권한이 없는 HTTP 환경에서는 직접 선택할 수 있는 원문을 제공합니다.
+content.addEventListener('click', async event => {
+  const button = event.target.closest('[data-copy]')
+  if (!button) return
+  const value = button.dataset.copy
+  try {
+    await navigator.clipboard.writeText(value)
+  } catch {
+    const field = document.createElement('textarea')
+    field.value = value
+    field.readOnly = true
+    field.className = 'visually-hidden'
+    document.body.append(field)
+    field.select()
+    let copied = false
+    try { copied = document.execCommand('copy') } catch { copied = false } finally {
+      field.remove()
+      button.focus({ preventScroll: true })
+    }
+    if (!copied) window.prompt('아래 내용을 복사하세요.', value)
+  }
+})
+
+function preview(cell, key, kind) {
+  const sample = append(cell, 'span', 'docs-sample', '')
+  sample.setAttribute('aria-hidden', 'true')
+  sample.style.setProperty('--sample', 'var(' + key + ')')
+  sample.dataset.kind = kind
+  if (/^(typo-|font-|line-height)/.test(kind)) {
+    sample.textContent = kind === 'line-height' ? '가나다 Aa\n두 번째 줄' : '가나다 Aa'
+    sample.dataset.kind = 'type'
+    sample.style.setProperty(kind.startsWith('typo-') ? 'font' : kind, 'var(' + key + ')')
+  } else if (kind === 'z') {
+    sample.textContent = key.slice(4)
+  } else if (key === '--focus-ring-offset') {
+    sample.dataset.kind = 'offset'
+  }
+}
+
+function referenceTable(parent, keys, kind, title) {
+  const table = append(parent, 'table', 'doc-table', '')
+  table.setAttribute('aria-label', title)
+  const head = table.createTHead().insertRow()
+  for (const label of ['미리보기', '토큰', '현재 값']) append(head, 'th', '', label).scope = 'col'
+  const body = table.createTBody()
+  for (const key of keys) {
+    const row = body.insertRow()
+    preview(row.insertCell(), key, kind)
+    const name = append(row, 'th', '', '')
+    name.scope = 'row'
+    copyButton(name, key, 'var(' + key + ')')
+    append(row.insertCell(), 'code', 'docs-value', '').dataset.value = key
+  }
+}
+
+function renderReference(container) {
+  const section = container.dataset.reference
+  const sheet = name => document.querySelector('link[href="../styles/' + name + '.css"]').sheet
+  append(container, 'p', 'docs-hint', '토큰 이름을 누르면 CSS에 바로 붙여 넣을 수 있는 var(--변수명)이 복사됩니다.')
+  function group(id, title, desc, level = 'h2') {
+    const block = append(container, 'section', 'docs-block', '')
+    append(block, level, 'docs-heading', title).id = id
+    if (desc) append(block, 'p', 'docs-desc', desc)
+    return block
+  }
+  if (section === 'color') {
+    const semantic = sheet('color-semantic')
+    const palette = [...semantic.cssRules].find(rule => rule.type === CSSRule.IMPORT_RULE).styleSheet
+    for (const [prefix, source, title, desc] of [
+      ['color', semantic, '시맨틱 컬러', '컴포넌트에서 쓰는 역할별 색입니다. solid 배경에는 같은 역할의 on-solid 글자색을 조합하세요.'],
+      ['palette', palette, '팔레트', '100부터 1200까지 라이트에서는 어두워지고 다크에서는 밝아집니다. 흰색·검정과 알파는 고정값입니다.']
+    ]) {
+      group(prefix, title, desc)
+      const groups = new Map()
+      for (const key of variables(source)) {
+        const family = key.split('-')[3]
+        if (!groups.has(family)) groups.set(family, [])
+        groups.get(family).push(key)
+      }
+      for (const [family, keys] of groups) {
+        const label = ({ bg: 'Background', fg: 'Foreground' })[family] || family[0].toUpperCase() + family.slice(1)
+        const help = prefix === 'color' ? colorRoles[family] : ''
+        referenceTable(group(prefix + '-' + family, label, help, 'h3'), keys, 'color', title + ' ' + label)
+      }
+    }
+  } else {
+    const keys = variables(sheet('token'))
+    for (const [kind, title, desc] of section === 'token' ? tokenSections : typeSections) {
+      const matches = keys.filter(key => key.startsWith('--' + kind + '-'))
+      if (matches.length) referenceTable(group(kind, title, desc), matches, kind, title)
+    }
+  }
+
+  const fields = container.querySelectorAll('[data-value]')
+  function updateValues() {
+    const root = getComputedStyle(document.documentElement)
+    const family = root.getPropertyValue('--font-family-sans').trim()
+    const values = [...fields].map(field => {
+      const key = field.dataset.value
+      const value = root.getPropertyValue(key).trim()
+      return key.startsWith('--typo-') && family ? value.replace(family, 'var(--font-family-sans)') : value
+    })
+    fields.forEach((field, i) => { field.textContent = values[i] })
+  }
+  updateValues()
+  new MutationObserver(updateValues).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', updateValues)
+}
+
+async function renderIcons() {
+  const library = content.querySelector('#icon-library')
+  const style = content.querySelector('#icon-style')
+  const query = content.querySelector('#icon-query')
+  const results = content.querySelector('#icon-results')
+  const count = content.querySelector('#icon-count')
+  const root = '../assets/icons/library/'
+  const response = await fetch(root + 'catalog.json')
+  if (!response.ok) throw Error('아이콘 목록을 불러올 수 없습니다.')
+  const catalog = await response.json()
+  for (const { library: key } of catalog) {
+    library.add(new Option(key === 'remix' ? 'Remix Icon' : key, key))
+  }
+
+  // 화면 주변의 아이콘에만 이름을 할당해 수천 개 SVG의 동시 요청을 피합니다.
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting || !entry.target.isConnected) continue
+      const item = entry.target
+      item.firstElementChild.dataset.name = item.dataset.copy
+      observer.unobserve(item)
+    }
+  }, { rootMargin: '320px' })
+
+  const mapping = document.createElement('link')
+  mapping.rel = 'stylesheet'
+  mapping.onerror = () => { count.textContent = '아이콘 CSS를 찾지 못했습니다. 생성 파일을 확인하세요.' }
+  document.head.append(mapping)
+
+  function filter() {
+    const terms = query.value.toLowerCase().split(/[\s,]+/).filter(Boolean)
+    const selected = catalog[library.selectedIndex]
+    const fragment = document.createDocumentFragment()
+    observer.disconnect()
+    let total = 0
+    for (const [category, names] of Object.entries(selected.categories)) {
+      const matches = names.filter(name => {
+        if (style.value && !name.endsWith('-' + style.value)) return false
+        const text = (category + ' ' + name).toLowerCase()
+        return !terms.length || terms.some(term => text.includes(term))
+      })
+      if (!matches.length) continue
+      total += matches.length
+      const block = append(fragment, 'section', 'docs-icon-category', '')
+      append(block, 'h3', 'docs-icon-title', category + ' (' + matches.length + ')')
+      const grid = append(block, 'div', 'docs-icon-grid', '')
+      for (const name of matches) {
+        const button = copyButton(grid, name, name)
+        const icon = document.createElement('span')
+        icon.className = 'el-icon'
+        icon.dataset.iconLibrary = selected.library
+        icon.dataset.size = 'xl'
+        icon.setAttribute('aria-hidden', 'true')
+        button.prepend(icon)
+        observer.observe(button)
+      }
+    }
+    results.replaceChildren(fragment)
+    count.textContent = total ? total.toLocaleString('ko-KR') + '개 아이콘' : '검색 결과가 없습니다.'
+  }
+
+  function changeLibrary() {
+    const selected = catalog[library.selectedIndex]
+    mapping.href = root + encodeURIComponent(selected.folder) + '/' + encodeURIComponent(selected.library) + '.css'
+    filter()
+  }
+  library.addEventListener('change', changeLibrary)
+  style.addEventListener('change', filter)
+  let timer
+  query.addEventListener('input', () => {
+    clearTimeout(timer)
+    timer = setTimeout(filter, 160)
+  })
+  changeLibrary()
 }
 
 async function loadPage() {
@@ -104,6 +365,16 @@ async function loadPage() {
     append(header, 'p', 'docs-desc', '작성 중인 문서입니다.')
   }
   document.title = (content.querySelector('h1')?.textContent || currentPage.name) + ' · YOUI'
+  const reference = content.querySelector('.docs-reference')
+  if (reference) renderReference(reference)
+  if (page === 'icon') {
+    try {
+      await renderIcons()
+    } catch (error) {
+      console.error(error)
+      content.querySelector('#icon-count').textContent = '아이콘 목록을 불러올 수 없습니다. catalog.json을 확인하세요.'
+    }
+  }
   mountExamples(content)
   buildToc()
 }

@@ -10,3 +10,19 @@
 - 문서 공통 틀은 docs/docs.html, 메뉴와 순서는 docs/scripts/navigation.js에서 관리한다. 본문에 헤더, 탐색, 목차, 뷰어 도구 모음을 중복 작성하지 않는다. 예제는 HTML만 노출한다.
 - 아이콘 CSS는 assets/utility/icon-generator.js로 재생성한다. 생성 파일을 수동으로 수정하지 않는다.
 - 실제 HTTP 루트에서 320·390·1280px, 라이트와 다크, 키보드와 터치, 복사 원문, 리소스 오류를 확인한다. 사용자가 요청할 때만 푸시한다.
+
+## 현재 구성과 문서 계약
+
+- 개편 전 구현은 설계 참고용이다. 현재 배포 경로와 동작은 루트 README, components/<name>/<name>.md, 실제 CSS와 JS를 함께 확인한다. 구현이 끝난 항목은 Button, Icon, Tooltip이다.
+- 스타일은 token.css → base.css → color-semantic.css → component.css 순서다. 파일 아이콘의 매핑은 별도로 연결한다. 통합 component.js에는 실제 동작이 필요한 모듈만 등록한다. Button과 Icon에는 실행 JS를 추가하지 않는다.
+- Button은 네이티브 폼과 disabled를 보존한다. data-loading은 표시만 담당한다. 향후 토글을 구현할 때 aria-pressed="mixed"는 외부 지정값으로만 받고 선택 상태와 같은 모양을 유지한다. 클릭 후 true로 전환하며 추가 속성이나 아이콘을 만들지 않는다.
+- Icon System은 라이브러리 관리와 검색, Data display의 Icon은 컴포넌트 사용법을 담당한다. 라이브러리 변경 시 전체·선택 CSS와 catalog.json을 한 번에 생성하고 문서에 쓰는 아이콘의 선택 매핑을 확인한다.
+- Tooltip은 hover 설명과 click 팝오버의 역할을 구분한다. 기존 설명 ID, Escape, 동적 문구, 빈 상태, 터치, 요소 제거 후 정리를 검증한다. 문서의 복사 성공 알림에는 아직 Tooltip을 연결하지 않는다.
+
+## 문서 제작 순서
+
+1. docs/scripts/navigation.js에 그룹과 파일명을 지정하고 docs/components에 본문 파일을 둔다. 메뉴 마크업과 카운트는 docs.js에서 만든다. h1은 목차에 넣지 않는다.
+2. 컴포넌트 페이지에는 한 줄 용도, 파일과 순서, 속성·기본값, 최소 예제, 접근성 및 상태별 설명을 적는다. 새 컴포넌트는 HTML 원문 하나로 예제와 복사 내용을 만든다.
+3. 실행 JS가 있으면 마지막에 Tooltip의 .docs-script 구조로 Script 박스를 둔다. 한국어로 파일 연결, 자동 동작, 서비스 책임, 키보드와 터치, 브라우저 대체 동작을 적는다. JS가 없으면 그 사실을 사용법에 적는다.
+4. 명세에는 MPA와 SPA의 적용 방법, 공개 속성, 이벤트, 비동기 갱신 및 실패 복구, 확인 항목을 함께 갱신한다. 계획한 기능과 구현된 기능을 구분한다.
+5. Foundation은 docs.js에서 실제 CSS 선언과 활성 테마의 값을 읽고 docs/styles/docs.css에서 .doc-table과 미리보기를 관리한다. 토큰은 var(--이름), 아이콘은 data-name 값만 복사한다. CSS와 다른 매핑을 문서에 중복 작성하지 않는다.

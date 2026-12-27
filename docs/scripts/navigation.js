@@ -20,6 +20,7 @@ export const navigation = {
     ['badge', 'Badge'],
     ['card', 'Card'],
     ['carousel', 'Carousel'],
+    ['icon-component', 'Icon'],
     ['table', 'Table']
   ],
   Navigation: [

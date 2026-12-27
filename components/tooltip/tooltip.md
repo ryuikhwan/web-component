@@ -1,0 +1,61 @@
+# Tooltip
+
+## 역할과 연결
+
+짧은 보충 설명을 제공합니다. 입력 조건과 오류처럼 항상 읽어야 할 정보는 본문에 둡니다. [공통 스타일](../../README.md) 뒤에 개별 CSS와 JS를 연결하거나 통합 component.css와 component.js를 사용하세요. 둘을 중복으로 불러올 필요가 없습니다.
+
+```html
+<link rel="stylesheet" href="components/tooltip/tooltip.css">
+<script type="module" src="components/tooltip/tooltip.js"></script>
+
+<div class="el-tooltip" data-arrow>
+  <button type="button">저장</button>
+  <div class="content" popover="hint" role="tooltip">현재 기기에만 저장됩니다.</div>
+</div>
+```
+
+## 구조와 속성
+
+루트의 직계 자식으로 트리거 한 개와 .content 한 개를 둡니다. 호버형에는 버튼 또는 href가 있는 링크를 씁니다. 설명 안에 조작 요소를 넣지 않습니다. 닫기 같은 조작이 필요하면 클릭형을 사용합니다.
+
+| 루트 속성 | 기본값 | 동작 |
+| --- | --- | --- |
+| data-trigger | hover | 포인터 또는 키보드 초점으로 표시합니다. click은 버튼이 여는 팝오버입니다. |
+| data-position | top | top, bottom, left, right 중 선호 위치입니다. 공간에 따라 바뀔 수 있습니다. |
+| data-arrow | 없음 | 있으면 화살표가 표시됩니다. 끌 때 속성을 제거합니다. |
+| data-size | 생략 | sm은 짧은 설명에 맞춰 여백과 글자를 줄입니다. |
+
+## 클릭형
+
+```html
+<div class="el-tooltip" data-trigger="click" data-position="bottom">
+  <button type="button">배송 안내</button>
+  <div class="content" popover="auto">
+    <div class="body">영업일 기준 2~3일 내에 도착합니다.</div>
+    <button type="button" class="close" aria-label="닫기">×</button>
+  </div>
+</div>
+```
+
+클릭형에는 role="tooltip"을 사용하지 않습니다. 트리거와 닫기 버튼에는 type="button"을 지정합니다. Escape, 바깥 클릭, 닫기 버튼으로 닫습니다. 팝오버 안에서 작업을 강제하거나 초점을 가두지 않습니다.
+
+## Script
+
+- 문서 단위로 이벤트를 위임하고 MutationObserver로 동적 삽입, 교체, 제거, 문구 및 관련 속성 변경을 감지합니다. 초기화 호출이 필요 없습니다. 별도의 Shadow DOM 안은 자동 탐색하지 않습니다.
+- 호버형은 초점 또는 포인터 진입 후 200ms에 열립니다. 트리거의 포커스와 포인터가 모두 벗어나고 설명 위에도 포인터가 없으면 450ms 뒤 닫힙니다. Escape는 대기 중인 표시도 취소합니다.
+- 고유한 설명 ID를 자동으로 부여합니다. 호버형은 기존 aria-describedby를 보존하고 중복 설명을 피합니다. 클릭형은 popovertarget과 aria-expanded를 관리합니다. 동일한 속성을 프레임워크에서 중복 관리하지 마세요.
+- 열린 동안 크기와 스크롤 변화를 추적합니다. 상태를 읽으려면 .content의 네이티브 toggle 이벤트와 event.newState를 사용합니다. 별도의 커스텀 이벤트는 없습니다.
+- 빈 문구, disabled, aria-disabled="true", data-loading에는 열리지 않습니다. aria-disabled는 업무 동작 자체를 차단하지 않습니다.
+- 서비스는 데이터 조회와 오류 처리를 담당합니다. 서버 응답은 textContent로 넣습니다. 클릭형의 닫기 버튼이 지워지지 않게 .body만 갱신합니다.
+
+```js
+function updateMessage(root, message) {
+  const body = root.querySelector(':scope > .content > .body')
+  const target = body || root.querySelector(':scope > .content')
+  target.textContent = message ?? ''
+}
+```
+
+Popover API가 없으면 설명을 일반 내용으로 표시합니다. CSS Anchor Positioning이 없으면 화면 중앙에 표시합니다. Popover API를 지원하는 브라우저에서 JS를 생략하면 자동 연결이 작동하지 않습니다.
+
+[Tooltip 문서](../../docs/components/tooltip.html)에서 키보드, 포인터, 터치, 모서리 위치, 닫기, 비동기 문구 변경 및 제거 후 재삽입을 확인하세요.
