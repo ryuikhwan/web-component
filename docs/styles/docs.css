@@ -22,7 +22,7 @@
     align-items: center;
     gap: var(--space-600);
     block-size: 100%;
-    padding-inline: var(--space-page-inline);
+    padding-inline: var(--space-900);
   }
 
   .docs-header__logo,
