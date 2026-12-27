@@ -1,0 +1,117 @@
+.el-button {
+  --el-button-size: var(--el-size-m);
+  --el-button-padding-inline: var(--space-300);
+  --el-button-gap: var(--space-icon-gap);
+  --el-button-radius: var(--radius-sm);
+  --el-button-font-size: var(--font-size-sm);
+  --el-button-fg: var(--color-primary-fg);
+  --el-button-bg: transparent;
+  --el-button-bg-hover: var(--color-primary-ghost-hover);
+  --el-button-bg-active: var(--color-primary-ghost-active);
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--el-button-gap);
+
+  padding-block: var(--space-0);
+  padding-inline: var(--el-button-padding-inline);
+  min-inline-size: var(--el-button-size);
+  block-size: var(--el-button-size);
+  border: none;
+  border-radius: var(--el-button-radius);
+  background-color: var(--el-button-bg);
+  color: var(--el-button-fg);
+  font-family: var(--font-family-sans);
+  font-size: var(--el-button-font-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+  white-space: nowrap;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  &:hover {
+    background-color: var(--el-button-bg-hover);
+  }
+
+  &:active {
+    background-color: var(--el-button-bg-active);
+  }
+
+  /* VARIANT */
+  &[data-variant="ghost"] {
+    --el-button-fg: var(--color-fg-default);
+    --el-button-bg: transparent;
+    --el-button-bg-hover: var(--color-neutral-ghost-hover);
+    --el-button-bg-active: var(--color-neutral-ghost-active);
+    --el-button-radius: var(--radius-sm);
+    --el-button-font-size: var(--font-size-sm);
+
+    &:hover {
+      --el-button-bg: var(--color-neutral-ghost-hover);
+    }
+    &:active {
+      --el-button-bg: var(--color-neutral-ghost-active);
+    }
+  }
+
+  /* COLOR */
+  &[data-color="neutral"] {
+    --el-button-fg: var(--color-fg-default);
+    --el-button-bg-hover: var(--color-neutral-ghost-hover);
+    --el-button-bg-active: var(--color-neutral-ghost-active);
+  }
+
+  /* SIZE */
+  &[data-size="2xs"] {
+    --el-button-size: var(--el-size-s2);
+    --el-button-padding-inline: var(--space-150);
+    --el-button-gap: var(--space-100);
+    --el-button-radius: var(--radius-2xs);
+    --el-button-font-size: var(--font-size-2xs);
+  }
+  &[data-size="xs"] {
+    --el-button-size: var(--el-size-s3);
+    --el-button-padding-inline: var(--space-200);
+    --el-button-gap: var(--space-100);
+    --el-button-radius: var(--radius-xs);
+    --el-button-font-size: var(--font-size-xs);
+  }
+  
+  &[data-size="sm"] {
+    --el-button-size: var(--el-size-s4);
+    --el-button-padding-inline: var(--space-250);
+    --el-button-gap: var(--space-150);
+    --el-button-radius: var(--radius-sm);
+    --el-button-font-size: var(--font-size-sm);
+  }
+  
+  &[data-size="md"] {
+    --el-button-size: var(--el-size-m);
+    --el-button-padding-inline: var(--space-300);
+    --el-button-gap: var(--space-icon-gap);
+    --el-button-radius: var(--radius-sm);
+    --el-button-font-size: var(--font-size-sm);
+  }
+  
+  &[data-size="lg"] {
+    --el-button-size: var(--el-size-l2);
+    --el-button-padding-inline: var(--space-400);
+    --el-button-gap: var(--space-200);
+    --el-button-radius: var(--radius-md);
+    --el-button-font-size: var(--font-size-md);
+  }
+  
+  &[data-size="xl"] {
+    --el-button-size: var(--el-size-l3);
+    --el-button-padding-inline: var(--space-500);
+    --el-button-gap: var(--space-200);
+    --el-button-radius: var(--radius-md);
+    --el-button-font-size: var(--font-size-lg);
+  }
+}

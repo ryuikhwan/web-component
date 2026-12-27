@@ -1,0 +1,14 @@
+.youi-orb {
+  --youi-orb-size: 28px;
+
+  position: relative;
+  display: inline-block;
+  width: var(--youi-orb-size);
+  height: var(--youi-orb-size);
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}

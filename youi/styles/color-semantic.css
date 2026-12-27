@@ -1,0 +1,333 @@
+/* YOUI · 색상 시맨틱
+   시맨틱 값은 단일 변수만 참조합니다. */
+@import "./color-palette.css";
+
+/* LIGHT */
+:root {
+  /* Static · 사진이나 고정색 배경에 사용하는 흰색과 검은색 */
+  --color-static-white: var(--palette-white);
+  --color-static-black: var(--palette-black);
+
+  /* Surface · 화면과 표면 */
+  --color-bg-canvas: var(--palette-gray-200);
+  --color-surface-default: var(--palette-white);
+  --color-surface-recessed: var(--palette-gray-200);
+  --color-surface-raised: var(--palette-gray-300);
+  --color-surface-elevated: var(--palette-white);
+  --color-bg-overlay: var(--palette-black-alpha-800);
+  --color-bg-overlay-muted: var(--palette-black-alpha-500);
+
+  /* Foreground · 본문, 보조 문구, 입력 안내 */
+  --color-fg-default: var(--palette-gray-1200);
+  --color-fg-muted: var(--palette-gray-1100);
+  --color-fg-subtle: var(--palette-gray-1000);
+  --color-fg-placeholder: var(--palette-gray-800);
+  --color-fg-quiet: var(--palette-gray-800);
+  --color-fg-disabled: var(--palette-gray-600);
+  --color-fg-inverse: var(--palette-white);
+
+  /* Stroke · 구분선과 조작 경계, 포커스 */
+  --color-stroke-subtle: var(--palette-gray-400);
+  --color-stroke-muted: var(--palette-gray-600);
+  --color-stroke-default: var(--palette-gray-800);
+  --color-stroke-strong: var(--palette-gray-900);
+  --color-stroke-disabled: var(--color-stroke-muted);
+  --color-stroke-focus: var(--color-brand-solid);
+
+  /* Muted · 낮은 강조 */
+  --color-muted-solid: var(--palette-gray-400);
+  --color-muted-solid-hover: var(--palette-gray-500);
+  --color-muted-solid-active: var(--palette-gray-600);
+  --color-muted-stroke: var(--palette-gray-800);
+  --color-muted-on-solid: var(--color-fg-default);
+
+  /* Neutral · 중립 컨트롤 */
+  --color-neutral-solid: var(--palette-gray-1200);
+  --color-neutral-solid-hover: var(--palette-gray-1100);
+  --color-neutral-solid-active: var(--palette-gray-1000);
+  --color-neutral-soft: var(--palette-gray-300);
+  --color-neutral-soft-hover: var(--palette-gray-400);
+  --color-neutral-soft-active: var(--palette-gray-500);
+  --color-neutral-soft-stroke: var(--palette-gray-600);
+  --color-neutral-stroke: var(--palette-gray-800);
+  --color-neutral-on-solid: var(--color-fg-inverse);
+  --color-neutral-ghost-hover: var(--palette-black-alpha-200);
+  --color-neutral-ghost-active: var(--palette-black-alpha-400);
+
+  /* Brand · 프로젝트 대표색 */
+  --color-brand-solid: var(--palette-purple-900);
+  --color-brand-solid-hover: var(--palette-purple-1000);
+  --color-brand-solid-active: var(--palette-purple-1100);
+  --color-brand-on-solid: var(--color-static-white);
+  --color-brand-soft: var(--palette-purple-300);
+  --color-brand-soft-hover: var(--palette-purple-400);
+  --color-brand-soft-active: var(--palette-purple-500);
+  --color-brand-soft-stroke: var(--palette-purple-600);
+  --color-brand-ghost-hover: var(--palette-purple-200);
+  --color-brand-ghost-active: var(--palette-purple-300);
+  --color-brand-fg: var(--palette-purple-1100);
+  --color-brand-stroke: var(--palette-purple-800);
+
+  /* Primary · 주요 동작은 Brand를 따릅니다 */
+  --color-primary-solid: var(--color-brand-solid);
+  --color-primary-solid-hover: var(--color-brand-solid-hover);
+  --color-primary-solid-active: var(--color-brand-solid-active);
+  --color-primary-on-solid: var(--color-brand-on-solid);
+  --color-primary-soft: var(--color-brand-soft);
+  --color-primary-soft-hover: var(--color-brand-soft-hover);
+  --color-primary-soft-active: var(--color-brand-soft-active);
+  --color-primary-soft-stroke: var(--color-brand-soft-stroke);
+  --color-primary-ghost-hover: var(--color-brand-ghost-hover);
+  --color-primary-ghost-active: var(--color-brand-ghost-active);
+  --color-primary-fg: var(--color-brand-fg);
+  --color-primary-stroke: var(--color-brand-stroke);
+
+  /* Secondary */
+  --color-secondary-solid: var(--palette-pink-900);
+  --color-secondary-solid-hover: var(--palette-pink-1000);
+  --color-secondary-solid-active: var(--palette-pink-1100);
+  --color-secondary-on-solid: var(--color-static-white);
+  --color-secondary-soft: var(--palette-pink-300);
+  --color-secondary-soft-hover: var(--palette-pink-400);
+  --color-secondary-soft-active: var(--palette-pink-500);
+  --color-secondary-soft-stroke: var(--palette-pink-600);
+  --color-secondary-ghost-hover: var(--palette-pink-200);
+  --color-secondary-ghost-active: var(--palette-pink-300);
+  --color-secondary-fg: var(--palette-pink-1100);
+  --color-secondary-stroke: var(--palette-pink-800);
+
+  /* Positive */
+  --color-positive-solid: var(--palette-green-900);
+  --color-positive-solid-hover: var(--palette-green-1000);
+  --color-positive-solid-active: var(--palette-green-1100);
+  --color-positive-on-solid: var(--color-static-white);
+  --color-positive-soft: var(--palette-green-300);
+  --color-positive-soft-hover: var(--palette-green-400);
+  --color-positive-soft-active: var(--palette-green-500);
+  --color-positive-soft-stroke: var(--palette-green-600);
+  --color-positive-ghost-hover: var(--palette-green-200);
+  --color-positive-ghost-active: var(--palette-green-300);
+  --color-positive-fg: var(--palette-green-1100);
+  --color-positive-stroke: var(--palette-green-800);
+
+  /* Negative */
+  --color-negative-solid: var(--palette-red-900);
+  --color-negative-solid-hover: var(--palette-red-1000);
+  --color-negative-solid-active: var(--palette-red-1100);
+  --color-negative-on-solid: var(--color-static-white);
+  --color-negative-soft: var(--palette-red-300);
+  --color-negative-soft-hover: var(--palette-red-400);
+  --color-negative-soft-active: var(--palette-red-500);
+  --color-negative-soft-stroke: var(--palette-red-600);
+  --color-negative-ghost-hover: var(--palette-red-200);
+  --color-negative-ghost-active: var(--palette-red-300);
+  --color-negative-fg: var(--palette-red-1100);
+  --color-negative-stroke: var(--palette-red-800);
+
+  /* Warning */
+  --color-warning-solid: var(--palette-yellow-500);
+  --color-warning-solid-hover: var(--palette-yellow-600);
+  --color-warning-solid-active: var(--palette-yellow-700);
+  --color-warning-on-solid: var(--palette-gray-1200);
+  --color-warning-soft: var(--palette-yellow-300);
+  --color-warning-soft-hover: var(--palette-yellow-400);
+  --color-warning-soft-active: var(--palette-yellow-500);
+  --color-warning-soft-stroke: var(--palette-yellow-600);
+  --color-warning-ghost-hover: var(--palette-yellow-200);
+  --color-warning-ghost-active: var(--palette-yellow-300);
+  --color-warning-fg: var(--palette-yellow-1100);
+  --color-warning-stroke: var(--palette-yellow-800);
+
+  /* Informative */
+  --color-informative-solid: var(--palette-blue-900);
+  --color-informative-solid-hover: var(--palette-blue-1000);
+  --color-informative-solid-active: var(--palette-blue-1100);
+  --color-informative-on-solid: var(--color-static-white);
+  --color-informative-soft: var(--palette-blue-300);
+  --color-informative-soft-hover: var(--palette-blue-400);
+  --color-informative-soft-active: var(--palette-blue-500);
+  --color-informative-soft-stroke: var(--palette-blue-600);
+  --color-informative-ghost-hover: var(--palette-blue-200);
+  --color-informative-ghost-active: var(--palette-blue-300);
+  --color-informative-fg: var(--palette-blue-1100);
+  --color-informative-stroke: var(--palette-blue-800);
+
+  /* Background · 상태별 배경 */
+  --color-bg-default: var(--color-surface-default);
+  --color-bg-muted: var(--color-surface-recessed);
+  --color-bg-subtle: var(--color-neutral-soft);
+  --color-bg-disabled: var(--color-muted-solid);
+  --color-bg-selected: var(--color-primary-soft);
+  --color-bg-selected-hover: var(--color-primary-soft-hover);
+  --color-bg-selected-active: var(--color-primary-soft-active);
+
+  /* Shadow · 고정 알파 팔레트에서 선택 */
+  --color-shadow-key: var(--palette-black-alpha-400);
+  --color-shadow-ambient: var(--palette-black-alpha-300);
+  --color-shadow-ring: var(--palette-black-alpha-200);
+}
+
+/* DARK */
+[data-theme="dark"] {
+  /* Static · 사진이나 고정색 배경에 사용하는 흰색과 검은색 */
+  --color-static-white: var(--palette-white);
+  --color-static-black: var(--palette-black);
+
+  /* Surface · 화면과 표면 */
+  --color-bg-canvas: var(--palette-gray-200);
+  --color-surface-default: var(--palette-gray-300);
+  --color-surface-recessed: var(--palette-gray-100);
+  --color-surface-raised: var(--palette-gray-400);
+  --color-surface-elevated: var(--palette-gray-400);
+  --color-bg-overlay: var(--palette-black-alpha-1000);
+  --color-bg-overlay-muted: var(--palette-black-alpha-700);
+
+  /* Foreground · 본문, 보조 문구, 입력 안내 */
+  --color-fg-default: var(--palette-gray-1200);
+  --color-fg-muted: var(--palette-gray-1100);
+  --color-fg-subtle: var(--palette-gray-1000);
+  --color-fg-placeholder: var(--palette-gray-900);
+  --color-fg-quiet: var(--palette-gray-900);
+  --color-fg-disabled: var(--palette-gray-700);
+  --color-fg-inverse: var(--palette-gray-100);
+
+  /* Stroke · 구분선과 조작 경계, 포커스 */
+  --color-stroke-subtle: var(--palette-gray-400);
+  --color-stroke-muted: var(--palette-gray-600);
+  --color-stroke-default: var(--palette-gray-800);
+  --color-stroke-strong: var(--palette-gray-900);
+  --color-stroke-disabled: var(--color-stroke-muted);
+  --color-stroke-focus: var(--color-brand-solid);
+
+  /* Muted · 낮은 강조 */
+  --color-muted-solid: var(--palette-gray-400);
+  --color-muted-solid-hover: var(--palette-gray-500);
+  --color-muted-solid-active: var(--palette-gray-600);
+  --color-muted-stroke: var(--palette-gray-800);
+  --color-muted-on-solid: var(--color-fg-default);
+
+  /* Neutral · 중립 컨트롤 */
+  --color-neutral-solid: var(--palette-gray-1200);
+  --color-neutral-solid-hover: var(--palette-gray-1100);
+  --color-neutral-solid-active: var(--palette-gray-1000);
+  --color-neutral-soft: var(--palette-gray-300);
+  --color-neutral-soft-hover: var(--palette-gray-400);
+  --color-neutral-soft-active: var(--palette-gray-500);
+  --color-neutral-soft-stroke: var(--palette-gray-600);
+  --color-neutral-stroke: var(--palette-gray-800);
+  --color-neutral-on-solid: var(--color-fg-inverse);
+  --color-neutral-ghost-hover: var(--palette-white-alpha-200);
+  --color-neutral-ghost-active: var(--palette-white-alpha-400);
+
+  /* Brand · 프로젝트 대표색 */
+  --color-brand-solid: var(--palette-purple-900);
+  --color-brand-solid-hover: var(--palette-purple-1000);
+  --color-brand-solid-active: var(--palette-purple-1100);
+  --color-brand-on-solid: var(--palette-gray-100);
+  --color-brand-soft: var(--palette-purple-300);
+  --color-brand-soft-hover: var(--palette-purple-400);
+  --color-brand-soft-active: var(--palette-purple-500);
+  --color-brand-soft-stroke: var(--palette-purple-600);
+  --color-brand-ghost-hover: var(--palette-purple-200);
+  --color-brand-ghost-active: var(--palette-purple-300);
+  --color-brand-fg: var(--palette-purple-1100);
+  --color-brand-stroke: var(--palette-purple-800);
+
+  /* Primary · 주요 동작은 Brand를 따릅니다 */
+  --color-primary-solid: var(--color-brand-solid);
+  --color-primary-solid-hover: var(--color-brand-solid-hover);
+  --color-primary-solid-active: var(--color-brand-solid-active);
+  --color-primary-on-solid: var(--color-brand-on-solid);
+  --color-primary-soft: var(--color-brand-soft);
+  --color-primary-soft-hover: var(--color-brand-soft-hover);
+  --color-primary-soft-active: var(--color-brand-soft-active);
+  --color-primary-soft-stroke: var(--color-brand-soft-stroke);
+  --color-primary-ghost-hover: var(--color-brand-ghost-hover);
+  --color-primary-ghost-active: var(--color-brand-ghost-active);
+  --color-primary-fg: var(--color-brand-fg);
+  --color-primary-stroke: var(--color-brand-stroke);
+
+  /* Secondary */
+  --color-secondary-solid: var(--palette-pink-900);
+  --color-secondary-solid-hover: var(--palette-pink-1000);
+  --color-secondary-solid-active: var(--palette-pink-1100);
+  --color-secondary-on-solid: var(--palette-gray-100);
+  --color-secondary-soft: var(--palette-pink-300);
+  --color-secondary-soft-hover: var(--palette-pink-400);
+  --color-secondary-soft-active: var(--palette-pink-500);
+  --color-secondary-soft-stroke: var(--palette-pink-600);
+  --color-secondary-ghost-hover: var(--palette-pink-200);
+  --color-secondary-ghost-active: var(--palette-pink-300);
+  --color-secondary-fg: var(--palette-pink-1100);
+  --color-secondary-stroke: var(--palette-pink-800);
+
+  /* Positive */
+  --color-positive-solid: var(--palette-green-900);
+  --color-positive-solid-hover: var(--palette-green-1000);
+  --color-positive-solid-active: var(--palette-green-1100);
+  --color-positive-on-solid: var(--palette-gray-100);
+  --color-positive-soft: var(--palette-green-300);
+  --color-positive-soft-hover: var(--palette-green-400);
+  --color-positive-soft-active: var(--palette-green-500);
+  --color-positive-soft-stroke: var(--palette-green-600);
+  --color-positive-ghost-hover: var(--palette-green-200);
+  --color-positive-ghost-active: var(--palette-green-300);
+  --color-positive-fg: var(--palette-green-1100);
+  --color-positive-stroke: var(--palette-green-800);
+
+  /* Negative */
+  --color-negative-solid: var(--palette-red-900);
+  --color-negative-solid-hover: var(--palette-red-1000);
+  --color-negative-solid-active: var(--palette-red-1100);
+  --color-negative-on-solid: var(--palette-gray-100);
+  --color-negative-soft: var(--palette-red-300);
+  --color-negative-soft-hover: var(--palette-red-400);
+  --color-negative-soft-active: var(--palette-red-500);
+  --color-negative-soft-stroke: var(--palette-red-600);
+  --color-negative-ghost-hover: var(--palette-red-200);
+  --color-negative-ghost-active: var(--palette-red-300);
+  --color-negative-fg: var(--palette-red-1100);
+  --color-negative-stroke: var(--palette-red-800);
+
+  /* Warning */
+  --color-warning-solid: var(--palette-yellow-900);
+  --color-warning-solid-hover: var(--palette-yellow-1000);
+  --color-warning-solid-active: var(--palette-yellow-1100);
+  --color-warning-on-solid: var(--palette-gray-100);
+  --color-warning-soft: var(--palette-yellow-300);
+  --color-warning-soft-hover: var(--palette-yellow-400);
+  --color-warning-soft-active: var(--palette-yellow-500);
+  --color-warning-soft-stroke: var(--palette-yellow-600);
+  --color-warning-ghost-hover: var(--palette-yellow-200);
+  --color-warning-ghost-active: var(--palette-yellow-300);
+  --color-warning-fg: var(--palette-yellow-1100);
+  --color-warning-stroke: var(--palette-yellow-800);
+
+  /* Informative */
+  --color-informative-solid: var(--palette-blue-900);
+  --color-informative-solid-hover: var(--palette-blue-1000);
+  --color-informative-solid-active: var(--palette-blue-1100);
+  --color-informative-on-solid: var(--palette-gray-100);
+  --color-informative-soft: var(--palette-blue-300);
+  --color-informative-soft-hover: var(--palette-blue-400);
+  --color-informative-soft-active: var(--palette-blue-500);
+  --color-informative-soft-stroke: var(--palette-blue-600);
+  --color-informative-ghost-hover: var(--palette-blue-200);
+  --color-informative-ghost-active: var(--palette-blue-300);
+  --color-informative-fg: var(--palette-blue-1100);
+  --color-informative-stroke: var(--palette-blue-800);
+
+  /* Background · 상태별 배경 */
+  --color-bg-default: var(--color-surface-default);
+  --color-bg-muted: var(--color-surface-recessed);
+  --color-bg-subtle: var(--color-neutral-soft);
+  --color-bg-disabled: var(--color-muted-solid);
+  --color-bg-selected: var(--color-primary-soft);
+  --color-bg-selected-hover: var(--color-primary-soft-hover);
+  --color-bg-selected-active: var(--color-primary-soft-active);
+
+  /* Shadow · 고정 알파 팔레트에서 선택 */
+  --color-shadow-key: var(--palette-black-alpha-900);
+  --color-shadow-ambient: var(--palette-black-alpha-700);
+  --color-shadow-ring: var(--palette-white-alpha-400);
+}
