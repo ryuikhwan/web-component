@@ -93,22 +93,22 @@
   --focus-ring-offset: var(--static-size-2);
   --opacity-disabled: 0.45;
 
-  /* 05 · 서체. 숫자는 루트 16px에서의 기준 크기입니다. */
+  /* 05 · 서체. 숫자는 CSS 픽셀 수입니다. html 글자 크기가 바뀌어도 유지됩니다. */
   --font-family-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-size-11: 0.6875rem;
-  --font-size-12: 0.75rem;
-  --font-size-13: 0.8125rem;
-  --font-size-14: 0.875rem;
-  --font-size-16: 1rem;
-  --font-size-18: 1.125rem;
-  --font-size-20: 1.25rem;
-  --font-size-22: 1.375rem;
-  --font-size-24: 1.5rem;
-  --font-size-26: 1.625rem;
-  --font-size-28: 1.75rem;
-  --font-size-32: 2rem;
-  --font-size-40: 2.5rem;
-  --font-size-48: 3rem;
+  --font-size-11: 11px;
+  --font-size-12: 12px;
+  --font-size-13: 13px;
+  --font-size-14: 14px;
+  --font-size-16: 16px;
+  --font-size-18: 18px;
+  --font-size-20: 20px;
+  --font-size-22: 22px;
+  --font-size-24: 24px;
+  --font-size-26: 26px;
+  --font-size-28: 28px;
+  --font-size-32: 32px;
+  --font-size-40: 40px;
+  --font-size-48: 48px;
 
   --font-size-2xs: var(--font-size-11);
   --font-size-xs: var(--font-size-12);

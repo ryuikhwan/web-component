@@ -15,7 +15,7 @@
 
 <button type="button" class="el-button">
   <span class="el-icon" data-icon-library="remix" data-name="add-line" aria-hidden="true"></span>
-  추가
+  <span class="label">추가</span>
 </button>
 ```
 
@@ -28,11 +28,11 @@ base.css에는 전역 리셋이 있습니다. 기존 프로젝트에서는 기�
 1. [메뉴 설정](docs/scripts/navigation.js)의 원하는 그룹에 `['checkbox', 'Checkbox']`처럼 파일명과 표시 이름을 추가합니다. docs.js가 메뉴와 항목 수를 생성합니다. 빈 HTML 파일도 클릭할 수 있으며 제목과 작성 중 안내가 자동으로 표시됩니다. 빈 그룹은 숨겨집니다. 첫 화면은 defaultPage로 지정합니다.
 2. [Button 본문](docs/components/button.html)을 참고해 docs/components/checkbox.html에 본문만 작성합니다. 문서 안의 상대 URL은 docs/docs.html을 기준으로 합니다.
 3. 제목은 h1 하나로 작성합니다. 목차는 h2와 h3에서 생성합니다. 고정 링크에 사용할 id를 지정하세요.
-4. 예제는 아래처럼 이스케이프한 HTML을 한 번 작성합니다. 이 원문을 미리보기와 복사에 함께 씁니다. 저장소에서 관리하는 신뢰할 수 있는 예제만 넣으세요.
+4. 예제는 아래처럼 이스케이프한 HTML을 한 번 작성합니다. 이 원문을 미리보기에 쓰고, 소스 영역과 복사에는 줄바꿈한 HTML을 씁니다. 저장소에서 관리하는 신뢰할 수 있는 예제만 넣으세요.
 
 ```html
 <article class="docs-code-block">
-  <pre><code class="language-html">&lt;button type="button" class="el-button"&gt;저장&lt;/button&gt;</code></pre>
+  <pre><code class="language-html">&lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;저장&lt;/span&gt;&lt;/button&gt;</code></pre>
 </article>
 ```
 

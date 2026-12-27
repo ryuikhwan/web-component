@@ -88,7 +88,6 @@
   top: var(--header-height);
   display: flex;
   flex-direction: column;
-  gap: var(--space-100);
   align-self: start;
   padding-inline: var(--space-400);
   padding-block: var(--space-800);
@@ -98,9 +97,11 @@
   overflow-y: auto;
 
   .docs-label {
+    margin-block-end: var(--space-200);
     padding: var(--space-100) var(--space-300);
     font: var(--typo-label-xs);
-    color: var(--color-fg-subtle);
+    font-weight: var(--font-weight-700);
+    color: var(--color-fg-quiet);
 
     ~ .docs-label {
       margin-top: var(--space-600);
@@ -110,6 +111,7 @@
   .docs-nav__item {
     display: flex;
     align-items: center;
+    margin-block-start: var(--space-50);
     padding-inline: var(--space-300);
     min-block-size: var(--space-900);
     border-radius: var(--radius-md);
@@ -159,7 +161,6 @@
     .docs-toc__link {
       display: flex;
       align-items: center;
-      padding-inline-start: var(--space-200);
       min-block-size: var(--el-size-s4);
       font: var(--typo-body-sm);
       font-weight: var(--font-weight-500);
@@ -176,7 +177,7 @@
       }
 
       &.docs-toc__link--sub {
-        padding-inline-start: calc(var(--space-300) * 2);
+        padding-inline-start: calc(var(--space-200) * 2);
       }
     }
   }
@@ -195,6 +196,17 @@
 .docs-desc {
   color: var(--color-fg-subtle);
   overflow-wrap: anywhere;
+}
+
+.docs-content__group {
+  display: flex;
+  align-items: center;
+
+  .docs-label {
+    color: var(--color-fg-quiet);
+    font: var(--typo-label-xs);
+    font-weight: var(--font-weight-700);
+  }
 }
 
 .docs-section, .docs-content > .docs-block {
@@ -231,13 +243,18 @@ h3.docs-heading {
   font: var(--typo-body-sm);
 
   > * {
-    padding-block: var(--space-350);
+    padding-block: var(--space-250);
     border-top: var(--stroke-width-sm) solid var(--color-stroke-subtle);
   }
 
   .docs-options__desc {
     color: var(--color-fg-subtle);
     overflow-wrap: anywhere;
+
+    &:not(:has(.docs-code)) {
+      display: flex;
+      align-items: center;
+    }
   }
 
   .docs-options__term .docs-code {

@@ -1,13 +1,40 @@
 <hgroup class="docs-content__header">
   <h1 class="docs-content__title">Typography</h1>
-  <p class="docs-desc">styles/token.css에서 로컬 Pretendard를 불러옵니다. 역할 변수를 font 속성에 지정합니다.</p>
+  <p class="docs-desc"><code class="docs-code">styles/token.css</code>에서 로컬 Pretendard를 불러옵니다. 본문 기본은 <code class="docs-code">14px</code>이고, 글자 크기는 픽셀 값입니다. 역할 변수를 <code class="docs-code">font</code> 속성에 지정합니다.</p>
 </hgroup>
 <div class="docs-block">
-  <h2 class="docs-heading" id="usage">제목과 본문</h2>
-  <dl class="docs-options">
-    <dt class="docs-options__term" style="font: var(--typo-heading-lg)">제목</dt>
-    <dd class="docs-options__desc"><code class="docs-code">--typo-heading-lg</code> var(--font-weight-bold) var(--font-size-2xl)/var(--line-height-tight) var(--font-family-sans)</dd>
-    <dt class="docs-options__term" style="font: var(--typo-body-md)">본문</dt>
-    <dd class="docs-options__desc"><code class="docs-code">--typo-body-md</code> var(--font-weight-regular) var(--font-size-md)/var(--line-height-normal) var(--font-family-sans)</dd>
-  </dl>
+  <div class="docs-block">
+    <h2 class="docs-heading" id="size">Font Size</h2>
+    <p class="docs-desc">
+      Font Size는 디자인 시스템의 기본 단위입니다.
+      디자인 시스템의 모든 요소는 Font Size를 사용하여 정의되며,
+      모든 요소는 Font Size를 사용하여 정의됩니다.
+    </p>
+
+    <div class="docs-table">
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th>Name</th>
+            <th>Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <p style="font: var(--typo-body-compact)">Compact</p>
+            </td>
+            <td><code class="docs-code">--typo-body-compact</code></td>
+            <td>
+              font-family: "Pretendard", sans-serif;
+              font-weight: 400;
+              font-size: 12px;
+              line-height: 1.5;
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 </div>

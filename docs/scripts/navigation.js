@@ -5,10 +5,11 @@ export const navigation = {
     ['token', 'Token'],
     ['color', 'Color'],
     ['typography', 'Typography'],
-    ['icon', 'Icon System']
+    ['icon-system', 'Icon System']
   ],
   Actions: [
     ['button', 'Button'],
+    ['icon', 'Icon'],
     ['button-group', 'Button Group'],
     ['dropdown', 'Dropdown'],
     ['modal', 'Modal'],

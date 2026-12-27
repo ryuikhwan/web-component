@@ -56,7 +56,10 @@ function buildToc() {
     jump.type = 'button'
     jump.className = 'el-button'
     jump.dataset.variant = 'ghost'
-    jump.textContent = '목차로 이동'
+    const jumpLabel = document.createElement('span')
+    jumpLabel.className = 'label'
+    jumpLabel.textContent = '목차로 이동'
+    jump.append(jumpLabel)
     jump.addEventListener('click', () => {
       const link = list.querySelector('[aria-current]') || links[0]
       link.focus({ preventScroll: true })

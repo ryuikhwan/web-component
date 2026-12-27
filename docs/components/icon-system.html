@@ -1,0 +1,14 @@
+<hgroup class="docs-content__header">
+  <h1 class="docs-content__title">Icon System</h1>
+  <p class="docs-desc">아이콘 표시는 <code class="docs-code">CSS</code>와 <code class="docs-code">SVG</code>만 사용합니다. <code class="docs-code">Node.js</code>는 매핑을 다시 만들 때만 필요합니다.</p>
+</hgroup>
+<div class="docs-block">
+  <h2 class="docs-heading" id="generate">라이브러리 등록과 생성</h2>
+  <p class="docs-desc"><code class="docs-code">assets/icons/library</code> 아래에 라이브러리 폴더를 넣고 <code class="docs-code">assets/utility/icon-generator.js</code>의 <code class="docs-code">libraries</code>에 키와 폴더명(<code class="docs-code">folder</code>), 선택할 파일명 목록(<code class="docs-code">selected</code>)을 등록합니다. 파일명에서 <code class="docs-code">.svg</code>는 제외하세요. 저장소 루트에서 다음 명령을 실행합니다.</p>
+  <pre><code>node assets/utility/icon-generator.js</code></pre>
+</div>
+<div class="docs-block">
+  <h2 class="docs-heading" id="usage">사용법</h2>
+  <p class="docs-desc"><code class="docs-code">components/icon/icon.css</code>와 <code class="docs-code">assets/icons/library/remixIcon</code> 안의 <code class="docs-code">remix.css</code>(전체) 또는 <code class="docs-code">remix-selected.css</code>(선택)를 연결합니다. <code class="docs-code">SVG</code> 하위 폴더를 함께 복사하세요. 장식용 아이콘은 보조 기술에서 숨기고 아이콘만 있는 버튼에는 이름을 지정합니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="el-icon" data-icon-library="remix" data-name="add-line" aria-hidden="true"&gt;&lt;/span&gt; 추가</code></pre></article>
+</div>

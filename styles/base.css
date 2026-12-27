@@ -140,7 +140,7 @@
 	--docs-inline-padding: var(--space-page-inline);
   --docs-nav-inline-size: 240px;
 	--docs-toc-inline-size: 220px;
-  --docs-max-inline-size: 1440px;
+  --docs-max-inline-size: 1680px;
   interpolate-size: allow-keywords;
 }
 
@@ -148,7 +148,7 @@ html,
 body {
   margin: 0;
 	background-color: var(--color-bg-canvas);
-  font: var(--typo-body-md);
+  font: var(--typo-body-sm);
 	color: var(--color-fg-default);
 }
 

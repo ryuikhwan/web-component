@@ -47,7 +47,8 @@
             <span class="label">라이트 모드</span>
           </button>
           <button id="menu" type="button" class="el-button" data-variant="ghost" data-color="neutral" aria-controls="drawer" aria-haspopup="dialog" aria-expanded="false">
-            <span class="el-icon" data-icon-library="remix" data-name="menu-line" aria-hidden="true"></span>메뉴
+            <span class="el-icon" data-icon-library="remix" data-name="menu-line" aria-hidden="true"></span>
+            <span class="label">메뉴</span>
           </button>
         </div>
       </div>
@@ -65,7 +66,7 @@
     </main>
   </div>
   <dialog id="drawer" aria-label="문서 메뉴">
-    <form method="dialog"><button class="el-button" data-variant="ghost" data-color="neutral" autofocus>닫기</button></form>
+    <form method="dialog"><button class="el-button" data-variant="ghost" data-color="neutral" autofocus><span class="label">닫기</span></button></form>
   </dialog>
 
   <template id="code-block">
@@ -81,16 +82,19 @@
 
     <div class="docs-code-block__source">
       <div class="docs-code-block__toolbar">
-        <div class="docs-code-block__toolbar-group">HTML<!-- Custom Elements용 JS 영역 --></div>
+        <div class="docs-code-block__toolbar-group">
+          <span class="docs-code-block__tab">HTML</span>
+        </div>
 
-        <button type="button" class="el-button" data-variant="ghost" data-size="sm" data-color="neutral" data-shape="square">
+        <button type="button" class="el-button" data-variant="ghost" data-size="sm" data-color="neutral" data-shape="icon-rounded" aria-label="코드 복사">
           <span class="el-icon" data-icon-library="remix" data-name="file-copy-line" aria-hidden="true"></span>
-          <span class="label" role="status">코드 복사</span>
         </button>
       </div>
 
       <div class="docs-code-block__code">
         <pre tabindex="0"><code class="language-html"></code></pre>
+        <div class="docs-code-block__fade"></div>
+        <button type="button" class="el-button docs-code-block__more" data-size="sm" data-color="inverse" hidden><span class="label">더 보기</span></button>
       </div>
     </div>
   </template>
