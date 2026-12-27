@@ -1,0 +1,87 @@
+<hgroup class="docs-content__header">
+  <h1 class="docs-content__title">Loading</h1>
+  <p class="docs-desc">완료 시점을 알 수 없는 작업이 진행 중임을 표시합니다.</p>
+</hgroup>
+
+<div class="docs-block">
+  <h2 class="docs-heading" id="usage">사용법과 속성</h2>
+  <p class="docs-desc">공통 스타일 다음에 <code class="docs-code">components/loading/loading.css</code> 또는 <code class="docs-code">components/component.css</code>를 연결합니다. 별도 JS는 필요 없습니다.</p>
+  <dl class="docs-options">
+    <dt class="docs-options__term"><code class="docs-code">data-variant</code></dt>
+    <dd class="docs-options__desc">
+      <code class="docs-code">spinner<span class="el-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code>
+      <code class="docs-code">dots</code>
+      <code class="docs-code">ring</code>
+    </dd>
+    <dt class="docs-options__term"><code class="docs-code">data-size</code></dt>
+    <dd class="docs-options__desc">
+      <code class="docs-code">2xs</code>
+      <code class="docs-code">xs</code>
+      <code class="docs-code">sm</code>
+      <code class="docs-code">md<span class="el-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code>
+      <code class="docs-code">lg</code>
+      <code class="docs-code">xl</code>
+    </dd>
+    <dt class="docs-options__term"><code class="docs-code">data-color</code></dt>
+    <dd class="docs-options__desc">
+      <code class="docs-code">상속<span class="el-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code>
+      <code class="docs-code">primary</code>
+      <code class="docs-code">brand</code>
+      <code class="docs-code">secondary</code>
+      <code class="docs-code">neutral</code>
+      <code class="docs-code">inverse</code>
+      <code class="docs-code">positive</code>
+      <code class="docs-code">negative</code>
+      <code class="docs-code">warning</code>
+      <code class="docs-code">informative</code>
+    </dd>
+  </dl>
+</div>
+
+<div class="docs-block">
+  <h2 class="docs-heading" id="basic-usage">기본 사용</h2>
+  <p class="docs-desc">진행 문구를 함께 제공하고 장식용 로딩 표시는 보조 기술에서 숨깁니다. 완료하거나 실패하면 로딩 표시를 제거하고 결과를 안내하세요.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;span role="status"&gt;&lt;span class="el-loading" aria-hidden="true"&gt;&lt;/span&gt; 불러오는 중&lt;/span&gt;</code></pre></article>
+</div>
+
+<div class="docs-block">
+  <h2 class="docs-heading" id="variant">Variant</h2>
+  <p class="docs-desc">회전하는 스피너, 왼쪽부터 차례로 튀는 세 점, 원을 따라 도는 링입니다. 동작 줄이기 설정에서는 모두 정지합니다. 이미지나 SVG는 서비스에서 직접 구현하세요.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="el-loading" data-variant="spinner" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;span class="el-loading" data-variant="dots" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;span class="el-loading" data-variant="ring" aria-hidden="true"&gt;&lt;/span&gt;</code></pre></article>
+</div>
+
+<div class="docs-block">
+  <h2 class="docs-heading" id="size">Size</h2>
+  <p class="docs-desc">작은 크기부터 순서대로 표시합니다. 버튼 안에서는 크기를 생략하면 글자 크기에 맞춰집니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="el-loading" data-size="2xs" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;span class="el-loading" data-size="xs" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;span class="el-loading" data-size="sm" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;span class="el-loading" data-size="md" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;span class="el-loading" data-size="lg" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;span class="el-loading" data-size="xl" aria-hidden="true"&gt;&lt;/span&gt;</code></pre></article>
+</div>
+
+<div class="docs-block">
+  <h2 class="docs-heading" id="color">Color</h2>
+  <p class="docs-desc">색상을 생략하면 부모의 글자색을 따릅니다. 아래 예제는 속성 목록의 색상 순서와 같습니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="el-loading" data-color="primary" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;span class="el-loading" data-color="brand" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;span class="el-loading" data-color="secondary" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;span class="el-loading" data-color="neutral" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;span class="el-loading" data-color="inverse" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;span class="el-loading" data-color="positive" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;span class="el-loading" data-color="negative" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;span class="el-loading" data-color="warning" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;span class="el-loading" data-color="informative" aria-hidden="true"&gt;&lt;/span&gt;</code></pre></article>
+</div>
+
+<div class="docs-block">
+  <h2 class="docs-heading" id="button">Button</h2>
+  <p class="docs-desc">버튼에 <code class="docs-code">data-loading</code>을 추가하면 지정한 모양이 나타납니다. 로딩 요소를 생략하면 기본 스피너가 표시됩니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="el-button" data-loading aria-busy="true" disabled&gt;
+  &lt;span class="el-loading" data-variant="ring" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="label"&gt;저장 중&lt;/span&gt;
+&lt;/button&gt;</code></pre></article>
+</div>

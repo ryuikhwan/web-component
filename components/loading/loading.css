@@ -1,0 +1,111 @@
+.el-loading,
+.el-button[data-loading]:not(:has(> .el-loading))::before {
+  display: inline-block;
+  flex: none;
+  inline-size: var(--loading-size, 1em);
+  block-size: var(--loading-size, 1em);
+  vertical-align: middle;
+  border-radius: 50%;
+  background: conic-gradient(transparent, currentColor);
+  mask: radial-gradient(closest-side, transparent 53%, black 57%),
+    repeating-conic-gradient(black 0deg 18deg, transparent 18deg 30deg);
+  mask-composite: intersect;
+  animation: el-loading-spin 1s steps(12) infinite;
+}
+
+.el-loading {
+  --loading-size: var(--static-size-20);
+
+  &[data-size="2xs"] {
+    --loading-size: var(--static-size-12);
+  }
+  &[data-size="xs"] {
+    --loading-size: var(--static-size-14);
+  }
+  &[data-size="sm"] {
+    --loading-size: var(--static-size-16);
+  }
+  &[data-size="md"] {
+    --loading-size: var(--static-size-20);
+  }
+  &[data-size="lg"] {
+    --loading-size: var(--static-size-24);
+  }
+  &[data-size="xl"] {
+    --loading-size: var(--static-size-32);
+  }
+
+  &[data-color="primary"] {
+    color: var(--color-primary-fg);
+  }
+  &[data-color="brand"] {
+    color: var(--color-brand-fg);
+  }
+  &[data-color="secondary"] {
+    color: var(--color-secondary-fg);
+  }
+  &[data-color="neutral"] {
+    color: var(--color-neutral-fg);
+  }
+  &[data-color="inverse"] {
+    color: var(--color-inverse-fg);
+  }
+  &[data-color="positive"] {
+    color: var(--color-positive-fg);
+  }
+  &[data-color="negative"] {
+    color: var(--color-negative-fg);
+  }
+  &[data-color="warning"] {
+    color: var(--color-warning-fg);
+  }
+  &[data-color="informative"] {
+    color: var(--color-informative-fg);
+  }
+
+  &[data-variant="ring"] {
+    background: conic-gradient(currentColor 28%, color-mix(in srgb, currentColor 20%, transparent) 28%);
+    mask: radial-gradient(closest-side, transparent 70%, black 76%);
+    animation-timing-function: linear;
+  }
+
+  &[data-variant="dots"] {
+    --dot: radial-gradient(circle closest-side, currentColor 85%, transparent 100%);
+    border-radius: 0;
+    mask: none;
+    background: var(--dot), var(--dot), var(--dot);
+    background-size: 26% 26%;
+    background-repeat: no-repeat;
+    background-position: 0 50%, 50% 50%, 100% 50%;
+    animation: el-loading-bounce 1.2s ease-in-out infinite;
+  }
+}
+
+@keyframes el-loading-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@keyframes el-loading-bounce {
+  0%, 80%, 100% {
+    background-position: 0 50%, 50% 50%, 100% 50%;
+  }
+  20% {
+    background-position: 0 12%, 50% 50%, 100% 50%;
+  }
+  40% {
+    background-position: 0 50%, 50% 12%, 100% 50%;
+  }
+  60% {
+    background-position: 0 50%, 50% 50%, 100% 12%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .el-loading[data-variant],
+  .el-loading,
+  .el-button[data-loading]:not(:has(> .el-loading))::before {
+    animation: none;
+  }
+}

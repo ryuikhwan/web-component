@@ -1,3 +1,5 @@
+@import "../loading/loading.css";
+
 .el-button {
   --el-button-size: var(--el-size-m);
   --el-button-padding-inline: var(--space-300);
@@ -245,26 +247,16 @@
     inline-size: 100%;
   }
 
-  /* LOADING */
-  &[data-loading]::before {
+  &[data-loading]:not(:has(> .el-loading))::before {
     content: "";
-    inline-size: 1em;
-    block-size: 1em;
-    border: var(--stroke-width-md) solid;
-    border-right-color: transparent;
-    border-radius: 50%;
-    animation: el-button-spin 1s linear infinite;
   }
-}
 
-@keyframes el-button-spin {
-  to {
-    transform: rotate(1turn);
+  > .el-loading:not([data-size]) {
+    --loading-size: 1em;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .el-button[data-loading]::before {
-    animation: none;
+  &:not([data-loading]) > .el-loading,
+  &[data-loading][data-shape^="icon-"] > .el-icon {
+    display: none;
   }
 }

@@ -1,6 +1,6 @@
 # Button
 
-README의 공통 스타일과 `button.css`를 연결합니다. 컴포넌트 JS나 초기화가 필요 없습니다.
+README의 공통 스타일과 `button.css`를 연결합니다. `button.css`는 `../loading/loading.css`를 불러오므로 상대 경로를 유지합니다. 컴포넌트 JS나 초기화가 필요 없습니다.
 
 ```html
 <button type="button" class="el-button">
@@ -36,6 +36,8 @@ README의 공통 스타일과 `button.css`를 연결합니다. 컴포넌트 JS�
 ```
 
 아이콘 전용 모양에 `data-variant="text"`를 조합하면 버튼 영역과 키보드 포커스는 유지되고 배경은 항상 투명합니다. 누르는 동안 직계 자식인 `.el-icon`만 90%로 축소됩니다. 호버와 누름에 배경이 필요하면 `ghost`를 사용합니다.
+
+직계 자식으로 `<span class="el-loading" data-variant="dots" aria-hidden="true"></span>`을 두면 `data-loading`이 있을 때만 표시됩니다. 생략하면 기본 spinner가 나타납니다. 아이콘 전용 버튼은 처리 중 기존 아이콘을 숨깁니다.
 
 ## 외부 상태와 접근성
 
