@@ -184,3 +184,13 @@
     min-block-size: var(--docs-touch-size);
   }
 }
+
+.docs-snippet {
+  .docs-code-block__source {
+    border-block-start: none;
+  }
+
+  & + .docs-desc {
+    margin-block-start: var(--space-400);
+  }
+}

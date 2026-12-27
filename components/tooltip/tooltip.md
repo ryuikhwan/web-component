@@ -21,6 +21,7 @@
 | 루트 속성 | 기본값 | 동작 |
 | --- | --- | --- |
 | data-trigger | hover | 포인터 또는 키보드 초점으로 표시합니다. click은 버튼이 여는 팝오버입니다. |
+| data-color | inverse | primary, brand, secondary, neutral, inverse, positive, negative, warning, informative. 루트에 지정하면 말풍선, 글자, 화살표에 함께 적용됩니다. |
 | data-position | top | top, bottom, left, right 중 선호 위치입니다. 공간에 따라 바뀔 수 있습니다. |
 | data-arrow | 없음 | 있으면 화살표가 표시됩니다. 끌 때 속성을 제거합니다. |
 | data-size | 생략 | sm은 짧은 설명에 맞춰 여백과 글자를 줄입니다. |

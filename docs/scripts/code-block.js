@@ -55,7 +55,20 @@ function formatHtml(source) {
   return parseHtml(source).children.map(child => printNode(child, '')).join('\n')
 }
 
-function highlight(code, source) {
+function highlight(code, source, language) {
+  if (language !== 'HTML') {
+    const parts = source.split(/('[^']*'|[\w-]+(?=:)|^node\b|[\w.-]+\.(?:svg|css|json|js)\b)/g)
+    parts.forEach((part, index) => {
+      if (index % 2 === 0) code.append(part)
+      else {
+        const token = document.createElement('span')
+        token.className = part.startsWith("'") ? 'value' : part.includes('.') ? 'attr' : 'tag'
+        token.textContent = part
+        code.append(token)
+      }
+    })
+    return
+  }
   const parts = source.split(/(<!--[^]*?-->|<\/?[\w-]+|"[^"]*"|'[^']*'|[\w:-]+(?==)|\/?>)/g)
   for (const [i, part] of parts.entries()) {
     if (!part) continue
@@ -69,7 +82,7 @@ function highlight(code, source) {
   }
 }
 
-function renderCode(code, source) {
+function renderCode(code, source, language = 'HTML') {
   const lines = source.split('\n')
   code.replaceChildren()
   lines.forEach((line, index) => {
@@ -80,7 +93,7 @@ function renderCode(code, source) {
     number.textContent = String(index + 1)
     const content = document.createElement('span')
     content.className = 'docs-code-block__content'
-    highlight(content, line)
+    highlight(content, line, language)
     row.append(number, content)
     code.append(row)
   })
@@ -246,9 +259,26 @@ function resizeStage(stage, grip) {
   })
 }
 
+// 설치 안내의 코드는 실행하거나 재정렬하지 않고 원문 그대로 표시합니다.
+function mountSnippet(pre, template, enableCopy) {
+  const source = pre.querySelector('code').textContent
+  const language = pre.dataset.language || 'HTML'
+  const block = document.createElement('div')
+  block.className = 'docs-code-block docs-snippet'
+  block.append(template.content.querySelector('.docs-code-block__source').cloneNode(true))
+  block.querySelector('.docs-code-block__tab').textContent = language
+  renderCode(block.querySelector('code'), source, language)
+  pre.replaceWith(block)
+  enableCopy(block.querySelector('.docs-code-block__toolbar button'), source, '코드 복사')
+  if (source.split('\n').length > 8) setupOverflow(block)
+}
+
 export function mountExamples(content, enableCopy) {
   const template = document.querySelector('#code-block')
-  for (const block of content.querySelectorAll('.docs-code-block')) {
+  for (const pre of content.querySelectorAll('.docs-block > pre:has(> code)')) {
+    mountSnippet(pre, template, enableCopy)
+  }
+  for (const block of content.querySelectorAll('.docs-code-block:not(.docs-snippet)')) {
     const source = block.querySelector('pre code')?.textContent
     if (!source) continue
     const formatted = formatHtml(source)

@@ -171,9 +171,9 @@ function addHint(button, text) {
 }
 
 const themeControl = document.querySelector('#theme')
-const themeHint = addHint(themeControl, themeControl.querySelector('.label').textContent)
+const themeHint = addHint(themeControl, themeControl.getAttribute('aria-label'))
 themeControl.addEventListener('click', () => {
-  themeHint.textContent = themeControl.querySelector('.label').textContent
+  themeHint.textContent = themeControl.getAttribute('aria-label')
 })
 
 const live = append(document.body, 'span', 'visually-hidden', '')
@@ -276,11 +276,19 @@ function referenceTable(parent, keys, kind, title) {
 function renderReference(container) {
   const section = container.dataset.reference
   const sheet = name => document.querySelector('link[href="../styles/' + name + '.css"]').sheet
-  append(container, 'p', 'docs-hint', '토큰 이름을 누르면 CSS에 바로 붙여 넣을 수 있는 var(--변수명)이 복사됩니다.')
+  function describe(parent, className, text) {
+    const paragraph = append(parent, 'p', className, '')
+    const parts = text.split(/(var\(--[^)]+\)|--[a-z0-9-]+|data-[a-z-]+|[0-9.]+(?:px|ms)|on-solid|solid|disabled|border-radius|box-shadow|z-index)/g)
+    parts.forEach((part, index) => {
+      if (index % 2) append(paragraph, 'code', 'docs-code', part)
+      else paragraph.append(part)
+    })
+  }
+  describe(container, 'docs-hint', '토큰 이름을 누르면 CSS에 바로 붙여 넣을 수 있는 var(--변수명)이 복사됩니다.')
   function group(id, title, desc, level = 'h2') {
     const block = append(container, 'section', 'docs-block', '')
     append(block, level, 'docs-heading', title).id = id
-    if (desc) append(block, 'p', 'docs-desc', desc)
+    if (desc) describe(block, 'docs-desc', desc)
     return block
   }
   if (section === 'color') {
@@ -401,19 +409,14 @@ async function renderIcons() {
     count.textContent = total ? total.toLocaleString('ko-KR') + '개 아이콘' : '검색 결과가 없습니다.'
   }
 
-  function changeLibrary() {
+  const search = content.querySelector('#icon-search')
+  search.disabled = false
+  search.addEventListener('click', () => {
     const selected = catalog[library.selectedIndex]
-    mapping.href = root + encodeURIComponent(selected.folder) + '/' + encodeURIComponent(selected.library) + '.css'
+    const href = root + encodeURIComponent(selected.folder) + '/' + encodeURIComponent(selected.library) + '.css'
+    if (mapping.getAttribute('href') !== href) mapping.href = href
     filter()
-  }
-  library.addEventListener('change', changeLibrary)
-  style.addEventListener('change', filter)
-  let timer
-  query.addEventListener('input', () => {
-    clearTimeout(timer)
-    timer = setTimeout(filter, 160)
   })
-  changeLibrary()
 }
 
 async function loadPage() {

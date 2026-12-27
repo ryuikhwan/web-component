@@ -6,3 +6,6 @@
 .el-icon[data-icon-library="remix"][data-name="expand-left-right-line"] { mask-image: url("./Arrows/expand-left-right-line.svg"); }
 .el-icon[data-icon-library="remix"][data-name="file-copy-line"] { mask-image: url("./Document/file-copy-line.svg"); }
 .el-icon[data-icon-library="remix"][data-name="add-line"] { mask-image: url("./System/add-line.svg"); }
+.el-icon[data-icon-library="remix"][data-name="search-line"] { mask-image: url("./System/search-line.svg"); }
+.el-icon[data-icon-library="remix"][data-name="check-line"] { mask-image: url("./System/check-line.svg"); }
+.el-icon[data-icon-library="remix"][data-name="notification-3-line"] { mask-image: url("./Media/notification-3-line.svg"); }

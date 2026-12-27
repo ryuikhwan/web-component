@@ -4,8 +4,8 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  inline-size: var(--el-icon-size, 1.15em);
-  block-size: var(--el-icon-size, 1.15em);
+  inline-size: 1.15em;
+  block-size: 1.15em;
   margin: 0;
   color: inherit;
   line-height: 0;
@@ -41,19 +41,23 @@
 
   &[data-size="2xs"],
   &[data-size="xs"] {
-    --el-icon-size: var(--el-size-t4);
+    inline-size: var(--el-size-t4);
+    block-size: var(--el-size-t4);
   }
 
   &[data-size="sm"] {
-    --el-icon-size: calc(var(--el-size-t4) + var(--space-50));
+    inline-size: calc(var(--el-size-t4) + var(--space-50));
+    block-size: calc(var(--el-size-t4) + var(--space-50));
   }
 
   &[data-size="md"] {
-    --el-icon-size: var(--el-size-s1);
+    inline-size: var(--el-size-s1);
+    block-size: var(--el-size-s1);
   }
 
   &[data-size="lg"],
   &[data-size="xl"] {
-    --el-icon-size: var(--el-size-s2);
+    inline-size: var(--el-size-s2);
+    block-size: var(--el-size-s2);
   }
 }

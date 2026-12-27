@@ -6,7 +6,7 @@ const libraries = {
   remix: {
     folder: 'remixIcon',
     selected: ['sun-line', 'moon-line', 'menu-line', 'close-line', 'expand-left-right-line',
-      'file-copy-line', 'add-line']
+      'file-copy-line', 'add-line', 'search-line', 'check-line', 'notification-3-line']
   }
 }
 

@@ -5,22 +5,34 @@
 
 <div class="docs-block">
   <h2 class="docs-heading" id="usage">사용법과 속성</h2>
-  <p class="docs-desc">공통 스타일 다음에 components/component.css와 components/component.js를 한 번 연결합니다. 예제의 닫기 아이콘은 remix-selected.css를 사용합니다. 트리거와 설명은 .el-tooltip의 바로 아래에 둡니다.</p>
+  <p class="docs-desc">공통 스타일 다음에 <code class="docs-code">components/component.css</code>와 <code class="docs-code">components/component.js</code>를 한 번 연결합니다. 닫기 아이콘은 라이브러리의 선택 CSS를 연결하세요. 트리거와 설명은 <code class="docs-code">.el-tooltip</code>의 바로 아래에 둡니다.</p>
   <dl class="docs-options">
     <dt class="docs-options__term"><code class="docs-code">data-trigger</code></dt>
-    <dd class="docs-options__desc"><code class="docs-code">hover<span class="docs-badge">base</span></code> · click</dd>
+    <dd class="docs-options__desc"><code class="docs-code">hover<span class="docs-badge">base</span></code> · <code class="docs-code">click</code></dd>
     <dt class="docs-options__term"><code class="docs-code">data-position</code></dt>
-    <dd class="docs-options__desc"><code class="docs-code">top<span class="docs-badge">base</span></code> · bottom · left · right</dd>
+    <dd class="docs-options__desc"><code class="docs-code">top<span class="docs-badge">base</span></code> · <code class="docs-code">bottom</code> · <code class="docs-code">left</code> · <code class="docs-code">right</code></dd>
     <dt class="docs-options__term"><code class="docs-code">data-arrow</code></dt>
     <dd class="docs-options__desc">속성이 있으면 말풍선 화살표를 표시합니다. 숨기려면 제거하세요.</dd>
     <dt class="docs-options__term"><code class="docs-code">data-size</code></dt>
-    <dd class="docs-options__desc">생략하면 기본 크기입니다. 짧은 문구에는 sm을 사용하세요.</dd>
+    <dd class="docs-options__desc">생략하면 기본 크기입니다. 짧은 문구에는 <code class="docs-code">sm</code>을 사용하세요.</dd>
+    <dt class="docs-options__term"><code class="docs-code">data-color</code></dt>
+    <dd class="docs-options__desc">
+      <code class="docs-code">primary</code>
+      <code class="docs-code">brand</code>
+      <code class="docs-code">secondary</code>
+      <code class="docs-code">neutral</code>
+      <code class="docs-code">inverse<span class="docs-badge">base</span></code>
+      <code class="docs-code">positive</code>
+      <code class="docs-code">negative</code>
+      <code class="docs-code">warning</code>
+      <code class="docs-code">informative</code>
+    </dd>
   </dl>
 </div>
 
 <div class="docs-block">
   <h2 class="docs-heading" id="basic-usage">기본 사용</h2>
-  <p class="docs-desc">포인터를 올리거나 Tab으로 이동하세요. 설명으로 포인터를 옮겨도 열린 상태가 유지됩니다. Escape로 닫습니다.</p>
+  <p class="docs-desc">포인터를 올리거나 <code class="docs-code">Tab</code>으로 이동하세요. 설명으로 포인터를 옮겨도 열린 상태가 유지됩니다. <code class="docs-code">Escape</code>로 닫습니다.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-tooltip"&gt;
   &lt;button type="button" class="el-button" data-variant="outline"&gt;&lt;span class="label"&gt;임시 저장&lt;/span&gt;&lt;/button&gt;
   &lt;div class="content" popover="hint" role="tooltip"&gt;현재 기기에만 저장됩니다.&lt;/div&gt;
@@ -48,9 +60,50 @@
 &lt;/div&gt;</code></pre></article>
 </div>
 
+
+<div class="docs-block">
+  <h2 class="docs-heading" id="color">Color</h2>
+  <p class="docs-desc"><code class="docs-code">data-color</code>는 <code class="docs-code">el-tooltip</code>에 지정합니다. 기본값은 <code class="docs-code">inverse</code>이며 배경과 화살표가 같은 색으로 바뀝니다. 버튼 색은 별도로 지정할 수 있습니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-tooltip" data-color="primary" data-arrow&gt;
+  &lt;button type="button" class="el-button" data-color="primary" data-variant="outline"&gt;&lt;span class="label"&gt;primary&lt;/span&gt;&lt;/button&gt;
+  &lt;div class="content" popover="hint" role="tooltip"&gt;primary 색상 안내&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="el-tooltip" data-color="brand" data-arrow&gt;
+  &lt;button type="button" class="el-button" data-color="brand" data-variant="outline"&gt;&lt;span class="label"&gt;brand&lt;/span&gt;&lt;/button&gt;
+  &lt;div class="content" popover="hint" role="tooltip"&gt;brand 색상 안내&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="el-tooltip" data-color="secondary" data-arrow&gt;
+  &lt;button type="button" class="el-button" data-color="secondary" data-variant="outline"&gt;&lt;span class="label"&gt;secondary&lt;/span&gt;&lt;/button&gt;
+  &lt;div class="content" popover="hint" role="tooltip"&gt;secondary 색상 안내&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="el-tooltip" data-color="neutral" data-arrow&gt;
+  &lt;button type="button" class="el-button" data-color="neutral" data-variant="outline"&gt;&lt;span class="label"&gt;neutral&lt;/span&gt;&lt;/button&gt;
+  &lt;div class="content" popover="hint" role="tooltip"&gt;neutral 색상 안내&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="el-tooltip" data-color="inverse" data-arrow&gt;
+  &lt;button type="button" class="el-button" data-color="inverse" data-variant="outline"&gt;&lt;span class="label"&gt;inverse&lt;/span&gt;&lt;/button&gt;
+  &lt;div class="content" popover="hint" role="tooltip"&gt;inverse 색상 안내&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="el-tooltip" data-color="positive" data-arrow&gt;
+  &lt;button type="button" class="el-button" data-color="positive" data-variant="outline"&gt;&lt;span class="label"&gt;positive&lt;/span&gt;&lt;/button&gt;
+  &lt;div class="content" popover="hint" role="tooltip"&gt;positive 색상 안내&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="el-tooltip" data-color="negative" data-arrow&gt;
+  &lt;button type="button" class="el-button" data-color="negative" data-variant="outline"&gt;&lt;span class="label"&gt;negative&lt;/span&gt;&lt;/button&gt;
+  &lt;div class="content" popover="hint" role="tooltip"&gt;negative 색상 안내&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="el-tooltip" data-color="warning" data-arrow&gt;
+  &lt;button type="button" class="el-button" data-color="warning" data-variant="outline"&gt;&lt;span class="label"&gt;warning&lt;/span&gt;&lt;/button&gt;
+  &lt;div class="content" popover="hint" role="tooltip"&gt;warning 색상 안내&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="el-tooltip" data-color="informative" data-arrow&gt;
+  &lt;button type="button" class="el-button" data-color="informative" data-variant="outline"&gt;&lt;span class="label"&gt;informative&lt;/span&gt;&lt;/button&gt;
+  &lt;div class="content" popover="hint" role="tooltip"&gt;informative 색상 안내&lt;/div&gt;
+&lt;/div&gt;</code></pre></article>
+</div>
 <div class="docs-block">
   <h2 class="docs-heading" id="click">클릭으로 여는 도움말</h2>
-  <p class="docs-desc">터치 화면이거나 닫기 버튼이 필요하면 클릭형 팝오버를 사용하세요. 설명은 .body, 닫기 버튼은 .close에 둡니다. 이 모드에는 role="tooltip"을 사용하지 않습니다.</p>
+  <p class="docs-desc">터치 화면이거나 닫기 버튼이 필요하면 클릭형 팝오버를 사용하세요. 설명은 <code class="docs-code">.body</code>, 닫기 버튼은 <code class="docs-code">.close</code>에 둡니다. 이 모드에는 <code class="docs-code">role="tooltip"</code>을 사용하지 않습니다.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-tooltip" data-trigger="click" data-position="bottom" data-arrow&gt;
   &lt;button class="el-button" type="button"&gt;&lt;span class="label"&gt;배송 안내&lt;/span&gt;&lt;/button&gt;
   &lt;div class="content" popover="auto"&gt;
@@ -64,14 +117,14 @@
 
 <section class="docs-block docs-script">
   <h2 class="docs-heading" id="script">Script</h2>
-  <p class="docs-desc">문서마다 한 번만 연결합니다. 통합 components/component.js를 쓰고 있다면 아래 개별 파일은 생략하세요.</p>
+  <p class="docs-desc">문서마다 한 번만 연결합니다. 통합 <code class="docs-code">components/component.js</code>를 쓰고 있다면 아래 개별 파일은 생략하세요.</p>
   <pre><code>&lt;script type="module" src="components/tooltip/tooltip.js"&gt;&lt;/script&gt;</code></pre>
   <dl>
     <dt>자동으로 처리하는 동작</dt>
-    <dd>동적으로 추가한 요소도 감지합니다. 호버와 포커스는 200ms 후 열리고, 포인터와 초점이 모두 벗어나면 450ms 후 닫힙니다. 설명 ID와 aria-describedby를 연결하고 클릭형은 aria-expanded를 갱신합니다.</dd>
+    <dd>동적으로 추가한 요소도 감지합니다. 호버와 포커스는 <code class="docs-code">200ms</code> 후 열리고, 포인터와 초점이 모두 벗어나면 <code class="docs-code">450ms</code> 후 닫힙니다. 설명 ID와 <code class="docs-code">aria-describedby</code>를 연결하고 클릭형은 <code class="docs-code">aria-expanded</code>를 갱신합니다.</dd>
     <dt>서비스에서 관리할 상태</dt>
-    <dd>응답이 오면 설명 요소의 textContent를 갱신하세요. 클릭형은 .body만 바꿔야 닫기 버튼이 유지됩니다. 빈 내용, disabled, aria-disabled="true", data-loading 상태에서는 열리지 않습니다. 업무 동작 차단에는 네이티브 disabled를 사용하세요.</dd>
+    <dd>응답이 오면 설명 요소의 <code class="docs-code">textContent</code>를 갱신하세요. 클릭형은 <code class="docs-code">.body</code>만 바꿔야 닫기 버튼이 유지됩니다. 빈 내용, <code class="docs-code">disabled</code>, <code class="docs-code">aria-disabled="true"</code>, <code class="docs-code">data-loading</code> 상태에서는 열리지 않습니다. 업무 동작 차단에는 네이티브 <code class="docs-code">disabled</code>를 사용하세요.</dd>
     <dt>브라우저와 접근성</dt>
-    <dd>열기와 닫기는 Popover API를 사용합니다. 지원하지 않으면 설명을 본문에 표시하고, CSS 앵커 위치 지정을 지원하지 않으면 화면 가운데에 표시합니다. 클릭형은 바깥 클릭, Escape, 닫기 버튼으로 닫습니다.</dd>
+    <dd>열기와 닫기는 Popover API를 사용합니다. 지원하지 않으면 설명을 본문에 표시하고, CSS 앵커 위치 지정을 지원하지 않으면 화면 가운데에 표시합니다. 클릭형은 바깥 클릭, <code class="docs-code">Escape</code>, 닫기 버튼으로 닫습니다.</dd>
   </dl>
 </section>

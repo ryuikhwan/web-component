@@ -13,10 +13,12 @@
 
 ## 현재 구성과 문서 계약
 
-- 개편 전 구현은 설계 참고용이다. 현재 배포 경로와 동작은 루트 README, components/<name>/<name>.md, 실제 CSS와 JS를 함께 확인한다. 구현이 끝난 항목은 Button, Icon, Tooltip이다.
-- 스타일은 token.css → base.css → color-semantic.css → component.css 순서다. 파일 아이콘의 매핑은 별도로 연결한다. 통합 component.js에는 실제 동작이 필요한 모듈만 등록한다. Button과 Icon에는 실행 JS를 추가하지 않는다.
+- 개편 전 구현은 설계 참고용이다. 현재 배포 경로와 동작은 루트 README, components/<name>/<name>.md, 실제 CSS와 JS를 함께 확인한다. 구현이 끝난 항목은 Button, Icon, Tooltip, Badge다.
+- 스타일은 token.css → base.css → color-semantic.css → component.css 순서다. 파일 아이콘의 매핑은 별도로 연결한다. 통합 component.js에는 실제 동작이 필요한 모듈만 등록한다. Button, Icon, Badge에는 실행 JS를 추가하지 않는다.
 - Button의 보이는 문구는 span.label에 두고 아이콘 전용 버튼에는 aria-label을 제공한다. 기본 본문은 14px이며 브랜드와 주요 동작의 색상은 별도로 관리한다.
 - Button은 네이티브 폼과 disabled를 보존한다. data-loading은 표시만 담당한다. 향후 토글을 구현할 때 aria-pressed="mixed"는 외부 지정값으로만 받고 선택 상태와 같은 모양을 유지한다. 클릭 후 true로 전환하며 추가 속성이나 아이콘을 만들지 않는다.
+- 설명의 속성, 값, 단위와 파일 경로는 code.docs-code로 표시한다. 실행하지 않는 설치 예제는 pre[data-language] > code로 작성한다.
+- Badge는 정보 표시 전용으로 둔다. Tooltip과 Badge의 data-color는 Button과 같은 시맨틱 색상 이름을 사용한다.
 - Icon System은 라이브러리 관리와 검색, Actions의 Icon은 컴포넌트 사용법을 담당한다. 라이브러리 변경 시 전체·선택 CSS와 catalog.json을 한 번에 생성하고 문서에 쓰는 아이콘의 선택 매핑을 확인한다.
 - Tooltip은 hover 설명과 click 팝오버의 역할을 구분한다. 기존 설명 ID, Escape, 동적 문구, 빈 상태, 터치, 요소 제거 후 정리를 검증한다. 문서의 아이콘 이름, 테마, 코드 복사와 변수 복사 안내에는 같은 Tooltip을 사용한다. 실제 클립보드 쓰기가 성공한 뒤에만 복사됨을 표시한다.
 

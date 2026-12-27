@@ -5,7 +5,7 @@ function applyTheme(theme) {
   document.documentElement.style.colorScheme = theme
   document.querySelector('.youi-orb').dataset.type = dark ? 'light' : 'dark'
   themeButton.querySelector('.el-icon').dataset.name = dark ? 'sun-line' : 'moon-line'
-  themeButton.querySelector('.label').textContent = dark ? '라이트 모드' : '다크 모드'
+  themeButton.setAttribute('aria-label', dark ? '라이트 모드' : '다크 모드')
 }
 let initialTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 try { initialTheme = localStorage.getItem('youi-theme') || initialTheme } catch {}

@@ -17,6 +17,46 @@
     box-sizing: border-box;
   }
 
+  &[data-color="primary"] {
+    --el-tooltip-bg: var(--color-primary-solid);
+    --el-tooltip-fg: var(--color-primary-on-solid);
+  }
+
+  &[data-color="brand"] {
+    --el-tooltip-bg: var(--color-brand-solid);
+    --el-tooltip-fg: var(--color-brand-on-solid);
+  }
+
+  &[data-color="secondary"] {
+    --el-tooltip-bg: var(--color-secondary-solid);
+    --el-tooltip-fg: var(--color-secondary-on-solid);
+  }
+
+  &[data-color="neutral"] {
+    --el-tooltip-bg: var(--color-neutral-solid);
+    --el-tooltip-fg: var(--color-neutral-on-solid);
+  }
+
+  &[data-color="positive"] {
+    --el-tooltip-bg: var(--color-positive-solid);
+    --el-tooltip-fg: var(--color-positive-on-solid);
+  }
+
+  &[data-color="negative"] {
+    --el-tooltip-bg: var(--color-negative-solid);
+    --el-tooltip-fg: var(--color-negative-on-solid);
+  }
+
+  &[data-color="warning"] {
+    --el-tooltip-bg: var(--color-warning-solid);
+    --el-tooltip-fg: var(--color-warning-on-solid);
+  }
+
+  &[data-color="informative"] {
+    --el-tooltip-bg: var(--color-informative-solid);
+    --el-tooltip-fg: var(--color-informative-on-solid);
+  }
+
   &[data-arrow] {
     /* 회전한 정사각형의 대각선 절반만큼 화살표가 돌출됩니다. */
     --el-tooltip-gap: calc(var(--space-100) + var(--el-tooltip-arrow) / sqrt(2));

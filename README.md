@@ -1,6 +1,6 @@
 # YOUI
 
-빌드 없이 쓰는 HTML·CSS·JavaScript 컴포넌트입니다. 현재 Button, Icon, Tooltip을 사용할 수 있습니다. 나머지 폴더는 구현을 위한 골격입니다.
+빌드 없이 쓰는 HTML·CSS·JavaScript 컴포넌트입니다. 현재 Button, Icon, Tooltip, Badge를 사용할 수 있습니다. 나머지 폴더는 구현을 위한 골격입니다.
 
 ## 프로젝트에 적용
 
@@ -14,8 +14,8 @@
 <link rel="stylesheet" href="assets/icons/library/remixIcon/remix-selected.css">
 
 <button type="button" class="el-button">
-  <span class="el-icon" data-icon-library="remix" data-name="add-line" aria-hidden="true"></span>
-  <span class="label">추가</span>
+  <span class="el-icon" data-icon-library="remix" data-name="search-line" aria-hidden="true"></span>
+  <span class="label">검색</span>
 </button>
 ```
 
@@ -27,6 +27,7 @@ base.css에는 전역 리셋이 있습니다. 기존 프로젝트에서는 기�
 | --- | --- | --- |
 | [Button](components/button/button.md) | components/button/button.css | 없음 |
 | [Icon](components/icon/icon.md) | components/icon/icon.css + 파일 아이콘 매핑 | 없음 |
+| [Badge](components/badge/badge.md) | components/badge/badge.css | 없음 |
 | [Tooltip](components/tooltip/tooltip.md) | components/tooltip/tooltip.css | components/tooltip/tooltip.js |
 
 Tooltip 사용 시 통합 스타일과 함께 다음 모듈을 한 번 연결합니다. 서버가 JS 파일을 올바른 JavaScript MIME 형식으로 제공해야 합니다. 동적으로 마크업을 추가해도 별도 초기화가 필요 없습니다.
@@ -41,7 +42,7 @@ Tooltip 사용 시 통합 스타일과 함께 다음 모듈을 한 번 연결합
 
 ## Foundation
 
-Token과 Typography는 styles/token.css, Color는 styles/color-semantic.css와 연결된 팔레트를 읽습니다. 이름을 누르면 var(--변수명)이 복사됩니다. Icon System은 생성된 카테고리 목록을 읽고 아이콘 이름만 복사합니다. 마우스를 올리거나 키보드로 초점을 옮기면 전체 이름이 표시됩니다. 토큰·아이콘·예제 코드를 복사하면 성공 후에만 툴팁에 복사됨이 표시됩니다. 이 기능은 문서 전용입니다. 서비스에 docs/scripts를 복사할 필요가 없습니다.
+Token과 Typography는 styles/token.css, Color는 styles/color-semantic.css와 연결된 팔레트를 읽습니다. 이름을 누르면 var(--변수명)이 복사됩니다. Icon System의 Library에서 라이브러리와 스타일을 선택한 뒤 검색 버튼을 누르면 카테고리별 아이콘이 표시됩니다. 검색어가 비어 있으면 선택한 조건 전체를 조회합니다. 아이콘을 누르면 이름만 복사합니다. 마우스를 올리거나 키보드로 초점을 옮기면 전체 이름이 표시됩니다. 토큰·아이콘·예제 코드를 복사하면 성공 후에만 툴팁에 복사됨이 표시됩니다. 이 기능은 문서 전용입니다. 서비스에 docs/scripts를 복사할 필요가 없습니다.
 
 ## 문서 편집
 
@@ -60,4 +61,4 @@ Token과 Typography는 styles/token.css, Color는 styles/color-semantic.css와 �
 
 ## 아이콘 갱신
 
-[아이콘 사용법](components/icon/icon.md)을 참고하세요. Node.js는 SVG 목록이 바뀌어 CSS를 갱신할 때만 사용합니다. 외부 패키지는 필요 없습니다.
+[아이콘 생성기 등록과 실행](docs/components/icon-system.html)을 참고하세요. Node.js는 SVG 목록이 바뀌어 CSS를 갱신할 때만 사용합니다. 외부 패키지는 필요 없습니다.
