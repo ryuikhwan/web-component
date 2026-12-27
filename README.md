@@ -25,7 +25,7 @@ base.css에는 전역 리셋이 있습니다. 기존 프로젝트에서는 기�
 
 정적 HTTP 서버에서 저장소 루트를 열면 [문서](docs/docs.html)로 이동합니다. 본문을 fetch로 가져오므로 file://로 파일을 직접 열면 동작하지 않습니다. Python이 있는 환경이라면 루트에서 `python3 -m http.server 8000 --bind 127.0.0.1`을 실행하고 http://127.0.0.1:8000/ 을 엽니다.
 
-1. [메뉴 설정](docs/scripts/navigation.js)의 원하는 그룹에 `['checkbox', 'Checkbox']`처럼 파일명과 표시 이름을 추가합니다. 빈 그룹은 숨겨집니다. 첫 화면은 defaultPage로 지정합니다.
+1. [메뉴 설정](docs/scripts/navigation.js)의 원하는 그룹에 `['checkbox', 'Checkbox']`처럼 파일명과 표시 이름을 추가합니다. docs.js가 메뉴와 항목 수를 생성합니다. 빈 HTML 파일도 클릭할 수 있으며 제목과 작성 중 안내가 자동으로 표시됩니다. 빈 그룹은 숨겨집니다. 첫 화면은 defaultPage로 지정합니다.
 2. [Button 본문](docs/components/button.html)을 참고해 docs/components/checkbox.html에 본문만 작성합니다. 문서 안의 상대 URL은 docs/docs.html을 기준으로 합니다.
 3. 제목은 h1 하나로 작성합니다. 목차는 h2와 h3에서 생성합니다. 고정 링크에 사용할 id를 지정하세요.
 4. 예제는 아래처럼 이스케이프한 HTML을 한 번 작성합니다. 이 원문을 미리보기와 복사에 함께 씁니다. 저장소에서 관리하는 신뢰할 수 있는 예제만 넣으세요.

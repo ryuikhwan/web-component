@@ -1,10 +1,64 @@
-// 카테고리 순서와 문서 순서를 여기서 편집합니다.
-// 각 항목은 [docs/components 파일명(확장자 제외), 표시 이름]입니다. 빈 그룹은 숨깁니다.
+// [파일명 또는 폴더명, 표시 이름] 순서로 등록합니다.
+// 빈 그룹은 숨깁니다.
 export const navigation = {
-  Foundation: [['token', 'Token'], ['color', 'Color'], ['typography', 'Typography'], ['icon', 'Icon System']],
-  Action: [['button', 'Button']],
-  Form: [],
-  Layout: []
+  Foundation: [
+    ['token', 'Token'],
+    ['color', 'Color'],
+    ['typography', 'Typography'],
+    ['icon', 'Icon System']
+  ],
+  Actions: [
+    ['button', 'Button'],
+    ['button-group', 'Button Group'],
+    ['dropdown', 'Dropdown'],
+    ['modal', 'Modal'],
+    ['popover', 'Popover']
+  ],
+  'Data display': [
+    ['accordion', 'Accordion'],
+    ['avatar', 'Avatar'],
+    ['badge', 'Badge'],
+    ['card', 'Card'],
+    ['carousel', 'Carousel'],
+    ['table', 'Table']
+  ],
+  Navigation: [
+    ['breadcrumb', 'Breadcrumbs'],
+    ['command', 'Command'],
+    ['context-menu', 'Context Menu'],
+    ['pagination', 'Pagination'],
+    ['steps', 'Steps'],
+    ['tab', 'Tab']
+  ],
+  Feedback: [
+    ['alert', 'Alert'],
+    ['loading', 'Loading'],
+    ['progress', 'Progress'],
+    ['skeleton', 'Skeleton'],
+    ['tooltip', 'Tooltip']
+  ],
+  'Data input': [
+    ['calendar', 'Calendar'],
+    ['checkbox', 'Checkbox'],
+    ['combobox', 'Combobox'],
+    ['combobox-native', 'Combobox Native'],
+    ['date-picker', 'Date Picker'],
+    ['input-file', 'File Input'],
+    ['radio', 'Radio'],
+    ['range', 'Range'],
+    ['rating', 'Rating'],
+    ['segmented', 'Segmented'],
+    ['select', 'Select'],
+    ['select-native', 'Select Native'],
+    ['input-field', 'Input Field'],
+    ['textarea', 'Textarea'],
+    ['switch', 'Switch']
+  ],
+  Layout: [
+    ['divider', 'Divider'],
+    ['drawer', 'Drawer'],
+    ['indicator', 'Indicator']
+  ]
 }
 
 export const defaultPage = 'button'
