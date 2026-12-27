@@ -1,59 +1,10 @@
 .el-icon {
-  --el-icon-size: var(--el-size-s1);
-
-  box-sizing: border-box;
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  inline-size: var(--el-icon-size);
-  block-size: var(--el-icon-size);
-  margin: 0;
-  color: inherit;
-  line-height: 0;
+  display: inline-block;
+  flex: none;
+  inline-size: var(--el-icon-size, 1.15em);
+  block-size: var(--el-icon-size, 1.15em);
   vertical-align: middle;
-
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-  }
-
-  &[data-name]:not(:has(> svg)) {
-    background-color: currentColor;
-    mask-image: linear-gradient(transparent, transparent);
-    mask-position: center;
-    mask-size: contain;
-    mask-repeat: no-repeat;
-
-    @media (forced-colors: active) {
-      forced-color-adjust: preserve-parent-color;
-    }
-  }
-
-  svg {
-    display: block;
-    inline-size: 100%;
-    block-size: 100%;
-  }
-
-  &[data-size="2xs"] {
-    --el-icon-size: var(--el-size-t4);
-  }
-
-  &[data-size="xs"] {
-    --el-icon-size: var(--el-size-t4);
-  }
-
-  &[data-size="sm"] {
-    --el-icon-size: calc(var(--el-size-t4) + var(--space-50));
-  }
-
-  &[data-size="lg"] {
-    --el-icon-size: var(--el-size-s2);
-  }
-
-  &[data-size="xl"] {
-    --el-icon-size: var(--el-size-s2);
-  }
+  background: currentColor;
+  -webkit-mask: linear-gradient(transparent, transparent) center / contain no-repeat;
+  mask: linear-gradient(transparent, transparent) center / contain no-repeat;
 }

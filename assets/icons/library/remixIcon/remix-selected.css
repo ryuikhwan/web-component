@@ -1,0 +1,8 @@
+/* assets/utility/icon-generator.js 자동 생성 */
+.el-icon[data-icon-library="remix"][data-name="sun-line"] { mask-image: url("./Weather/sun-line.svg"); }
+.el-icon[data-icon-library="remix"][data-name="moon-line"] { mask-image: url("./Weather/moon-line.svg"); }
+.el-icon[data-icon-library="remix"][data-name="menu-line"] { mask-image: url("./System/menu-line.svg"); }
+.el-icon[data-icon-library="remix"][data-name="close-line"] { mask-image: url("./System/close-line.svg"); }
+.el-icon[data-icon-library="remix"][data-name="expand-left-right-line"] { mask-image: url("./Arrows/expand-left-right-line.svg"); }
+.el-icon[data-icon-library="remix"][data-name="file-copy-line"] { mask-image: url("./Document/file-copy-line.svg"); }
+.el-icon[data-icon-library="remix"][data-name="add-line"] { mask-image: url("./System/add-line.svg"); }

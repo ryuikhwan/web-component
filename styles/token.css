@@ -1,86 +1,126 @@
+/* YOUI · 디자인 토큰 */
 @import url("../assets/fonts/pretendard/variable/pretendardvariable.css");
 @import url("../assets/fonts/pretendard/static/pretendard.css");
 
 :root {
-  /* Element Size Scale
-   * t: tiny (6px ~ 12px)
-   * s: small (16px ~ 28px)
-   * m: medium (32px, 기본 기준)
-   * l: large (36px ~ 56px)
-   * 모든 단계는 작은 값에서 큰 값으로 올라가는 오름차순
-   */
+  /* 01 · 길이 원본. 숫자는 CSS 픽셀 수입니다. */
+  --static-size-0: 0px;
+  --static-size-1: 1px;
+  --static-size-2: 2px;
+  --static-size-3: 3px;
+  --static-size-4: 4px;
+  --static-size-6: 6px;
+  --static-size-8: 8px;
+  --static-size-10: 10px;
+  --static-size-12: 12px;
+  --static-size-14: 14px;
+  --static-size-16: 16px;
+  --static-size-18: 18px;
+  --static-size-20: 20px;
+  --static-size-24: 24px;
+  --static-size-28: 28px;
+  --static-size-32: 32px;
+  --static-size-36: 36px;
+  --static-size-40: 40px;
+  --static-size-48: 48px;
+  --static-size-52: 52px;
+  --static-size-56: 56px;
+  --static-size-64: 64px;
+  --static-size-80: 80px;
 
-  /* Tiny */
-  --el-size-t1: 6px;
-  --el-size-t2: 8px;
-  --el-size-t3: 10px;
-  --el-size-t4: 12px;
+  /* 02 · 컨트롤과 아이콘 크기. md의 기준은 32px입니다. */
+  --el-size-t1: var(--static-size-6);
+  --el-size-t2: var(--static-size-8);
+  --el-size-t3: var(--static-size-10);
+  --el-size-t4: var(--static-size-12);
+  --el-size-s1: var(--static-size-16);
+  --el-size-s2: var(--static-size-20);
+  --el-size-s3: var(--static-size-24);
+  --el-size-s4: var(--static-size-28);
+  --el-size-m: var(--static-size-32);
+  --el-size-l1: var(--static-size-36);
+  --el-size-l2: var(--static-size-40);
+  --el-size-l3: var(--static-size-48);
+  --el-size-l4: var(--static-size-56);
 
-  /* Small */
-  --el-size-s1: 16px;
-  --el-size-s2: 20px;
-  --el-size-s3: 24px;
-  --el-size-s4: 28px;
+  /* 03 · 간격. 100은 4px, 50은 2px입니다. */
+  --space-0: var(--static-size-0);
+  --space-50: var(--static-size-2);
+  --space-100: var(--static-size-4);
+  --space-150: var(--static-size-6);
+  --space-200: var(--static-size-8);
+  --space-250: var(--static-size-10);
+  --space-300: var(--static-size-12);
+  --space-350: var(--static-size-14);
+  --space-400: var(--static-size-16);
+  --space-450: var(--static-size-18);
+  --space-500: var(--static-size-20);
+  --space-600: var(--static-size-24);
+  --space-700: var(--static-size-28);
+  --space-800: var(--static-size-32);
+  --space-900: var(--static-size-36);
+  --space-1000: var(--static-size-40);
+  --space-1200: var(--static-size-48);
+  --space-1300: var(--static-size-52);
+  --space-1400: var(--static-size-56);
+  --space-1600: var(--static-size-64);
+  --space-2000: var(--static-size-80);
 
-  /* Medium (기준) */
-  --el-size-m: 32px;
+  --space-page-inline: var(--space-400);
+  --space-section-gap: var(--space-600);
+  --space-component-gap: var(--space-300);
+  --space-control-gap: var(--space-200);
+  --space-icon-gap: var(--space-150);
+  --space-text-gap: var(--space-100);
 
-  /* Large */
-  --el-size-l1: 36px;
-  --el-size-l2: 40px;
-  --el-size-l3: 48px;
-  --el-size-l4: 56px;
-
-  /* Spacing */
-  --space-0:    0px;
-  --space-50:   2px;
-  --space-100:  4px;
-  --space-150:  6px;
-  --space-200:  8px;
-  --space-250:  10px;
-  --space-300:  12px;
-  --space-350:  14px;
-  --space-400:  16px;
-  --space-500:  20px;
-  --space-600:  24px;
-  --space-700:  28px;
-  --space-800:  32px;
-  --space-900:  36px;
-  --space-1000: 40px;
-  --space-1200: 48px;
-  --space-1400: 56px;
-  --space-1600: 64px;
-  --space-2000: 80px;
-
-  /* Radius */
-  --radius-none: 0px;
-  --radius-2xs:  2px;
-  --radius-xs:   4px;
-  --radius-sm:   6px;
-  --radius-md:   8px;
-  --radius-lg:   12px;
-  --radius-xl:   16px;
-  --radius-2xl:  24px;
+  /* 04 · 모서리와 테두리. 원형과 캡슐용 반경은 별도 상수입니다. */
+  --radius-none: var(--static-size-0);
+  --radius-2xs: var(--static-size-2);
+  --radius-xs: var(--static-size-4);
+  --radius-sm: var(--static-size-6);
+  --radius-md: var(--static-size-8);
+  --radius-lg: var(--static-size-12);
+  --radius-xl: var(--static-size-16);
+  --radius-2xl: var(--static-size-24);
   --radius-full: 9999px;
 
-  /* Border Width */
-  --stroke-width-none: 0px;
-  --stroke-width-sm:   1px;
-  --stroke-width-md:   2px;
-  --stroke-width-lg:   3px;
+  --stroke-width-none: var(--static-size-0);
+  --stroke-width-sm: var(--static-size-1);
+  --stroke-width-md: var(--static-size-2);
+  --stroke-width-lg: var(--static-size-3);
 
-  /* Typography - Primitive */
+  --focus-ring-width: var(--stroke-width-md);
+  --focus-ring-offset: var(--static-size-2);
+  --opacity-disabled: 0.45;
+
+  /* 05 · 서체. 숫자는 루트 16px에서의 기준 크기입니다. */
   --font-family-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-size-11: 0.6875rem;
+  --font-size-12: 0.75rem;
+  --font-size-13: 0.8125rem;
+  --font-size-14: 0.875rem;
+  --font-size-16: 1rem;
+  --font-size-18: 1.125rem;
+  --font-size-20: 1.25rem;
+  --font-size-22: 1.375rem;
+  --font-size-24: 1.5rem;
+  --font-size-26: 1.625rem;
+  --font-size-28: 1.75rem;
+  --font-size-32: 2rem;
+  --font-size-40: 2.5rem;
+  --font-size-48: 3rem;
 
-  --font-size-2xs: 11px;
-  --font-size-xs:  12px;
-  --font-size-sm:  14px;
-  --font-size-md:  16px;
-  --font-size-lg:  18px;
-  --font-size-xl:  20px;
-  --font-size-2xl: 24px;
-  --font-size-3xl: 32px;
-  --font-size-4xl: 40px;
+  --font-size-2xs: var(--font-size-11);
+  --font-size-xs: var(--font-size-12);
+  --font-size-compact: var(--font-size-13);
+  --font-size-sm: var(--font-size-14);
+  --font-size-md: var(--font-size-16);
+  --font-size-lg: var(--font-size-18);
+  --font-size-xl: var(--font-size-20);
+  --font-size-2xl: var(--font-size-24);
+  --font-size-3xl: var(--font-size-32);
+  --font-size-4xl: var(--font-size-40);
+  --font-size-5xl: var(--font-size-48);
 
   --font-weight-100: 100;
   --font-weight-200: 200;
@@ -91,31 +131,37 @@
   --font-weight-700: 700;
   --font-weight-800: 800;
   --font-weight-900: 900;
+  --font-weight-regular: var(--font-weight-400);
+  --font-weight-medium: var(--font-weight-500);
+  --font-weight-semibold: var(--font-weight-600);
+  --font-weight-bold: var(--font-weight-700);
 
-  --line-height-tight:   1.25;
-  --line-height-normal:  1.5;
+  /* 행간은 단위 없는 비율로 지정합니다. */
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
   --line-height-relaxed: 1.65;
 
-  /* Typography - Semantic */
-  --typo-display-lg: var(--font-weight-700) var(--font-size-4xl)/var(--line-height-tight) var(--font-family-sans);
-  --typo-display-md: var(--font-weight-700) var(--font-size-3xl)/var(--line-height-tight) var(--font-family-sans);
+  /* 06 · font 단축 속성에 사용하는 조합입니다. */
+  --typo-body-compact: var(--font-weight-regular) var(--font-size-compact)/var(--line-height-normal) var(--font-family-sans);
+  --typo-display-lg: var(--font-weight-bold) var(--font-size-4xl)/var(--line-height-tight) var(--font-family-sans);
+  --typo-display-md: var(--font-weight-bold) var(--font-size-3xl)/var(--line-height-tight) var(--font-family-sans);
 
-  --typo-heading-lg: var(--font-weight-700) var(--font-size-2xl)/var(--line-height-tight) var(--font-family-sans);
-  --typo-heading-md: var(--font-weight-600) var(--font-size-xl)/var(--line-height-tight) var(--font-family-sans);
-  --typo-heading-sm: var(--font-weight-600) var(--font-size-lg)/var(--line-height-tight) var(--font-family-sans);
+  --typo-heading-lg: var(--font-weight-bold) var(--font-size-2xl)/var(--line-height-tight) var(--font-family-sans);
+  --typo-heading-md: var(--font-weight-semibold) var(--font-size-xl)/var(--line-height-tight) var(--font-family-sans);
+  --typo-heading-sm: var(--font-weight-semibold) var(--font-size-lg)/var(--line-height-tight) var(--font-family-sans);
 
-  --typo-body-lg:    var(--font-weight-400) var(--font-size-lg)/var(--line-height-normal) var(--font-family-sans);
-  --typo-body-md:    var(--font-weight-400) var(--font-size-md)/var(--line-height-normal) var(--font-family-sans);
-  --typo-body-sm:    var(--font-weight-400) var(--font-size-sm)/var(--line-height-normal) var(--font-family-sans);
+  --typo-body-lg:    var(--font-weight-regular) var(--font-size-lg)/var(--line-height-normal) var(--font-family-sans);
+  --typo-body-md:    var(--font-weight-regular) var(--font-size-md)/var(--line-height-normal) var(--font-family-sans);
+  --typo-body-sm:    var(--font-weight-regular) var(--font-size-sm)/var(--line-height-normal) var(--font-family-sans);
 
-  --typo-label-md:   var(--font-weight-500) var(--font-size-md)/var(--line-height-tight) var(--font-family-sans);
-  --typo-label-sm:   var(--font-weight-500) var(--font-size-sm)/var(--line-height-tight) var(--font-family-sans);
-  --typo-label-xs:   var(--font-weight-500) var(--font-size-xs)/var(--line-height-tight) var(--font-family-sans);
+  --typo-label-md:   var(--font-weight-medium) var(--font-size-md)/var(--line-height-tight) var(--font-family-sans);
+  --typo-label-sm:   var(--font-weight-medium) var(--font-size-sm)/var(--line-height-tight) var(--font-family-sans);
+  --typo-label-xs:   var(--font-weight-medium) var(--font-size-xs)/var(--line-height-tight) var(--font-family-sans);
 
-  --typo-caption-md: var(--font-weight-400) var(--font-size-xs)/var(--line-height-normal) var(--font-family-sans);
-  --typo-caption-sm: var(--font-weight-400) var(--font-size-2xs)/var(--line-height-normal) var(--font-family-sans);
+  --typo-caption-md: var(--font-weight-regular) var(--font-size-xs)/var(--line-height-normal) var(--font-family-sans);
+  --typo-caption-sm: var(--font-weight-regular) var(--font-size-2xs)/var(--line-height-normal) var(--font-family-sans);
 
-  /* Z-index */
+  /* 07 · 같은 쌓임 맥락에서 사용하는 레이어 순서입니다. */
   --z-base: 0;
   --z-dropdown: 100;
   --z-sticky: 200;
@@ -125,26 +171,14 @@
   --z-toast: 600;
   --z-tooltip: 700;
 
-  /* Motion */
-  --duration-fast: 200ms;
-  --duration-normal: 320ms;
-  --duration-slow: 450ms;
-  --duration-slower: 600ms;
-
+  /* 08 · 색상 전환, 일반 동작, 큰 영역 전환 */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --ease-in: cubic-bezier(0.4, 0, 1, 1);
-  --ease-out: cubic-bezier(0, 0, 0.2, 1);
-  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
-
-  /* Focus Ring */
-  --focus-ring-width:  2px;
-  --focus-ring-offset: 2px;
-
-  /* Opacity */
-  --opacity-disabled: 0.45;
 }
 
-/* --color-shadow-*를 참조하므로 테마가 바뀌는 요소마다 다시 선언합니다. */
+/* 09 · 그림자. 테마별 색상 역할을 사용하며 위치와 번짐은 동일합니다. */
 :root,
 [data-theme="dark"] {
   --shadow-none: none;
@@ -153,4 +187,13 @@
   --shadow-md: 0 0 0 1px var(--color-shadow-ring), 0 4px 6px -1px var(--color-shadow-key), 0 2px 4px -2px var(--color-shadow-ambient);
   --shadow-lg: 0 0 0 1px var(--color-shadow-ring), 0 10px 15px -3px var(--color-shadow-key), 0 4px 6px -4px var(--color-shadow-ambient);
   --shadow-xl: 0 0 0 1px var(--color-shadow-ring), 0 20px 25px -5px var(--color-shadow-key), 0 8px 10px -6px var(--color-shadow-ambient);
+}
+
+/* 10 · 동작 줄이기 */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+    --duration-slow: 0ms;
+  }
 }

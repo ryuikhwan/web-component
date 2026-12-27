@@ -1,0 +1,182 @@
+<hgroup class="docs-content__header">
+  <h1 class="docs-content__title">Button</h1>
+  <p class="docs-desc">저장, 추가처럼 현재 화면에서 동작을 실행할 때 사용합니다. 페이지 이동에는 링크를 사용하세요.</p>
+</hgroup>
+
+<div class="docs-block">
+  <h2 class="docs-heading" id="usage">사용법과 속성</h2>
+
+  <p class="docs-desc">styles/token.css → styles/base.css → styles/color-semantic.css → components/button/button.css 순으로 연결합니다. 별도 JS는 필요 없습니다. 폼을 제출할 때만 type="submit"을 지정하세요.</p>
+  <dl class="docs-options">
+    <dt class="docs-options__term">
+      <code class="docs-code">data-variant</code>
+    </dt>
+    <dd class="docs-options__desc">
+      <code class="docs-code">
+        solid<span class="docs-badge">base</span>
+      </code>
+      <code class="docs-code">outline</code>
+      <code class="docs-code">ghost</code>
+      <code class="docs-code">text</code>
+      <code class="docs-code">link</code>
+    </dd>
+
+    <dt class="docs-options__term">
+      <code class="docs-code">data-color</code>
+    </dt>
+    <dd class="docs-options__desc">
+      <code class="docs-code">
+        primary<span class="docs-badge">base</span>
+      </code>
+      <code class="docs-code">secondary</code>
+      <code class="docs-code">muted</code>
+      <code class="docs-code">neutral</code>
+      <code class="docs-code">inverse</code>
+      <code class="docs-code">negative</code>
+      <code class="docs-code">positive</code>
+      <code class="docs-code">warning</code>
+      <code class="docs-code">informative</code>
+    </dd>
+
+    <dt class="docs-options__term">
+      <code class="docs-code">data-size</code>
+    </dt>
+    <dd class="docs-options__desc">
+      <code class="docs-code">2xs</code>
+      <code class="docs-code">xs</code>
+      <code class="docs-code">sm</code>
+      <code class="docs-code">
+        md<span class="docs-badge">base</span>
+      </code>
+      <code class="docs-code">lg</code>
+      <code class="docs-code">xl</code>
+    </dd>
+
+    <dt class="docs-options__term">
+      <code class="docs-code">data-shape</code>
+    </dt>
+    <dd class="docs-options__desc">
+      <code class="docs-code">
+        rounded<span class="docs-badge">base</span>
+      </code>
+      <code class="docs-code">pill</code>
+      <code class="docs-code">square</code>
+      <code class="docs-code">icon-square</code>
+      <code class="docs-code">icon-rounded</code>
+      <code class="docs-code">icon-circle</code>
+    </dd>
+
+    <dt class="docs-options__term">
+      <code class="docs-code">data-full-size</code>
+    </dt>
+    <dd class="docs-options__desc">
+      버튼을 부모 요소의 크기에 맞춥니다.
+    </dd>
+
+    <dt class="docs-options__term">
+      <code class="docs-code">data-loading</code>
+    </dt>
+    <dd class="docs-options__desc">
+      처리 중에는 <code class="docs-code">aria-busy</code>와
+      <code class="docs-code">disabled</code>를 함께 갱신합니다.
+    </dd>
+
+    <dt class="docs-options__term">
+      <code class="docs-code">disabled</code>
+    </dt>
+    <dd class="docs-options__desc">
+      네이티브 disabled 속성으로 클릭과 포커스를 막습니다.
+    </dd>
+  </dl>
+</div>
+
+<div class="docs-section">
+  <h2 class="docs-heading" id="basic-usage">기본 사용</h2>
+  <p class="docs-desc">속성을 생략하면 <code class="docs-code">solid</code>, <code class="docs-code">primary</code>, <code class="docs-code">md</code>, <code class="docs-code">rounded</code>이 기본값입니다.</p>
+
+  <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="el-button"&gt;
+  &lt;span class="label"&gt;Button&lt;/span&gt;
+&lt;/button&gt;</code></pre></article>
+</div>
+
+<div class="docs-section">
+  <h2 class="docs-heading" id="examples">사용 예시</h2>
+
+  <div class="docs-block">
+    <h3 class="docs-heading" id="variant">Variant</h3>
+    <p class="docs-desc">주요 동작은 solid, 보조 동작은 outline이나 ghost로 구분합니다.</p>
+
+    <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="el-button" data-variant="solid"&gt;solid&lt;/button&gt;
+&lt;button type="button" class="el-button" data-variant="outline"&gt;outline&lt;/button&gt;
+&lt;button type="button" class="el-button" data-variant="ghost"&gt;ghost&lt;/button&gt;
+&lt;button type="button" class="el-button" data-variant="text"&gt;text&lt;/button&gt;
+&lt;button type="button" class="el-button" data-variant="link"&gt;link&lt;/button&gt;</code></pre></article>
+  </div>
+
+  <div class="docs-block">
+    <h3 class="docs-heading" id="color">Color</h3>
+    <p class="docs-desc">inverse는 어두운 배경에서 사용하며 다크 테마에서는 밝은 배경에 사용합니다.</p>
+
+    <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="el-button" data-color="primary"&gt;primary&lt;/button&gt;
+&lt;button type="button" class="el-button" data-color="secondary"&gt;secondary&lt;/button&gt;
+&lt;button type="button" class="el-button" data-color="muted"&gt;muted&lt;/button&gt;
+&lt;button type="button" class="el-button" data-color="neutral"&gt;neutral&lt;/button&gt;
+&lt;button type="button" class="el-button" data-color="inverse"&gt;inverse&lt;/button&gt;
+&lt;button type="button" class="el-button" data-color="negative"&gt;negative&lt;/button&gt;
+&lt;button type="button" class="el-button" data-color="positive"&gt;positive&lt;/button&gt;
+&lt;button type="button" class="el-button" data-color="warning"&gt;warning&lt;/button&gt;
+&lt;button type="button" class="el-button" data-color="informative"&gt;informative&lt;/button&gt;</code></pre></article>
+  </div>
+
+  <div class="docs-block">
+    <h3 class="docs-heading" id="size">Size</h3>
+    <p class="docs-desc">기본 md 높이는 32px입니다.</p>
+
+    <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="el-button" data-size="2xs"&gt;2xs&lt;/button&gt;
+&lt;button type="button" class="el-button" data-size="xs"&gt;xs&lt;/button&gt;
+&lt;button type="button" class="el-button" data-size="sm"&gt;sm&lt;/button&gt;
+&lt;button type="button" class="el-button" data-size="md"&gt;md&lt;/button&gt;
+&lt;button type="button" class="el-button" data-size="lg"&gt;lg&lt;/button&gt;
+&lt;button type="button" class="el-button" data-size="xl"&gt;xl&lt;/button&gt;</code></pre></article>
+  </div>
+
+  <div class="docs-block">
+    <h3 class="docs-heading" id="shape">Shape</h3>
+    <p class="docs-desc">icon 계열에는 아이콘만 넣고 aria-label로 동작을 설명합니다.</p>
+
+    <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="el-button" data-shape="rounded"&gt;rounded&lt;/button&gt;
+&lt;button type="button" class="el-button" data-shape="pill"&gt;pill&lt;/button&gt;
+&lt;button type="button" class="el-button" data-shape="square"&gt;square&lt;/button&gt;
+&lt;button type="button" class="el-button" data-shape="icon-square" aria-label="추가"&gt;&lt;span class="el-icon" data-icon-library="remix" data-name="add-line" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;button type="button" class="el-button" data-shape="icon-rounded" aria-label="추가"&gt;&lt;span class="el-icon" data-icon-library="remix" data-name="add-line" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;button type="button" class="el-button" data-shape="icon-circle" aria-label="추가"&gt;&lt;span class="el-icon" data-icon-library="remix" data-name="add-line" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;</code></pre></article>
+  </div>
+
+  <div class="docs-block">
+    <h3 class="docs-heading" id="icon">Icon</h3>
+    <p class="docs-desc">components/icon/icon.css와 assets/icons/library/remixIcon/remix-selected.css를 추가합니다.</p>
+
+    <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="el-button"&gt;&lt;span class="el-icon" data-icon-library="remix" data-name="add-line" aria-hidden="true"&gt;&lt;/span&gt; 추가&lt;/button&gt;</code></pre></article>
+  </div>
+
+  <div class="docs-block">
+    <h3 class="docs-heading" id="full-size">Full Size</h3>
+    <p class="docs-desc">data-full-size 속성을 추가하면 부모 너비를 채웁니다.</p>
+
+    <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="el-button" data-full-size&gt;저장&lt;/button&gt;</code></pre></article>
+  </div>
+
+  <div class="docs-block">
+    <h3 class="docs-heading" id="loading">Loading</h3>
+    <p class="docs-desc">처리 시작 시 세 속성을 함께 추가하고 완료하거나 실패하면 모두 제거합니다.</p>
+
+    <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="el-button" data-loading aria-busy="true" disabled&gt;저장 중&lt;/button&gt;</code></pre></article>
+  </div>
+
+  <div class="docs-block">
+    <h3 class="docs-heading" id="disabled">Disabled</h3>
+    <p class="docs-desc">다시 활성화할 때는 disabled 속성을 제거합니다.</p>
+
+    <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="el-button" disabled&gt;저장&lt;/button&gt;</code></pre></article>
+  </div>
+</div>
