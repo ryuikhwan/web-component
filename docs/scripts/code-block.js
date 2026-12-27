@@ -246,7 +246,7 @@ function resizeStage(stage, grip) {
   })
 }
 
-export function mountExamples(content) {
+export function mountExamples(content, enableCopy) {
   const template = document.querySelector('#code-block')
   for (const block of content.querySelectorAll('.docs-code-block')) {
     const source = block.querySelector('pre code')?.textContent
@@ -265,21 +265,6 @@ export function mountExamples(content) {
     resizeStage(block.querySelector('.docs-code-block__stage'), block.querySelector('.docs-code-block__grip'))
     setupOverflow(block)
     const copy = block.querySelector('.docs-code-block__toolbar button')
-    let reset
-    copy.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(formatted)
-        copy.setAttribute('aria-label', '복사됨')
-      } catch {
-        const range = document.createRange()
-        range.selectNodeContents(block.querySelector('code'))
-        const selection = getSelection()
-        selection.removeAllRanges()
-        selection.addRange(range)
-        copy.setAttribute('aria-label', '선택됨 · 직접 복사')
-      }
-      clearTimeout(reset)
-      reset = setTimeout(() => { copy.setAttribute('aria-label', '코드 복사') }, 2200)
-    })
+    enableCopy(copy, formatted, '코드 복사')
   }
 }

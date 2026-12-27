@@ -1,6 +1,6 @@
 # YOUI
 
-빌드 없이 쓰는 HTML·CSS·JavaScript 컴포넌트입니다. 현재 Button과 Icon을 사용할 수 있습니다. 나머지 폴더는 구현을 위한 골격입니다.
+빌드 없이 쓰는 HTML·CSS·JavaScript 컴포넌트입니다. 현재 Button, Icon, Tooltip을 사용할 수 있습니다. 나머지 폴더는 구현을 위한 골격입니다.
 
 ## 프로젝트에 적용
 
@@ -20,6 +20,28 @@
 ```
 
 base.css에는 전역 리셋이 있습니다. 기존 프로젝트에서는 기본 요소와 폼 스타일의 영향을 확인하세요. Button만 쓸 때는 component.css 대신 components/button/button.css를 연결하고 아이콘 매핑을 생략할 수 있습니다. 다크 테마는 html에 data-theme="dark"를 지정합니다.
+
+## 컴포넌트 선택
+
+| 컴포넌트 | 개별 스타일 | 실행에 필요한 JS |
+| --- | --- | --- |
+| [Button](components/button/button.md) | components/button/button.css | 없음 |
+| [Icon](components/icon/icon.md) | components/icon/icon.css + 파일 아이콘 매핑 | 없음 |
+| [Tooltip](components/tooltip/tooltip.md) | components/tooltip/tooltip.css | components/tooltip/tooltip.js |
+
+Tooltip 사용 시 통합 스타일과 함께 다음 모듈을 한 번 연결합니다. 서버가 JS 파일을 올바른 JavaScript MIME 형식으로 제공해야 합니다. 동적으로 마크업을 추가해도 별도 초기화가 필요 없습니다.
+
+```html
+<script type="module" src="components/component.js"></script>
+<div class="el-tooltip" data-arrow>
+  <button type="button" class="el-button"><span class="label">저장</span></button>
+  <div class="content" popover="hint" role="tooltip">현재 기기에만 저장됩니다.</div>
+</div>
+```
+
+## Foundation
+
+Token과 Typography는 styles/token.css, Color는 styles/color-semantic.css와 연결된 팔레트를 읽습니다. 이름을 누르면 var(--변수명)이 복사됩니다. Icon System은 생성된 카테고리 목록을 읽고 아이콘 이름만 복사합니다. 마우스를 올리거나 키보드로 초점을 옮기면 전체 이름이 표시됩니다. 토큰·아이콘·예제 코드를 복사하면 성공 후에만 툴팁에 복사됨이 표시됩니다. 이 기능은 문서 전용입니다. 서비스에 docs/scripts를 복사할 필요가 없습니다.
 
 ## 문서 편집
 
