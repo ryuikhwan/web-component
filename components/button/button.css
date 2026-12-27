@@ -237,6 +237,10 @@
     inline-size: var(--el-button-size);
   }
 
+  &[data-shape^="icon-"][data-variant="text"]:enabled:active > .el-icon {
+    scale: 0.9;
+  }
+
   &[data-full-size] {
     inline-size: 100%;
   }

@@ -43,10 +43,10 @@
         </nav>
 
         <div class="docs-header__actions">
-          <button id="theme" type="button" class="el-button" data-variant="ghost" data-color="neutral" data-shape="icon-circle" aria-label="다크 모드">
+          <button id="theme" type="button" class="el-button" data-variant="text" data-color="neutral" data-shape="icon-circle" aria-label="다크 모드">
             <span class="el-icon" data-icon-library="remix" data-name="sun-line" aria-hidden="true"></span>
           </button>
-          <button id="menu" type="button" class="el-button" data-variant="ghost" data-color="neutral" data-shape="icon-circle" aria-label="메뉴 열기" aria-controls="drawer" aria-haspopup="dialog" aria-expanded="false">
+          <button id="menu" type="button" class="el-button" data-variant="text" data-color="neutral" data-shape="icon-circle" aria-label="메뉴 열기" aria-controls="drawer" aria-haspopup="dialog" aria-expanded="false">
             <span class="el-icon" data-icon-library="remix" data-name="menu-line" aria-hidden="true"></span>
           </button>
         </div>
@@ -65,7 +65,14 @@
     </main>
   </div>
   <dialog id="drawer" aria-label="문서 메뉴">
-    <form method="dialog"><button class="el-button" data-variant="ghost" data-color="neutral" autofocus><span class="label">닫기</span></button></form>
+    <form method="dialog">
+      <button id="toc-jump" type="button" class="el-button" data-variant="outline" data-shape="pill" hidden>
+        <span class="label">목차로 이동</span>
+      </button>
+      <button type="submit" class="el-button" data-variant="text" data-color="neutral" data-shape="icon-circle" aria-label="메뉴 닫기" autofocus>
+        <span class="docs-close" aria-hidden="true"></span>
+      </button>
+    </form>
   </dialog>
 
   <template id="code-block">

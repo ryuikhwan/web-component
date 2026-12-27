@@ -44,6 +44,6 @@ export function setupDrawer(sidebar, toc) {
   })
   drawer.addEventListener('close', () => menu.setAttribute('aria-expanded', 'false'))
   drawer.addEventListener('click', event => {
-    if (event.target.closest('a') || event.clientX > drawer.getBoundingClientRect().right) drawer.close()
+    if (event.target.closest('a')) drawer.close()
   })
 }

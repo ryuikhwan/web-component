@@ -56,18 +56,13 @@ function buildToc() {
   })
   toc.hidden = !links.length
   if (links.length) {
-    const form = document.querySelector('#drawer form')
-    const jump = document.createElement('button')
-    jump.type = 'button'
-    jump.className = 'el-button'
-    jump.dataset.variant = 'ghost'
-    append(jump, 'span', 'label', '목차로 이동')
+    const jump = document.querySelector('#toc-jump')
+    jump.hidden = false
     jump.addEventListener('click', () => {
       const link = list.querySelector('[aria-current]') || links[0]
       link.focus({ preventScroll: true })
       link.scrollIntoView({ block: 'center' })
     })
-    form.prepend(jump)
   }
   const header = document.querySelector('.docs-header')
   let active
