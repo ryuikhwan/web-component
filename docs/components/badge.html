@@ -9,13 +9,13 @@
   <dl class="docs-options">
     <dt class="docs-options__term"><code class="docs-code">data-type</code></dt>
     <dd class="docs-options__desc">
-      <code class="docs-code">label<span class="docs-badge">base</span></code>
+      <code class="docs-code">label<span class="el-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code>
       <code class="docs-code">count</code>
       <code class="docs-code">dot</code>
     </dd>
     <dt class="docs-options__term"><code class="docs-code">data-variant</code></dt>
     <dd class="docs-options__desc">
-      <code class="docs-code">soft<span class="docs-badge">base</span></code>
+      <code class="docs-code">soft<span class="el-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code>
       <code class="docs-code">solid</code>
       <code class="docs-code">outline</code>
       <code class="docs-code">text</code>
@@ -25,7 +25,7 @@
       <code class="docs-code">primary</code>
       <code class="docs-code">brand</code>
       <code class="docs-code">secondary</code>
-      <code class="docs-code">neutral<span class="docs-badge">base</span></code>
+      <code class="docs-code">neutral<span class="el-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code>
       <code class="docs-code">inverse</code>
       <code class="docs-code">positive</code>
       <code class="docs-code">negative</code>
@@ -34,7 +34,7 @@
     </dd>
     <dt class="docs-options__term"><code class="docs-code">data-shape</code></dt>
     <dd class="docs-options__desc">
-      <code class="docs-code">rounded<span class="docs-badge">base</span></code>
+      <code class="docs-code">rounded<span class="el-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code>
       <code class="docs-code">pill</code>
     </dd>
     <dt class="docs-options__term"><code class="docs-code">data-size</code></dt>
@@ -42,7 +42,7 @@
       <code class="docs-code">2xs</code>
       <code class="docs-code">xs</code>
       <code class="docs-code">sm</code>
-      <code class="docs-code">md<span class="docs-badge">base</span></code>
+      <code class="docs-code">md<span class="el-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code>
       <code class="docs-code">lg</code>
       <code class="docs-code">xl</code>
     </dd>
@@ -85,15 +85,46 @@
 <div class="docs-block">
   <h2 class="docs-heading" id="color">Color</h2>
   <p class="docs-desc">색으로만 의미를 전달하지 않도록 상태 문구를 함께 표시하세요.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="el-badge" data-color="primary"&gt;primary&lt;/span&gt;
-&lt;span class="el-badge" data-color="brand"&gt;brand&lt;/span&gt;
-&lt;span class="el-badge" data-color="secondary"&gt;secondary&lt;/span&gt;
-&lt;span class="el-badge" data-color="neutral"&gt;neutral&lt;/span&gt;
-&lt;span class="el-badge" data-color="inverse"&gt;inverse&lt;/span&gt;
-&lt;span class="el-badge" data-color="positive"&gt;positive&lt;/span&gt;
-&lt;span class="el-badge" data-color="negative"&gt;negative&lt;/span&gt;
-&lt;span class="el-badge" data-color="warning"&gt;warning&lt;/span&gt;
-&lt;span class="el-badge" data-color="informative"&gt;informative&lt;/span&gt;</code></pre></article>
+  <h3 class="docs-heading" id="color-soft">soft</h3>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="el-badge" data-variant="soft" data-color="primary"&gt;primary&lt;/span&gt;
+&lt;span class="el-badge" data-variant="soft" data-color="brand"&gt;brand&lt;/span&gt;
+&lt;span class="el-badge" data-variant="soft" data-color="secondary"&gt;secondary&lt;/span&gt;
+&lt;span class="el-badge" data-variant="soft" data-color="neutral"&gt;neutral&lt;/span&gt;
+&lt;span class="el-badge" data-variant="soft" data-color="inverse"&gt;inverse&lt;/span&gt;
+&lt;span class="el-badge" data-variant="soft" data-color="positive"&gt;positive&lt;/span&gt;
+&lt;span class="el-badge" data-variant="soft" data-color="negative"&gt;negative&lt;/span&gt;
+&lt;span class="el-badge" data-variant="soft" data-color="warning"&gt;warning&lt;/span&gt;
+&lt;span class="el-badge" data-variant="soft" data-color="informative"&gt;informative&lt;/span&gt;</code></pre></article>
+  <h3 class="docs-heading" id="color-solid">solid</h3>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="el-badge" data-variant="solid" data-color="primary"&gt;primary&lt;/span&gt;
+&lt;span class="el-badge" data-variant="solid" data-color="brand"&gt;brand&lt;/span&gt;
+&lt;span class="el-badge" data-variant="solid" data-color="secondary"&gt;secondary&lt;/span&gt;
+&lt;span class="el-badge" data-variant="solid" data-color="neutral"&gt;neutral&lt;/span&gt;
+&lt;span class="el-badge" data-variant="solid" data-color="inverse"&gt;inverse&lt;/span&gt;
+&lt;span class="el-badge" data-variant="solid" data-color="positive"&gt;positive&lt;/span&gt;
+&lt;span class="el-badge" data-variant="solid" data-color="negative"&gt;negative&lt;/span&gt;
+&lt;span class="el-badge" data-variant="solid" data-color="warning"&gt;warning&lt;/span&gt;
+&lt;span class="el-badge" data-variant="solid" data-color="informative"&gt;informative&lt;/span&gt;</code></pre></article>
+  <h3 class="docs-heading" id="color-outline">outline</h3>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="el-badge" data-variant="outline" data-color="primary"&gt;primary&lt;/span&gt;
+&lt;span class="el-badge" data-variant="outline" data-color="brand"&gt;brand&lt;/span&gt;
+&lt;span class="el-badge" data-variant="outline" data-color="secondary"&gt;secondary&lt;/span&gt;
+&lt;span class="el-badge" data-variant="outline" data-color="neutral"&gt;neutral&lt;/span&gt;
+&lt;span class="el-badge" data-variant="outline" data-color="inverse"&gt;inverse&lt;/span&gt;
+&lt;span class="el-badge" data-variant="outline" data-color="positive"&gt;positive&lt;/span&gt;
+&lt;span class="el-badge" data-variant="outline" data-color="negative"&gt;negative&lt;/span&gt;
+&lt;span class="el-badge" data-variant="outline" data-color="warning"&gt;warning&lt;/span&gt;
+&lt;span class="el-badge" data-variant="outline" data-color="informative"&gt;informative&lt;/span&gt;</code></pre></article>
+  <h3 class="docs-heading" id="color-text">text</h3>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="el-badge" data-variant="text" data-color="primary"&gt;primary&lt;/span&gt;
+&lt;span class="el-badge" data-variant="text" data-color="brand"&gt;brand&lt;/span&gt;
+&lt;span class="el-badge" data-variant="text" data-color="secondary"&gt;secondary&lt;/span&gt;
+&lt;span class="el-badge" data-variant="text" data-color="neutral"&gt;neutral&lt;/span&gt;
+&lt;span class="el-badge" data-variant="text" data-color="inverse"&gt;inverse&lt;/span&gt;
+&lt;span class="el-badge" data-variant="text" data-color="positive"&gt;positive&lt;/span&gt;
+&lt;span class="el-badge" data-variant="text" data-color="negative"&gt;negative&lt;/span&gt;
+&lt;span class="el-badge" data-variant="text" data-color="warning"&gt;warning&lt;/span&gt;
+&lt;span class="el-badge" data-variant="text" data-color="informative"&gt;informative&lt;/span&gt;</code></pre></article>
 </div>
 
 <div class="docs-block">

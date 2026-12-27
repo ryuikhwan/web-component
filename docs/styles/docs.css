@@ -277,11 +277,6 @@ h3.docs-heading {
   font: var(--font-size-compact)/var(--line-height-normal) ui-monospace, monospace;
 }
 
-.docs-badge {
-  color: var(--color-primary-fg);
-  font: var(--typo-label-xs);
-}
-
 #menu {
   display: none;
 }
