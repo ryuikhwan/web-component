@@ -9,8 +9,8 @@ export const navigation = {
   ],
   Actions: [
     ['button', 'Button'],
-    ['icon', 'Icon'],
     ['button-group', 'Button Group'],
+    ['icon', 'Icon'],
     ['dropdown', 'Dropdown'],
     ['modal', 'Modal'],
     ['popover', 'Popover']

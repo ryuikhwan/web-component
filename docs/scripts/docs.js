@@ -21,7 +21,12 @@ function createNavigation() {
   nav.setAttribute('aria-label', '컴포넌트')
   for (const [group, entries] of Object.entries(navigation)) {
     if (!entries.length) continue
-    append(nav, 'span', 'docs-label', `${group} (${entries.length})`)
+    const label = append(nav, 'span', 'docs-label', group)
+    const count = append(label, 'span', 'el-badge', String(entries.length))
+    count.dataset.type = 'count'
+    count.dataset.size = '2xs'
+    count.dataset.shape = 'pill'
+    count.dataset.color = 'neutral'
     for (const [id, name] of entries) {
       const link = append(nav, 'a', 'docs-nav__item', name)
       link.href = '?page=' + encodeURIComponent(id)

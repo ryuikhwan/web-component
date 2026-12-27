@@ -97,7 +97,10 @@
   overflow-y: auto;
 
   .docs-label {
-    margin-block-end: var(--space-200);
+    display: flex;
+    align-items: center;
+    gap: var(--space-150);
+    margin-block-end: var(--space-50);
     padding: var(--space-100) var(--space-300);
     font: var(--typo-label-xs);
     font-weight: var(--font-weight-700);
@@ -275,6 +278,7 @@ h3.docs-heading {
   margin-block: var(--space-50);
   border-radius: var(--radius-xs);
   font: var(--font-size-compact)/var(--line-height-normal) ui-monospace, monospace;
+  color: var(--color-fg-default);
 }
 
 #menu {

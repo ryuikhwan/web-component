@@ -70,6 +70,7 @@
   <p class="docs-desc"><code class="docs-code">count</code>는 <code class="docs-code">solid</code>와 <code class="docs-code">pill</code>이 기본이며 자릿수에 따라 너비가 늘어납니다. <code class="docs-code">dot</code>은 빈 요소로 작성하고 점만 의미를 전달할 때는 접근 가능한 이름을 제공하세요.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;span class="el-badge" data-color="primary"&gt;진행 중&lt;/span&gt;
 &lt;span class="el-badge" data-type="count" data-color="negative"&gt;12&lt;/span&gt;
+&lt;span class="el-badge" data-type="count" data-color="negative"&gt;99+&lt;/span&gt;
 &lt;span class="el-badge" data-type="dot" data-color="positive" role="img" aria-label="온라인"&gt;&lt;/span&gt;</code></pre></article>
 </div>
 
@@ -84,19 +85,18 @@
 
 <div class="docs-block">
   <h2 class="docs-heading" id="color">Color</h2>
-  <p class="docs-desc">색으로만 의미를 전달하지 않도록 상태 문구를 함께 표시하세요.</p>
-  <h3 class="docs-heading" id="color-soft">soft</h3>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="el-badge" data-variant="soft" data-color="primary"&gt;primary&lt;/span&gt;
-&lt;span class="el-badge" data-variant="soft" data-color="brand"&gt;brand&lt;/span&gt;
-&lt;span class="el-badge" data-variant="soft" data-color="secondary"&gt;secondary&lt;/span&gt;
-&lt;span class="el-badge" data-variant="soft" data-color="neutral"&gt;neutral&lt;/span&gt;
-&lt;span class="el-badge" data-variant="soft" data-color="inverse"&gt;inverse&lt;/span&gt;
-&lt;span class="el-badge" data-variant="soft" data-color="positive"&gt;positive&lt;/span&gt;
-&lt;span class="el-badge" data-variant="soft" data-color="negative"&gt;negative&lt;/span&gt;
-&lt;span class="el-badge" data-variant="soft" data-color="warning"&gt;warning&lt;/span&gt;
-&lt;span class="el-badge" data-variant="soft" data-color="informative"&gt;informative&lt;/span&gt;</code></pre></article>
-  <h3 class="docs-heading" id="color-solid">solid</h3>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="el-badge" data-variant="solid" data-color="primary"&gt;primary&lt;/span&gt;
+  <p class="docs-desc">색으로만 의미를 전달하지 않도록 상태 문구를 함께 표시하세요. 각 색은 <code class="docs-code">soft</code>, <code class="docs-code">solid</code>, <code class="docs-code">outline</code>, <code class="docs-code">text</code>에 적용합니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="el-badge" data-color="primary"&gt;primary&lt;/span&gt;
+&lt;span class="el-badge" data-color="brand"&gt;brand&lt;/span&gt;
+&lt;span class="el-badge" data-color="secondary"&gt;secondary&lt;/span&gt;
+&lt;span class="el-badge" data-color="neutral"&gt;neutral&lt;/span&gt;
+&lt;span class="el-badge" data-color="inverse"&gt;inverse&lt;/span&gt;
+&lt;span class="el-badge" data-color="positive"&gt;positive&lt;/span&gt;
+&lt;span class="el-badge" data-color="negative"&gt;negative&lt;/span&gt;
+&lt;span class="el-badge" data-color="warning"&gt;warning&lt;/span&gt;
+&lt;span class="el-badge" data-color="informative"&gt;informative&lt;/span&gt;
+&lt;br&gt;
+&lt;span class="el-badge" data-variant="solid" data-color="primary"&gt;primary&lt;/span&gt;
 &lt;span class="el-badge" data-variant="solid" data-color="brand"&gt;brand&lt;/span&gt;
 &lt;span class="el-badge" data-variant="solid" data-color="secondary"&gt;secondary&lt;/span&gt;
 &lt;span class="el-badge" data-variant="solid" data-color="neutral"&gt;neutral&lt;/span&gt;
@@ -104,9 +104,9 @@
 &lt;span class="el-badge" data-variant="solid" data-color="positive"&gt;positive&lt;/span&gt;
 &lt;span class="el-badge" data-variant="solid" data-color="negative"&gt;negative&lt;/span&gt;
 &lt;span class="el-badge" data-variant="solid" data-color="warning"&gt;warning&lt;/span&gt;
-&lt;span class="el-badge" data-variant="solid" data-color="informative"&gt;informative&lt;/span&gt;</code></pre></article>
-  <h3 class="docs-heading" id="color-outline">outline</h3>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="el-badge" data-variant="outline" data-color="primary"&gt;primary&lt;/span&gt;
+&lt;span class="el-badge" data-variant="solid" data-color="informative"&gt;informative&lt;/span&gt;
+&lt;br&gt;
+&lt;span class="el-badge" data-variant="outline" data-color="primary"&gt;primary&lt;/span&gt;
 &lt;span class="el-badge" data-variant="outline" data-color="brand"&gt;brand&lt;/span&gt;
 &lt;span class="el-badge" data-variant="outline" data-color="secondary"&gt;secondary&lt;/span&gt;
 &lt;span class="el-badge" data-variant="outline" data-color="neutral"&gt;neutral&lt;/span&gt;
@@ -114,9 +114,9 @@
 &lt;span class="el-badge" data-variant="outline" data-color="positive"&gt;positive&lt;/span&gt;
 &lt;span class="el-badge" data-variant="outline" data-color="negative"&gt;negative&lt;/span&gt;
 &lt;span class="el-badge" data-variant="outline" data-color="warning"&gt;warning&lt;/span&gt;
-&lt;span class="el-badge" data-variant="outline" data-color="informative"&gt;informative&lt;/span&gt;</code></pre></article>
-  <h3 class="docs-heading" id="color-text">text</h3>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="el-badge" data-variant="text" data-color="primary"&gt;primary&lt;/span&gt;
+&lt;span class="el-badge" data-variant="outline" data-color="informative"&gt;informative&lt;/span&gt;
+&lt;br&gt;
+&lt;span class="el-badge" data-variant="text" data-color="primary"&gt;primary&lt;/span&gt;
 &lt;span class="el-badge" data-variant="text" data-color="brand"&gt;brand&lt;/span&gt;
 &lt;span class="el-badge" data-variant="text" data-color="secondary"&gt;secondary&lt;/span&gt;
 &lt;span class="el-badge" data-variant="text" data-color="neutral"&gt;neutral&lt;/span&gt;
@@ -150,11 +150,11 @@
 <div class="docs-block">
   <h2 class="docs-heading" id="anchor">겹침 배치</h2>
   <p class="docs-desc"><code class="docs-code">el-badge-anchor</code> 안에 버튼과 배지를 형제로 둡니다. 수량이 바뀌면 배지의 <code class="docs-code">textContent</code>와 버튼의 접근 가능한 이름을 함께 갱신하세요. 수량이 없을 때 숨기려면 <code class="docs-code">hidden</code>을 사용합니다.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="el-badge-anchor"&gt;
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-badge-anchor"&gt;
   &lt;button type="button" class="el-button" data-color="neutral" aria-label="알림 3개"&gt;
     &lt;span class="el-icon" data-icon-library="remix" data-name="notification-3-line" aria-hidden="true"&gt;&lt;/span&gt;
     &lt;span class="label"&gt;알림&lt;/span&gt;
   &lt;/button&gt;
   &lt;span class="el-badge" data-type="count" data-color="negative" aria-hidden="true"&gt;3&lt;/span&gt;
-&lt;/span&gt;</code></pre></article>
+&lt;/div&gt;</code></pre></article>
 </div>
