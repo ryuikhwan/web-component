@@ -74,11 +74,11 @@
         <dd>토글 상태는 <code>true</code>, <code>false</code>, <code>mixed</code>로 나타냅니다. <code>mixed</code>는 앱이 지정하며 누르면 <code>true</code>가 됩니다.</dd>
       </dl>
     </section>
-    <section class="docs-preview__block" lang="en">
+    <section class="docs-preview__block" lang="ko">
       <h2 id="script">Script</h2>
-      <p>Load once for toggle buttons and to block clicks on disabled or loading controls. Use <code>type="button"</code> and set <code>aria-pressed</code> explicitly. The app sets <code>mixed</code>. A click changes it to <code>true</code>.</p>
-      <p>Listen for <code>buttonchange</code> on the button or an ancestor. Its <code>detail</code> contains <code>value</code>, <code>selected</code> and <code>values</code>. Setting the attribute directly does not emit this event.</p>
-      <p>Use either the module in Quick Start or <code>components/components.js</code> once per page. No initialization call is needed.</p>
+      <p>토글 동작과 비활성·로딩 상태의 클릭 차단은 <code>button.js</code>가 처리합니다. 토글 버튼에는 <code>type="button"</code>과 <code>aria-pressed</code>를 지정하세요. 앱에서 <code>mixed</code>로 설정한 버튼을 누르면 <code>true</code>로 바뀝니다.</p>
+      <p>버튼이나 상위 요소에서 <code>buttonchange</code> 이벤트를 받습니다. <code>event.detail</code>의 <code>value</code>는 누른 버튼의 값, <code>selected</code>는 선택 여부, <code>values</code>는 선택된 값의 배열입니다. 앱이 <code>aria-pressed</code>를 직접 바꾸면 이벤트가 발생하지 않습니다.</p>
+      <p>빠른 시작의 개별 모듈과 통합 모듈 <code>components/components.js</code> 중 하나만 페이지에 한 번 연결하세요. 별도 초기화는 필요 없습니다.</p>
     </section>
 
     <section class="docs-preview__theme">

@@ -95,11 +95,11 @@
         <dd>비활성 탭은 선택과 방향키 이동에서 제외합니다.</dd>
       </dl>
     </section>
-    <section class="docs-preview__block" lang="en">
+    <section class="docs-preview__block" lang="ko">
       <h2 id="script">Script</h2>
-      <p>Load once for keyboard navigation, panel visibility and overflow controls. Set <code>data-value</code> on the tablist to select a tab by its value. Use <code>aria-controls</code> to identify its panel.</p>
-      <p>A user selection change emits <code>tabchange</code> from the tablist. Read <code>event.detail.value</code> and <code>event.detail.previous</code>. Updating <code>data-value</code> from application code does not emit this event.</p>
-      <p>Use either the module in Quick Start or <code>components/components.js</code> once per page. No initialization call is needed.</p>
+      <p>키보드 탐색, 패널 전환, 스크롤 버튼은 <code>tabs.js</code>가 처리합니다. 탭 목록의 <code>data-value</code>에는 선택할 탭의 <code>value</code>를, 각 탭의 <code>aria-controls</code>에는 연결할 패널의 ID를 지정하세요.</p>
+      <p>사용자가 선택을 바꾸면 탭 목록에서 <code>tabchange</code> 이벤트가 발생합니다. 새 값은 <code>event.detail.value</code>, 이전 값은 <code>event.detail.previous</code>에서 읽습니다. 앱이 <code>data-value</code>를 직접 변경하면 이벤트가 발생하지 않습니다.</p>
+      <p>빠른 시작의 개별 모듈과 통합 모듈 <code>components/components.js</code> 중 하나만 페이지에 한 번 연결하세요. 별도 초기화는 필요 없습니다.</p>
     </section>
     <section class="docs-preview__theme">
       <h2>기본 예제</h2>

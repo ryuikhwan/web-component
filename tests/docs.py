@@ -35,7 +35,7 @@ def open_listed(page, name):
 
 
 def check_snippets(page):
-    expect(page.locator('section[lang="en"] > #script')).to_have_text("Script")
+    expect(page.locator('section[lang="ko"] > #script')).to_have_text("Script")
     expect(page.locator(".docs-layout__toc a[href='#script']")).to_have_count(1)
     assert page.evaluate("""async () => {
       const source = await (await fetch(location.href)).text();

@@ -75,11 +75,11 @@
         <dd>설명은 <code>hint</code> <span class="el-badge" data-size="xs" data-color="positive">base</span>, 클릭해서 여는 안내는 <code>auto</code>로 설정합니다.</dd>
       </dl>
     </section>
-    <section class="docs-preview__block" lang="en">
+    <section class="docs-preview__block" lang="ko">
       <h2 id="script">Script</h2>
-      <p>Load once for hover and focus hints, trigger association and positioning. The module requires the browser Popover API. Keep essential instructions visible outside the tooltip.</p>
-      <p>Use a direct child button with <code>type="button"</code> for <code>data-trigger="click"</code>. Keep the popover content in a direct child with class <code>content</code>. Press Escape to dismiss an open hint.</p>
-      <p>Use either the module in Quick Start or <code>components/components.js</code> once per page. No initialization call is needed.</p>
+      <p><code>tooltip.js</code>는 트리거와 설명을 연결하고, 마우스를 올리거나 키보드 포커스를 옮기면 툴팁을 표시하고 위치를 조정합니다. 브라우저의 Popover API가 필요합니다. 필수 안내는 본문에도 표시하세요.</p>
+      <p>클릭으로 열려면 루트에 <code>data-trigger="click"</code>을 지정하세요. <code>type="button"</code>인 버튼과 <code>.content</code> 요소를 루트의 직계 자식으로 둡니다. 열린 툴팁은 Escape 키로 닫을 수 있습니다.</p>
+      <p>빠른 시작의 개별 모듈과 통합 모듈 <code>components/components.js</code> 중 하나만 페이지에 한 번 연결하세요. 별도 초기화는 필요 없습니다.</p>
     </section>
 
     <section class="docs-preview__theme">

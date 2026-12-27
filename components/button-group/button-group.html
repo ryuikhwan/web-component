@@ -84,11 +84,11 @@
         <dd>전체 너비와 균등 분할을 각각 적용합니다.</dd>
       </dl>
     </section>
-    <section class="docs-preview__block" lang="en">
+    <section class="docs-preview__block" lang="ko">
       <h2 id="script">Script</h2>
-      <p>Layout needs only CSS. Load the Button module once to handle <code>data-selection</code>. The empty <code>button-group.js</code> file has no runtime role. For tooltips, also load <code>components/tooltip/tooltip.css</code> and <code>components/tooltip/tooltip.js</code>.</p>
-      <p>Set a unique <code>value</code> and an explicit <code>aria-pressed</code> on each toggle button. In <code>single</code> mode, clicking the selected button clears it. In <code>multiple</code> mode, only the clicked button changes. Read <code>event.detail.values</code> from the bubbling <code>buttonchange</code> event. Only buttons with <code>aria-pressed="true"</code> are included.</p>
-      <p>Use either the module in Quick Start or <code>components/components.js</code> once per page. No initialization call is needed.</p>
+      <p>배치에는 CSS만 필요합니다. <code>data-selection</code>에 따른 선택 처리는 <code>button.js</code>가 담당하므로 빈 파일인 <code>button-group.js</code>는 연결할 필요가 없습니다. 툴팁을 함께 쓰면 <code>components/tooltip/tooltip.css</code>와 <code>components/tooltip/tooltip.js</code>도 연결하세요.</p>
+      <p>각 토글 버튼에 고유한 <code>value</code>와 초기 <code>aria-pressed</code>를 지정하세요. <code>single</code>에서는 선택된 버튼을 다시 누르면 선택이 해제됩니다. <code>multiple</code>에서는 누른 버튼만 바뀝니다. 그룹에서 <code>buttonchange</code>를 받으면 <code>event.detail.values</code>에 <code>aria-pressed="true"</code>인 버튼의 값만 담깁니다.</p>
+      <p>빠른 시작의 개별 모듈과 통합 모듈 <code>components/components.js</code> 중 하나만 페이지에 한 번 연결하세요. 별도 초기화는 필요 없습니다.</p>
     </section>
     <section class="docs-preview__theme">
       <h2>기본 예제</h2>

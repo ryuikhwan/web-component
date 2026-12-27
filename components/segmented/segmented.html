@@ -82,11 +82,11 @@
         <dd>필수 입력과 비활성 상태는 라디오 속성으로 지정합니다.</dd>
       </dl>
     </section>
-    <section class="docs-preview__block" lang="en">
+    <section class="docs-preview__block" lang="ko">
       <h2 id="script">Script</h2>
-      <p>Optional. Native radio buttons handle selection, validation and form submission. The module animates selection changes and respects reduced motion.</p>
-      <p>Give related radios the same <code>name</code> and distinct values. Listen for <code>change</code> on the group. Assigning <code>radio.checked</code> updates the selection without firing a change event.</p>
-      <p>For animation, use either the module below or <code>components/components.js</code> once per page. No initialization call is needed.</p>
+      <p>라디오 버튼의 선택, 유효성 검사, 폼 제출은 브라우저가 처리합니다. <code>segmented.js</code>는 선택 이동 효과를 추가하며 사용자의 동작 줄이기 설정을 따릅니다.</p>
+      <p>같은 그룹의 라디오에는 동일한 <code>name</code>과 서로 다른 <code>value</code>를 지정하세요. 사용자가 선택을 바꾸면 그룹에서 <code>change</code> 이벤트를 받을 수 있습니다. 앱이 <code>radio.checked</code>를 직접 바꾸면 이벤트가 발생하지 않습니다.</p>
+      <p>이동 효과가 필요하면 아래 개별 모듈과 통합 모듈 <code>components/components.js</code> 중 하나만 페이지에 한 번 연결하세요. 별도 초기화는 필요 없습니다.</p>
       <pre><code data-language="html">&lt;script type="module" src="components/segmented/segmented.js"&gt;&lt;/script&gt;</code></pre>
     </section>
     <section class="docs-preview__theme">

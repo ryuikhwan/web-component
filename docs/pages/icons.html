@@ -58,15 +58,15 @@
 }</code></pre>
       <p>생성 후 앱에서는 위의 <code>remix-docs.css</code> 대신 <code>remix-app.css</code>를 연결합니다. 전체 목록 페이지는 <code>remix-icon.css</code>를 사용합니다. 선택 매핑에 없는 이름은 표시되지 않습니다.</p>
     </section>
-    <section class="docs-preview__block" lang="en">
+    <section class="docs-preview__block" lang="ko">
       <h2 id="script">Script</h2>
-      <p>Icons need no client-side script. After changing SVG files or mappings, run these Node.js commands from the repository root.</p>
+      <p>아이콘을 표시할 때는 자바스크립트가 필요 없습니다. SVG나 매핑을 변경한 경우에만 저장소 루트에서 아래 Node.js 명령을 실행하세요.</p>
       <pre><code data-language="shell">node assets/icons/generate-icons/generate-icons.mjs
 node docs/scripts/generate-foundation.mjs
 node assets/icons/generate-icons/generate-icons.mjs --check
 node docs/scripts/generate-foundation.mjs --check
 node --test tests/icons.mjs tests/foundation.mjs</code></pre>
-      <p>The first command writes mapping CSS. The second refreshes the Foundation JSON files, including <code>docs/data/icons.json</code>. Both checks fail on stale output without rewriting files. Run the tests and include the generated files with your changes.</p>
+      <p>첫 번째 명령은 매핑 CSS를 만들고, 두 번째 명령은 <code>docs/data/icons.json</code>을 포함한 Foundation 문서 데이터를 갱신합니다. 두 <code>--check</code> 명령은 파일을 수정하지 않고 원본과 생성 결과가 다르면 실패합니다. 마지막으로 테스트를 실행하고 변경된 생성 파일도 원본과 함께 커밋하세요.</p>
     </section>
     <section class="docs-preview__block">
       <h2 id="icon-search">아이콘 검색 및 필터</h2>

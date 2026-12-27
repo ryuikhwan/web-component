@@ -42,13 +42,13 @@
   background: var(--color-neutral-soft-hover);
 }</code></pre>
     </section>
-    <section class="docs-preview__block" lang="en">
+    <section class="docs-preview__block" lang="ko">
       <h2 id="script">Script</h2>
-      <p>No JavaScript is required to use these CSS variables. After editing <code>styles/color.css</code>, run the following commands from the repository root with Node.js.</p>
+      <p>CSS 변수를 사용할 때는 자바스크립트가 필요 없습니다. <code>styles/color.css</code>를 수정한 경우에만 저장소 루트에서 아래 Node.js 명령으로 문서 데이터를 갱신하세요.</p>
       <pre><code data-language="shell">node docs/scripts/generate-foundation.mjs
 node docs/scripts/generate-foundation.mjs --check
 node --test tests/foundation.mjs</code></pre>
-      <p>The generator refreshes all four Foundation JSON files. This page reads <code>docs/data/colors.json</code>. The check fails if any generated file is stale. Include the updated JSON with the source changes.</p>
+      <p>생성기는 Foundation의 JSON 파일 4개를 모두 갱신합니다. 이 페이지는 <code>docs/data/colors.json</code>을 읽습니다. 생성 파일이 하나라도 원본과 다르면 <code>--check</code> 검사가 실패합니다. 변경된 JSON도 원본과 함께 커밋하세요.</p>
     </section>
   </main>
 </body>
