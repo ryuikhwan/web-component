@@ -38,7 +38,7 @@
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-tight);
   white-space: nowrap;
-  transition-property: background-color, color, border-color, opacity, scale;
+  transition-property: background-color, color, border-color, opacity;
   transition-duration: var(--duration-normal);
   transition-timing-function: var(--ease-standard);
 
@@ -51,13 +51,17 @@
     text-align: center;
   }
 
-  > .el-icon {
+  /* 앵커 좌표와 클릭 영역을 유지하도록 내용만 축소합니다. */
+  > :is(.label, .el-icon) {
     transition: scale var(--duration-fast) var(--ease-standard);
   }
 
   @media (prefers-reduced-motion: no-preference) {
     &:enabled:active:not(.el-button-group > *, [data-icon-only]) {
-      scale: 0.98;
+      > :is(.label, .el-icon) {
+        scale: var(--el-button-press-scale, 0.98);
+      }
+
       transition-duration: var(--duration-fast);
     }
   }
@@ -274,7 +278,7 @@
 
   @media (prefers-reduced-motion: no-preference) {
     &[data-icon-only][data-variant="text"]:enabled:active > .el-icon {
-      scale: 0.9;
+      scale: var(--el-button-press-scale, 0.9);
     }
   }
 

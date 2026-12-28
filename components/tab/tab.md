@@ -26,7 +26,7 @@ MPA와 SPA 모두 공통 스타일에 components/component.css와 components/com
 - `data-size` `2xs` · `xs` · `sm` · `md` 기본 · `lg` · `xl` 순으로 최소 높이는 20, 24, 28, 32, 40, 48px입니다.
 - `data-orientation` `horizontal` 기본 · `vertical`
 - `data-overflow` `scroll` 기본 · `wrap`
-- `data-controls` 넘치면 원형 이전·다음 버튼을 표시합니다. 양 끝에서 다시 누르면 반대쪽 끝으로 이동합니다. 가로와 세로 모두 운영체제의 스크롤바 표시 정책을 따릅니다.
+- `data-controls` 넘치면 원형 이전·다음 버튼을 표시합니다. 양 끝에서 다시 누르면 반대쪽 끝으로 이동합니다. 가로와 세로 모두 이동 버튼이 표시되는 동안만 스크롤바를 숨깁니다. 터치와 키보드 이동은 유지합니다.
 - `data-position` 세로 메뉴를 start(기본) 또는 end에 배치합니다. RTL에서는 좌우가 반전됩니다.
 - `data-border` `line`에 전체 기준선을 추가합니다.
 - `data-align` `start` 기본 · `center` · `end`

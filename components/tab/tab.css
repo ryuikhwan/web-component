@@ -119,6 +119,10 @@
     --tab-direction: to left;
   }
 
+  &:has(> button[data-step]:not([hidden])) > .list {
+    scrollbar-width: none;
+  }
+
   > .list {
     display: flex;
     position: relative;

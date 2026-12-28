@@ -37,6 +37,8 @@ README의 공통 스타일과 `button.css`를 연결합니다. `button.css`는 `
 </button>
 ```
 
+버튼의 위치와 크기를 유지하고 누르는 동안 내부 라벨과 아이콘만 축소합니다. `--el-button-press-scale`로 축소 비율을 조절할 수 있습니다. 1로 지정하면 축소 효과가 사라집니다. 일반 버튼은 98%이며 그룹 버튼과 input은 축소하지 않습니다.
+
 아이콘 전용 모양에 `data-variant="text"`를 조합하면 버튼 영역과 키보드 포커스는 유지되고 배경은 항상 투명합니다. 누르는 동안 직계 자식인 `.el-icon`만 90%로 축소됩니다. 호버와 누름에 배경이 필요하면 `ghost`를 사용합니다.
 
 직계 자식으로 `<span class="el-loading" data-variant="dots" aria-hidden="true"></span>`을 두면 `data-loading`이 있을 때만 표시됩니다. 생략하면 기본 spinner가 나타납니다. 아이콘 전용 버튼은 처리 중 기존 아이콘을 숨깁니다.
