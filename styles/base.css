@@ -117,6 +117,14 @@
 	outline-offset: 1px;
 }
 
+:root[data-pointer-focus] :focus {
+  outline: none !important;
+}
+
+:where(:root[data-pointer-focus] :focus-visible) {
+  box-shadow: none;
+}
+
 :where(:focus-visible, :target) {
 	scroll-margin-block: 8vh;
 }

@@ -26,6 +26,8 @@
 
 base.css에는 전역 리셋이 있습니다. 기존 프로젝트에서는 기본 요소와 폼 스타일의 영향을 확인하세요. Button만 쓸 때는 component.css 대신 components/button/button.css를 연결하고 아이콘 매핑을 생략할 수 있습니다. 기존 `data-theme="dark"`는 `data-mode="dark"`로 옮기세요. html 또는 독립 영역에 `data-mode="light|dark"`와 `data-theme="default|ocean|custom"`을 함께 지정합니다. 기본값은 light와 default입니다. [Theme](docs/docs.html?page=theme)에서 시스템 연동과 사용자 정의 방법을 확인하세요.
 
+포커스 링은 `Tab` 키처럼 키보드로 초점을 옮길 때 표시됩니다. `components/component.js`를 연결하면 마우스나 터치로 입력창과 선택 상자를 눌렀을 때도 포커스 링을 숨깁니다. 개별 컴포넌트 JS만 쓴다면 `<script type="module" src="scripts/focus-ring.js"></script>`를 함께 연결하세요.
+
 글 방향은 상위 HTML의 `dir="rtl"` 또는 `dir="ltr"`을 상속합니다. 방향을 따라 반전할 아이콘에만 `data-mirror`를 지정하고 Tooltip은 글 방향에 따라 배치할 때 `start`, `end`를 사용하세요.
 
 ## 컴포넌트 선택
