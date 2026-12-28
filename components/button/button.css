@@ -59,7 +59,7 @@
   @media (prefers-reduced-motion: no-preference) {
     &:enabled:active:not(.el-button-group > *, [data-icon-only]) {
       > :is(.label, .el-icon) {
-        scale: var(--el-button-press-scale, 0.98);
+        scale: var(--el-button-press-scale, none);
       }
 
       transition-duration: var(--duration-fast);
