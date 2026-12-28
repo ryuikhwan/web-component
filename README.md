@@ -1,6 +1,6 @@
 # YOUI
 
-빌드 없이 쓰는 HTML·CSS·JavaScript 컴포넌트입니다. 현재 Button, Button Group, Icon, Tooltip, Badge, Loading을 사용할 수 있습니다. 나머지 폴더는 구현을 위한 골격입니다.
+빌드 없이 쓰는 HTML·CSS·JavaScript 컴포넌트입니다. 현재 Button, Button Group, Dropdown, Icon, Tooltip, Badge, Loading을 사용할 수 있습니다. 나머지 폴더는 구현을 위한 골격입니다.
 
 ## 브라우저 호환성
 
@@ -36,9 +36,10 @@ base.css에는 전역 리셋이 있습니다. 기존 프로젝트에서는 기�
 | [Icon](components/icon/icon.md) | components/icon/icon.css + 파일 아이콘 매핑 | 없음 |
 | [Loading](components/loading/loading.md) | components/loading/loading.css | 없음 |
 | [Badge](components/badge/badge.md) | components/badge/badge.css | 없음 |
+| [Dropdown](components/dropdown/dropdown.md) | components/button/button.css + components/dropdown/dropdown.css | components/dropdown/dropdown.js |
 | [Tooltip](components/tooltip/tooltip.md) | components/tooltip/tooltip.css | components/tooltip/tooltip.js |
 
-Tooltip 사용 시 통합 스타일과 함께 다음 모듈을 한 번 연결합니다. 서버가 JS 파일을 올바른 JavaScript MIME 형식으로 제공해야 합니다. 동적으로 마크업을 추가해도 별도 초기화가 필요 없습니다.
+Dropdown 또는 Tooltip 사용 시 통합 스타일과 함께 다음 모듈을 한 번 연결합니다. 서버가 JS 파일을 올바른 JavaScript MIME 형식으로 제공해야 합니다. 동적으로 마크업을 추가해도 별도 초기화가 필요 없습니다.
 
 ```html
 <script type="module" src="components/component.js"></script>

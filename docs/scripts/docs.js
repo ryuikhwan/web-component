@@ -450,7 +450,7 @@ async function loadPage() {
   }
   mountExamples(content, enableCopy)
   for (const button of content.querySelectorAll('.docs-code-block__demo .el-button[aria-label]')) {
-    if (!button.closest('.el-tooltip')) addHint(button, button.getAttribute('aria-label'))
+    if (!button.closest('.el-tooltip, .el-dropdown, .el-button-group')) addHint(button, button.getAttribute('aria-label'))
   }
   buildToc()
 }

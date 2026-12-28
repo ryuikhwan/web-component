@@ -1,0 +1,296 @@
+.el-dropdown {
+  --dd-height: var(--el-size-m);
+  --dd-padding: var(--space-300);
+  --dd-font: var(--font-size-sm);
+  --dd-gap: var(--space-100);
+  --dd-edge: var(--space-200);
+  --dd-surface: var(--color-surface-elevated);
+  display: inline-flex;
+  vertical-align: middle;
+  max-inline-size: 100%;
+
+  &[data-size="xs"] {
+    --dd-height: var(--el-size-s3);
+    --dd-padding: var(--space-200);
+    --dd-font: var(--font-size-xs);
+  }
+
+  &[data-size="sm"] {
+    --dd-height: var(--el-size-s4);
+    --dd-padding: var(--space-250);
+  }
+
+  &[data-size="lg"] {
+    --dd-height: var(--el-size-l2);
+    --dd-padding: var(--space-400);
+    --dd-font: var(--font-size-md);
+  }
+
+  &[data-size="xl"] {
+    --dd-height: var(--el-size-l3);
+    --dd-padding: var(--space-500);
+    --dd-font: var(--font-size-lg);
+  }
+
+  &[data-full-size] {
+    inline-size: 100%;
+
+    > .el-button, > .el-button-group {
+      inline-size: 100%;
+    }
+
+    > .el-button-group > .el-button:not([data-dropdown-trigger]) {
+      flex-grow: 1;
+    }
+  }
+
+  &[data-indicator] > .el-button:not(:has(> .indicator))::after,
+  .indicator {
+    content: "";
+    display: inline-block;
+    inline-size: var(--static-size-8);
+    block-size: var(--static-size-8);
+    border: solid currentColor;
+    border-width: 0 var(--stroke-width-md) var(--stroke-width-md) 0;
+    rotate: 45deg;
+    translate: 0 -15%;
+    transition: rotate var(--duration-fast) var(--ease-standard);
+  }
+
+  &:has([aria-expanded="true"]) {
+    > .el-button::after, .indicator {
+      rotate: 225deg;
+      translate: 0 15%;
+    }
+  }
+
+  > .content {
+    position: fixed;
+    inset: auto;
+    top: var(--dd-y, 0);
+    left: var(--dd-x, 0);
+    z-index: var(--z-popover);
+    box-sizing: border-box;
+    margin: 0;
+    padding: var(--space-100);
+    inline-size: var(--el-dropdown-width, max-content);
+    max-inline-size: calc(100dvw - 2 * var(--dd-edge));
+    max-block-size: min(var(--el-dropdown-max-height, 60dvh), var(--dd-room, 100dvh));
+    overflow: auto;
+    overscroll-behavior: contain;
+    list-style: none;
+    background: var(--dd-surface);
+    color: var(--color-fg-default);
+    border: var(--stroke-width-sm) solid var(--color-stroke-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    font: var(--typo-body-sm);
+    font-size: var(--dd-font);
+    overflow-wrap: anywhere;
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease-standard);
+
+    &:not([data-expanded]):not([popover]) {
+      display: none;
+    }
+
+    &[data-expanded] {
+      opacity: 1;
+    }
+
+    @supports (overlay: auto) and (transition-behavior: allow-discrete) {
+      transition-property: opacity, display, overlay;
+      transition-behavior: allow-discrete;
+    }
+
+    @supports (position-anchor: --trigger) and (top: anchor(top)) {
+      top: calc(anchor(top, var(--dd-base-y)) + var(--dd-offset-y));
+      left: calc(anchor(left, var(--dd-base-x)) + var(--dd-offset-x));
+    }
+
+    > li {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    > .title {
+      padding: var(--space-200) var(--dd-padding);
+      color: var(--color-fg-subtle);
+      font: var(--typo-label-xs);
+    }
+
+    > .divider {
+      margin: var(--space-100) var(--space-200);
+      border-block-start: var(--stroke-width-sm) solid var(--color-stroke-subtle);
+    }
+  }
+
+  &:not([data-width="trigger"], [data-width="full"]) > .content {
+    min-inline-size: min(calc(2 * var(--static-size-80)), 100dvw - 2 * var(--dd-edge));
+  }
+
+  &[data-width="trigger"] > .content {
+    inline-size: var(--dd-trigger-width);
+
+    @supports (width: anchor-size(width)) and (position-anchor: --trigger) {
+      inline-size: anchor-size(width, var(--dd-trigger-width));
+    }
+  }
+
+  &[data-width="full"] > .content {
+    inline-size: var(--dd-full-width);
+  }
+
+  &[data-arrow] {
+    --dd-gap: var(--space-200);
+
+    /* 고정 좌표를 사용해 목록을 스크롤해도 화살표는 경계에 유지합니다. */
+    > .content::before {
+      content: "";
+      position: fixed;
+      left: var(--dd-arrow-x);
+      top: var(--dd-arrow-y);
+      inline-size: var(--static-size-8);
+      block-size: var(--static-size-8);
+      background: var(--dd-surface);
+      border: solid var(--color-stroke-subtle);
+      border-width: var(--stroke-width-sm) 0 0 var(--stroke-width-sm);
+      transform: translate(-50%, -50%) rotate(var(--dd-angle));
+      pointer-events: none;
+    }
+  }
+
+  .item {
+    --item-hover: var(--color-neutral-ghost-hover);
+    --item-active: var(--color-neutral-ghost-active);
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    gap: var(--space-200);
+    inline-size: 100%;
+    min-block-size: var(--dd-height);
+    padding: var(--space-50) var(--dd-padding);
+    border-radius: var(--radius-sm);
+    text-align: start;
+    text-decoration: none;
+    color: var(--color-fg-default);
+    font: inherit;
+    cursor: pointer;
+
+    > .label {
+      min-inline-size: 0;
+      flex: 1;
+    }
+
+    &:has(> .description) {
+      flex-wrap: wrap;
+      row-gap: 0;
+      padding-block: var(--space-150);
+    }
+
+    .description, .shortcut {
+      font: var(--typo-body-compact);
+      color: var(--color-fg-subtle);
+    }
+
+    .description {
+      flex-basis: 100%;
+    }
+
+    .shortcut {
+      direction: ltr;
+    }
+
+    &:focus-visible {
+      outline-offset: calc(-1 * var(--stroke-width-md));
+    }
+
+    &[aria-current]:not([aria-current="false"]) {
+      background: var(--item-active);
+      font-weight: var(--font-weight-700);
+      text-decoration: underline;
+    }
+
+    &:is(:disabled, [aria-disabled="true"], [data-loading]) {
+      opacity: var(--opacity-disabled);
+      cursor: not-allowed;
+    }
+
+    &:not(:disabled, [aria-disabled="true"], [data-loading]) {
+      &:hover, &:focus-visible {
+        background: var(--item-hover);
+      }
+
+      &:active {
+        background: var(--item-active);
+      }
+    }
+
+    &[data-color="primary"] {
+      --item-hover: var(--color-primary-ghost-hover);
+      --item-active: var(--color-primary-ghost-active);
+      color: var(--color-primary-fg);
+    }
+
+    &[data-color="brand"] {
+      --item-hover: var(--color-brand-ghost-hover);
+      --item-active: var(--color-brand-ghost-active);
+      color: var(--color-brand-fg);
+    }
+
+    &[data-color="secondary"] {
+      --item-hover: var(--color-secondary-ghost-hover);
+      --item-active: var(--color-secondary-ghost-active);
+      color: var(--color-secondary-fg);
+    }
+
+    &[data-color="inverse"] {
+      --item-hover: var(--color-inverse-ghost-hover);
+      --item-active: var(--color-inverse-ghost-active);
+      color: var(--color-inverse-fg);
+    }
+
+    &[data-color="positive"] {
+      --item-hover: var(--color-positive-ghost-hover);
+      --item-active: var(--color-positive-ghost-active);
+      color: var(--color-positive-fg);
+    }
+
+    &[data-color="negative"] {
+      --item-hover: var(--color-negative-ghost-hover);
+      --item-active: var(--color-negative-ghost-active);
+      color: var(--color-negative-fg);
+    }
+
+    &[data-color="warning"] {
+      --item-hover: var(--color-warning-ghost-hover);
+      --item-active: var(--color-warning-ghost-active);
+      color: var(--color-warning-fg);
+    }
+
+    &[data-color="informative"] {
+      --item-hover: var(--color-informative-ghost-hover);
+      --item-active: var(--color-informative-ghost-active);
+      color: var(--color-informative-fg);
+    }
+  }
+}
+
+@starting-style {
+  .el-dropdown > .content[data-expanded] {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .el-dropdown > .content, .el-dropdown .indicator, .el-dropdown[data-indicator] > .el-button::after {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .el-dropdown .item:focus-visible {
+    outline: var(--stroke-width-md) solid Highlight;
+  }
+}

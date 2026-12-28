@@ -1,0 +1,472 @@
+<hgroup class="docs-content__header">
+  <h1 class="docs-content__title">Dropdown</h1>
+  <p class="docs-desc">버튼 근처에 관련 동작이나 이동 링크를 모아 표시합니다. 폼에서 값을 선택할 때는 선택 컨트롤을 사용하세요.</p>
+</hgroup>
+
+<div class="docs-block">
+  <h2 class="docs-heading" id="usage">사용법과 속성</h2>
+  <p class="docs-desc">공통 스타일 다음에 <code class="docs-code">components/component.css</code>와 모듈 <code class="docs-code">components/component.js</code>를 한 번 연결하세요. 트리거와 목록을 자동으로 연결합니다.</p>
+  <dl class="docs-options">
+    <dt class="docs-options__term"><code class="docs-code">data-position</code></dt>
+    <dd class="docs-options__desc">
+      <code class="docs-code">bottom<span class="el-badge" data-color="positive" data-size="2xs" data-shape="pill">base</span></code>
+      <code class="docs-code">top</code>
+      <code class="docs-code">left</code>
+      <code class="docs-code">right</code>
+      <code class="docs-code">start</code>
+      <code class="docs-code">end</code>
+      열리는 방향
+    </dd>
+    <dt class="docs-options__term"><code class="docs-code">data-align</code></dt>
+    <dd class="docs-options__desc">
+      <code class="docs-code">start<span class="el-badge" data-color="positive" data-size="2xs" data-shape="pill">base</span></code>
+      <code class="docs-code">center</code>
+      <code class="docs-code">end</code>
+      열리는 방향과 직각인 축의 정렬
+    </dd>
+    <dt class="docs-options__term"><code class="docs-code">data-trigger</code></dt>
+    <dd class="docs-options__desc">
+      <code class="docs-code">click<span class="el-badge" data-color="positive" data-size="2xs" data-shape="pill">base</span></code>
+      <code class="docs-code">hover</code>
+      열기 방식
+    </dd>
+    <dt class="docs-options__term"><code class="docs-code">data-type</code></dt>
+    <dd class="docs-options__desc">
+      <code class="docs-code">menu</code>
+      생략하면 일반 목록입니다.
+    </dd>
+    <dt class="docs-options__term"><code class="docs-code">data-size</code></dt>
+    <dd class="docs-options__desc">
+      <code class="docs-code">xs</code>
+      <code class="docs-code">sm</code>
+      <code class="docs-code">md<span class="el-badge" data-color="positive" data-size="2xs" data-shape="pill">base</span></code>
+      <code class="docs-code">lg</code>
+      <code class="docs-code">xl</code>
+      항목 최소 높이
+    </dd>
+    <dt class="docs-options__term"><code class="docs-code">data-width</code></dt>
+    <dd class="docs-options__desc">
+      <code class="docs-code">auto<span class="el-badge" data-color="positive" data-size="2xs" data-shape="pill">base</span></code>
+      <code class="docs-code">trigger</code>
+      <code class="docs-code">full</code>
+      내용, 버튼 또는 그룹 너비
+    </dd>
+    <dt class="docs-options__term"><code class="docs-code">data-close</code></dt>
+    <dd class="docs-options__desc">
+      <code class="docs-code">auto<span class="el-badge" data-color="positive" data-size="2xs" data-shape="pill">base</span></code>
+      <code class="docs-code">outside</code>
+      <code class="docs-code">manual</code>
+      닫는 방식
+    </dd>
+    <dt class="docs-options__term"><code class="docs-code">data-full-size</code></dt>
+    <dd class="docs-options__desc">
+      트리거 영역을 부모 너비에 맞춥니다.
+    </dd>
+    <dt class="docs-options__term"><code class="docs-code">data-indicator</code></dt>
+    <dd class="docs-options__desc">
+      버튼에 펼침 표시를 추가합니다.
+    </dd>
+    <dt class="docs-options__term"><code class="docs-code">data-arrow</code></dt>
+    <dd class="docs-options__desc">
+      목록 가장자리에 화살표를 표시합니다.
+    </dd>
+    <dt class="docs-options__term"><code class="docs-code">data-keep-open</code></dt>
+    <dd class="docs-options__desc">
+      실행 후에도 열어 둘 항목에 지정합니다.
+    </dd>
+    <dt class="docs-options__term"><code class="docs-code">data-dropdown-trigger</code></dt>
+    <dd class="docs-options__desc">
+      Button Group 안의 트리거에 지정합니다.
+    </dd>
+  </dl>
+</div>
+
+<div class="docs-block">
+  <h2 class="docs-heading" id="basic-usage">기본 사용</h2>
+  <p class="docs-desc">버튼과 <code class="docs-code">.content</code>를 직접 자식으로 둡니다. 버튼을 다시 누르거나 바깥을 클릭하면 닫힙니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-dropdown"&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;더보기&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="auto"&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;수정&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="negative"&gt;&lt;span class="label"&gt;삭제&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre></article>
+</div>
+
+<div class="docs-block">
+  <h2 class="docs-heading" id="implementation">Details / Summary</h2>
+  <p class="docs-desc">JS를 연결할 수 없는 경우에 쓰는 독립적인 HTML 예제입니다. 문서 흐름에서 펼쳐지며 바깥 클릭 닫기와 자동 위치 보정은 제공하지 않습니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;details&gt;
+  &lt;summary class="el-button"&gt;&lt;span class="label"&gt;관련 문서&lt;/span&gt;&lt;/summary&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="?page=button"&gt;Button&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="?page=button-group"&gt;Button Group&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/details&gt;</code></pre></article>
+</div>
+
+<div class="docs-block">
+  <h2 class="docs-heading" id="position">Position</h2>
+  <p class="docs-desc">화면 가장자리에서 공간이 부족하면 반대 방향을 먼저 시도하고 남은 영역에 맞춥니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-dropdown" data-position="bottom"&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;bottom&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="auto"&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;수정&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="negative"&gt;&lt;span class="label"&gt;삭제&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+&lt;div class="el-dropdown" data-position="top"&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;top&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="auto"&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;수정&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="negative"&gt;&lt;span class="label"&gt;삭제&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+&lt;div class="el-dropdown" data-position="left"&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;left&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="auto"&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;수정&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="negative"&gt;&lt;span class="label"&gt;삭제&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+&lt;div class="el-dropdown" data-position="right"&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;right&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="auto"&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;수정&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="negative"&gt;&lt;span class="label"&gt;삭제&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+&lt;div class="el-dropdown" data-position="start"&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;start&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="auto"&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;수정&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="negative"&gt;&lt;span class="label"&gt;삭제&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+&lt;div class="el-dropdown" data-position="end"&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;end&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="auto"&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;수정&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="negative"&gt;&lt;span class="label"&gt;삭제&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre></article>
+</div>
+
+<div class="docs-block">
+  <h2 class="docs-heading" id="align">Align</h2>
+  <p class="docs-desc">위아래로 열릴 때는 글 방향을 따릅니다. 좌우로 열릴 때는 위, 중앙, 아래 순으로 정렬합니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-dropdown" data-align="start"&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;start&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="auto"&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;수정&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="negative"&gt;&lt;span class="label"&gt;삭제&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+&lt;div class="el-dropdown" data-align="center"&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;center&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="auto"&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;수정&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="negative"&gt;&lt;span class="label"&gt;삭제&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+&lt;div class="el-dropdown" data-align="end"&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;end&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="auto"&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;수정&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="negative"&gt;&lt;span class="label"&gt;삭제&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre></article>
+</div>
+
+<div class="docs-block">
+  <h2 class="docs-heading" id="trigger">Trigger</h2>
+  <p class="docs-desc">마우스를 올리면 잠시 후 열립니다. 메뉴로 이동하는 중에는 닫힘을 늦춥니다. 터치와 키보드에서는 버튼을 눌러 여세요.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-dropdown" data-trigger="click"&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;click&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="auto"&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;수정&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="negative"&gt;&lt;span class="label"&gt;삭제&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+&lt;div class="el-dropdown" data-trigger="hover"&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;hover&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="auto"&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;수정&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="negative"&gt;&lt;span class="label"&gt;삭제&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre></article>
+</div>
+
+<div class="docs-block">
+  <h2 class="docs-heading" id="size">Size</h2>
+  <p class="docs-desc">항목 최소 높이는 작은 순서대로 <code class="docs-code">24px</code>, <code class="docs-code">28px</code>, <code class="docs-code">32px</code>, <code class="docs-code">40px</code>, <code class="docs-code">48px</code>입니다. 버튼 크기는 별도로 지정합니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-dropdown" data-size="xs"&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;xs&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="auto"&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;수정&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="negative"&gt;&lt;span class="label"&gt;삭제&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+&lt;div class="el-dropdown" data-size="sm"&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;sm&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="auto"&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;수정&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="negative"&gt;&lt;span class="label"&gt;삭제&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+&lt;div class="el-dropdown" data-size="md"&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;md&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="auto"&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;수정&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="negative"&gt;&lt;span class="label"&gt;삭제&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+&lt;div class="el-dropdown" data-size="lg"&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;lg&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="auto"&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;수정&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="negative"&gt;&lt;span class="label"&gt;삭제&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+&lt;div class="el-dropdown" data-size="xl"&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;xl&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="auto"&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;수정&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="negative"&gt;&lt;span class="label"&gt;삭제&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre></article>
+</div>
+
+<div class="docs-block">
+  <h2 class="docs-heading" id="width">Width</h2>
+  <p class="docs-desc"><code class="docs-code">trigger</code>는 버튼 너비, <code class="docs-code">full</code>은 컨테이너 너비를 따릅니다. 자동 너비와 최대 높이는 <code class="docs-code">--el-dropdown-width</code>, <code class="docs-code">--el-dropdown-max-height</code>로 조절합니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-dropdown"&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;자동 너비&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="auto"&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;수정&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="negative"&gt;&lt;span class="label"&gt;삭제&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+&lt;div class="el-dropdown" data-width="trigger" data-indicator&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;버튼과 같은 너비&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="auto"&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;수정&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="negative"&gt;&lt;span class="label"&gt;삭제&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+&lt;div class="el-dropdown" data-full-size data-width="full" data-indicator&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;전체 너비&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="auto"&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;수정&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="negative"&gt;&lt;span class="label"&gt;삭제&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre></article>
+</div>
+
+<div class="docs-block">
+  <h2 class="docs-heading" id="color">Color</h2>
+  <p class="docs-desc">버튼과 항목의 색상을 각각 지정하세요. 항목은 <code class="docs-code">neutral</code>이 기본입니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-dropdown"&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;항목 색상&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="auto"&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="neutral"&gt;&lt;span class="label"&gt;neutral&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="primary"&gt;&lt;span class="label"&gt;primary&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="brand"&gt;&lt;span class="label"&gt;brand&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="secondary"&gt;&lt;span class="label"&gt;secondary&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="inverse"&gt;&lt;span class="label"&gt;inverse&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="positive"&gt;&lt;span class="label"&gt;positive&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="negative"&gt;&lt;span class="label"&gt;negative&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="warning"&gt;&lt;span class="label"&gt;warning&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="informative"&gt;&lt;span class="label"&gt;informative&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre></article>
+</div>
+
+<div class="docs-block">
+  <h2 class="docs-heading" id="indicator">Indicator / Arrow</h2>
+  <p class="docs-desc">버튼의 펼침 표시와 목록의 화살표는 독립적으로 설정할 수 있습니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-dropdown" data-indicator&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;표시&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="auto"&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;수정&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="negative"&gt;&lt;span class="label"&gt;삭제&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+&lt;div class="el-dropdown" data-arrow data-align="center"&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;화살표&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="auto"&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;수정&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="negative"&gt;&lt;span class="label"&gt;삭제&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+&lt;div class="el-dropdown" data-arrow data-indicator&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;함께 사용&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="auto"&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;수정&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="negative"&gt;&lt;span class="label"&gt;삭제&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre></article>
+</div>
+
+<div class="docs-block">
+  <h2 class="docs-heading" id="item">Item</h2>
+  <p class="docs-desc">동작은 버튼, 이동은 링크를 사용합니다. 단축키는 실행 기능을 직접 연결한 경우에만 표시하세요. 아이콘은 매핑 CSS도 연결합니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-dropdown" data-indicator&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;파일 관리&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="auto"&gt;
+    &lt;li class="title"&gt;파일 관리&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="el-icon" data-icon-library="remix" data-name="file-copy-line" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;kbd class="shortcut"&gt;Ctrl+C&lt;/kbd&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;내보내기&lt;/span&gt;&lt;span class="description"&gt;파일로 저장합니다.&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="el-icon" data-icon-library="remix" data-name="notification-3-line" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="label"&gt;알림&lt;/span&gt;&lt;span class="el-badge" data-type="count" data-color="negative" data-size="xs"&gt;12&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class="item" href="?page=icon"&gt;아이콘 문서&lt;/a&gt;&lt;/li&gt;
+    &lt;li class="divider" role="separator"&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="negative"&gt;&lt;span class="label"&gt;삭제&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre></article>
+</div>
+
+<div class="docs-block">
+  <h2 class="docs-heading" id="states">Disabled / Loading / Current</h2>
+  <p class="docs-desc">버튼은 <code class="docs-code">disabled</code>, 링크는 <code class="docs-code">aria-disabled="true"</code>로 표시합니다. 실행할 수 없는 링크는 주소도 제거하세요. 현재 페이지는 <code class="docs-code">aria-current="page"</code>로 표시합니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-dropdown"&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;작업 상태&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="auto"&gt;
+    &lt;li&gt;&lt;a class="item" href="?page=dropdown" aria-current="page"&gt;Dropdown&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" disabled&gt;&lt;span class="label"&gt;수정&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" disabled data-loading aria-busy="true"&gt;&lt;span class="label"&gt;저장 중&lt;/span&gt;&lt;span class="el-loading" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" hidden&gt;&lt;span class="label"&gt;숨김&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre></article>
+</div>
+
+<div class="docs-block">
+  <h2 class="docs-heading" id="close">Close Behavior</h2>
+  <p class="docs-desc"><code class="docs-code">auto</code>는 항목 실행 시 닫고 <code class="docs-code">outside</code>는 바깥 클릭으로 닫습니다. <code class="docs-code">manual</code>은 트리거 또는 <code class="docs-code">Escape</code>로 닫으세요. 일반 항목도 <code class="docs-code">data-keep-open</code>을 주면 열린 상태를 유지합니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-dropdown" data-close="auto"&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;auto&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="auto"&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-keep-open&gt;&lt;span class="label"&gt;새로고침&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;완료&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+&lt;div class="el-dropdown" data-close="outside"&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;outside&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="auto"&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;수정&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="negative"&gt;&lt;span class="label"&gt;삭제&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+&lt;div class="el-dropdown" data-close="manual"&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;manual&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="manual"&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;수정&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="negative"&gt;&lt;span class="label"&gt;삭제&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre></article>
+</div>
+
+<div class="docs-block">
+  <h2 class="docs-heading" id="split">Split Button</h2>
+  <p class="docs-desc">기본 동작과 추가 옵션을 분리합니다. 그룹을 감싸고 추가 옵션 버튼만 트리거로 지정합니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-dropdown" data-width="full"&gt;
+  &lt;div class="el-button-group" role="group" aria-label="저장 작업"&gt;
+    &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;저장&lt;/span&gt;&lt;/button&gt;
+    &lt;button type="button" class="el-button" data-dropdown-trigger data-shape="icon-rounded" aria-label="저장 옵션"&gt;
+      &lt;span class="indicator" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+  &lt;ul class="content" popover="auto"&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;임시 저장&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;사본 저장&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre></article>
+</div>
+
+<div class="docs-block">
+  <h2 class="docs-heading" id="menu">Action Menu</h2>
+  <p class="docs-desc">명령 목록에서 방향키로 탐색하고 항목 이름의 첫 글자를 입력해 이동합니다. 일반 링크 목록은 기본 방식을 사용하세요.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-dropdown" data-type="menu" data-indicator&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;문서 명령&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="auto"&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;Copy&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" disabled&gt;&lt;span class="label"&gt;Edit&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;Paste&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;Save&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre></article>
+</div>
+
+<div class="docs-block">
+  <h2 class="docs-heading" id="rtl">RTL</h2>
+  <p class="docs-desc"><code class="docs-code">start</code>와 <code class="docs-code">end</code>는 글 방향을 따릅니다. <code class="docs-code">left</code>와 <code class="docs-code">right</code>는 화면 좌우를 유지합니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-dropdown" dir="rtl" data-position="start" data-arrow&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;시작&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="auto"&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;수정&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="negative"&gt;&lt;span class="label"&gt;삭제&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+&lt;div class="el-dropdown" dir="rtl" data-position="end" data-arrow&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;끝&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="auto"&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;수정&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="negative"&gt;&lt;span class="label"&gt;삭제&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre></article>
+</div>
+
+<section class="docs-block docs-script">
+  <h2 class="docs-heading" id="script">Script</h2>
+  <p class="docs-desc">통합 모듈을 쓰지 않는 경우에만 아래 파일을 한 번 연결합니다.</p>
+  <pre><code>&lt;script type="module" src="components/dropdown/dropdown.js"&gt;&lt;/script&gt;</code></pre>
+  <dl>
+    <dt>자동 연결</dt>
+    <dd>동적으로 추가한 요소도 초기화 없이 연결합니다. 목록 ID와 앵커 이름을 자동으로 부여합니다.</dd>
+    <dt>상태 제어</dt>
+    <dd>지원 브라우저에서는 목록의 <code class="docs-code">showPopover()</code>, <code class="docs-code">hidePopover()</code>, <code class="docs-code">togglePopover()</code>를 호출합니다. 상태 확인은 트리거의 <code class="docs-code">aria-expanded</code>를 사용하세요.</dd>
+    <dt>서비스 처리</dt>
+    <dd>복사, 저장 등 실제 동작은 서비스에서 연결합니다. 비동기 요청 중에는 중복 실행을 막고 성공과 실패 모두 상태를 복원합니다.</dd>
+    <dt>브라우저 지원</dt>
+    <dd>Popover API가 없으면 고정 배치와 JS로 열고 닫습니다. 이때 상위 요소의 변환이나 잘림에 영향을 받을 수 있습니다. 앵커 미지원 시 버튼 좌표와 너비를 직접 계산합니다.</dd>
+  </dl>
+</section>
+
+<section class="docs-block docs-accessibility">
+  <h2 class="docs-heading" id="accessibility">접근성 지침</h2>
+  <dl>
+    <dt>이름과 상태</dt>
+    <dd>트리거에 동작을 나타내는 이름을 제공하세요. 아이콘만 쓰면 <code class="docs-code">aria-label</code>을 지정합니다. 모듈은 <code class="docs-code">aria-controls</code>와 <code class="docs-code">aria-expanded</code>를 동기화합니다.</dd>
+    <dt>키보드</dt>
+    <dd>일반 목록은 <code class="docs-code">Tab</code>으로 이동합니다. 명령 메뉴는 위아래 방향키와 <code class="docs-code">Home</code>, <code class="docs-code">End</code>로 탐색하고 <code class="docs-code">Enter</code> 또는 스페이스 키로 실행합니다. <code class="docs-code">Escape</code>로 닫으면 메뉴 내부 포커스가 트리거로 돌아갑니다.</dd>
+    <dt>터치와 확대</dt>
+    <dd>터치에서도 클릭으로 열 수 있도록 버튼을 유지하세요. 확대했을 때 긴 항목이 줄바꿈되고 마지막 항목까지 스크롤할 수 있는지 확인합니다.</dd>
+  </dl>
+</section>
