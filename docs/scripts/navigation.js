@@ -6,7 +6,7 @@ export const navigation = {
     ['color', 'Color'],
     ['theme', 'Theme'],
     ['typography', 'Typography'],
-    ['icon-system', 'Icon System']
+    ['iconography', 'Iconography']
   ],
   Actions: [
     ['button', 'Button'],

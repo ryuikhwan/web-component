@@ -1,6 +1,6 @@
 # Icon
 
-등록한 라이브러리의 아이콘을 표시합니다. [Icon System](../../docs/components/icon-system.html)에서 라이브러리를 선택하고 검색 버튼을 눌러 이름을 복사하세요. 폴더 구성, 생성기 등록과 선택 CSS 생성 방법도 같은 문서에 있습니다.
+등록한 라이브러리의 아이콘을 표시합니다. [Iconography](../../docs/docs.html?page=iconography#library)에서 라이브러리를 선택하고 검색 버튼을 눌러 이름을 복사하세요. 폴더 구성, 생성기 등록과 선택 CSS 생성 방법도 같은 문서에 있습니다.
 
 ## 연결과 사용
 

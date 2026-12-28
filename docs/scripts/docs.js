@@ -438,7 +438,7 @@ async function loadPage() {
   document.title = (content.querySelector('h1')?.textContent || currentPage.name) + ' · YOUI'
   const reference = content.querySelector('.docs-reference')
   if (reference) renderReference(reference)
-  if (page === 'icon-system') {
+  if (page === 'iconography') {
     try {
       await renderIcons()
     } catch (error) {
