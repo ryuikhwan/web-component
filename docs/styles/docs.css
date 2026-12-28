@@ -1,4 +1,6 @@
 :root {
+  --header-height: var(--space-1600);
+  --docs-max-inline-size: 1680px;
   --docs-hint-icon: url("../../assets/icons/library/origin/error-warning-line.svg");
   --docs-touch-size: 44px;
 }

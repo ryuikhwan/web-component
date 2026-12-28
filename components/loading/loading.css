@@ -1,182 +1,184 @@
-.el-loading,
-.el-button[data-loading]:not(:has(> .el-loading))::before {
-  display: inline-block;
-  flex: none;
-  inline-size: var(--loading-size, 1em);
-  block-size: var(--loading-size, 1em);
-  vertical-align: middle;
-  border-radius: 50%;
-  background: conic-gradient(currentColor 28%, transparent 28% 32%, color-mix(in srgb, currentColor 20%, transparent) 32%);
-  mask: radial-gradient(closest-side, transparent 70%, black 76%);
-  animation: el-loading-spin 0.9s linear infinite;
-}
+@layer el.component {
+  .el-loading,
+  .el-button[data-loading]:not(:has(> .el-loading))::before {
+    display: inline-block;
+    flex: none;
+    inline-size: var(--loading-size, 1em);
+    block-size: var(--loading-size, 1em);
+    vertical-align: middle;
+    border-radius: 50%;
+    background: conic-gradient(currentColor 28%, transparent 28% 32%, color-mix(in srgb, currentColor 20%, transparent) 32%);
+    mask: radial-gradient(closest-side, transparent 70%, black 76%);
+    animation: el-loading-spin 0.9s linear infinite;
+  }
 
-.el-loading {
-  --loading-size: var(--static-size-20);
-
-  &[data-size="2xs"] {
-    --loading-size: var(--static-size-12);
-  }
-  &[data-size="xs"] {
-    --loading-size: var(--static-size-14);
-  }
-  &[data-size="sm"] {
-    --loading-size: var(--static-size-16);
-  }
-  &[data-size="md"] {
+  .el-loading {
     --loading-size: var(--static-size-20);
-  }
-  &[data-size="lg"] {
-    --loading-size: var(--static-size-24);
-  }
-  &[data-size="xl"] {
-    --loading-size: var(--static-size-32);
-  }
 
-  &[data-color="primary"] {
-    color: var(--color-primary-fg);
-  }
-  &[data-color="brand"] {
-    color: var(--color-brand-fg);
-  }
-  &[data-color="secondary"] {
-    color: var(--color-secondary-fg);
-  }
-  &[data-color="neutral"] {
-    color: var(--color-neutral-fg);
-  }
-  &[data-color="inverse"] {
-    color: var(--color-inverse-fg);
-  }
-  &[data-color="positive"] {
-    color: var(--color-positive-fg);
-  }
-  &[data-color="negative"] {
-    color: var(--color-negative-fg);
-  }
-  &[data-color="warning"] {
-    color: var(--color-warning-fg);
-  }
-  &[data-color="informative"] {
-    color: var(--color-informative-fg);
-  }
-
-  &[data-variant="ring"] {
-    position: relative;
-    background: none;
-    mask: none;
-    animation: none;
-
-    &::before, &::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border: max(1px, calc(var(--loading-size) / 12)) solid currentColor;
-      border-radius: inherit;
-      animation: el-loading-ripple 1.6s ease-out infinite;
+    &[data-size="2xs"] {
+      --loading-size: var(--static-size-12);
+    }
+    &[data-size="xs"] {
+      --loading-size: var(--static-size-14);
+    }
+    &[data-size="sm"] {
+      --loading-size: var(--static-size-16);
+    }
+    &[data-size="md"] {
+      --loading-size: var(--static-size-20);
+    }
+    &[data-size="lg"] {
+      --loading-size: var(--static-size-24);
+    }
+    &[data-size="xl"] {
+      --loading-size: var(--static-size-32);
     }
 
-    &::after {
-      animation-delay: -0.8s;
+    &[data-color="primary"] {
+      color: var(--color-primary-fg);
+    }
+    &[data-color="brand"] {
+      color: var(--color-brand-fg);
+    }
+    &[data-color="secondary"] {
+      color: var(--color-secondary-fg);
+    }
+    &[data-color="neutral"] {
+      color: var(--color-neutral-fg);
+    }
+    &[data-color="inverse"] {
+      color: var(--color-inverse-fg);
+    }
+    &[data-color="positive"] {
+      color: var(--color-positive-fg);
+    }
+    &[data-color="negative"] {
+      color: var(--color-negative-fg);
+    }
+    &[data-color="warning"] {
+      color: var(--color-warning-fg);
+    }
+    &[data-color="informative"] {
+      color: var(--color-informative-fg);
+    }
+
+    &[data-variant="ring"] {
+      position: relative;
+      background: none;
+      mask: none;
+      animation: none;
+
+      &::before, &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border: max(1px, calc(var(--loading-size) / 12)) solid currentColor;
+        border-radius: inherit;
+        animation: el-loading-ripple 1.6s ease-out infinite;
+      }
+
+      &::after {
+        animation-delay: -0.8s;
+      }
+    }
+
+    &[data-variant="dots"] {
+      --dot: radial-gradient(circle closest-side, currentColor 85%, transparent 100%);
+      border-radius: 0;
+      mask: none;
+      background: var(--dot), var(--dot), var(--dot);
+      background-size: 26% 26%;
+      background-repeat: no-repeat;
+      background-position: 0 50%, 50% 50%, 100% 50%;
+      animation: el-loading-bounce 1.2s ease-in-out infinite;
+
+      &:dir(rtl) {
+        transform: scaleX(-1);
+      }
     }
   }
 
-  &[data-variant="dots"] {
-    --dot: radial-gradient(circle closest-side, currentColor 85%, transparent 100%);
-    border-radius: 0;
-    mask: none;
-    background: var(--dot), var(--dot), var(--dot);
-    background-size: 26% 26%;
-    background-repeat: no-repeat;
-    background-position: 0 50%, 50% 50%, 100% 50%;
-    animation: el-loading-bounce 1.2s ease-in-out infinite;
+  @keyframes el-loading-ripple {
+    from { scale: 0.15; opacity: 1; }
+    to { scale: 1; opacity: 0; }
+  }
 
-    &:dir(rtl) {
-      transform: scaleX(-1);
+  @keyframes el-loading-spin {
+    to {
+      rotate: 1turn;
     }
   }
-}
 
-@keyframes el-loading-ripple {
-  from { scale: 0.15; opacity: 1; }
-  to { scale: 1; opacity: 0; }
-}
-
-@keyframes el-loading-spin {
-  to {
-    rotate: 1turn;
-  }
-}
-
-@keyframes el-loading-bounce {
-  0%, 80%, 100% {
-    background-position: 0 50%, 50% 50%, 100% 50%;
-  }
-  20% {
-    background-position: 0 12%, 50% 50%, 100% 50%;
-  }
-  40% {
-    background-position: 0 50%, 50% 12%, 100% 50%;
-  }
-  60% {
-    background-position: 0 50%, 50% 50%, 100% 12%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .el-loading[data-variant="ring"]::after {
-    scale: 0.5;
+  @keyframes el-loading-bounce {
+    0%, 80%, 100% {
+      background-position: 0 50%, 50% 50%, 100% 50%;
+    }
+    20% {
+      background-position: 0 12%, 50% 50%, 100% 50%;
+    }
+    40% {
+      background-position: 0 50%, 50% 12%, 100% 50%;
+    }
+    60% {
+      background-position: 0 50%, 50% 50%, 100% 12%;
+    }
   }
 
-  .el-loading[data-variant="ring"]::before,
-  .el-loading[data-variant="ring"]::after,
-  .el-loading[data-variant],
-  .el-loading,
-  .el-button[data-loading]:not(:has(> .el-loading))::before {
-    animation: none;
-  }
-}
+  @media (prefers-reduced-motion: reduce) {
+    .el-loading[data-variant="ring"]::after {
+      scale: 0.5;
+    }
 
-dialog.el-loading-overlay {
-  --loading-backdrop: var(--color-bg-overlay-muted);
-  --loading-blur: var(--static-size-6);
-  position: fixed;
-  inset: 0;
-  margin: auto;
-  padding: var(--space-section-gap);
-  max-inline-size: calc(100% - 2 * var(--space-page-inline));
-  max-block-size: 90dvh;
-  border: 0;
-  border-radius: var(--radius-lg);
-  background: var(--color-surface-elevated);
-  color: var(--color-fg-default);
-  box-shadow: var(--shadow-lg);
-  text-align: center;
-  overscroll-behavior: contain;
-
-  &[open] {
-    display: grid;
-    justify-items: center;
-    gap: var(--space-component-gap);
+    .el-loading[data-variant="ring"]::before,
+    .el-loading[data-variant="ring"]::after,
+    .el-loading[data-variant],
+    .el-loading,
+    .el-button[data-loading]:not(:has(> .el-loading))::before {
+      animation: none;
+    }
   }
 
-  &::backdrop {
-    background: var(--loading-backdrop, var(--color-bg-overlay-muted));
-    backdrop-filter: blur(var(--loading-blur, var(--static-size-6)));
-    touch-action: none;
+  dialog.el-loading-overlay {
+    --loading-backdrop: var(--color-bg-overlay-muted);
+    --loading-blur: var(--static-size-6);
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    padding: var(--space-section-gap);
+    max-inline-size: calc(100% - 2 * var(--space-page-inline));
+    max-block-size: 90dvh;
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-elevated);
+    color: var(--color-fg-default);
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+    overscroll-behavior: contain;
+
+    &[open] {
+      display: grid;
+      justify-items: center;
+      gap: var(--space-component-gap);
+    }
+
+    &::backdrop {
+      background: var(--loading-backdrop, var(--color-bg-overlay-muted));
+      backdrop-filter: blur(var(--loading-blur, var(--static-size-6)));
+      touch-action: none;
+    }
   }
-}
 
-html:has(dialog.el-loading-overlay[open]),
-html:has(dialog.el-loading-overlay[open]) body {
-  overflow: hidden;
-  overscroll-behavior: none;
-}
+  html:has(dialog.el-loading-overlay[open]),
+  html:has(dialog.el-loading-overlay[open]) body {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
 
-@media (forced-colors: active) {
-  .el-loading,
-  .el-button[data-loading]:not(:has(> .el-loading))::before {
-    forced-color-adjust: none;
-    color: CanvasText;
+  @media (forced-colors: active) {
+    .el-loading,
+    .el-button[data-loading]:not(:has(> .el-loading))::before {
+      forced-color-adjust: none;
+      color: CanvasText;
+    }
   }
 }
