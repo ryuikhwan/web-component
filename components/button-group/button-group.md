@@ -14,7 +14,7 @@
 | 속성 | 기본값 | 동작 |
 | --- | --- | --- |
 | data-orientation | horizontal | vertical은 위에서 아래로 배치하고 너비를 통일한다. |
-| data-variant | attached | separated는 모양을 유지하고 크기별 간격을 둔다. |
+| data-layout | attached | separated는 모양을 유지하고 크기별 간격을 둔다. |
 | data-size | 생략 시 개별 Button 기본 md | 명시하면 자식보다 우선한다. 2xs, xs, sm, md, lg, xl의 높이는 각각 20, 24, 28, 32, 40, 48px이고 분리 간격은 2, 4, 4, 8, 8, 12px이다. |
 | data-shape | 개별 Button 값 | rounded, square, pill로 묶음의 모서리를 지정한다. |
 | data-full-size | 없음 | 부모 너비를 채운다. |

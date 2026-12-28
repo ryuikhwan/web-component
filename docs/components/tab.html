@@ -36,7 +36,7 @@
     <dt class="docs-options__term"><code class="docs-code">disabled / hidden</code></dt>
     <dd class="docs-options__desc">선택할 수 없는 버튼에는 <code class="docs-code">disabled</code>, 숨길 버튼에는 <code class="docs-code">hidden</code>을 지정합니다.</dd>
     <dt class="docs-options__term"><code class="docs-code">.content</code></dt>
-    <dd class="docs-options__desc">기본은 여백과 테두리가 없습니다. <code class="docs-code">data-variant</code>에 <code class="docs-code">rounded</code> 또는 <code class="docs-code">square</code>를 지정하면 테두리가 생기며 <code class="docs-code">data-no-padding</code>으로 안쪽 여백을 제거합니다.</dd>
+    <dd class="docs-options__desc">기본은 여백과 테두리가 없습니다. <code class="docs-code">data-border</code>로 테두리를 표시하고 <code class="docs-code">data-shape</code>로 <code class="docs-code">square</code>(기본) 또는 <code class="docs-code">rounded</code>를 선택합니다. <code class="docs-code">data-no-padding</code>으로 안쪽 여백을 제거합니다.</dd>
   </dl>
 </div>
 
@@ -95,7 +95,7 @@
     &lt;button type="button" role="tab" aria-selected="false"&gt;&lt;span class="label"&gt;진행중&lt;/span&gt;&lt;/button&gt;
     &lt;button type="button" role="tab" aria-selected="false"&gt;&lt;span class="label"&gt;완료&lt;/span&gt;&lt;/button&gt;
   &lt;/div&gt;
-  &lt;div class="content" data-variant="rounded"&gt;
+  &lt;div class="content" data-border data-shape="rounded"&gt;
     &lt;div role="tabpanel"&gt;전체 내역&lt;/div&gt;
     &lt;div role="tabpanel" hidden&gt;진행중 내역&lt;/div&gt;
     &lt;div role="tabpanel" hidden&gt;완료 내역&lt;/div&gt;
@@ -444,7 +444,7 @@
     &lt;button type="button" role="tab" aria-selected="false"&gt;&lt;span class="label"&gt;반품처리&lt;/span&gt;&lt;/button&gt;
     &lt;button type="button" role="tab" aria-selected="false"&gt;&lt;span class="label"&gt;환불완료&lt;/span&gt;&lt;/button&gt;
   &lt;/div&gt;
-  &lt;div class="content" data-variant="square"&gt;
+  &lt;div class="content" data-border data-shape="square"&gt;
     &lt;div role="tabpanel"&gt;전체 내역&lt;/div&gt;
     &lt;div role="tabpanel" hidden&gt;결제대기 내역&lt;/div&gt;
     &lt;div role="tabpanel" hidden&gt;결제완료 내역&lt;/div&gt;
@@ -463,7 +463,7 @@
     &lt;button type="button" role="tab" aria-selected="false"&gt;&lt;span class="label"&gt;진행중&lt;/span&gt;&lt;/button&gt;
     &lt;button type="button" role="tab" aria-selected="false"&gt;&lt;span class="label"&gt;완료&lt;/span&gt;&lt;/button&gt;
   &lt;/div&gt;
-  &lt;div class="content" data-variant="rounded"&gt;
+  &lt;div class="content" data-border data-shape="rounded"&gt;
     &lt;div role="tabpanel"&gt;전체 내역&lt;/div&gt;
     &lt;div role="tabpanel" hidden&gt;진행중 내역&lt;/div&gt;
     &lt;div role="tabpanel" hidden&gt;완료 내역&lt;/div&gt;
@@ -521,7 +521,7 @@
     &lt;button type="button" role="tab" aria-selected="false"&gt;&lt;span class="label"&gt;진행중&lt;/span&gt;&lt;/button&gt;
     &lt;button type="button" role="tab" aria-selected="false"&gt;&lt;span class="label"&gt;완료&lt;/span&gt;&lt;/button&gt;
   &lt;/div&gt;
-  &lt;div class="content" data-variant="rounded"&gt;
+  &lt;div class="content" data-border data-shape="rounded"&gt;
     &lt;div role="tabpanel"&gt;전체 내역&lt;/div&gt;
     &lt;div role="tabpanel" hidden&gt;진행중 내역&lt;/div&gt;
     &lt;div role="tabpanel" hidden&gt;완료 내역&lt;/div&gt;
@@ -533,7 +533,7 @@
     &lt;button type="button" role="tab" aria-selected="false"&gt;&lt;span class="label"&gt;진행중&lt;/span&gt;&lt;/button&gt;
     &lt;button type="button" role="tab" aria-selected="false"&gt;&lt;span class="label"&gt;완료&lt;/span&gt;&lt;/button&gt;
   &lt;/div&gt;
-  &lt;div class="content" data-variant="square" data-no-padding&gt;
+  &lt;div class="content" data-border data-shape="square" data-no-padding&gt;
     &lt;div role="tabpanel"&gt;전체 내역&lt;/div&gt;
     &lt;div role="tabpanel" hidden&gt;진행중 내역&lt;/div&gt;
     &lt;div role="tabpanel" hidden&gt;완료 내역&lt;/div&gt;
@@ -585,7 +585,7 @@
     &lt;button type="button" role="tab" aria-selected="true"&gt;&lt;span class="label"&gt;주문&lt;/span&gt;&lt;/button&gt;
     &lt;button type="button" role="tab" aria-selected="false"&gt;&lt;span class="label"&gt;설정&lt;/span&gt;&lt;/button&gt;
   &lt;/div&gt;
-  &lt;div class="content" data-variant="rounded"&gt;
+  &lt;div class="content" data-border data-shape="rounded"&gt;
     &lt;div role="tabpanel"&gt;
       &lt;div class="el-tab" data-variant="button" data-tone="soft"&gt;
         &lt;div class="list" role="tablist" aria-label="주문 상태"&gt;

@@ -13,7 +13,7 @@
       <code class="docs-code">vertical</code>
       배치 방향
     </dd>
-    <dt class="docs-options__term"><code class="docs-code">data-variant</code></dt>
+    <dt class="docs-options__term"><code class="docs-code">data-layout</code></dt>
     <dd class="docs-options__desc">
       <code class="docs-code">attached<span class="el-badge" data-size="2xs" data-shape="pill" data-color="positive">base</span></code>
       <code class="docs-code">separated</code>
@@ -77,19 +77,19 @@
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="variant">Variant</h2>
+  <h2 class="docs-heading" id="layout">Layout</h2>
   <p class="docs-desc">연결형은 내부 모서리를 제거합니다. 분리형은 버튼 모양을 그대로 유지합니다.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-button-group" data-variant="attached" role="group" aria-label="문서 편집"&gt;
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-button-group" data-layout="attached" role="group" aria-label="문서 편집"&gt;
   &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;
   &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;수정&lt;/span&gt;&lt;/button&gt;
   &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;삭제&lt;/span&gt;&lt;/button&gt;
 &lt;/div&gt;
-&lt;div class="el-button-group" data-variant="separated" role="group" aria-label="문서 편집"&gt;
+&lt;div class="el-button-group" data-layout="separated" role="group" aria-label="문서 편집"&gt;
   &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;
   &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;수정&lt;/span&gt;&lt;/button&gt;
   &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;삭제&lt;/span&gt;&lt;/button&gt;
 &lt;/div&gt;
-&lt;div class="el-button-group" data-variant="separated" data-orientation="vertical" role="group" aria-label="문서 편집"&gt;
+&lt;div class="el-button-group" data-layout="separated" data-orientation="vertical" role="group" aria-label="문서 편집"&gt;
   &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;
   &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;수정&lt;/span&gt;&lt;/button&gt;
   &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;삭제&lt;/span&gt;&lt;/button&gt;
@@ -179,27 +179,27 @@
 <div class="docs-block">
   <h2 class="docs-heading" id="size">Size</h2>
   <p class="docs-desc">그룹 크기를 지정하면 버튼별 크기보다 우선합니다. 분리 간격은 작은 순서대로 <code class="docs-code">2px</code>, <code class="docs-code">4px</code>, <code class="docs-code">4px</code>, <code class="docs-code">8px</code>, <code class="docs-code">8px</code>, <code class="docs-code">12px</code>입니다.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-button-group" data-size="2xs" data-variant="separated" role="group" aria-label="2xs 크기"&gt;
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-button-group" data-size="2xs" data-layout="separated" role="group" aria-label="2xs 크기"&gt;
   &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;2xs&lt;/span&gt;&lt;/button&gt;
   &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;확인&lt;/span&gt;&lt;/button&gt;
 &lt;/div&gt;
-&lt;div class="el-button-group" data-size="xs" data-variant="separated" role="group" aria-label="xs 크기"&gt;
+&lt;div class="el-button-group" data-size="xs" data-layout="separated" role="group" aria-label="xs 크기"&gt;
   &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;xs&lt;/span&gt;&lt;/button&gt;
   &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;확인&lt;/span&gt;&lt;/button&gt;
 &lt;/div&gt;
-&lt;div class="el-button-group" data-size="sm" data-variant="separated" role="group" aria-label="sm 크기"&gt;
+&lt;div class="el-button-group" data-size="sm" data-layout="separated" role="group" aria-label="sm 크기"&gt;
   &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;sm&lt;/span&gt;&lt;/button&gt;
   &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;확인&lt;/span&gt;&lt;/button&gt;
 &lt;/div&gt;
-&lt;div class="el-button-group" data-size="md" data-variant="separated" role="group" aria-label="md 크기"&gt;
+&lt;div class="el-button-group" data-size="md" data-layout="separated" role="group" aria-label="md 크기"&gt;
   &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;md&lt;/span&gt;&lt;/button&gt;
   &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;확인&lt;/span&gt;&lt;/button&gt;
 &lt;/div&gt;
-&lt;div class="el-button-group" data-size="lg" data-variant="separated" role="group" aria-label="lg 크기"&gt;
+&lt;div class="el-button-group" data-size="lg" data-layout="separated" role="group" aria-label="lg 크기"&gt;
   &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;lg&lt;/span&gt;&lt;/button&gt;
   &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;확인&lt;/span&gt;&lt;/button&gt;
 &lt;/div&gt;
-&lt;div class="el-button-group" data-size="xl" data-variant="separated" role="group" aria-label="xl 크기"&gt;
+&lt;div class="el-button-group" data-size="xl" data-layout="separated" role="group" aria-label="xl 크기"&gt;
   &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;xl&lt;/span&gt;&lt;/button&gt;
   &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;확인&lt;/span&gt;&lt;/button&gt;
 &lt;/div&gt;</code></pre></article>
@@ -229,9 +229,9 @@
   <h2 class="docs-heading" id="icons">Icon Button</h2>
   <p class="docs-desc">아이콘 전용 버튼에는 동작을 설명하는 이름을 제공합니다.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-button-group" data-shape="pill" data-size="lg" role="group" aria-label="파일 도구"&gt;
-  &lt;button type="button" class="el-button" data-variant="outline" data-shape="icon-rounded" aria-label="추가"&gt;&lt;span class="el-icon" data-icon-library="origin" data-name="add-line" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
-  &lt;button type="button" class="el-button" data-variant="outline" data-shape="icon-rounded" aria-label="검색"&gt;&lt;span class="el-icon" data-icon-library="origin" data-name="search-line" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
-  &lt;button type="button" class="el-button" data-variant="outline" data-shape="icon-rounded" aria-label="복사"&gt;&lt;span class="el-icon" data-icon-library="origin" data-name="file-copy-line" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+  &lt;button type="button" class="el-button" data-variant="outline" data-icon-only data-shape="rounded" aria-label="추가"&gt;&lt;span class="el-icon" data-icon-library="origin" data-name="add-line" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+  &lt;button type="button" class="el-button" data-variant="outline" data-icon-only data-shape="rounded" aria-label="검색"&gt;&lt;span class="el-icon" data-icon-library="origin" data-name="search-line" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+  &lt;button type="button" class="el-button" data-variant="outline" data-icon-only data-shape="rounded" aria-label="복사"&gt;&lt;span class="el-icon" data-icon-library="origin" data-name="file-copy-line" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
 &lt;/div&gt;</code></pre></article>
 </div>
 
@@ -266,7 +266,7 @@
 <div class="docs-block">
   <h2 class="docs-heading" id="wrap">Wrap</h2>
   <p class="docs-desc">예제 너비를 줄여 줄바꿈을 확인하세요. 연결형에 공간이 부족하면 세로 또는 분리형으로 바꾸세요.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-button-group" data-variant="separated" data-wrap role="group" aria-label="문서 편집"&gt;
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-button-group" data-layout="separated" data-wrap role="group" aria-label="문서 편집"&gt;
   &lt;button type="button" class="el-button" data-variant="outline"&gt;&lt;span class="label"&gt;잘라내기&lt;/span&gt;&lt;/button&gt;
   &lt;button type="button" class="el-button" data-variant="outline"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;
   &lt;button type="button" class="el-button" data-variant="outline"&gt;&lt;span class="label"&gt;붙여넣기&lt;/span&gt;&lt;/button&gt;

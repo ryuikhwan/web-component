@@ -180,6 +180,10 @@
     grid-template-columns: minmax(0, 1fr) var(--docs-touch-size);
   }
 
+  .docs-code-block__toolbar button[data-icon-only] {
+    min-inline-size: var(--docs-touch-size);
+  }
+
   .docs-code-block__toolbar button,
   .docs-code-block__more {
     min-block-size: var(--docs-touch-size);

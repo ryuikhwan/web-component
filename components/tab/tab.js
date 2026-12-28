@@ -57,7 +57,8 @@ function connect(root, list, content) {
     button.dataset.step = step
     button.dataset.variant = 'text'
     button.dataset.color = 'neutral'
-    button.dataset.shape = 'icon-square'
+    button.dataset.iconOnly = ''
+    button.dataset.shape = 'square'
     button.setAttribute('aria-label', step < 0 ? '이전 탭 보기' : '다음 탭 보기')
     const icon = document.createElement('span')
     icon.className = 'el-icon'

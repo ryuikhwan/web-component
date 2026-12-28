@@ -295,7 +295,7 @@
     min-inline-size: 0;
     align-self: stretch;
 
-    &[data-variant] {
+    &[data-border] {
       border: var(--stroke-width-sm) solid var(--tab-edge);
       background: var(--color-surface-default);
 
@@ -303,13 +303,13 @@
         padding: var(--space-400);
       }
 
-      &[data-variant="rounded"] {
+      &[data-shape="rounded"] {
         border-radius: var(--radius-md);
       }
     }
   }
 
-  &[data-variant="lift"]:not([data-orientation="vertical"]) > .content[data-variant] {
+  &[data-variant="lift"]:not([data-orientation="vertical"]) > .content[data-border] {
     border-block-start: 0;
     border-start-start-radius: 0;
     border-start-end-radius: 0;
@@ -388,7 +388,7 @@
         }
       }
 
-      > .content[data-variant] {
+      > .content[data-border] {
         border-inline-start: 0;
         border-start-start-radius: 0;
         border-end-start-radius: 0;

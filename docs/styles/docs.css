@@ -903,6 +903,6 @@ h3.docs-heading {
   }
 }
 
-.docs-code-block__demo > .el-tab > .content:not([data-variant]) {
+.docs-code-block__demo > .el-tab > .content:not([data-border]) {
   padding-block-start: var(--space-300);
 }

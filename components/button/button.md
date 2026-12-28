@@ -22,7 +22,8 @@ README의 공통 스타일과 `button.css`를 연결합니다. `button.css`는 `
 | data-variant | solid | solid, outline, ghost, text, link. link는 시각적 표현이며 요소의 의미를 바꾸지 않습니다. |
 | data-color | primary | primary, brand, secondary, neutral, inverse, positive, negative, warning, informative |
 | data-size | md | 2xs, xs, sm, md, lg, xl 순서로 20, 24, 28, 32, 40, 48px |
-| data-shape | rounded | rounded, square, pill, icon-square, icon-rounded, icon-circle |
+| data-shape | rounded | rounded, square, pill, circle(아이콘 전용) |
+| data-icon-only | 생략 | 아이콘 전용 버튼의 폭을 높이에 맞춥니다. aria-label로 동작을 설명하세요. |
 | data-full-size | 없음 | 부모 너비를 채웁니다. |
 | data-loading | 없음 | 진행 표시를 추가합니다. 클릭은 disabled로 차단합니다. |
 | disabled | 없음 | 네이티브 비활성 상태입니다. 키보드 초점과 제출 대상에서 제외됩니다. |
@@ -30,7 +31,7 @@ README의 공통 스타일과 `button.css`를 연결합니다. `button.css`는 `
 속성 존재 여부로 작동하는 항목은 끌 때 제거합니다. disabled="false"도 비활성입니다. 아이콘 전용 버튼에는 반드시 접근 가능한 이름을 제공합니다.
 
 ```html
-<button type="button" class="el-button" data-shape="icon-circle" aria-label="추가">
+<button type="button" class="el-button" data-icon-only data-shape="circle" aria-label="추가">
   <span class="el-icon" data-icon-library="origin" data-name="add-line" aria-hidden="true"></span>
 </button>
 ```

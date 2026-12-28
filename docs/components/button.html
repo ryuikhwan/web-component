@@ -60,9 +60,11 @@
       </code>
       <code class="docs-code">pill</code>
       <code class="docs-code">square</code>
-      <code class="docs-code">icon-square</code>
-      <code class="docs-code">icon-rounded</code>
-      <code class="docs-code">icon-circle</code>
+      <code class="docs-code">circle</code> (아이콘 전용)
+    </dd>
+    <dt class="docs-options__term"><code class="docs-code">data-icon-only</code></dt>
+    <dd class="docs-options__desc">
+      아이콘 전용 버튼의 너비와 높이를 맞춥니다. 모양은 <code class="docs-code">data-shape</code>로 지정합니다.
     </dd>
 
     <dt class="docs-options__term">
@@ -181,17 +183,17 @@
 
   <div class="docs-block">
     <h3 class="docs-heading" id="shape">Shape</h3>
-    <p class="docs-desc"><code class="docs-code">icon</code> 계열에는 아이콘만 넣고 <code class="docs-code">aria-label</code>로 동작을 설명합니다.</p>
+    <p class="docs-desc"><code class="docs-code">data-icon-only</code> 버튼에는 아이콘만 넣고 <code class="docs-code">aria-label</code>로 동작을 설명합니다.</p>
 
     <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="el-button" data-shape="rounded"&gt;&lt;span class="label"&gt;rounded&lt;/span&gt;&lt;/button&gt;
 &lt;button type="button" class="el-button" data-shape="pill"&gt;&lt;span class="label"&gt;pill&lt;/span&gt;&lt;/button&gt;
 &lt;button type="button" class="el-button" data-shape="square"&gt;&lt;span class="label"&gt;square&lt;/span&gt;&lt;/button&gt;
-&lt;button type="button" class="el-button" data-shape="icon-square" aria-label="검색"&gt;&lt;span class="el-icon" data-icon-library="origin" data-name="search-line" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
-&lt;button type="button" class="el-button" data-shape="icon-rounded" aria-label="검색"&gt;&lt;span class="el-icon" data-icon-library="origin" data-name="search-line" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
-&lt;button type="button" class="el-button" data-shape="icon-circle" aria-label="검색"&gt;&lt;span class="el-icon" data-icon-library="origin" data-name="search-line" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;</code></pre></article>
+&lt;button type="button" class="el-button" data-icon-only data-shape="square" aria-label="검색"&gt;&lt;span class="el-icon" data-icon-library="origin" data-name="search-line" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;button type="button" class="el-button" data-icon-only data-shape="rounded" aria-label="검색"&gt;&lt;span class="el-icon" data-icon-library="origin" data-name="search-line" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;button type="button" class="el-button" data-icon-only data-shape="circle" aria-label="검색"&gt;&lt;span class="el-icon" data-icon-library="origin" data-name="search-line" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;</code></pre></article>
 
-    <p class="docs-desc">아이콘만 표시하려면 <code class="docs-code">icon-circle</code>에 <code class="docs-code">text</code>를 조합합니다. 버튼 크기는 유지되고 누르면 아이콘만 살짝 작아집니다. 마우스를 올리거나 누를 때 배경을 표시하려면 <code class="docs-code">ghost</code>를 사용하세요.</p>
-    <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="el-button" data-variant="text" data-shape="icon-circle" aria-label="검색"&gt;&lt;span class="el-icon" data-icon-library="origin" data-name="search-line" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;</code></pre></article>
+    <p class="docs-desc">투명한 아이콘 버튼은 <code class="docs-code">data-icon-only</code>에 <code class="docs-code">text</code>를 조합합니다. 버튼 크기는 유지되고 누르면 아이콘만 살짝 작아집니다. 마우스를 올리거나 누를 때 배경을 표시하려면 <code class="docs-code">ghost</code>를 사용하세요.</p>
+    <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="el-button" data-variant="text" data-icon-only data-shape="circle" aria-label="검색"&gt;&lt;span class="el-icon" data-icon-library="origin" data-name="search-line" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;</code></pre></article>
   </div>
 
   <div class="docs-block">

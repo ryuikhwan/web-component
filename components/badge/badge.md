@@ -15,7 +15,7 @@
 | data-type | label | label, count, dot |
 | data-variant | 라벨은 soft, 수량과 점은 solid | soft, solid, outline, text |
 | data-color | neutral | primary, brand, secondary, neutral, inverse, positive, negative, warning, informative |
-| data-shape | 라벨은 rounded, 수량은 pill | rounded, pill |
+| data-shape | 라벨은 rounded, 수량은 pill, 상태 점은 원형 고정 | rounded, pill |
 | data-size | md | 2xs, xs, sm, md, lg, xl |
 | data-dot | 없음 | 라벨 앞에 작은 장식용 점을 표시합니다. |
 | hidden | 없음 | 숨김을 해제하려면 속성을 제거합니다. |

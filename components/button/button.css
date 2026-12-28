@@ -237,20 +237,20 @@
   }
 
   /* SHAPE */
-  &[data-shape="square"], &[data-shape="icon-square"] {
+  &[data-shape="square"] {
     border-radius: 0;
   }
 
-  &[data-shape="pill"], &[data-shape="icon-circle"] {
+  &[data-shape="pill"], &[data-icon-only][data-shape="circle"] {
     border-radius: var(--radius-full);
   }
 
-  &[data-shape^="icon-"] {
+  &[data-icon-only] {
     padding: 0;
     inline-size: var(--el-button-size);
   }
 
-  &[data-shape^="icon-"][data-variant="text"]:enabled:active > .el-icon {
+  &[data-icon-only][data-variant="text"]:enabled:active > .el-icon {
     scale: 0.9;
   }
 
@@ -267,7 +267,7 @@
   }
 
   &:not([data-loading]) > .el-loading,
-  &[data-loading][data-shape^="icon-"] > .el-icon {
+  &[data-loading][data-icon-only] > .el-icon {
     display: none;
   }
 }

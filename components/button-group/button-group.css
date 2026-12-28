@@ -65,7 +65,7 @@
     }
   }
 
-  &[data-variant="separated"] {
+  &[data-layout="separated"] {
     gap: var(--group-gap);
 
     &[data-wrap]:not([data-orientation="vertical"]) {
@@ -81,8 +81,8 @@
     }
   }
 
-  &:not([data-variant="separated"]) {
-    > .el-button:is([data-variant="text"], [data-variant="link"]):not([data-shape^="icon-"]) {
+  &:not([data-layout="separated"]) {
+    > .el-button:is([data-variant="text"], [data-variant="link"]):not([data-icon-only]) {
       padding-inline: var(--el-button-padding-inline);
     }
 

@@ -33,7 +33,7 @@ MPA와 SPA 모두 공통 스타일에 components/component.css와 components/com
 - `data-activation` `auto` 기본 · `manual`
 - `aria-selected` 초기 탭 버튼 하나에 `true`를 지정합니다. 생략하면 첫 번째 활성 탭을 선택합니다.
 - `disabled / hidden` 선택할 수 없는 버튼에는 `disabled`, 숨길 버튼에는 `hidden`을 지정합니다.
-- `.content` 기본은 여백과 테두리가 없습니다. `data-variant`에 `rounded` 또는 `square`를 지정하면 테두리가 생기며 `data-no-padding`으로 안쪽 여백을 제거합니다.
+- `.content` 기본은 여백과 테두리가 없습니다. `data-border`로 테두리를 표시하고 `data-shape`로 `square`(기본) 또는 `rounded`를 선택합니다. `data-no-padding`으로 안쪽 여백을 제거합니다.
 
 버튼과 패널은 목록과 콘텐츠의 직계 자식입니다. aria-controls로 패널 ID를 지정하거나 순서로 자동 연결합니다. 세로 메뉴는 --el-tab-max-height로 제한합니다. 마스크 미지원 시 흐림 없이 스크롤합니다.
 
