@@ -1,13 +1,15 @@
 // Tooltip과 별개로 Dropdown의 배치, 포커스와 수명 주기를 관리합니다.
+import { activeElement, elementById, register } from '../registry.js'
+
 const native = typeof HTMLElement.prototype.showPopover === 'function'
 const instances = new Map()
 const opened = new Set()
 let sequence = 0
 
 function identify(element) {
-  if (!element.id || document.getElementById(element.id) !== element) {
+  if (!element.id || elementById(element, element.id) !== element) {
     do element.id = 'el-dropdown-' + ++sequence
-    while (document.getElementById(element.id) !== element)
+    while (elementById(element, element.id) !== element)
   }
   return element.id
 }
@@ -183,7 +185,7 @@ function connect(root, trigger, panel) {
     }
     if (action.hasAttribute('data-keep-open') || ['outside', 'manual'].includes(root.dataset.close)) return
     queueMicrotask(() => {
-      if (!event.defaultPrevented) close(panel.contains(document.activeElement) || document.activeElement === document.body)
+      if (!event.defaultPrevented) close(panel.contains(activeElement(root)) || activeElement(root) === root.getRootNode().body)
     })
   }, true)
   on(panel, 'keydown', event => {
@@ -194,7 +196,7 @@ function connect(root, trigger, panel) {
     }
     const list = items()
     if (!list.length) return
-    const i = list.indexOf(document.activeElement)
+    const i = list.indexOf(activeElement(root))
     const moves = { ArrowDown: (i + 1) % list.length, ArrowUp: (i + list.length - 1) % list.length, Home: 0, End: list.length - 1 }
     if (Object.hasOwn(moves, event.key)) {
       event.preventDefault()
@@ -227,7 +229,7 @@ function connect(root, trigger, panel) {
   on(root, 'focusout', event => {
     if (root.contains(event.relatedTarget)) return
     setTimeout(() => {
-      if (!manual() && !root.contains(document.activeElement) && !panel.matches(':hover')) close()
+      if (!manual() && !root.contains(activeElement(root)) && !panel.matches(':hover')) close()
     }, 0)
   })
 
@@ -245,7 +247,7 @@ function connect(root, trigger, panel) {
   return entry
 }
 
-function register(root) {
+function registerRoot(root) {
   const trigger = root.hasAttribute('data-native') ? null : root.querySelector(':scope > button, :scope > .el-button-group > button[data-dropdown-trigger]')
   const panel = root.querySelector(':scope > .content')
   const previous = instances.get(root)
@@ -255,7 +257,7 @@ function register(root) {
   if (root.isConnected && trigger && panel) instances.set(root, connect(root, trigger, panel))
 }
 
-const observer = new MutationObserver(records => {
+function records(records) {
   const roots = new Set()
   for (const record of records) {
     if (record.attributeName === 'dir') schedule()
@@ -266,14 +268,16 @@ const observer = new MutationObserver(records => {
       node.querySelectorAll?.('.el-dropdown').forEach(el => roots.add(el))
     }
   }
-  roots.forEach(register)
+  roots.forEach(registerRoot)
+}
+
+register({
+  selector: '.el-dropdown',
+  attributes: ['data-position', 'data-align', 'data-width', 'data-size', 'data-type', 'data-close',
+    'data-native', 'data-full-size', 'data-dropdown-trigger', 'data-arrow', 'disabled', 'aria-disabled', 'data-loading', 'hidden', 'dir'],
+  records,
+  start() { document.querySelectorAll('.el-dropdown').forEach(registerRoot) }
 })
-observer.observe(document.documentElement, {
-  subtree: true, childList: true, attributes: true,
-  attributeFilter: ['data-position', 'data-align', 'data-width', 'data-size', 'data-type', 'data-close',
-    'data-native', 'data-full-size', 'data-dropdown-trigger', 'data-arrow', 'disabled', 'aria-disabled', 'data-loading', 'hidden', 'dir']
-})
-document.querySelectorAll('.el-dropdown').forEach(register)
 
 document.addEventListener('pointerdown', event => {
   for (const entry of opened) {
@@ -285,7 +289,7 @@ document.addEventListener('keydown', event => {
   const last = [...opened].at(-1)
   if (!last) return
   event.preventDefault()
-  last.close(last.root.contains(document.activeElement))
+  last.close(last.root.contains(activeElement(last.root)))
 })
 let frame
 function schedule() {

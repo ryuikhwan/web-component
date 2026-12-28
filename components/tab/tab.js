@@ -1,3 +1,5 @@
+import { activeElement, elementById, register, treeOf } from '../registry.js'
+
 let sequence = 0
 const instances = new Map()
 const owners = new WeakSet()
@@ -5,9 +7,10 @@ const available = tab => tab && !tab.matches(':disabled, [hidden], [aria-disable
 
 function identify(node) {
   // 복제본이 원본보다 앞에 삽입돼도 기존 연결을 유지합니다.
-  if (!node.id || (!owners.has(node) && document.querySelectorAll('#' + CSS.escape(node.id)).length > 1)) {
+  const tree = treeOf(node)
+  if (!node.id || (!owners.has(node) && tree.querySelectorAll('#' + CSS.escape(node.id)).length > 1)) {
     let id
-    do { id = 'el-tab-' + ++sequence } while (document.getElementById(id))
+    do { id = 'el-tab-' + ++sequence } while (elementById(node, id))
     node.id = id
   }
   owners.add(node)
@@ -195,7 +198,7 @@ function connect(root, list, content) {
     if (active !== old) {
       reveal(active)
       if (old && active) {
-        if (document.activeElement === old || (focused === old && document.activeElement === document.body)) active.focus({ preventScroll: true })
+        if (activeElement(root) === old || (focused === old && activeElement(root) === treeOf(root).body)) active.focus({ preventScroll: true })
         root.dispatchEvent(new CustomEvent('tab-change', { bubbles: true, detail: { previousTab: old, tab: active, panel: links.get(active) } }))
       }
     }
@@ -205,7 +208,7 @@ function connect(root, list, content) {
   on(list, 'focusin', event => { focused = event.target })
   on(list, 'focusout', () => {
     setTimeout(() => {
-      if (!controller.signal.aborted && !list.contains(document.activeElement)) {
+      if (!controller.signal.aborted && !list.contains(activeElement(root))) {
         focused = null
         tabs.forEach(tab => { tab.tabIndex = tab === selected ? 0 : -1 })
       }
@@ -243,7 +246,7 @@ function connect(root, list, content) {
   return { list, content, update, request, isSelected: tab => tab === selected, destroy }
 }
 
-function register(root) {
+function registerRoot(root) {
   const list = root.querySelector(':scope > .list')
   const content = root.querySelector(':scope > .content')
   const prior = instances.get(root)
@@ -253,7 +256,7 @@ function register(root) {
   if (root.isConnected && list && content) instances.set(root, connect(root, list, content))
 }
 
-const observer = new MutationObserver(records => {
+function records(records) {
   const roots = new Set()
   for (const record of records) {
     const node = record.target.nodeType === Node.TEXT_NODE ? record.target.parentElement : record.target
@@ -276,10 +279,13 @@ const observer = new MutationObserver(records => {
       child.querySelectorAll?.('.el-tab').forEach(el => roots.add(el))
     }
   }
-  roots.forEach(register)
+  roots.forEach(registerRoot)
+}
+
+register({
+  selector: '.el-tab',
+  characterData: true,
+  attributes: ['aria-selected', 'dir', 'disabled', 'aria-disabled', 'hidden', 'data-controls', 'data-orientation', 'data-position', 'data-overflow', 'data-variant', 'data-align', 'data-equal'],
+  records,
+  start() { document.querySelectorAll('.el-tab').forEach(registerRoot) }
 })
-observer.observe(document.documentElement, {
-  subtree: true, childList: true, characterData: true, attributes: true,
-  attributeFilter: ['aria-selected', 'dir', 'disabled', 'aria-disabled', 'hidden', 'data-controls', 'data-orientation', 'data-position', 'data-overflow', 'data-variant', 'data-align', 'data-equal']
-})
-document.querySelectorAll('.el-tab').forEach(register)

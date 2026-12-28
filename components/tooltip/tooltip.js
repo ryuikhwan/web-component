@@ -1,3 +1,5 @@
+import { elementById, register } from "../registry.js";
+
 (() => {
   if (!HTMLElement.prototype.showPopover) return;
   // 같은 문서에서 서로 다른 번들이 다시 실행되어도 이벤트를 한 번만 연결합니다.
@@ -20,7 +22,7 @@
       return normalize(
         labelledBy
           .split(/\s+/)
-          .map((id) => document.getElementById(id)?.textContent ?? "")
+          .map((id) => elementById(element, id)?.textContent ?? "")
           .join(" ")
       );
     }
@@ -201,11 +203,11 @@
     if (!item) {
       item = { trigger, content, click };
       instances.set(root, item);
-      if (!content.id || document.getElementById(content.id) !== content) {
+      if (!content.id || elementById(content, content.id) !== content) {
         let id;
         do {
           id = `el-tooltip-${++serial}`;
-        } while (document.getElementById(id));
+        } while (elementById(content, id));
         content.id = id;
       }
       const name = `--el-anchor-${++serial}`;
@@ -259,24 +261,25 @@
     track(item.content, open ? item.trigger : null);
   }, true);
 
-  document.querySelectorAll(".el-tooltip").forEach(sync);
   // 변경된 하위 트리만 검색하고 같은 루트는 한 번만 처리합니다.
-  const observer = new MutationObserver((records) => {
-    const roots = new Set();
-    for (const record of records) {
-      const target = record.target.nodeType === 1 ? record.target : record.target.parentElement;
-      const root = target?.closest(".el-tooltip");
-      if (root) roots.add(root);
-      for (const node of [...record.addedNodes, ...record.removedNodes]) {
-        if (node.nodeType !== 1) continue;
-        if (node.matches(".el-tooltip")) roots.add(node);
-        node.querySelectorAll(".el-tooltip").forEach((child) => roots.add(child));
+  register({
+    selector: ".el-tooltip",
+    characterData: true,
+    attributes: ["disabled", "aria-disabled", "data-loading", "data-trigger", "aria-label", "aria-labelledby", "data-position", "data-arrow", "data-size"],
+    start() { document.querySelectorAll(".el-tooltip").forEach(sync); },
+    records(records) {
+      const roots = new Set();
+      for (const record of records) {
+        const target = record.target.nodeType === 1 ? record.target : record.target.parentElement;
+        const root = target?.closest(".el-tooltip");
+        if (root) roots.add(root);
+        for (const node of [...record.addedNodes, ...record.removedNodes]) {
+          if (node.nodeType !== 1) continue;
+          if (node.matches(".el-tooltip")) roots.add(node);
+          node.querySelectorAll(".el-tooltip").forEach((child) => roots.add(child));
+        }
       }
-    }
-    roots.forEach(sync);
-  });
-  observer.observe(document.documentElement, {
-    subtree: true, childList: true, characterData: true,
-    attributeFilter: ["disabled", "aria-disabled", "data-loading", "data-trigger", "aria-label", "aria-labelledby", "data-position", "data-arrow", "data-size"],
+      roots.forEach(sync);
+    },
   });
 })();
