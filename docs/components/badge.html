@@ -158,3 +158,15 @@
   &lt;span class="el-badge" data-type="count" data-color="negative" aria-hidden="true"&gt;3&lt;/span&gt;
 &lt;/div&gt;</code></pre></article>
 </div>
+
+<section class="docs-block docs-accessibility">
+  <h2 class="docs-heading" id="accessibility">접근성 지침</h2>
+  <dl>
+    <dt>상태 구분</dt>
+    <dd>성공과 실패는 색상에 더해 ‘완료’, ‘실패’처럼 문구로 구분하세요. 점만 표시한다면 주변에 상태 문구를 제공하거나 <code class="docs-code">role="img"</code>와 <code class="docs-code">aria-label="온라인"</code>을 지정합니다.</dd>
+    <dt>수량과 이름</dt>
+    <dd>알림 버튼의 수량을 이름에 포함할 때는 ‘알림 3개’처럼 보이는 문구를 유지하세요. 중복되는 숫자 배지는 <code class="docs-code">aria-hidden="true"</code>로 숨기고 수량과 이름을 함께 갱신합니다.</dd>
+    <dt>대비와 포커스</dt>
+    <dd>작은 배지 글자와 배경의 대비는 <code class="docs-code">4.5:1</code> 이상으로 유지하세요. 정보 표시용 배지는 탭 순서에서 제외하고 동작은 연결된 버튼이나 링크에서 제공합니다.</dd>
+  </dl>
+</section>

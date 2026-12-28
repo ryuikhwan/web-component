@@ -336,6 +336,7 @@
 
   function mountYouiOrb(container) {
     const canvas = document.createElement('canvas');
+    canvas.setAttribute("aria-hidden", "true");
     container.appendChild(canvas);
 
     const gl = canvas.getContext('webgl', {

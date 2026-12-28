@@ -25,7 +25,6 @@
     padding-inline: var(--space-900);
   }
 
-  .docs-header__logo,
   .docs-header__nav,
   .docs-header__actions {
     display: flex;
@@ -33,11 +32,28 @@
   }
 
   .docs-header__logo {
-    gap: var(--space-100);
+    letter-spacing: var(--space-100);
     font-size: var(--font-size-28);
     font-weight: var(--font-weight-900);
     color: var(--color-fg-default);
     text-decoration: none;
+  }
+
+  .docs-header__logo .youi-orb {
+    vertical-align: middle;
+    margin-inline-end: var(--space-100);
+    text-align: center;
+    letter-spacing: normal;
+    line-height: var(--youi-orb-size);
+
+    &:has(canvas) {
+      color: transparent;
+    }
+
+    canvas {
+      position: absolute;
+      inset: 0;
+    }
   }
 
   .docs-header__nav {
@@ -104,7 +120,7 @@
     padding: var(--space-100) var(--space-300);
     font: var(--typo-label-xs);
     font-weight: var(--font-weight-700);
-    color: var(--color-fg-quiet);
+    color: var(--color-fg-subtle);
 
     ~ .docs-label {
       margin-top: var(--space-600);
@@ -206,7 +222,7 @@
   align-items: center;
 
   .docs-label {
-    color: var(--color-fg-quiet);
+    color: var(--color-fg-subtle);
     font: var(--typo-label-xs);
     font-weight: var(--font-weight-700);
   }
@@ -724,14 +740,14 @@ h3.docs-heading {
 }
 
 /* 컴포넌트 실행 안내 */
-.docs-script {
+.docs-script, .docs-accessibility {
   margin-block-start: var(--space-1400);
   padding: clamp(var(--space-400), 3vw, var(--space-800));
   border: var(--stroke-width-sm) solid var(--color-primary-soft-stroke);
   border-radius: var(--radius-lg);
   background: var(--color-surface-default);
 
-  .docs-heading {
+  &.docs-script .docs-heading {
     display: flex;
     align-items: center;
     gap: var(--space-250);

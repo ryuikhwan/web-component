@@ -130,3 +130,15 @@
     <dd>열기와 닫기는 Popover API를 사용합니다. 지원하지 않으면 설명을 본문에 표시하고, CSS 앵커 위치 지정을 지원하지 않으면 화면 가운데에 표시합니다. 클릭형은 바깥 클릭, <code class="docs-code">Escape</code>, 닫기 버튼으로 닫습니다.</dd>
   </dl>
 </section>
+
+<section class="docs-block docs-accessibility">
+  <h2 class="docs-heading" id="accessibility">접근성 지침</h2>
+  <dl>
+    <dt>설명 연결</dt>
+    <dd>버튼 자체에 동작을 알 수 있는 이름을 제공하세요. 호버형은 <code class="docs-code">aria-describedby</code>로 추가 설명을 연결합니다. 필수 안내는 본문에도 표시하고 링크나 버튼은 호버형 설명 안에 넣지 마세요.</dd>
+    <dt>키보드와 포인터</dt>
+    <dd>키보드 포커스와 마우스 오버로 설명이 열리고, 설명 위로 포인터를 옮겨도 유지되는지 확인하세요. <code class="docs-code">Escape</code>로 포커스를 옮기지 않고 닫을 수 있어야 합니다.</dd>
+    <dt>터치와 닫기</dt>
+    <dd>터치 화면이나 상호작용이 필요한 내용은 클릭형을 사용하세요. 닫기 버튼에 이름을 제공하고 키보드로 열고 닫은 뒤 원래 버튼에서 조작을 이어갈 수 있는지 확인합니다.</dd>
+  </dl>
+</section>
