@@ -1,4 +1,5 @@
 :root {
+  --docs-hint-icon: url("../../assets/icons/library/origin/error-warning-line.svg");
   --docs-touch-size: 44px;
 }
 
@@ -27,7 +28,7 @@
   .docs-header__inner {
     display: flex;
     align-items: center;
-    gap: var(--space-600);
+    gap: var(--space-section-gap);
     block-size: 100%;
     padding-inline: var(--space-900);
   }
@@ -63,7 +64,7 @@
 
   .docs-header__nav {
     margin-inline: auto;
-    gap: var(--space-600);
+    gap: var(--space-section-gap);
 
     a {
       font: var(--typo-body-sm);
@@ -128,7 +129,7 @@
     color: var(--color-fg-subtle);
 
     ~ .docs-label {
-      margin-top: var(--space-600);
+      margin-top: var(--space-section-gap);
     }
   }
 
@@ -310,7 +311,7 @@ h3.docs-heading {
   padding: var(--static-size-3) calc(var(--space-350) / 2);
   margin-block: var(--space-50);
   border-radius: var(--radius-xs);
-  font: var(--font-size-compact)/var(--line-height-normal) ui-monospace, monospace;
+  font: var(--font-weight-semibold) var(--font-size-compact)/var(--line-height-normal) ui-monospace, monospace;
   color: var(--color-fg-default);
 }
 
@@ -392,7 +393,7 @@ h3.docs-heading {
 
 @media (max-width: 960px) {
   :root {
-    --docs-gutter: max(5vw, (100vw - 760px) / 2);
+    --docs-gutter: max(var(--space-page-inline), 5vw, (100vw - 760px) / 2);
   }
 
   .docs-layout, .docs-header .docs-header__inner {
@@ -472,10 +473,51 @@ h3.docs-heading {
   margin-block-start: var(--space-400);
 }
 
+.docs-note {
+  padding: var(--space-component-gap) var(--space-400);
+  margin-block-start: var(--space-component-gap);
+  border-radius: var(--radius-md);
+  background: var(--color-neutral-soft);
+  color: var(--color-fg-muted);
+  font: var(--typo-body-compact);
+  overflow-wrap: anywhere;
+}
+
+.docs-checker {
+  display: block;
+  inline-size: var(--el-size-l3);
+  max-inline-size: 100%;
+  border-radius: var(--radius-xs);
+  background: repeating-conic-gradient(var(--color-surface-default) 0 25%, var(--color-neutral-solid-hover) 0 50%) 0 0 / var(--space-300) var(--space-300);
+}
+
+.docs-track {
+  display: block;
+  inline-size: var(--el-size-l3);
+  max-inline-size: 100%;
+  padding-block-end: var(--space-text-gap);
+  border-block-end: var(--stroke-width-md) solid var(--color-primary-stroke);
+}
+
 .docs-hint {
+  &::before {
+    content: "";
+    display: inline-block;
+    inline-size: var(--el-size-t4);
+    block-size: var(--el-size-t4);
+    margin-inline-end: var(--space-text-gap);
+    vertical-align: middle;
+    background: currentColor;
+    mask: var(--docs-hint-icon) center / contain no-repeat;
+  }
+
+  .docs-code {
+    font-size: inherit;
+  }
+
   margin-block-start: var(--space-400);
   color: var(--color-fg-subtle);
-  font: var(--typo-body-sm);
+  font-size: var(--font-size-2xs);
 }
 
 .docs-reference {
@@ -569,6 +611,8 @@ h3.docs-heading {
   }
 
   &[data-kind="radius"] {
+    inline-size: var(--static-size-64);
+    block-size: var(--static-size-64);
     border-radius: var(--sample);
   }
 
@@ -778,11 +822,7 @@ h3.docs-heading {
   margin-block-start: var(--space-1400);
   padding: clamp(var(--space-400), 3vw, var(--space-800));
   border-radius: var(--radius-lg);
-  background: color-mix(in srgb, var(--color-informative-soft) 55%, var(--color-surface-default));
-
-  &.docs-script {
-    background: color-mix(in srgb, var(--color-warning-soft) 55%, var(--color-surface-default));
-  }
+  background: var(--color-informative-soft);
 
   .docs-heading {
     display: flex;
@@ -850,27 +890,12 @@ h3.docs-heading {
   }
 }
 
-#theme::after {
-  inline-size: var(--static-size-6);
-  block-size: var(--static-size-6);
-}
+.docs-header__actions .el-dropdown {
+  --dropdown-indicator-size: var(--el-size-t4);
 
-.docs-header__actions .el-dropdown > .content {
-  min-inline-size: min(calc(2 * var(--static-size-64)), 100dvw - 2 * var(--dd-edge));
-
-  .item[aria-current="true"] {
-    text-decoration: none;
+  > .content {
+    min-inline-size: min(calc(2 * var(--static-size-64)), 100dvw - 2 * var(--dropdown-edge));
   }
-}
-
-.docs-header__actions .item[aria-current="true"]::after {
-  content: "";
-  margin-inline-start: auto;
-  inline-size: var(--space-150);
-  block-size: var(--space-250);
-  border: solid currentColor;
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
 }
 
 .docs-theme-grid {

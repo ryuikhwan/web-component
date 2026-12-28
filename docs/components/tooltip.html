@@ -2,10 +2,10 @@
   <h1 class="docs-content__title">Tooltip</h1>
   <p class="docs-desc">버튼이나 링크를 가리키거나 키보드로 초점을 옮겼을 때 짧은 설명을 보여줍니다. 필수 정보는 본문에도 표시하세요.</p>
 </hgroup>
+<p class="docs-note">공통 스타일 다음에 <code class="docs-code">components/component.css</code>와 <code class="docs-code">components/component.js</code>를 한 번 연결합니다. 닫기 아이콘은 라이브러리의 선택 CSS를 연결하세요. 트리거와 설명은 <code class="docs-code">.el-tooltip</code>의 바로 아래에 둡니다.</p>
 
 <div class="docs-block">
   <h2 class="docs-heading" id="usage">사용법과 속성</h2>
-  <p class="docs-desc">공통 스타일 다음에 <code class="docs-code">components/component.css</code>와 <code class="docs-code">components/component.js</code>를 한 번 연결합니다. 닫기 아이콘은 라이브러리의 선택 CSS를 연결하세요. 트리거와 설명은 <code class="docs-code">.el-tooltip</code>의 바로 아래에 둡니다.</p>
   <dl class="docs-options">
     <dt class="docs-options__term"><code class="docs-code">data-trigger</code></dt>
     <dd class="docs-options__desc"><code class="docs-code">hover<span class="el-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code> · <code class="docs-code">click</code></dd>
@@ -118,13 +118,13 @@
 <div class="docs-block">
   <h2 class="docs-heading" id="rtl">RTL</h2>
   <p class="docs-desc">화면 기준 좌우는 <code class="docs-code">left</code>, <code class="docs-code">right</code>로 지정합니다. 글 방향을 따르는 <code class="docs-code">start</code>와 <code class="docs-code">end</code>는 RTL에서 각각 오른쪽과 왼쪽을 우선합니다. 공간이 부족하면 실제 표시 위치가 바뀔 수 있습니다.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-tooltip" dir="rtl" data-position="start" data-arrow&gt;
-  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;start&lt;/span&gt;&lt;/button&gt;
-  &lt;div class="content" popover="hint" role="tooltip"&gt;오른쪽 우선&lt;/div&gt;
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-tooltip" dir="rtl" lang="ar" data-position="start" data-arrow&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;البداية&lt;/span&gt;&lt;/button&gt;
+  &lt;div class="content" popover="hint" role="tooltip"&gt;على اليمين أولاً&lt;/div&gt;
 &lt;/div&gt;
-&lt;div class="el-tooltip" dir="rtl" data-position="end" data-arrow&gt;
-  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;end&lt;/span&gt;&lt;/button&gt;
-  &lt;div class="content" popover="hint" role="tooltip"&gt;왼쪽 우선&lt;/div&gt;
+&lt;div class="el-tooltip" dir="rtl" lang="ar" data-position="end" data-arrow&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;النهاية&lt;/span&gt;&lt;/button&gt;
+  &lt;div class="content" popover="hint" role="tooltip"&gt;على اليسار أولاً&lt;/div&gt;
 &lt;/div&gt;</code></pre></article>
 </div>
 

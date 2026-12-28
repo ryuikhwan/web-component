@@ -4,7 +4,7 @@
 
 ## 연결
 
-MPA와 SPA 모두 공통 스타일 다음에 `components/component.css`와 `<script type="module" src="components/component.js"></script>`를 한 번 연결한다. 개별 사용은 Button CSS, Dropdown CSS, Dropdown JS 모듈 순이다. 사용하는 Icon, Badge, Button Group의 개별 스타일과 아이콘 매핑도 연결한다. JS가 없는 페이지에는 [문서 예제](../../docs/components/dropdown.html)의 details와 summary를 사용한다.
+MPA와 SPA 모두 공통 스타일 다음에 `components/component.css`와 `<script type="module" src="components/component.js"></script>`를 한 번 연결한다. 개별 사용은 Button CSS, Dropdown CSS, Dropdown JS 모듈 순이다. 사용하는 Icon, Badge, Button Group의 개별 스타일과 아이콘 매핑도 연결한다. JS가 없는 페이지에는 [문서 예제](../../docs/components/dropdown.html)의 Native Popover 또는 Details를 사용한다. Native Popover는 data-native와 popovertarget으로 브라우저에 열기·닫기를 맡긴다. CSS 앵커 미지원 시 화면 중앙에 표시한다. Popover API 자체가 없는 브라우저의 무스크립트 환경에는 details를 사용한다.
 
 ```html
 <div class="el-dropdown" data-indicator>
@@ -27,10 +27,14 @@ MPA와 SPA 모두 공통 스타일 다음에 `components/component.css`와 `<scr
 | data-size | md | xs, sm, md, lg, xl의 항목 최소 높이는 24, 28, 32, 40, 48px이다. |
 | data-width | auto | trigger는 버튼 너비, full은 루트 너비와 위치를 사용한다. |
 | data-close | auto | outside는 항목 실행 후 유지하고 manual은 외부 클릭에도 유지한다. 트리거 재클릭과 Escape로 닫는다. |
+| data-check | 생략 | aria-current 항목 끝에 체크 아이콘을 배치한다. |
+| data-native | 생략 | 브라우저의 기본 팝오버로 제어한다. |
 | data-indicator | 생략 | 단일 버튼 끝에 펼침 표시를 추가한다. |
 | data-arrow | 생략 | 실제 배치 방향에 맞춰 패널 화살표를 그린다. |
 | data-full-size | 생략 | 루트와 트리거 영역이 가용 너비를 채운다. |
 
+- .content의 data-color로 역할별 soft 배경을 적용한다. role="separator" 구분선은 패널 너비를 채운다.
+- `--dropdown-indicator-icon`, `--dropdown-selected-icon`은 mask용 이미지 URL이다. 각각 `--dropdown-indicator-size`, `--dropdown-selected-size`로 크기를 조절한다. 기본 이미지는 Origin의 arrow-down-s-line.svg와 check-line.svg다. 항목 간격은 `--dropdown-item-gap`이다.
 - `--el-dropdown-width`는 자동 너비를, `--el-dropdown-max-height`는 최대 높이를 조정한다. 화면에 남은 공간이 더 작으면 내부 스크롤을 사용한다.
 - 직접 자식인 트리거 버튼과 `.content`를 하나씩 둔다. Split Button은 루트 안에 `.el-button-group`을 두고 옵션 버튼에만 `data-dropdown-trigger`를 붙인다. 그 버튼에 장식용 `span.indicator`를 넣고 접근 가능한 이름을 제공한다.
 - 항목은 `li > button.item` 또는 `li > a.item`을 사용한다. `.label`, `.description`, `kbd.shortcut`, 아이콘, 배지, 로딩을 조합한다. 제목은 `li.title`, 구분선은 `li.divider[role=separator]`다.

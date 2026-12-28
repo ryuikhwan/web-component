@@ -22,6 +22,7 @@ README의 공통 스타일과 `button.css`를 연결합니다. `button.css`는 `
 | data-variant | solid | solid, outline, ghost, text, link. link는 시각적 표현이며 요소의 의미를 바꾸지 않습니다. |
 | data-color | primary | primary, brand, secondary, neutral, inverse, positive, negative, warning, informative |
 | data-size | md | 2xs, xs, sm, md, lg, xl 순서로 20, 24, 28, 32, 40, 48px |
+| data-orientation | horizontal | vertical은 일반 버튼의 아이콘과 라벨 또는 두 라벨을 세로로 쌓고 내용에 맞춰 높이를 늘립니다. |
 | data-shape | rounded | rounded, square, pill, circle(아이콘 전용) |
 | data-icon-only | 생략 | 아이콘 전용 버튼의 폭을 높이에 맞춥니다. aria-label로 동작을 설명하세요. |
 | data-full-size | 없음 | 부모 너비를 채웁니다. |

@@ -1,6 +1,6 @@
 # Loading
 
-MPA와 SPA 모두 공통 스타일 다음에 `components/loading/loading.css` 또는 통합 `components/component.css`를 한 번 연결합니다. JS 초기화와 전용 이벤트는 없습니다.
+MPA와 SPA 모두 공통 스타일 다음에 `components/loading/loading.css` 또는 통합 `components/component.css`를 한 번 연결합니다. 일반 표시는 CSS로 동작합니다. spinner는 회전하는 고리, dots는 세 점, ring은 중심에서 퍼지는 파동입니다.
 
 ```html
 <span role="status"><span class="el-loading" aria-hidden="true"></span> 불러오는 중</span>
@@ -27,3 +27,9 @@ RTL에서는 `dots`가 오른쪽부터 순서대로 움직입니다. 스피너�
 - **진행 안내** ‘파일 업로드 중’처럼 작업을 밝히고 로딩 모양은 `aria-hidden="true"`로 중복 낭독을 막으세요. 갱신 영역 밖에 `role="status"`를 미리 두고 시작할 때 문구를 갱신합니다.
 - **완료와 실패** 갱신하는 영역에 `aria-busy="true"`를 설정하세요. 성공과 실패 모두 처리가 끝나면 속성을 해제하고 진행 표시를 제거합니다. 상태 영역에 결과를 알리고 실패 시 재시도 방법을 제공합니다.
 - **움직임과 포커스** 동작 줄이기 설정에서는 세 모양이 모두 정지합니다. 움직임 없이도 진행 상태가 전달되는지 확인하고 로딩 표시로 키보드 포커스를 옮기지 마세요.
+
+## 전체 화면 표시
+
+`dialog.el-loading-overlay`를 `showModal()`로 열면 배경은 비활성화되고 스크롤은 잠깁니다. `open` 속성만 직접 설정하면 모달이 되지 않습니다. 명령 버튼에 `command="show-modal"`과 대화상자 ID를 가리키는 `commandfor`를 지정하세요. 선언형 명령 미지원 환경에는 통합 모듈 또는 loading.js를 연결합니다. 흐림 미지원 환경에서도 반투명 배경은 유지됩니다.
+
+작업 상태는 이름이 있는 대화상자 안에서 알립니다. 취소와 Escape가 실제 요청 중단으로 이어지도록 처리하고 완료·실패·화면 이탈 시 열린 대화상자를 닫으세요. 닫은 뒤 원래 버튼으로 초점이 돌아오는지 확인하세요.

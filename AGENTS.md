@@ -1,13 +1,12 @@
 # YOUI 작업 원칙
 
 - 저장소 루트가 배포 루트다. 구조와 빠른 시작은 README.md를 따른다. 비어 있는 컴포넌트 폴더는 다음 구현을 위한 자리다.
-- 새 컴포넌트와 공개 속성 변경에는 [컴포넌트 속성 설계 지침](component-guidelines.md)을 적용한다.
 - 별도 요청이 없으면 재사용 코드의 클래스, 이벤트, ID, API, 내부 식별자에 서비스명을 붙이지 않는다. 클래스는 el- 접두사를 사용한다.
 - 기존 마크업과 data-* 계약을 우선한다. 컴포넌트마다 components/<name>/에 CSS, 필요한 JS, 한국어 명세를 두고 docs/components/<name>.html에 복사 가능한 예제를 둔다.
 - MPA, SPA, 폐쇄망에서 빌드나 패키지 설치 없이 사용한다. 네이티브 HTML과 CSS를 우선하고 필요한 동작만 표준 JS로 구현한다. 동적 삽입과 속성 변경에 별도 초기화를 요구하지 않는다.
 - 최신 안정판 Chrome, Edge, Firefox, Safari(iOS 포함)에서 공통으로 지원하는 최신 표준 CSS와 브라우저 API를 우선 사용한다. Chromium 전용 기능은 가급적 피하고, 꼭 필요하면 선택적 개선에만 쓴다. 먼저 공통 기능으로 동작과 접근성을 보장한 뒤 CSS는 `@supports`, JS는 브라우저 이름 대신 기능 감지로 분기한다. 지원·미지원 경로를 모두 검증하고 차이와 대체 동작을 컴포넌트 명세와 문서에 적는다. 새 기능을 도입하기 전에 MDN 호환성 표나 Web Platform Baseline으로 지원 범위를 확인한다.
 - 모든 컴포넌트는 HTML dir을 상속하고 CSS 논리 속성을 우선한다. RTL에서도 DOM 순서를 유지하며 방향 아이콘과 물리 좌표는 별도로 검토한다. 문서에 RTL 예제를 넣고 양방향 배치와 키보드·터치 동작을 검증한다.
-- 포커스 링은 Tab 등 키보드로 초점을 옮길 때만 표시하고 클릭이나 터치로 초점이 가면 표시하지 않는다. 입력 방식 판별은 scripts/focus-ring.js와 styles/base.css가 맡는다.
+- 키보드 포커스는 CSS :focus-visible과 브라우저 기본 입력 방식 판정을 사용한다. 포커스 표시를 전역으로 숨기지 않는다.
 - 폼 제출, 포커스, 키보드 동작과 접근 가능한 이름을 유지한다. 상태별 기준 속성, 업무 코드가 관리할 값과 이벤트를 문서에 적는다.
 - 직접 작성하는 CSS는 공백 두 칸과 선언당 한 줄을 사용한다. 컴포넌트 변수를 먼저 두고 레이아웃, 크기와 간격, 테두리와 색상, 타이포그래피, 전환 순으로 작성한다. 하위 요소와 상태는 CSS Nesting으로 묶고 기존 역할 토큰을 우선한다.
 - 기본 컨트롤 md는 32px이다. 길이 원본은 --static-size-*, 모션 시간은 fast, normal, slow 세 단계다. 동작 줄이기 설정을 존중한다.
@@ -20,7 +19,7 @@
 ## 현재 구성과 문서 계약
 
 - 개편 전 구현은 설계 참고용이다. 현재 배포 경로와 동작은 루트 README, components/<name>/<name>.md, 실제 CSS와 JS를 함께 확인한다. 구현이 끝난 항목은 Button, Button Group, Dropdown, Tab, Icon, Tooltip, Badge, Loading이다.
-- 스타일은 token.css → base.css → color-semantic.css → theme.css → component.css 순서다. 파일 아이콘의 매핑은 별도로 연결한다. 통합 component.js에는 실제 동작이 필요한 모듈만 등록한다. Button, Button Group, Icon, Badge, Loading에는 실행 JS를 추가하지 않는다.
+- 스타일은 token.css → base.css → color-semantic.css → theme.css → component.css 순서다. 파일 아이콘의 매핑은 별도로 연결한다. 통합 component.js에는 실제 동작이 필요한 모듈만 등록한다. Button, Button Group, Icon, Badge, Loading의 일반 표시에는 실행 JS를 추가하지 않는다. 전체 화면 Loading만 선언형 대화상자 명령의 대체 모듈을 사용한다.
 - Button의 보이는 문구는 button의 span.label 또는 input의 value에 두고 아이콘 전용 버튼에는 aria-label을 제공한다. 기본 본문은 14px이며 브랜드와 주요 동작의 색상은 별도로 관리한다.
 - Button은 네이티브 폼과 disabled를 보존한다. data-loading은 표시만 담당한다. 향후 토글을 구현할 때 aria-pressed="mixed"는 외부 지정값으로만 받고 선택 상태와 같은 모양을 유지한다. 클릭 후 true로 전환하며 추가 속성이나 아이콘을 만들지 않는다.
 - 설명의 속성, 값, 단위와 파일 경로는 code.docs-code로 표시한다. 실행하지 않는 설치 예제는 pre[data-language] > code로 작성한다.
@@ -42,3 +41,52 @@
 3. 실행 JS가 있으면 접근성 지침 앞에 Tooltip의 .docs-script 구조로 Script 박스를 둔다. 한국어로 파일 연결, 자동 동작, 서비스 책임, 키보드와 터치, 브라우저 대체 동작을 적는다. JS가 없으면 그 사실을 사용법에 적는다.
 4. 명세에는 MPA와 SPA의 적용 방법, 공개 속성, 이벤트, 비동기 갱신 및 실패 복구, 확인 항목을 함께 갱신한다. 계획한 기능과 구현된 기능을 구분한다.
 5. Foundation은 docs.js에서 실제 CSS 선언과 활성 테마의 값을 읽고 docs/styles/docs.css에서 .docs-table과 미리보기를 관리한다. 토큰은 var(--이름), 아이콘은 data-name 값만 복사한다. CSS와 다른 매핑을 문서에 중복 작성하지 않는다.
+
+## 컴포넌트 속성 설계 지침
+
+속성 하나는 한 가지 선택을 담당합니다. 같은 값을 다른 컴포넌트에서도 같은 의미로 사용합니다. 각 컴포넌트는 필요한 속성과 값만 지원하고 기본값은 개별 명세에 기록합니다.
+
+### 속성을 고르는 기준
+
+| 질문 | 속성 | 예 |
+| --- | --- | --- |
+| 표시할 정보나 동작의 종류가 달라지나요? | `data-type` | Badge의 label, count, dot 또는 Dropdown의 menu |
+| 같은 기능을 어떤 스타일로 표현하나요? | `data-variant` | Button의 solid, outline, ghost, text, link 또는 Loading의 spinner, dots, ring |
+| 모서리와 외곽 형태가 어떻게 달라지나요? | `data-shape` | square, rounded, pill, circle |
+| 선택한 스타일 안에서 강조 강도를 조절하나요? | `data-tone` | Tab의 button 스타일 안에서 solid, soft |
+| 자식 요소를 어떻게 묶나요? | `data-layout` | Button Group의 attached, separated |
+| 색상 역할과 크기는 무엇인가요? | `data-color`, `data-size` | primary, neutral과 sm, md |
+| 배치 축과 정렬은 어떻게 정하나요? | `data-orientation`, `data-align` | horizontal, vertical과 start, center, end |
+| 어디에서 어떻게 열리나요? | `data-position`, `data-trigger` | bottom, start와 click, hover |
+
+- Button과 Badge에서 solid와 soft처럼 표현 방식 자체를 선택할 때는 지원되는 `data-variant`를 사용합니다. Tab은 text, line, lift, button 중 button을 고른 뒤에만 `data-tone`을 적용합니다.
+- square는 직각, rounded는 크기에 따른 모서리 반경, pill은 양 끝이 둥근 모양입니다. circle은 폭과 높이가 같은 아이콘 전용 버튼에 사용합니다.
+- 플래그는 속성의 존재로 켭니다. 끌 때는 속성을 제거하세요. 예를 들어 `data-border="false"`도 테두리를 표시합니다.
+- Button Group의 `data-layout`과 각 버튼의 `data-variant`는 독립적입니다. Tab 루트의 `data-border`는 line의 기준선을, 직계 자식 .content의 `data-border`는 패널 테두리를 표시합니다.
+
+### 상태와 접근성
+
+네이티브 요소의 type, disabled, readonly, hidden을 우선합니다. 탭 선택은 aria-selected, 토글 버튼은 aria-pressed, 펼침은 aria-expanded, 현재 위치는 aria-current로 관리합니다. ARIA 값은 해당 역할에 맞게 true 또는 false로 갱신합니다.
+
+`data-loading`은 진행 표시를 제어합니다. 중복 실행을 막을 때는 disabled를 함께 적용하고 처리 영역에는 aria-busy를 지정합니다. 아이콘 전용 버튼은 aria-label이나 aria-labelledby로 이름을 제공하고 장식 아이콘은 aria-hidden="true"로 숨깁니다.
+
+### 기존 마크업 변경표
+
+| 대상 | 이전 | 현재 |
+| --- | --- | --- |
+| Button | `data-shape="icon-square"` | `data-icon-only data-shape="square"` |
+| Button | `data-shape="icon-rounded"` | `data-icon-only data-shape="rounded"` |
+| Button | `data-shape="icon-circle"` | `data-icon-only data-shape="circle"` |
+| Button Group | `data-variant="attached"` | `data-layout="attached"` 또는 생략 |
+| Button Group | `data-variant="separated"` | `data-layout="separated"` |
+| Tab .content | `data-variant="rounded"` | `data-border data-shape="rounded"` |
+| Tab .content | `data-variant="square"` | `data-border data-shape="square"` |
+
+기존 페이지에 복사한 HTML과 동적 생성 코드, 사용자 정의 CSS의 선택자도 함께 변경하세요. 그룹 안의 개별 버튼과 Tab 루트의 data-variant는 유지합니다.
+
+### 작성과 검증
+
+클래스는 el-로 시작하고 속성 값과 이벤트는 소문자와 하이픈을 사용합니다. 재사용 코드에 서비스명을 넣지 않습니다. 역할별 색상과 크기 토큰을 사용하고 모드, 테마, RTL, 키보드 포커스, 터치, 동작 줄이기를 확인합니다. 공개 속성을 바꾸면 명세, 문서 예제, 생성되는 마크업과 변경표를 함께 갱신합니다.
+
+- CSS 변수는 컴포넌트명과 역할을 풀어 쓴다. 의미를 추측해야 하는 약어는 피한다. 마크업으로 교체할 수 없는 화살표와 상태 아이콘은 컴포넌트 상단에 크기와 이미지 등 사용자 정의 변수를 선언하고 명세에 기록한다.
+- 문서 제목 아래에는 개념과 용도를 쓰고 설치와 사용 안내는 별도 .docs-note에 둔다. RTL 예제는 아랍어와 lang="ar"를 사용한다.

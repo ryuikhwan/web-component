@@ -2,11 +2,13 @@
   <h1 class="docs-content__title">Tab</h1>
   <p class="docs-desc">관련 콘텐츠를 한 영역에서 전환합니다. 페이지 이동에는 링크를, 목록 필터에는 선택 컨트롤을 사용하세요.</p>
 </hgroup>
+<p class="docs-note">공통 스타일 다음에 <code class="docs-code">components/component.css</code>와 모듈 <code class="docs-code">components/component.js</code>를 한 번 연결하세요. 스크롤 버튼에는 Origin 아이콘 매핑이 필요합니다.</p>
 
 <div class="docs-block">
   <h2 class="docs-heading" id="usage">사용법과 속성</h2>
-  <p class="docs-desc">공통 스타일 다음에 <code class="docs-code">components/component.css</code>와 모듈 <code class="docs-code">components/component.js</code>를 한 번 연결하세요. 스크롤 버튼에는 Origin 아이콘 매핑이 필요합니다.</p>
   <dl class="docs-options">
+    <dt class="docs-options__term"><code class="docs-code">data-position</code></dt>
+    <dd class="docs-options__desc">세로 탭 메뉴를 <code class="docs-code">start</code> 기본 또는 <code class="docs-code">end</code>에 배치합니다. RTL에서는 좌우가 바뀝니다.</dd>
     <dt class="docs-options__term"><code class="docs-code">data-variant</code></dt>
     <dd class="docs-options__desc"><code class="docs-code">text</code> 기본 · <code class="docs-code">line</code> · <code class="docs-code">lift</code> · <code class="docs-code">button</code></dd>
     <dt class="docs-options__term"><code class="docs-code">data-shape</code></dt>
@@ -22,7 +24,7 @@
     <dt class="docs-options__term"><code class="docs-code">data-overflow</code></dt>
     <dd class="docs-options__desc"><code class="docs-code">scroll</code> 기본 · <code class="docs-code">wrap</code></dd>
     <dt class="docs-options__term"><code class="docs-code">data-controls</code></dt>
-    <dd class="docs-options__desc">넘칠 때만 이전·다음 스크롤 버튼을 표시합니다.</dd>
+    <dd class="docs-options__desc">넘칠 때만 원형 이전·다음 버튼을 표시합니다. 양 끝에서는 반대쪽 끝으로 이동하며 선택은 유지됩니다.</dd>
     <dt class="docs-options__term"><code class="docs-code">data-border</code></dt>
     <dd class="docs-options__desc"><code class="docs-code">line</code>에 전체 기준선을 추가합니다.</dd>
     <dt class="docs-options__term"><code class="docs-code">data-align</code></dt>
@@ -342,7 +344,7 @@
 
 <div class="docs-block">
   <h2 class="docs-heading" id="scroll">Scroll</h2>
-  <p class="docs-desc">터치로 밀거나 방향키로 이동하세요. 가장자리가 흐리면 해당 방향에 더 많은 탭이 있습니다. 컨트롤은 선택을 유지하고 목록만 이동합니다.</p>
+  <p class="docs-desc">터치로 밀거나 방향키로 이동하세요. 가장자리가 흐리면 해당 방향에 더 많은 탭이 있습니다. 스크롤바를 끌어 이동할 수도 있습니다. 화살표 버튼은 선택을 유지한 채 목록만 이동하며 끝에서는 반대편으로 돌아갑니다.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-tab" data-variant="line" style="max-inline-size: 22rem"&gt;
   &lt;div class="list" role="tablist" aria-label="주문 상태"&gt;
     &lt;button type="button" role="tab" aria-selected="true"&gt;&lt;span class="label"&gt;전체&lt;/span&gt;&lt;/button&gt;
@@ -429,9 +431,9 @@
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="vertical">Vertical</h2>
+  <h2 class="docs-heading" id="vertical">Vertical · Start</h2>
   <p class="docs-desc"><code class="docs-code">--el-tab-max-height</code>로 메뉴 높이를 제한합니다. 세로 <code class="docs-code">wrap</code>은 한 열에 모두 펼칩니다.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-tab" data-orientation="vertical" data-variant="line" data-border data-controls style="--el-tab-max-height: 8rem"&gt;
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-tab" data-orientation="vertical" data-position="start" data-variant="line" data-border data-controls style="--el-tab-max-height: 8rem"&gt;
   &lt;div class="list" role="tablist" aria-label="주문 상태"&gt;
     &lt;button type="button" role="tab" aria-selected="true"&gt;&lt;span class="label"&gt;전체&lt;/span&gt;&lt;/button&gt;
     &lt;button type="button" role="tab" aria-selected="false"&gt;&lt;span class="label"&gt;결제대기&lt;/span&gt;&lt;/button&gt;
@@ -458,6 +460,49 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre></article>
   <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-tab" data-orientation="vertical" data-variant="lift"&gt;
+  &lt;div class="list" role="tablist" aria-label="주문 상태"&gt;
+    &lt;button type="button" role="tab" aria-selected="true"&gt;&lt;span class="label"&gt;전체&lt;/span&gt;&lt;/button&gt;
+    &lt;button type="button" role="tab" aria-selected="false"&gt;&lt;span class="label"&gt;진행중&lt;/span&gt;&lt;/button&gt;
+    &lt;button type="button" role="tab" aria-selected="false"&gt;&lt;span class="label"&gt;완료&lt;/span&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="content" data-border data-shape="rounded"&gt;
+    &lt;div role="tabpanel"&gt;전체 내역&lt;/div&gt;
+    &lt;div role="tabpanel" hidden&gt;진행중 내역&lt;/div&gt;
+    &lt;div role="tabpanel" hidden&gt;완료 내역&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></article>
+</div>
+
+<div class="docs-block">
+  <h2 class="docs-heading" id="vertical-end">Vertical · End</h2>
+  <p class="docs-desc">왼쪽에서 오른쪽으로 읽는 화면에서 메뉴를 콘텐츠 오른쪽에 둡니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-tab" data-orientation="vertical" data-position="end" data-variant="line" data-border data-controls style="--el-tab-max-height: 8rem"&gt;
+  &lt;div class="list" role="tablist" aria-label="주문 상태"&gt;
+    &lt;button type="button" role="tab" aria-selected="true"&gt;&lt;span class="label"&gt;전체&lt;/span&gt;&lt;/button&gt;
+    &lt;button type="button" role="tab" aria-selected="false"&gt;&lt;span class="label"&gt;결제대기&lt;/span&gt;&lt;/button&gt;
+    &lt;button type="button" role="tab" aria-selected="false"&gt;&lt;span class="label"&gt;결제완료&lt;/span&gt;&lt;/button&gt;
+    &lt;button type="button" role="tab" aria-selected="false"&gt;&lt;span class="label"&gt;배송준비&lt;/span&gt;&lt;/button&gt;
+    &lt;button type="button" role="tab" aria-selected="false"&gt;&lt;span class="label"&gt;배송중&lt;/span&gt;&lt;/button&gt;
+    &lt;button type="button" role="tab" aria-selected="false"&gt;&lt;span class="label"&gt;배송완료&lt;/span&gt;&lt;/button&gt;
+    &lt;button type="button" role="tab" aria-selected="false"&gt;&lt;span class="label"&gt;구매확정&lt;/span&gt;&lt;/button&gt;
+    &lt;button type="button" role="tab" aria-selected="false"&gt;&lt;span class="label"&gt;교환신청&lt;/span&gt;&lt;/button&gt;
+    &lt;button type="button" role="tab" aria-selected="false"&gt;&lt;span class="label"&gt;반품처리&lt;/span&gt;&lt;/button&gt;
+    &lt;button type="button" role="tab" aria-selected="false"&gt;&lt;span class="label"&gt;환불완료&lt;/span&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="content" data-border data-shape="square"&gt;
+    &lt;div role="tabpanel"&gt;전체 내역&lt;/div&gt;
+    &lt;div role="tabpanel" hidden&gt;결제대기 내역&lt;/div&gt;
+    &lt;div role="tabpanel" hidden&gt;결제완료 내역&lt;/div&gt;
+    &lt;div role="tabpanel" hidden&gt;배송준비 내역&lt;/div&gt;
+    &lt;div role="tabpanel" hidden&gt;배송중 내역&lt;/div&gt;
+    &lt;div role="tabpanel" hidden&gt;배송완료 내역&lt;/div&gt;
+    &lt;div role="tabpanel" hidden&gt;구매확정 내역&lt;/div&gt;
+    &lt;div role="tabpanel" hidden&gt;교환신청 내역&lt;/div&gt;
+    &lt;div role="tabpanel" hidden&gt;반품처리 내역&lt;/div&gt;
+    &lt;div role="tabpanel" hidden&gt;환불완료 내역&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></article>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-tab" data-orientation="vertical" data-position="end" data-variant="lift"&gt;
   &lt;div class="list" role="tablist" aria-label="주문 상태"&gt;
     &lt;button type="button" role="tab" aria-selected="true"&gt;&lt;span class="label"&gt;전체&lt;/span&gt;&lt;/button&gt;
     &lt;button type="button" role="tab" aria-selected="false"&gt;&lt;span class="label"&gt;진행중&lt;/span&gt;&lt;/button&gt;
@@ -587,7 +632,7 @@
   &lt;/div&gt;
   &lt;div class="content" data-border data-shape="rounded"&gt;
     &lt;div role="tabpanel"&gt;
-      &lt;div class="el-tab" data-variant="button" data-tone="soft"&gt;
+      &lt;div class="el-tab" data-variant="button" data-tone="soft" data-size="xs"&gt;
         &lt;div class="list" role="tablist" aria-label="주문 상태"&gt;
           &lt;button type="button" role="tab" aria-selected="true"&gt;&lt;span class="label"&gt;전체&lt;/span&gt;&lt;/button&gt;
           &lt;button type="button" role="tab" aria-selected="false"&gt;&lt;span class="label"&gt;진행중&lt;/span&gt;&lt;/button&gt;

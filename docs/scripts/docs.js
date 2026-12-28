@@ -128,16 +128,16 @@ function buildToc() {
 // CSSOM에서 실제 선언을 읽고 활성 테마의 계산값을 함께 표시합니다.
 const tokenSections = [
   ['static-size', 'Static Size', '다른 크기 토큰이 참조하는 픽셀 원본입니다. 컴포넌트에는 용도가 맞는 역할 변수를 우선합니다.'],
-  ['el-size', '컨트롤 크기', '버튼과 입력 요소의 높이 기준입니다. 기본 md는 --el-size-m을 사용합니다.'],
-  ['space', '간격', '패딩과 요소 사이 간격에 씁니다. 숫자 100은 4px입니다. 공통 레이아웃은 용도별 변수부터 선택하세요.'],
-  ['radius', '모서리', '버튼과 카드의 border-radius에 적용합니다. full은 양 끝을 둥글게 만듭니다.'],
-  ['stroke', '선 두께', '테두리 두께입니다. 색상은 시맨틱 stroke 변수를 함께 사용합니다.'],
-  ['focus', '포커스', '키보드 포커스 윤곽선의 두께와 요소에서 떨어진 거리입니다.'],
-  ['opacity', '불투명도', '요소 전체의 투명도를 조정합니다. 실제 비활성화에는 disabled도 필요합니다.'],
-  ['shadow', '그림자', '표면의 깊이를 나타내는 box-shadow 값입니다. 테마에 따라 그림자 색도 바뀝니다.'],
-  ['z', '쌓임 순서', '같은 쌓임 맥락 안에서 앞뒤 순서를 정합니다. 브라우저 최상위 레이어에는 적용되지 않습니다.'],
-  ['duration', '전환 시간', '색 변화, 일반 동작, 큰 영역 전환 순으로 선택하세요. 동작 줄이기 설정에서는 모두 0ms가 됩니다.'],
-  ['ease', '가속 곡선', '전환 속도의 변화를 정합니다. 미리보기에 포인터를 올리거나 복사 버튼에 초점을 맞춰 보세요.'],
+  ['el-size', 'Element Size', '버튼과 입력 요소의 높이 기준입니다. 기본 md는 --el-size-m을 사용합니다.'],
+  ['space', 'Spacing', '패딩과 요소 사이 간격에 씁니다. 숫자 100은 4px입니다. 공통 레이아웃은 용도별 변수부터 선택하세요.'],
+  ['radius', 'Radius', '버튼과 카드의 border-radius에 적용합니다. full은 양 끝을 둥글게 만듭니다.'],
+  ['stroke', 'Stroke', '테두리 두께입니다. 색상은 시맨틱 stroke 변수를 함께 사용합니다.'],
+  ['focus', 'Focus', '키보드 포커스 윤곽선의 두께와 요소에서 떨어진 거리입니다.'],
+  ['opacity', 'Opacity', '요소 전체의 투명도를 조정합니다. 실제 비활성화에는 disabled도 필요합니다.'],
+  ['shadow', 'Shadow', '표면의 깊이를 나타내는 box-shadow 값입니다. 테마에 따라 그림자 색도 바뀝니다.'],
+  ['z', 'Z-Index', '같은 쌓임 맥락 안에서 앞뒤 순서를 정합니다. 브라우저 최상위 레이어에는 적용되지 않습니다.'],
+  ['duration', 'Duration', '색 변화, 일반 동작, 큰 영역 전환 순으로 선택하세요. 동작 줄이기 설정에서는 모두 0ms가 됩니다.'],
+  ['ease', 'Easing', '전환 속도의 변화를 정합니다. 아래 막대의 처음부터 끝까지 기본 전환 시간(--duration-normal)으로 이동합니다. 미리보기에 포인터를 올리거나 복사 버튼에 초점을 맞춰 보세요.'],
 ]
 
 const typeSections = [
@@ -260,7 +260,10 @@ content.addEventListener('click', async event => {
 })
 
 function preview(cell, key, kind) {
-  const sample = append(cell, 'span', 'docs-sample', '')
+  const track = ['opacity', 'duration', 'ease'].includes(kind)
+    ? append(cell, 'span', kind === 'opacity' ? 'docs-checker' : 'docs-track', '')
+    : cell
+  const sample = append(track, 'span', 'docs-sample', '')
   sample.setAttribute('aria-hidden', 'true')
   sample.style.setProperty('--sample', 'var(' + key + ')')
   sample.dataset.kind = kind
@@ -304,7 +307,7 @@ function renderReference(container) {
       else paragraph.append(part)
     })
   }
-  describe(container, 'docs-hint', '토큰 이름을 누르면 CSS에 바로 붙여 넣을 수 있는 var(--변수명)이 복사됩니다.')
+  describe(container, 'docs-hint', '토큰 이름을 누르면 CSS에 사용할 var(--변수명)이 복사됩니다.')
   function group(id, title, desc, level = 'h2') {
     const block = append(container, 'section', 'docs-block', '')
     append(block, level, 'docs-heading', title).id = id

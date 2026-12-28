@@ -141,7 +141,8 @@
 
   &[data-type="count"] {
     min-inline-size: var(--badge-size);
-    padding-inline: var(--space-50);
+    padding-inline: var(--badge-pad);
+    text-align: center;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }

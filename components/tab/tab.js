@@ -20,7 +20,7 @@ function connect(root, list, content) {
   const on = (node, type, fn) => node.addEventListener(type, fn, { signal: controller.signal })
   const vertical = () => root.dataset.orientation === 'vertical'
   const rtl = () => list.matches(':dir(rtl)')
-  let tabs = [], panels = [], links = new Map(), selected, frame, previousLine
+  let tabs = [], panels = [], links = new Map(), selected, frame, indicatorReady = false
   let controls = []
   const enabled = tab => available(tab) && links.has(tab)
 
@@ -58,7 +58,7 @@ function connect(root, list, content) {
     button.dataset.variant = 'text'
     button.dataset.color = 'neutral'
     button.dataset.iconOnly = ''
-    button.dataset.shape = 'square'
+    button.dataset.shape = 'circle'
     button.setAttribute('aria-label', step < 0 ? '이전 탭 보기' : '다음 탭 보기')
     const icon = document.createElement('span')
     icon.className = 'el-icon'
@@ -66,7 +66,14 @@ function connect(root, list, content) {
     icon.setAttribute('aria-hidden', 'true')
     button.append(icon)
     button.hidden = true
-    button.addEventListener('click', () => scroll(step * (vertical() ? list.clientHeight : list.clientWidth) * 0.8))
+    button.addEventListener('click', () => {
+      const size = vertical() ? list.clientHeight : list.clientWidth
+      const limit = (vertical() ? list.scrollHeight : list.scrollWidth) - size
+      const offset = vertical() ? list.scrollTop : Math.abs(list.scrollLeft)
+      if (step < 0 && offset <= 1) scroll(limit)
+      else if (step > 0 && offset >= limit - 1) scroll(-limit)
+      else scroll(step * size * 0.8)
+    })
     if (step < 0) list.before(button)
     else list.after(button)
     return button
@@ -93,14 +100,10 @@ function connect(root, list, content) {
     const after = !wrap && list[length] - list[size] - offset > 1
     list.toggleAttribute('data-before', before)
     list.toggleAttribute('data-after', after)
-    if (controls.length) {
-      controls[0].disabled = !before
-      controls[1].disabled = !after
-    }
     if (changed) reveal(selected)
     if (root.dataset.variant !== 'line') return
     if (!selected || !list[size]) {
-      previousLine = undefined
+      indicatorReady = false
       list.style.removeProperty('--tab-width')
       list.style.removeProperty('--tab-height-active')
       return
@@ -109,11 +112,10 @@ function connect(root, list, content) {
     const item = selected.getBoundingClientRect()
     const x = (rtl() ? box.right - item.right : item.left - box.left) + Math.abs(list.scrollLeft)
     const y = item.top - box.top + list.scrollTop
-    const line = v ? x : y
-    list.toggleAttribute('data-slide', previousLine !== undefined && (!wrap || Math.abs(previousLine - line) < 1))
-    previousLine = line
+    list.toggleAttribute('data-slide', indicatorReady)
+    indicatorReady = true
     const stroke = parseFloat(getComputedStyle(list).getPropertyValue('--stroke-width-md')) || 2
-    list.style.setProperty('--tab-x', (v ? x + item.width - stroke : x) + 'px')
+    list.style.setProperty('--tab-x', (v && root.dataset.position !== 'end' ? x + item.width - stroke : x) + 'px')
     list.style.setProperty('--tab-y', (v ? y : y + item.height - stroke) + 'px')
     list.style.setProperty('--tab-width', item.width + 'px')
     list.style.setProperty('--tab-height-active', item.height + 'px')
@@ -278,6 +280,6 @@ const observer = new MutationObserver(records => {
 })
 observer.observe(document.documentElement, {
   subtree: true, childList: true, characterData: true, attributes: true,
-  attributeFilter: ['aria-selected', 'dir', 'disabled', 'aria-disabled', 'hidden', 'data-controls', 'data-orientation', 'data-overflow', 'data-variant', 'data-align', 'data-equal']
+  attributeFilter: ['aria-selected', 'dir', 'disabled', 'aria-disabled', 'hidden', 'data-controls', 'data-orientation', 'data-position', 'data-overflow', 'data-variant', 'data-align', 'data-equal']
 })
 document.querySelectorAll('.el-tab').forEach(register)

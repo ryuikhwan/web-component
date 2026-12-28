@@ -2,11 +2,15 @@
   <h1 class="docs-content__title">Dropdown</h1>
   <p class="docs-desc">버튼 근처에 관련 동작이나 이동 링크를 모아 표시합니다. 폼에서 값을 선택할 때는 선택 컨트롤을 사용하세요.</p>
 </hgroup>
+<p class="docs-note">기본 동작은 Native Popover 또는 Details 예제를 사용하세요. 자동 위치 보정과 명령 메뉴를 사용하려면 공통 스타일 다음에 <code class="docs-code">components/component.css</code>와 모듈 <code class="docs-code">components/component.js</code>를 한 번 연결하세요. 트리거와 목록을 자동으로 연결합니다.</p>
 
 <div class="docs-block">
   <h2 class="docs-heading" id="usage">사용법과 속성</h2>
-  <p class="docs-desc">공통 스타일 다음에 <code class="docs-code">components/component.css</code>와 모듈 <code class="docs-code">components/component.js</code>를 한 번 연결하세요. 트리거와 목록을 자동으로 연결합니다.</p>
   <dl class="docs-options">
+    <dt class="docs-options__term"><code class="docs-code">data-check</code></dt>
+    <dd class="docs-options__desc">현재 항목의 끝에 체크 표시를 붙입니다.</dd>
+    <dt class="docs-options__term"><code class="docs-code">data-native</code></dt>
+    <dd class="docs-options__desc">버튼과 목록을 직접 연결하고 브라우저의 Popover API로 열고 닫습니다.</dd>
     <dt class="docs-options__term"><code class="docs-code">data-position</code></dt>
     <dd class="docs-options__desc">
       <code class="docs-code">bottom<span class="el-badge" data-color="positive" data-size="2xs" data-shape="pill">base</span></code>
@@ -95,13 +99,38 @@
 </div>
 
 <div class="docs-block">
+  <h2 class="docs-heading" id="native">Native Popover</h2>
+  <p class="docs-desc">브라우저가 열기, 외부 클릭 닫기와 Escape를 처리합니다. CSS 앵커를 지원하면 버튼 쪽에, 미지원 시 화면 중앙에 표시합니다. <code class="docs-code">popovertarget</code>과 <code class="docs-code">id</code>를 고유한 값으로 맞추세요.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-dropdown" data-native data-indicator&gt;
+  &lt;button type="button" class="el-button" popovertarget="related-pages"&gt;&lt;span class="label"&gt;관련 문서&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" id="related-pages" popover="auto"&gt;
+    &lt;li&gt;&lt;a class="item" href="?page=button"&gt;Button&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class="item" href="?page=button-group"&gt;Button Group&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre></article>
+</div>
+
+<div class="docs-block">
+  <h2 class="docs-heading" id="panel-color">Panel Color & Current</h2>
+  <p class="docs-desc">목록의 <code class="docs-code">data-color</code>로 표면을 옅게 강조합니다. 기본은 중립 표면입니다. <code class="docs-code">aria-current</code>로 현재 항목을 지정하고 선택 변경 시 함께 갱신하세요.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-dropdown" data-indicator data-check&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;컴포넌트&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="auto" data-color="primary"&gt;
+    &lt;li&gt;&lt;a class="item" href="?page=dropdown" aria-current="page"&gt;Dropdown&lt;/a&gt;&lt;/li&gt;
+    &lt;li role="separator"&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class="item" href="?page=tab"&gt;Tab&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre></article>
+</div>
+
+<div class="docs-block">
   <h2 class="docs-heading" id="implementation">Details / Summary</h2>
-  <p class="docs-desc">JS를 연결할 수 없는 경우에 쓰는 독립적인 HTML 예제입니다. 문서 흐름에서 펼쳐지며 바깥 클릭 닫기와 자동 위치 보정은 제공하지 않습니다.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;details&gt;
+  <p class="docs-desc">HTML과 CSS로 버튼 아래에 목록을 펼칩니다. 바깥 클릭과 Escape로 닫으려면 위의 네이티브 팝오버를 사용하세요.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;details class="el-dropdown" data-indicator&gt;
   &lt;summary class="el-button"&gt;&lt;span class="label"&gt;관련 문서&lt;/span&gt;&lt;/summary&gt;
-  &lt;ul&gt;
-    &lt;li&gt;&lt;a href="?page=button"&gt;Button&lt;/a&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;a href="?page=button-group"&gt;Button Group&lt;/a&gt;&lt;/li&gt;
+  &lt;ul class="content"&gt;
+    &lt;li&gt;&lt;a class="item" href="?page=button"&gt;Button&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class="item" href="?page=button-group"&gt;Button Group&lt;/a&gt;&lt;/li&gt;
   &lt;/ul&gt;
 &lt;/details&gt;</code></pre></article>
 </div>
@@ -394,7 +423,7 @@
 <div class="docs-block">
   <h2 class="docs-heading" id="split">Split Button</h2>
   <p class="docs-desc">기본 동작과 추가 옵션을 분리합니다. 그룹을 감싸고 추가 옵션 버튼만 트리거로 지정합니다.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-dropdown" data-width="full"&gt;
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-dropdown" data-align="end"&gt;
   &lt;div class="el-button-group" role="group" aria-label="저장 작업"&gt;
     &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;저장&lt;/span&gt;&lt;/button&gt;
     &lt;button type="button" class="el-button" data-dropdown-trigger data-icon-only data-shape="rounded" aria-label="저장 옵션"&gt;
@@ -425,22 +454,27 @@
 <div class="docs-block">
   <h2 class="docs-heading" id="rtl">RTL</h2>
   <p class="docs-desc"><code class="docs-code">start</code>와 <code class="docs-code">end</code>는 글 방향을 따릅니다. <code class="docs-code">left</code>와 <code class="docs-code">right</code>는 화면 좌우를 유지합니다.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-dropdown" dir="rtl" data-position="start" data-arrow&gt;
-  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;시작&lt;/span&gt;&lt;/button&gt;
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-dropdown" dir="rtl" lang="ar" data-position="start" data-arrow&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;البداية&lt;/span&gt;&lt;/button&gt;
   &lt;ul class="content" popover="auto"&gt;
-    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;수정&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;button type="button" class="item" data-color="negative"&gt;&lt;span class="label"&gt;삭제&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;نسخ&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;تعديل&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="negative"&gt;&lt;span class="label"&gt;حذف&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
   &lt;/ul&gt;
 &lt;/div&gt;
-&lt;div class="el-dropdown" dir="rtl" data-position="end" data-arrow&gt;
-  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;끝&lt;/span&gt;&lt;/button&gt;
+&lt;div class="el-dropdown" dir="rtl" lang="ar" data-position="end" data-arrow&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;النهاية&lt;/span&gt;&lt;/button&gt;
   &lt;ul class="content" popover="auto"&gt;
-    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;수정&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;button type="button" class="item" data-color="negative"&gt;&lt;span class="label"&gt;삭제&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;نسخ&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;تعديل&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item" data-color="negative"&gt;&lt;span class="label"&gt;حذف&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
   &lt;/ul&gt;
 &lt;/div&gt;</code></pre></article>
+</div>
+
+<div class="docs-block">
+  <h2 class="docs-heading" id="icons">상태 아이콘</h2>
+  <p class="docs-desc">펼침 화살표는 <code class="docs-code">--dropdown-indicator-icon</code>, 선택 표시는 <code class="docs-code">--dropdown-selected-icon</code>에 SVG의 <code class="docs-code">url()</code>을 지정해 교체합니다. 크기는 각각 <code class="docs-code">--dropdown-indicator-size</code>, <code class="docs-code">--dropdown-selected-size</code>로 조정합니다.</p>
 </div>
 
 <section class="docs-block docs-script">

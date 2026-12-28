@@ -24,10 +24,10 @@ function position({ root, trigger, panel }) {
   const width = document.documentElement.clientWidth
   const height = document.documentElement.clientHeight
   const style = getComputedStyle(panel)
-  const gap = parseFloat(style.getPropertyValue('--dd-gap'))
-  const edge = parseFloat(style.getPropertyValue('--dd-edge'))
+  const gap = parseFloat(style.getPropertyValue('--dropdown-gap'))
+  const edge = parseFloat(style.getPropertyValue('--dropdown-edge'))
   const rtl = style.direction === 'rtl'
-  const px = (key, n) => panel.style.setProperty('--dd-' + key, n + 'px')
+  const px = (key, n) => panel.style.setProperty('--dropdown-' + key, n + 'px')
   px('trigger-width', rect.width)
   px('full-width', box.width)
   const area = root.dataset.width === 'full' ? box : rect
@@ -45,7 +45,7 @@ function position({ root, trigger, panel }) {
   if (room[side] < required + gap + edge && room[opposite[side]] > room[side]) side = opposite[side]
   const limit = height - 2 * edge
   const space = room[side] - edge - gap
-  px('room', lateral || space < parseFloat(style.getPropertyValue('--dd-height')) ? limit : Math.min(limit, space))
+  px('room', lateral || space < parseFloat(style.getPropertyValue('--dropdown-height')) ? limit : Math.min(limit, space))
   const w = panel.offsetWidth
   const h = panel.offsetHeight
   const align = root.dataset.align
@@ -67,7 +67,7 @@ function position({ root, trigger, panel }) {
     const inset = parseFloat(style.borderTopLeftRadius)
     px('arrow-x', lateral ? x + (side === 'left' ? w : 0) : clamp(rect.left + rect.width / 2, x + inset, x + w - inset))
     px('arrow-y', lateral ? clamp(rect.top + rect.height / 2, y + inset, y + h - inset) : y + (side === 'top' ? h : 0))
-    panel.style.setProperty('--dd-angle', { bottom: 45, left: 135, top: 225, right: 315 }[side] + 'deg')
+    panel.style.setProperty('--dropdown-angle', { bottom: 45, left: 135, top: 225, right: 315 }[side] + 'deg')
   }
 }
 
@@ -246,7 +246,7 @@ function connect(root, trigger, panel) {
 }
 
 function register(root) {
-  const trigger = root.querySelector(':scope > button, :scope > .el-button-group > button[data-dropdown-trigger]')
+  const trigger = root.hasAttribute('data-native') ? null : root.querySelector(':scope > button, :scope > .el-button-group > button[data-dropdown-trigger]')
   const panel = root.querySelector(':scope > .content')
   const previous = instances.get(root)
   if (previous && previous.trigger === trigger && previous.panel === panel && root.isConnected) return previous.update()
@@ -271,7 +271,7 @@ const observer = new MutationObserver(records => {
 observer.observe(document.documentElement, {
   subtree: true, childList: true, attributes: true,
   attributeFilter: ['data-position', 'data-align', 'data-width', 'data-size', 'data-type', 'data-close',
-    'data-full-size', 'data-dropdown-trigger', 'data-arrow', 'disabled', 'aria-disabled', 'data-loading', 'hidden', 'dir']
+    'data-native', 'data-full-size', 'data-dropdown-trigger', 'data-arrow', 'disabled', 'aria-disabled', 'data-loading', 'hidden', 'dir']
 })
 document.querySelectorAll('.el-dropdown').forEach(register)
 

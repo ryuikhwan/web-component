@@ -2,11 +2,14 @@
   <h1 class="docs-content__title">Button</h1>
   <p class="docs-desc">저장, 검색처럼 현재 화면에서 동작을 실행할 때 사용합니다. 페이지 이동에는 링크를 사용하세요.</p>
 </hgroup>
+<p class="docs-note">공통 스타일 다음에 <code class="docs-code">components/button/button.css</code> 또는 통합 스타일을 연결하세요. 별도 초기화가 필요 없습니다.</p>
 
 <div class="docs-block">
   <h2 class="docs-heading" id="usage">사용법과 속성</h2>
 
   <dl class="docs-options">
+    <dt class="docs-options__term"><code class="docs-code">data-orientation</code></dt>
+    <dd class="docs-options__desc"><code class="docs-code">horizontal</code> 기본 · <code class="docs-code">vertical</code> 아이콘과 라벨 또는 두 라벨을 위아래로 배치합니다.</dd>
     <dt class="docs-options__term">
       <code class="docs-code">data-variant</code>
     </dt>
@@ -237,9 +240,22 @@
 </div>
 
 <div class="docs-block">
+  <h2 class="docs-heading" id="vertical">Vertical</h2>
+  <p class="docs-desc">내용은 중앙에 정렬하고 줄 수에 맞춰 높이를 늘립니다. 버튼 그룹의 방향과 독립적으로 설정합니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="el-button" data-orientation="vertical"&gt;
+  &lt;span class="el-icon" data-icon-library="origin" data-name="search-line" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="label"&gt;검색&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="el-button" data-orientation="vertical" data-variant="outline"&gt;
+  &lt;span class="label"&gt;알림 보기&lt;/span&gt;
+  &lt;span class="label"&gt;새 소식 3개&lt;/span&gt;
+&lt;/button&gt;</code></pre></article>
+</div>
+
+<div class="docs-block">
   <h2 class="docs-heading" id="rtl">RTL</h2>
   <p class="docs-desc">아이콘과 문구는 상위 요소의 <code class="docs-code">dir</code>에 따라 배치됩니다. 입력 버튼은 <code class="docs-code">value</code>에 문구를 지정하세요.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="el-button" dir="rtl"&gt;&lt;span class="el-icon" data-icon-library="origin" data-name="search-line" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="label" lang="ar"&gt;بحث&lt;/span&gt;&lt;/button&gt;</code></pre></article>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="el-button" dir="rtl" lang="ar"&gt;&lt;span class="el-icon" data-icon-library="origin" data-name="search-line" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="label"&gt;بحث&lt;/span&gt;&lt;/button&gt;</code></pre></article>
 </div>
 
 <section class="docs-block docs-accessibility">

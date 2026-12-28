@@ -2,17 +2,17 @@
 // 빈 그룹은 숨깁니다.
 export const navigation = {
   Foundation: [
-    ['token', 'Token'],
     ['color', 'Color'],
+    ['iconography', 'Iconography'],
     ['theme', 'Theme'],
-    ['typography', 'Typography'],
-    ['iconography', 'Iconography']
+    ['token', 'Token'],
+    ['typography', 'Typography']
   ],
   Actions: [
     ['button', 'Button'],
     ['button-group', 'Button Group'],
-    ['icon', 'Icon'],
     ['dropdown', 'Dropdown'],
+    ['icon', 'Icon'],
     ['modal', 'Modal'],
     ['popover', 'Popover']
   ],
@@ -22,6 +22,7 @@ export const navigation = {
     ['badge', 'Badge'],
     ['card', 'Card'],
     ['carousel', 'Carousel'],
+    ['chip', 'Chip'],
     ['table', 'Table']
   ],
   Navigation: [
@@ -46,15 +47,15 @@ export const navigation = {
     ['combobox-native', 'Combobox Native'],
     ['date-picker', 'Date Picker'],
     ['input-file', 'File Input'],
+    ['input-field', 'Input Field'],
     ['radio', 'Radio'],
     ['range', 'Range'],
     ['rating', 'Rating'],
     ['segmented', 'Segmented'],
     ['select', 'Select'],
     ['select-native', 'Select Native'],
-    ['input-field', 'Input Field'],
-    ['textarea', 'Textarea'],
-    ['switch', 'Switch']
+    ['switch', 'Switch'],
+    ['textarea', 'Textarea']
   ],
   Layout: [
     ['divider', 'Divider'],

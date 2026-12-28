@@ -2,7 +2,7 @@
 
 빌드 없이 쓰는 HTML·CSS·JavaScript 컴포넌트입니다. 현재 Button, Button Group, Dropdown, Tab, Icon, Tooltip, Badge, Loading을 사용할 수 있습니다. 나머지 폴더는 구현을 위한 골격입니다.
 
-[컴포넌트 속성 설계 지침과 기존 마크업 변경표](component-guidelines.md)
+[컴포넌트 속성 설계 지침과 기존 마크업 변경표](AGENTS.md#컴포넌트-속성-설계-지침)
 
 ## 브라우저 호환성
 
@@ -28,7 +28,7 @@
 
 base.css에는 전역 리셋이 있습니다. 기존 프로젝트에서는 기본 요소와 폼 스타일의 영향을 확인하세요. Button만 쓸 때는 component.css 대신 components/button/button.css를 연결하고 아이콘 매핑을 생략할 수 있습니다. 기존 `data-theme="dark"`는 `data-mode="dark"`로 옮기세요. html 또는 독립 영역에 `data-mode="light|dark"`와 `data-theme="default|ocean|custom"`을 함께 지정합니다. 기본값은 light와 default입니다. [Theme](docs/docs.html?page=theme)에서 시스템 연동과 사용자 정의 방법을 확인하세요.
 
-포커스 링은 `Tab` 키처럼 키보드로 초점을 옮길 때 표시됩니다. `components/component.js`를 연결하면 마우스나 터치로 입력창과 선택 상자를 눌렀을 때도 포커스 링을 숨깁니다. 개별 컴포넌트 JS만 쓴다면 `<script type="module" src="scripts/focus-ring.js"></script>`를 함께 연결하세요.
+포커스 표시는 CSS `:focus-visible`로 브라우저의 입력 방식 판정을 따릅니다. 텍스트 입력란은 포인터로 선택해도 표시될 수 있습니다. `docs/scripts/appearance.js`는 문서 헤더와 설정 저장 전용입니다.
 
 글 방향은 상위 HTML의 `dir="rtl"` 또는 `dir="ltr"`을 상속합니다. 방향을 따라 반전할 아이콘에만 `data-mirror`를 지정하고 Tooltip은 글 방향에 따라 배치할 때 `start`, `end`를 사용하세요.
 
@@ -39,13 +39,13 @@ base.css에는 전역 리셋이 있습니다. 기존 프로젝트에서는 기�
 | [Button](components/button/button.md) | components/button/button.css | 없음 |
 | [Button Group](components/button-group/button-group.md) | components/button/button.css + components/button-group/button-group.css | 없음 |
 | [Icon](components/icon/icon.md) | components/icon/icon.css + 파일 아이콘 매핑 | 없음 |
-| [Loading](components/loading/loading.md) | components/loading/loading.css | 없음 |
+| [Loading](components/loading/loading.md) | components/loading/loading.css | 전체 화면 명령 대체용 components/loading/loading.js |
 | [Badge](components/badge/badge.md) | components/badge/badge.css | 없음 |
 | [Dropdown](components/dropdown/dropdown.md) | components/button/button.css + components/dropdown/dropdown.css | components/dropdown/dropdown.js |
 | [Tab](components/tab/tab.md) | components/tab/tab.css (스크롤 버튼은 Button과 Icon 및 Origin 매핑 추가) | components/tab/tab.js |
 | [Tooltip](components/tooltip/tooltip.md) | components/tooltip/tooltip.css | components/tooltip/tooltip.js |
 
-Dropdown, Tab 또는 Tooltip 사용 시 통합 스타일과 함께 다음 모듈을 한 번 연결합니다. 서버가 JS 파일을 올바른 JavaScript MIME 형식으로 제공해야 합니다. 동적으로 마크업을 추가해도 별도 초기화가 필요 없습니다.
+전체 화면 Loading, Dropdown, Tab 또는 Tooltip 사용 시 통합 스타일과 함께 다음 모듈을 한 번 연결합니다. 서버가 JS 파일을 올바른 JavaScript MIME 형식으로 제공해야 합니다. 동적으로 마크업을 추가해도 별도 초기화가 필요 없습니다.
 
 ```html
 <script type="module" src="components/component.js"></script>

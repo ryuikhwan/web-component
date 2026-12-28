@@ -6,11 +6,9 @@
   block-size: var(--loading-size, 1em);
   vertical-align: middle;
   border-radius: 50%;
-  background: conic-gradient(transparent, currentColor);
-  mask: radial-gradient(closest-side, transparent 53%, black 57%),
-    repeating-conic-gradient(black 0deg 18deg, transparent 18deg 30deg);
-  mask-composite: intersect;
-  animation: el-loading-spin 1s steps(12) infinite;
+  background: conic-gradient(currentColor 28%, transparent 28% 32%, color-mix(in srgb, currentColor 20%, transparent) 32%);
+  mask: radial-gradient(closest-side, transparent 70%, black 76%);
+  animation: el-loading-spin 0.9s linear infinite;
 }
 
 .el-loading {
@@ -64,9 +62,23 @@
   }
 
   &[data-variant="ring"] {
-    background: conic-gradient(currentColor 28%, color-mix(in srgb, currentColor 20%, transparent) 28%);
-    mask: radial-gradient(closest-side, transparent 70%, black 76%);
-    animation-timing-function: linear;
+    position: relative;
+    background: none;
+    mask: none;
+    animation: none;
+
+    &::before, &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: max(1px, calc(var(--loading-size) / 12)) solid currentColor;
+      border-radius: inherit;
+      animation: el-loading-ripple 1.6s ease-out infinite;
+    }
+
+    &::after {
+      animation-delay: -0.8s;
+    }
   }
 
   &[data-variant="dots"] {
@@ -83,6 +95,11 @@
       transform: scaleX(-1);
     }
   }
+}
+
+@keyframes el-loading-ripple {
+  from { scale: 0.15; opacity: 1; }
+  to { scale: 1; opacity: 0; }
 }
 
 @keyframes el-loading-spin {
@@ -107,9 +124,59 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .el-loading[data-variant="ring"]::after {
+    scale: 0.5;
+  }
+
+  .el-loading[data-variant="ring"]::before,
+  .el-loading[data-variant="ring"]::after,
   .el-loading[data-variant],
   .el-loading,
   .el-button[data-loading]:not(:has(> .el-loading))::before {
     animation: none;
+  }
+}
+
+dialog.el-loading-overlay {
+  --loading-backdrop: var(--color-bg-overlay-muted);
+  --loading-blur: var(--static-size-6);
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: var(--space-section-gap);
+  max-inline-size: calc(100% - 2 * var(--space-page-inline));
+  max-block-size: 90dvh;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-elevated);
+  color: var(--color-fg-default);
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+  overscroll-behavior: contain;
+
+  &[open] {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-component-gap);
+  }
+
+  &::backdrop {
+    background: var(--loading-backdrop, var(--color-bg-overlay-muted));
+    backdrop-filter: blur(var(--loading-blur, var(--static-size-6)));
+    touch-action: none;
+  }
+}
+
+html:has(dialog.el-loading-overlay[open]),
+html:has(dialog.el-loading-overlay[open]) body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+@media (forced-colors: active) {
+  .el-loading,
+  .el-button[data-loading]:not(:has(> .el-loading))::before {
+    forced-color-adjust: none;
+    color: CanvasText;
   }
 }

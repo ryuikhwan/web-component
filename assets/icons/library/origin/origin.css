@@ -8,6 +8,7 @@
 .el-icon[data-icon-library="origin"][data-name="arrow-up-s-line"] { mask-image: url("./arrow-up-s-line.svg"); }
 .el-icon[data-icon-library="origin"][data-name="check-line"] { mask-image: url("./check-line.svg"); }
 .el-icon[data-icon-library="origin"][data-name="close-line"] { mask-image: url("./close-line.svg"); }
+.el-icon[data-icon-library="origin"][data-name="error-warning-line"] { mask-image: url("./error-warning-line.svg"); }
 .el-icon[data-icon-library="origin"][data-name="expand-left-right-line"] { mask-image: url("./expand-left-right-line.svg"); }
 .el-icon[data-icon-library="origin"][data-name="file-copy-line"] { mask-image: url("./file-copy-line.svg"); }
 .el-icon[data-icon-library="origin"][data-name="javascript-line"] { mask-image: url("./javascript-line.svg"); }

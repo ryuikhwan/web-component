@@ -117,14 +117,6 @@
 	outline-offset: 1px;
 }
 
-:root[data-pointer-focus] :focus {
-  outline: none !important;
-}
-
-:where(:root[data-pointer-focus] :focus-visible) {
-  box-shadow: none;
-}
-
 :where(:focus-visible, :target) {
 	scroll-margin-block: 8vh;
 }
@@ -146,7 +138,6 @@
 :root {
 	--header-height: var(--space-1600);
 
-	--docs-inline-padding: var(--space-page-inline);
   --docs-nav-inline-size: 240px;
 	--docs-toc-inline-size: 220px;
   --docs-max-inline-size: 1680px;
