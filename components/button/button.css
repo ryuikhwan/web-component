@@ -1,6 +1,7 @@
 @import "../loading/loading.css";
 
 .el-button {
+  --button-surface: var(--el-button-bg);
   --el-button-size: var(--el-size-m);
   --el-button-padding-inline: var(--space-300);
   --el-button-gap: var(--space-icon-gap);
@@ -31,7 +32,7 @@
   block-size: var(--el-button-size);
   border: none;
   border-radius: var(--el-button-radius);
-  background-color: var(--el-button-bg);
+  background-color: var(--button-surface);
   color: var(--el-button-fg);
   font-family: var(--font-family-sans);
   font-size: var(--el-button-font-size);
@@ -51,18 +52,39 @@
     text-align: center;
   }
 
-  /* 앵커 좌표와 클릭 영역을 유지하도록 내용만 축소합니다. */
-  > :is(.label, .el-icon) {
+  > .el-icon {
     transition: scale var(--duration-fast) var(--ease-standard);
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    &:enabled:active:not(.el-button-group > *, [data-icon-only]) {
-      > :is(.label, .el-icon) {
-        scale: var(--el-button-press-scale, none);
+  /* 글자와 앵커 좌표는 고정하고 배경과 테두리만 움직입니다. */
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    &:not(input, .el-button-group > *, [data-icon-only], [data-loading], [data-variant="text"], [data-variant="link"]) {
+      position: relative;
+      isolation: isolate;
+      background-color: transparent;
+      border-color: transparent;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        border-radius: inherit;
+        background-color: var(--button-surface);
+        transition: background-color var(--duration-normal) var(--ease-standard),
+          scale var(--duration-fast) var(--ease-standard);
       }
 
-      transition-duration: var(--duration-fast);
+      &[data-variant="outline"]::before {
+        inset: calc(-1 * var(--stroke-width-sm));
+        border: var(--stroke-width-sm) solid currentColor;
+      }
+
+      &:enabled:active::before {
+        scale: var(--el-button-press-scale, 0.98);
+        transition-duration: var(--duration-fast);
+      }
     }
   }
 
@@ -82,11 +104,11 @@
   }
 
   &:not(:disabled):hover {
-    background-color: var(--el-button-bg-hover);
+    --button-surface: var(--el-button-bg-hover);
   }
 
   &:not(:disabled):active {
-    background-color: var(--el-button-bg-active);
+    --button-surface: var(--el-button-bg-active);
   }
 
   &:disabled {
