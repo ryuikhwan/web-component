@@ -45,20 +45,22 @@
         </nav>
 
         <div class="docs-header__actions">
-          <div class="el-dropdown" data-align="end" data-size="xl" data-indicator>
-            <button id="theme" type="button" class="el-button" data-variant="text" data-color="neutral" aria-label="색상 테마">
+          <div class="el-dropdown" data-align="end" data-size="md" data-indicator>
+            <button id="theme" data-size="sm" type="button" class="el-button" data-variant="text" data-color="neutral" aria-label="색상 테마">
               <span class="label">Default</span>
             </button>
             <ul class="content" popover="auto" aria-label="색상 테마">
+              <li class="title" aria-hidden="true">색상 테마</li>
               <li><button type="button" class="item" value="default"><span class="label">Default</span></button></li>
               <li><button type="button" class="item" value="ocean"><span class="label">Ocean</span></button></li>
             </ul>
           </div>
-          <div class="el-dropdown" data-align="end" data-size="xl">
+          <div class="el-dropdown" data-align="end" data-size="md">
             <button id="mode" type="button" class="el-button" data-variant="text" data-color="neutral" data-shape="icon-circle" aria-label="화면 모드">
               <span class="el-icon" data-icon-library="origin" data-name="sun-line" aria-hidden="true"></span>
             </button>
             <ul class="content" popover="auto" aria-label="화면 모드">
+              <li class="title" aria-hidden="true">화면 모드</li>
               <li><button type="button" class="item" value="system"><span class="label">시스템 설정</span></button></li>
               <li><button type="button" class="item" value="light"><span class="label">라이트</span></button></li>
               <li><button type="button" class="item" value="dark"><span class="label">다크</span></button></li>
@@ -82,12 +84,13 @@
       </div>
     </main>
   </div>
-  <dialog id="drawer" aria-label="문서 메뉴">
+  <dialog id="drawer" aria-label="문서 메뉴" autofocus>
     <form method="dialog">
-      <button id="toc-jump" type="button" class="el-button" data-variant="outline" data-shape="pill" hidden>
+      <button id="toc-jump" type="button" class="el-button" data-variant="text" data-size="sm" data-color="neutral" hidden>
         <span class="label">목차로 이동</span>
+        <span class="el-icon" data-icon-library="origin" data-name="arrow-down-line" data-size="sm" aria-hidden="true"></span>
       </button>
-      <button type="submit" class="el-button" data-variant="text" data-color="neutral" data-shape="icon-circle" aria-label="메뉴 닫기" autofocus>
+      <button type="submit" class="el-button" data-variant="text" data-color="neutral" data-shape="icon-square" aria-label="메뉴 닫기">
         <span class="docs-close" aria-hidden="true"></span>
       </button>
     </form>

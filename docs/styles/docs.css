@@ -313,7 +313,7 @@ h3.docs-heading {
   &::before, &::after {
     content: "";
     grid-area: 1 / 1;
-    inline-size: var(--static-size-20);
+    inline-size: var(--static-size-16);
     block-size: var(--stroke-width-md);
     background: currentColor;
     rotate: 45deg;
@@ -338,8 +338,14 @@ h3.docs-heading {
     background: transparent;
   }
 
+  #toc-jump {
+    min-block-size: var(--el-size-s4);
+  }
+
   form {
     display: flex;
+    justify-content: flex-end;
+    gap: var(--space-200);
     align-items: center;
     padding: var(--space-200) var(--docs-gutter);
     border-bottom: var(--stroke-width-sm) solid var(--color-stroke-subtle);
@@ -350,8 +356,8 @@ h3.docs-heading {
   }
 
   button[type="submit"] {
-    margin-inline-start: auto;
     inline-size: var(--docs-touch-size);
+    border: 0;
   }
 
   :is(.docs-nav, .docs-toc) {
@@ -821,6 +827,19 @@ h3.docs-heading {
 @supports not selector(:popover-open) {
   .docs-hint-trigger > .content {
     display: none;
+  }
+}
+
+#theme::after {
+  inline-size: var(--static-size-6);
+  block-size: var(--static-size-6);
+}
+
+.docs-header__actions .el-dropdown > .content {
+  min-inline-size: min(calc(2 * var(--static-size-64)), 100dvw - 2 * var(--dd-edge));
+
+  .item[aria-current="true"] {
+    text-decoration: none;
   }
 }
 
