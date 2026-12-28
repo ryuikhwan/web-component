@@ -33,6 +33,7 @@
   }
 
   .docs-header__wordmark {
+    direction: ltr;
     gap: var(--space-100);
 
     &::before {
@@ -595,6 +596,10 @@ h3.docs-heading {
 
   &:is(:hover, :focus-within) .docs-sample:is([data-kind="duration"], [data-kind="ease"]) {
     translate: var(--space-800) 0;
+
+    &:dir(rtl) {
+      translate: calc(-1 * var(--space-800)) 0;
+    }
   }
 }
 

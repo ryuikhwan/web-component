@@ -54,6 +54,7 @@
 }
 
 .docs-code-block__source {
+  direction: ltr;
   overflow: hidden;
   border-top: var(--docs-code-block-rule);
   border-end-start-radius: inherit;

@@ -224,6 +224,22 @@
   </div>
 </div>
 
+<div class="docs-block">
+  <h2 class="docs-heading" id="input-button">Input Button</h2>
+  <p class="docs-desc"><code class="docs-code">button</code>은 일반 동작, <code class="docs-code">submit</code>은 폼 제출, <code class="docs-code">reset</code>은 초기값 복원에 사용합니다. 예제는 폼 밖에 있습니다. 입력 버튼에는 아이콘과 로딩 요소를 넣을 수 없습니다. 여러 동작은 <a href="?page=button-group">Button Group</a>으로 묶으세요.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;input type="button" class="el-button" value="확인"&gt;
+&lt;input type="submit" class="el-button" value="저장" data-color="positive"&gt;
+&lt;input type="reset" class="el-button" value="초기화" data-variant="outline"&gt;
+&lt;input type="button" class="el-button" value="비활성" disabled&gt;
+&lt;input type="button" class="el-button" value="계속" data-shape="pill" data-size="lg" data-full-size&gt;</code></pre></article>
+</div>
+
+<div class="docs-block">
+  <h2 class="docs-heading" id="rtl">RTL</h2>
+  <p class="docs-desc">아이콘과 문구는 상위 요소의 <code class="docs-code">dir</code>에 따라 배치됩니다. 입력 버튼은 <code class="docs-code">value</code>에 문구를 지정하세요.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="el-button" dir="rtl"&gt;&lt;span class="el-icon" data-icon-library="remix" data-name="search-line" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="label" lang="ar"&gt;بحث&lt;/span&gt;&lt;/button&gt;</code></pre></article>
+</div>
+
 <section class="docs-block docs-accessibility">
   <h2 class="docs-heading" id="accessibility">접근성 지침</h2>
   <dl>

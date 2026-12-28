@@ -22,7 +22,7 @@
 | --- | --- | --- |
 | data-trigger | hover | 포인터 또는 키보드 초점으로 표시합니다. click은 버튼이 여는 팝오버입니다. |
 | data-color | inverse | primary, brand, secondary, neutral, inverse, positive, negative, warning, informative. 루트에 지정하면 말풍선, 글자, 화살표에 함께 적용됩니다. |
-| data-position | top | top, bottom, left, right 중 선호 위치입니다. 공간에 따라 바뀔 수 있습니다. |
+| data-position | top | top, bottom, left, right, start, end 중 선호 위치입니다. 공간에 따라 바뀔 수 있습니다. |
 | data-arrow | 없음 | 있으면 화살표가 표시됩니다. 끌 때 속성을 제거합니다. |
 | data-size | 생략 | sm은 짧은 설명에 맞춰 여백과 글자를 줄입니다. |
 
@@ -64,6 +64,10 @@ Popover API가 없으면 설명을 일반 내용으로 표시합니다. CSS Anch
 ## 브라우저별 표시 방식
 
 `@supports`로 `overlay: auto`와 `transition-behavior: allow-discrete`를 모두 지원하는지 확인합니다. 지원하면 닫힘 효과가 끝날 때까지 툴팁을 최상위 레이어에 유지합니다. 미지원 환경에서는 열릴 때 투명도와 위치를 전환하고 닫을 때 바로 사라질 수 있습니다. 동작 줄이기를 켜면 전환을 생략합니다.
+
+## RTL
+
+화면 기준 좌우는 `left`, `right`로 지정합니다. 글 방향을 따르는 `start`와 `end`는 RTL에서 각각 오른쪽과 왼쪽을 우선합니다. 공간이 부족하면 실제 표시 위치가 바뀔 수 있습니다.
 
 ## 접근성 지침
 

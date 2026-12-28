@@ -1,6 +1,6 @@
 # YOUI
 
-빌드 없이 쓰는 HTML·CSS·JavaScript 컴포넌트입니다. 현재 Button, Icon, Tooltip, Badge, Loading을 사용할 수 있습니다. 나머지 폴더는 구현을 위한 골격입니다.
+빌드 없이 쓰는 HTML·CSS·JavaScript 컴포넌트입니다. 현재 Button, Button Group, Icon, Tooltip, Badge, Loading을 사용할 수 있습니다. 나머지 폴더는 구현을 위한 골격입니다.
 
 ## 브라우저 호환성
 
@@ -25,11 +25,14 @@
 
 base.css에는 전역 리셋이 있습니다. 기존 프로젝트에서는 기본 요소와 폼 스타일의 영향을 확인하세요. Button만 쓸 때는 component.css 대신 components/button/button.css를 연결하고 아이콘 매핑을 생략할 수 있습니다. 다크 테마는 html에 data-theme="dark"를 지정합니다.
 
+글 방향은 상위 HTML의 `dir="rtl"` 또는 `dir="ltr"`을 상속합니다. 방향을 따라 반전할 아이콘에만 `data-mirror`를 지정하고 Tooltip은 글 방향에 따라 배치할 때 `start`, `end`를 사용하세요.
+
 ## 컴포넌트 선택
 
 | 컴포넌트 | 개별 스타일 | 실행에 필요한 JS |
 | --- | --- | --- |
 | [Button](components/button/button.md) | components/button/button.css | 없음 |
+| [Button Group](components/button-group/button-group.md) | components/button/button.css + components/button-group/button-group.css | 없음 |
 | [Icon](components/icon/icon.md) | components/icon/icon.css + 파일 아이콘 매핑 | 없음 |
 | [Loading](components/loading/loading.md) | components/loading/loading.css | 없음 |
 | [Badge](components/badge/badge.md) | components/badge/badge.css | 없음 |

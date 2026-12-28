@@ -40,6 +40,11 @@
   white-space: nowrap;
   transition: background-color var(--duration-fast) var(--ease-standard);
 
+  &:is(input) {
+    appearance: none;
+    text-align: center;
+  }
+
   .label {
     min-inline-size: 0;
   }
@@ -177,7 +182,8 @@
   }
 
   /* SIZE */
-  &[data-size="2xs"] {
+  &[data-size="2xs"],
+  .el-button-group[data-size="2xs"] > & {
     --el-button-size: var(--el-size-s2);
     --el-button-padding-inline: var(--space-150);
     --el-button-gap: var(--space-100);
@@ -185,7 +191,8 @@
     --el-button-font-size: var(--font-size-2xs);
   }
 
-  &[data-size="xs"] {
+  &[data-size="xs"],
+  .el-button-group[data-size="xs"] > & {
     --el-button-size: var(--el-size-s3);
     --el-button-padding-inline: var(--space-200);
     --el-button-gap: var(--space-100);
@@ -193,7 +200,8 @@
     --el-button-font-size: var(--font-size-xs);
   }
 
-  &[data-size="sm"] {
+  &[data-size="sm"],
+  .el-button-group[data-size="sm"] > & {
     --el-button-size: var(--el-size-s4);
     --el-button-padding-inline: var(--space-250);
     --el-button-gap: var(--space-150);
@@ -201,7 +209,8 @@
     --el-button-font-size: var(--font-size-sm);
   }
 
-  &[data-size="md"] {
+  &[data-size="md"],
+  .el-button-group[data-size="md"] > & {
     --el-button-size: var(--el-size-m);
     --el-button-padding-inline: var(--space-300);
     --el-button-gap: var(--space-icon-gap);
@@ -209,7 +218,8 @@
     --el-button-font-size: var(--font-size-sm);
   }
 
-  &[data-size="lg"] {
+  &[data-size="lg"],
+  .el-button-group[data-size="lg"] > & {
     --el-button-size: var(--el-size-l2);
     --el-button-padding-inline: var(--space-400);
     --el-button-gap: var(--space-200);
@@ -217,7 +227,8 @@
     --el-button-font-size: var(--font-size-md);
   }
 
-  &[data-size="xl"] {
+  &[data-size="xl"],
+  .el-button-group[data-size="xl"] > & {
     --el-button-size: var(--el-size-l3);
     --el-button-padding-inline: var(--space-500);
     --el-button-gap: var(--space-200);
@@ -247,7 +258,7 @@
     inline-size: 100%;
   }
 
-  &[data-loading]:not(:has(> .el-loading))::before {
+  &:not(input)[data-loading]:not(:has(> .el-loading))::before {
     content: "";
   }
 

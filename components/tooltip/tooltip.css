@@ -178,29 +178,30 @@
     position-area: block-end;
   }
 
-  &[data-position="left"] {
+  &:is([data-position="left"], [data-position="start"]:dir(ltr), [data-position="end"]:dir(rtl)) {
     --el-tooltip-enter: var(--el-tooltip-shift), 0;
   }
 
-  &[data-position="left"] > .content {
-    position-area: inline-start;
+  &:is([data-position="left"], [data-position="start"]:dir(ltr), [data-position="end"]:dir(rtl)) > .content {
+    position-area: left;
   }
 
-  &[data-position="right"] {
+  &:is([data-position="right"], [data-position="end"]:dir(ltr), [data-position="start"]:dir(rtl)) {
     --el-tooltip-enter: calc(var(--el-tooltip-shift) * -1), 0;
   }
 
-  &[data-position="right"] > .content {
-    position-area: inline-end;
+  &:is([data-position="right"], [data-position="end"]:dir(ltr), [data-position="start"]:dir(rtl)) > .content {
+    position-area: right;
   }
 
+  /* JS는 화면 왼쪽을 기준으로 화살표 좌표를 계산합니다. */
   &[data-arrow] > .content::after {
     --el-tooltip-arrow-half: calc(var(--el-tooltip-arrow) / 2);
 
     content: "";
     position: absolute;
     inset-block-start: calc(var(--el-tooltip-arrow-y, 50%) - var(--el-tooltip-arrow-half));
-    inset-inline-start: calc(var(--el-tooltip-arrow-x, 50%) - var(--el-tooltip-arrow-half));
+    left: calc(var(--el-tooltip-arrow-x, 50%) - var(--el-tooltip-arrow-half));
     inline-size: var(--el-tooltip-arrow);
     block-size: var(--el-tooltip-arrow);
     background: var(--el-tooltip-bg);
@@ -216,11 +217,11 @@
   }
 
   &[data-arrow] > .content[data-side="left"]::after {
-    inset-inline-start: calc(100% - var(--el-tooltip-arrow-half));
+    left: calc(100% - var(--el-tooltip-arrow-half));
   }
 
   &[data-arrow] > .content[data-side="right"]::after {
-    inset-inline-start: calc(var(--el-tooltip-arrow-half) * -1);
+    left: calc(var(--el-tooltip-arrow-half) * -1);
   }
 
   &[data-trigger="click"] > .content {

@@ -78,6 +78,10 @@
     background-repeat: no-repeat;
     background-position: 0 50%, 50% 50%, 100% 50%;
     animation: el-loading-bounce 1.2s ease-in-out infinite;
+
+    &:dir(rtl) {
+      transform: scaleX(-1);
+    }
   }
 }
 

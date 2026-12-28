@@ -249,10 +249,14 @@ function resizeStage(stage, grip) {
     if (event.button === 0) grip.setPointerCapture(event.pointerId)
   })
   grip.addEventListener('pointermove', event => {
-    if (grip.hasPointerCapture(event.pointerId)) setWidth(event.clientX - track.getBoundingClientRect().left + grip.offsetWidth / 2)
+    if (!grip.hasPointerCapture(event.pointerId)) return
+    const rect = track.getBoundingClientRect()
+    const width = track.matches(':dir(rtl)') ? rect.right - event.clientX : event.clientX - rect.left
+    setWidth(width + grip.offsetWidth / 2)
   })
   grip.addEventListener('keydown', event => {
-    const widths = { ArrowLeft: stage.offsetWidth - 16, ArrowRight: stage.offsetWidth + 16, Home: 0, End: track.clientWidth }
+    const step = track.matches(':dir(rtl)') ? -16 : 16
+    const widths = { ArrowLeft: stage.offsetWidth - step, ArrowRight: stage.offsetWidth + step, Home: 0, End: track.clientWidth }
     if (!Object.hasOwn(widths, event.key)) return
     event.preventDefault()
     setWidth(widths[event.key])

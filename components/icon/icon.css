@@ -40,6 +40,10 @@
     mask-image: none;
   }
 
+  &[data-mirror]:dir(rtl) {
+    transform: scaleX(-1);
+  }
+
   > svg {
     display: block;
     inline-size: 100%;

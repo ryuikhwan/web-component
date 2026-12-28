@@ -28,6 +28,8 @@
     <dd class="docs-options__desc">
       장식용 아이콘에는 <code class="docs-code">true</code>를 지정합니다. 아이콘 자체가 정보를 전달하면 <code class="docs-code">role="img"</code>와 <code class="docs-code">aria-label</code>로 의미를 알려 주세요.
     </dd>
+    <dt class="docs-options__term"><code class="docs-code">data-mirror</code></dt>
+    <dd class="docs-options__desc">RTL에서 방향 아이콘을 좌우로 반전합니다.</dd>
   </dl>
 </div>
 
@@ -59,6 +61,13 @@
 <div class="docs-block">
   <h2 class="docs-heading" id="forced-colors">강제 색상 모드</h2>
   <p class="docs-desc">강제 색상 모드에서 마스크 아이콘은 시스템 글자색 <code class="docs-code">CanvasText</code>로 표시합니다. <code class="docs-code">@supports</code>로 <code class="docs-code">forced-color-adjust: preserve-parent-color</code> 지원을 확인하면 부모의 글자색을 따릅니다. 인라인 SVG에는 이 처리를 적용하지 않습니다.</p>
+</div>
+
+<div class="docs-block">
+  <h2 class="docs-heading" id="rtl">RTL</h2>
+  <p class="docs-desc">뒤로 가기처럼 방향에 따라 의미가 바뀌는 아이콘에만 <code class="docs-code">data-mirror</code>를 붙이세요. RTL에서 좌우를 반전합니다. 검색, 로고, 재생 아이콘은 기본 모양을 유지합니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="el-icon" data-mirror dir="ltr" role="img" aria-label="다음"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/&gt;&lt;/svg&gt;&lt;/span&gt;
+&lt;span class="el-icon" data-mirror dir="rtl" role="img" aria-label="다음"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/&gt;&lt;/svg&gt;&lt;/span&gt;</code></pre></article>
 </div>
 
 <section class="docs-block docs-accessibility">
