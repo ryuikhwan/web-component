@@ -1,0 +1,12 @@
+/* 기본 색상은 color-semantic.css에서 정의합니다. */
+@import "./themes/ocean.css";
+@import "./themes/custom.css";
+
+:root,
+[data-mode="light"] {
+  color-scheme: light;
+}
+
+[data-mode="dark"] {
+  color-scheme: dark;
+}

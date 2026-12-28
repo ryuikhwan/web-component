@@ -4,6 +4,7 @@ export const navigation = {
   Foundation: [
     ['token', 'Token'],
     ['color', 'Color'],
+    ['theme', 'Theme'],
     ['typography', 'Typography'],
     ['icon-system', 'Icon System']
   ],

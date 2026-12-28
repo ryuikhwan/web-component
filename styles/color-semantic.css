@@ -3,7 +3,8 @@
 @import "./color-palette.css";
 
 /* LIGHT */
-:root {
+:root,
+[data-mode] {
   /* Static · 사진이나 고정색 배경에 사용하는 흰색과 검은색 */
   --color-static-white: var(--palette-white);
   --color-static-black: var(--palette-black);
@@ -176,7 +177,7 @@
 }
 
 /* DARK */
-[data-theme="dark"] {
+[data-mode="dark"] {
   /* Static · 사진이나 고정색 배경에 사용하는 흰색과 검은색 */
   --color-static-white: var(--palette-white);
   --color-static-black: var(--palette-black);

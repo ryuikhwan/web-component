@@ -170,12 +170,6 @@ function addHint(button, text) {
   return hint
 }
 
-const themeControl = document.querySelector('#theme')
-const themeHint = addHint(themeControl, themeControl.getAttribute('aria-label'))
-themeControl.addEventListener('click', () => {
-  themeHint.textContent = themeControl.getAttribute('aria-label')
-})
-
 const live = append(document.body, 'span', 'visually-hidden', '')
 live.setAttribute('role', 'status')
 const resets = new WeakMap()
@@ -331,7 +325,7 @@ function renderReference(container) {
     fields.forEach((field, i) => { field.textContent = values[i] })
   }
   updateValues()
-  new MutationObserver(updateValues).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+  new MutationObserver(updateValues).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-mode'] })
   matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', updateValues)
 }
 

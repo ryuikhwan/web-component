@@ -9,6 +9,7 @@
 - 직접 작성하는 CSS는 공백 두 칸과 선언당 한 줄을 사용한다. 컴포넌트 변수를 먼저 두고 레이아웃, 크기와 간격, 테두리와 색상, 타이포그래피, 전환 순으로 작성한다. 하위 요소와 상태는 CSS Nesting으로 묶고 기존 역할 토큰을 우선한다.
 - 기본 컨트롤 md는 32px이다. 길이 원본은 --static-size-*, 모션 시간은 fast, normal, slow 세 단계다. 동작 줄이기 설정을 존중한다.
 - 색상 원본은 styles/color-palette.css의 테마별 OKLCH 100~1200과 고정색이다. styles/color-semantic.css는 단일 변수 참조만 사용한다. 컴포넌트는 역할 색상을 사용한다.
+- 모드(data-mode)와 테마(data-theme)는 독립적으로 관리하고 영역마다 둘 다 지정한다. 컴포넌트에서 테마 이름으로 분기하지 않는다. styles/themes/에서 역할 토큰을 재정의하고 각 테마의 라이트·다크, 중첩, 포커스 및 상태 대비를 확인한다.
 - 문서 공통 틀은 docs/docs.html, 메뉴와 순서는 docs/scripts/navigation.js에서 관리한다. 본문에 헤더, 탐색, 목차, 뷰어 도구 모음을 중복 작성하지 않는다. 예제는 HTML만 노출한다.
 - 아이콘 CSS는 assets/utility/icon-generator.js로 재생성한다. 생성 파일을 수동으로 수정하지 않는다.
 - 실제 HTTP 루트에서 320·390·1280px, 라이트와 다크, 키보드와 터치, 복사 원문, 리소스 오류를 확인한다. 사용자가 요청할 때만 푸시한다.
@@ -16,7 +17,7 @@
 ## 현재 구성과 문서 계약
 
 - 개편 전 구현은 설계 참고용이다. 현재 배포 경로와 동작은 루트 README, components/<name>/<name>.md, 실제 CSS와 JS를 함께 확인한다. 구현이 끝난 항목은 Button, Button Group, Dropdown, Icon, Tooltip, Badge, Loading이다.
-- 스타일은 token.css → base.css → color-semantic.css → component.css 순서다. 파일 아이콘의 매핑은 별도로 연결한다. 통합 component.js에는 실제 동작이 필요한 모듈만 등록한다. Button, Button Group, Icon, Badge, Loading에는 실행 JS를 추가하지 않는다.
+- 스타일은 token.css → base.css → color-semantic.css → theme.css → component.css 순서다. 파일 아이콘의 매핑은 별도로 연결한다. 통합 component.js에는 실제 동작이 필요한 모듈만 등록한다. Button, Button Group, Icon, Badge, Loading에는 실행 JS를 추가하지 않는다.
 - Button의 보이는 문구는 button의 span.label 또는 input의 value에 두고 아이콘 전용 버튼에는 aria-label을 제공한다. 기본 본문은 14px이며 브랜드와 주요 동작의 색상은 별도로 관리한다.
 - Button은 네이티브 폼과 disabled를 보존한다. data-loading은 표시만 담당한다. 향후 토글을 구현할 때 aria-pressed="mixed"는 외부 지정값으로만 받고 선택 상태와 같은 모양을 유지한다. 클릭 후 true로 전환하며 추가 속성이나 아이콘을 만들지 않는다.
 - 설명의 속성, 값, 단위와 파일 경로는 code.docs-code로 표시한다. 실행하지 않는 설치 예제는 pre[data-language] > code로 작성한다.

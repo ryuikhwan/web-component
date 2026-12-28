@@ -48,19 +48,19 @@
 
 ### 26. 테마별 이미지
 
-현재 [테마 전환 코드](scripts/docs-header.js)는 사용자가 선택한 테마와 `color-scheme`을 함께 갱신한다. 향후 밝은 이미지와 어두운 이미지가 따로 있는 장식에만 적용한다. 아래 클래스와 파일명은 예시다.
+현재 [테마 전환 코드](scripts/appearance.js)는 사용자가 선택한 테마와 `color-scheme`을 함께 갱신한다. 향후 밝은 이미지와 어두운 이미지가 따로 있는 장식에만 적용한다. 아래 클래스와 파일명은 예시다.
 
 ```css
 .docs-illustration {
   background-image: url("light.svg");
 }
 
-[data-theme="dark"] .docs-illustration {
+[data-mode="dark"] .docs-illustration {
   background-image: url("dark.svg");
 }
 
 @supports (background-image: light-dark(url("a"), url("b"))) {
-  [data-theme] .docs-illustration {
+  [data-mode] .docs-illustration {
     background-image: light-dark(url("light.svg"), url("dark.svg"));
   }
 }

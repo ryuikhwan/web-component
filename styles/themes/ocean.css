@@ -1,0 +1,42 @@
+/* 모드별 팔레트를 사용하고 주요 동작과 브랜드 색상을 따로 지정합니다. */
+[data-theme="ocean"] {
+  --color-bg-canvas: var(--palette-blue-200);
+  --color-surface-default: var(--palette-blue-100);
+  --color-surface-raised: var(--palette-blue-300);
+  --color-stroke-focus: var(--palette-blue-900);
+  --color-brand-solid: var(--palette-cyan-900);
+  --color-brand-solid-hover: var(--palette-cyan-1000);
+  --color-brand-solid-active: var(--palette-cyan-1100);
+  --color-brand-on-solid: var(--color-static-white);
+  --color-brand-soft: var(--palette-cyan-300);
+  --color-brand-soft-hover: var(--palette-cyan-400);
+  --color-brand-soft-active: var(--palette-cyan-500);
+  --color-brand-soft-stroke: var(--palette-cyan-600);
+  --color-brand-ghost-hover: var(--palette-cyan-200);
+  --color-brand-ghost-active: var(--palette-cyan-300);
+  --color-brand-fg: var(--palette-cyan-1100);
+  --color-brand-stroke: var(--palette-cyan-800);
+  --color-primary-solid: var(--palette-blue-900);
+  --color-primary-solid-hover: var(--palette-blue-1000);
+  --color-primary-solid-active: var(--palette-blue-1100);
+  --color-primary-on-solid: var(--color-static-white);
+  --color-primary-soft: var(--palette-blue-300);
+  --color-primary-soft-hover: var(--palette-blue-400);
+  --color-primary-soft-active: var(--palette-blue-500);
+  --color-primary-soft-stroke: var(--palette-blue-600);
+  --color-primary-ghost-hover: var(--palette-blue-200);
+  --color-primary-ghost-active: var(--palette-blue-300);
+  --color-primary-fg: var(--palette-blue-1100);
+  --color-primary-stroke: var(--palette-blue-800);
+}
+
+[data-theme="ocean"][data-mode="dark"] {
+  --color-surface-default: var(--palette-blue-300);
+  --color-surface-raised: var(--palette-blue-400);
+  --color-primary-solid: var(--palette-blue-700);
+  --color-primary-solid-hover: var(--palette-blue-600);
+  --color-primary-solid-active: var(--palette-blue-500);
+  --color-brand-solid: var(--palette-cyan-700);
+  --color-brand-solid-hover: var(--palette-cyan-600);
+  --color-brand-solid-active: var(--palette-cyan-500);
+}

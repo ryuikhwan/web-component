@@ -6,10 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>YOUI DOCS</title>
 
+  <script src="scripts/appearance.js"></script>
+
   <!-- SYSTEM STYLES -->
   <link rel="stylesheet" href="../styles/token.css">
   <link rel="stylesheet" href="../styles/base.css">
   <link rel="stylesheet" href="../styles/color-semantic.css">
+  <link rel="stylesheet" href="../styles/theme.css">
 
   <link rel="stylesheet" href="../components/component.css">
   <link rel="stylesheet" href="../assets/icons/library/origin/origin-selected.css">
@@ -42,9 +45,25 @@
         </nav>
 
         <div class="docs-header__actions">
-          <button id="theme" type="button" class="el-button" data-variant="text" data-color="neutral" data-shape="icon-circle" aria-label="다크 모드">
-            <span class="el-icon" data-icon-library="origin" data-name="sun-line" aria-hidden="true"></span>
-          </button>
+          <div class="el-dropdown" data-align="end" data-size="xl" data-indicator>
+            <button id="theme" type="button" class="el-button" data-variant="text" data-color="neutral" aria-label="색상 테마">
+              <span class="label">Default</span>
+            </button>
+            <ul class="content" popover="auto" aria-label="색상 테마">
+              <li><button type="button" class="item" value="default"><span class="label">Default</span></button></li>
+              <li><button type="button" class="item" value="ocean"><span class="label">Ocean</span></button></li>
+            </ul>
+          </div>
+          <div class="el-dropdown" data-align="end" data-size="xl">
+            <button id="mode" type="button" class="el-button" data-variant="text" data-color="neutral" data-shape="icon-circle" aria-label="화면 모드">
+              <span class="el-icon" data-icon-library="origin" data-name="sun-line" aria-hidden="true"></span>
+            </button>
+            <ul class="content" popover="auto" aria-label="화면 모드">
+              <li><button type="button" class="item" value="system"><span class="label">시스템 설정</span></button></li>
+              <li><button type="button" class="item" value="light"><span class="label">라이트</span></button></li>
+              <li><button type="button" class="item" value="dark"><span class="label">다크</span></button></li>
+            </ul>
+          </div>
           <button id="menu" type="button" class="el-button" data-variant="text" data-color="neutral" data-shape="icon-circle" aria-label="메뉴 열기" aria-controls="drawer" aria-haspopup="dialog" aria-expanded="false">
             <span class="el-icon" data-icon-library="origin" data-name="menu-line" aria-hidden="true"></span>
           </button>

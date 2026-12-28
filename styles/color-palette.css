@@ -3,7 +3,8 @@
    검정·흰색과 알파는 양쪽 테마에서 동일합니다. */
 
 /* LIGHT */
-:root {
+:root,
+[data-mode] {
   /* Static · 알파 단계 번호는 불투명도 백분율이 아닙니다. */
   --palette-white: oklch(1 0 0);
   --palette-black: oklch(0 0 0);
@@ -160,7 +161,7 @@
 }
 
 /* DARK */
-[data-theme="dark"] {
+[data-mode="dark"] {
   /* Gray */
   --palette-gray-100: oklch(0.167 0.016 265);
   --palette-gray-200: oklch(0.206 0.016 265);

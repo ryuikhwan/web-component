@@ -180,7 +180,7 @@
 
 /* 09 · 그림자. 테마별 색상 역할을 사용하며 위치와 번짐은 동일합니다. */
 :root,
-[data-theme="dark"] {
+[data-mode] {
   --shadow-none: none;
   --shadow-xs: 0 0 0 1px var(--color-shadow-ring), 0 1px 2px var(--color-shadow-ambient);
   --shadow-sm: 0 0 0 1px var(--color-shadow-ring), 0 1px 3px var(--color-shadow-key), 0 1px 2px var(--color-shadow-ambient);

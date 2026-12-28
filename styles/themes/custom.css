@@ -1,0 +1,9 @@
+/* 두 모드에 공통으로 적용할 역할을 먼저 지정하고 필요한 값만 교체하세요.
+   solid와 on-solid, hover와 active의 명암비를 함께 확인하세요. */
+[data-theme="custom"] {
+  /* --color-bg-canvas: var(--palette-cyan-200); */
+}
+
+[data-theme="custom"][data-mode="dark"] {
+  /* --color-bg-canvas: var(--palette-cyan-100); */
+}
