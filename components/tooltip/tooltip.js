@@ -1,7 +1,7 @@
 (() => {
   if (!HTMLElement.prototype.showPopover) return;
   // 같은 문서에서 서로 다른 번들이 다시 실행되어도 이벤트를 한 번만 연결합니다.
-  const installed = Symbol.for("youi.tooltip");
+  const installed = Symbol.for("el-tooltip");
   if (document[installed]) return;
   Object.defineProperty(document, installed, { value: true });
 

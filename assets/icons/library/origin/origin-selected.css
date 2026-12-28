@@ -2,6 +2,10 @@
 .el-icon[data-icon-library="origin"][data-name="accessibility-line"] { mask-image: url("./accessibility-line.svg"); }
 .el-icon[data-icon-library="origin"][data-name="add-line"] { mask-image: url("./add-line.svg"); }
 .el-icon[data-icon-library="origin"][data-name="arrow-down-line"] { mask-image: url("./arrow-down-line.svg"); }
+.el-icon[data-icon-library="origin"][data-name="arrow-down-s-line"] { mask-image: url("./arrow-down-s-line.svg"); }
+.el-icon[data-icon-library="origin"][data-name="arrow-left-s-line"] { mask-image: url("./arrow-left-s-line.svg"); }
+.el-icon[data-icon-library="origin"][data-name="arrow-right-s-line"] { mask-image: url("./arrow-right-s-line.svg"); }
+.el-icon[data-icon-library="origin"][data-name="arrow-up-s-line"] { mask-image: url("./arrow-up-s-line.svg"); }
 .el-icon[data-icon-library="origin"][data-name="check-line"] { mask-image: url("./check-line.svg"); }
 .el-icon[data-icon-library="origin"][data-name="close-line"] { mask-image: url("./close-line.svg"); }
 .el-icon[data-icon-library="origin"][data-name="expand-left-right-line"] { mask-image: url("./expand-left-right-line.svg"); }

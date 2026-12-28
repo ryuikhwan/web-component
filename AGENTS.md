@@ -1,6 +1,7 @@
 # YOUI 작업 원칙
 
 - 저장소 루트가 배포 루트다. 구조와 빠른 시작은 README.md를 따른다. 비어 있는 컴포넌트 폴더는 다음 구현을 위한 자리다.
+- 별도 요청이 없으면 재사용 코드의 클래스, 이벤트, ID, API, 내부 식별자에 서비스명을 붙이지 않는다. 클래스는 el- 접두사를 사용한다.
 - 기존 마크업과 data-* 계약을 우선한다. 컴포넌트마다 components/<name>/에 CSS, 필요한 JS, 한국어 명세를 두고 docs/components/<name>.html에 복사 가능한 예제를 둔다.
 - MPA, SPA, 폐쇄망에서 빌드나 패키지 설치 없이 사용한다. 네이티브 HTML과 CSS를 우선하고 필요한 동작만 표준 JS로 구현한다. 동적 삽입과 속성 변경에 별도 초기화를 요구하지 않는다.
 - 최신 안정판 Chrome, Edge, Firefox, Safari(iOS 포함)에서 공통으로 지원하는 최신 표준 CSS와 브라우저 API를 우선 사용한다. Chromium 전용 기능은 가급적 피하고, 꼭 필요하면 선택적 개선에만 쓴다. 먼저 공통 기능으로 동작과 접근성을 보장한 뒤 CSS는 `@supports`, JS는 브라우저 이름 대신 기능 감지로 분기한다. 지원·미지원 경로를 모두 검증하고 차이와 대체 동작을 컴포넌트 명세와 문서에 적는다. 새 기능을 도입하기 전에 MDN 호환성 표나 Web Platform Baseline으로 지원 범위를 확인한다.
@@ -16,7 +17,7 @@
 
 ## 현재 구성과 문서 계약
 
-- 개편 전 구현은 설계 참고용이다. 현재 배포 경로와 동작은 루트 README, components/<name>/<name>.md, 실제 CSS와 JS를 함께 확인한다. 구현이 끝난 항목은 Button, Button Group, Dropdown, Icon, Tooltip, Badge, Loading이다.
+- 개편 전 구현은 설계 참고용이다. 현재 배포 경로와 동작은 루트 README, components/<name>/<name>.md, 실제 CSS와 JS를 함께 확인한다. 구현이 끝난 항목은 Button, Button Group, Dropdown, Tab, Icon, Tooltip, Badge, Loading이다.
 - 스타일은 token.css → base.css → color-semantic.css → theme.css → component.css 순서다. 파일 아이콘의 매핑은 별도로 연결한다. 통합 component.js에는 실제 동작이 필요한 모듈만 등록한다. Button, Button Group, Icon, Badge, Loading에는 실행 JS를 추가하지 않는다.
 - Button의 보이는 문구는 button의 span.label 또는 input의 value에 두고 아이콘 전용 버튼에는 aria-label을 제공한다. 기본 본문은 14px이며 브랜드와 주요 동작의 색상은 별도로 관리한다.
 - Button은 네이티브 폼과 disabled를 보존한다. data-loading은 표시만 담당한다. 향후 토글을 구현할 때 aria-pressed="mixed"는 외부 지정값으로만 받고 선택 상태와 같은 모양을 유지한다. 클릭 후 true로 전환하며 추가 속성이나 아이콘을 만들지 않는다.

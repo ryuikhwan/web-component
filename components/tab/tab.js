@@ -1,0 +1,282 @@
+let sequence = 0
+const instances = new Map()
+const owners = new WeakSet()
+const available = tab => tab && !tab.matches(':disabled, [hidden], [aria-disabled="true"]')
+
+function identify(node) {
+  // 복제본이 원본보다 앞에 삽입돼도 기존 연결을 유지합니다.
+  if (!node.id || (!owners.has(node) && document.querySelectorAll('#' + CSS.escape(node.id)).length > 1)) {
+    let id
+    do { id = 'el-tab-' + ++sequence } while (document.getElementById(id))
+    node.id = id
+  }
+  owners.add(node)
+  return node.id
+}
+
+function connect(root, list, content) {
+  root.querySelectorAll(':scope > button[data-step]').forEach(button => button.remove())
+  const controller = new AbortController()
+  const on = (node, type, fn) => node.addEventListener(type, fn, { signal: controller.signal })
+  const vertical = () => root.dataset.orientation === 'vertical'
+  const rtl = () => list.matches(':dir(rtl)')
+  let tabs = [], panels = [], links = new Map(), selected, frame, previousLine
+  let controls = []
+  const enabled = tab => available(tab) && links.has(tab)
+
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(layout)
+  }
+  const resize = new ResizeObserver(schedule)
+
+  function scroll(distance) {
+    const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches
+    list.scrollBy({
+      top: vertical() ? distance : 0,
+      left: vertical() ? 0 : distance * (rtl() ? -1 : 1),
+      behavior: smooth ? 'smooth' : 'instant'
+    })
+  }
+
+  function reveal(tab) {
+    if (!tab || root.dataset.overflow === 'wrap') return
+    const box = list.getBoundingClientRect()
+    const item = tab.getBoundingClientRect()
+    const start = vertical() ? item.top - box.top : rtl() ? box.right - item.right : item.left - box.left
+    const size = vertical() ? box.height : box.width
+    const end = start + (vertical() ? item.height : item.width)
+    const margin = Math.min(size / 8, 16)
+    if (start < margin) scroll(start - margin)
+    else if (end > size - margin) scroll(end - size + margin)
+  }
+
+  function control(step) {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.className = 'el-button'
+    button.dataset.step = step
+    button.dataset.variant = 'text'
+    button.dataset.color = 'neutral'
+    button.dataset.shape = 'icon-square'
+    button.setAttribute('aria-label', step < 0 ? '이전 탭 보기' : '다음 탭 보기')
+    const icon = document.createElement('span')
+    icon.className = 'el-icon'
+    icon.dataset.iconLibrary = 'origin'
+    icon.setAttribute('aria-hidden', 'true')
+    button.append(icon)
+    button.hidden = true
+    button.addEventListener('click', () => scroll(step * (vertical() ? list.clientHeight : list.clientWidth) * 0.8))
+    if (step < 0) list.before(button)
+    else list.after(button)
+    return button
+  }
+
+  function layout() {
+    frame = null
+    const v = vertical()
+    const wrap = root.dataset.overflow === 'wrap'
+    const size = v ? 'clientHeight' : 'clientWidth'
+    const length = v ? 'scrollHeight' : 'scrollWidth'
+    // 컨트롤이 차지한 공간을 포함해 양쪽 버튼을 제거해도 넘치는지 판단합니다.
+    const room = list[size] + (v ? 0 : controls.reduce((sum, b) => sum + b.offsetWidth, 0))
+    const overflow = !wrap && list[length] > room + 1
+    const changed = controls.some(button => button.hidden === overflow)
+    for (const button of controls) {
+      button.hidden = !overflow
+      const prev = button.dataset.step === '-1'
+      const direction = v ? (prev ? 'up' : 'down') : (prev !== rtl() ? 'left' : 'right')
+      button.firstElementChild.dataset.name = 'arrow-' + direction + '-s-line'
+    }
+    const offset = v ? list.scrollTop : Math.abs(list.scrollLeft)
+    const before = !wrap && offset > 1
+    const after = !wrap && list[length] - list[size] - offset > 1
+    list.toggleAttribute('data-before', before)
+    list.toggleAttribute('data-after', after)
+    if (controls.length) {
+      controls[0].disabled = !before
+      controls[1].disabled = !after
+    }
+    if (changed) reveal(selected)
+    if (root.dataset.variant !== 'line') return
+    if (!selected || !list[size]) {
+      previousLine = undefined
+      list.style.removeProperty('--tab-width')
+      list.style.removeProperty('--tab-height-active')
+      return
+    }
+    const box = list.getBoundingClientRect()
+    const item = selected.getBoundingClientRect()
+    const x = (rtl() ? box.right - item.right : item.left - box.left) + Math.abs(list.scrollLeft)
+    const y = item.top - box.top + list.scrollTop
+    const line = v ? x : y
+    list.toggleAttribute('data-slide', previousLine !== undefined && (!wrap || Math.abs(previousLine - line) < 1))
+    previousLine = line
+    const stroke = parseFloat(getComputedStyle(list).getPropertyValue('--stroke-width-md')) || 2
+    list.style.setProperty('--tab-x', (v ? x + item.width - stroke : x) + 'px')
+    list.style.setProperty('--tab-y', (v ? y : y + item.height - stroke) + 'px')
+    list.style.setProperty('--tab-width', item.width + 'px')
+    list.style.setProperty('--tab-height-active', item.height + 'px')
+  }
+
+  function render(active) {
+    selected = active
+    for (const tab of tabs) {
+      const state = String(tab === active)
+      if (tab.getAttribute('aria-selected') !== state) tab.setAttribute('aria-selected', state)
+      tab.tabIndex = tab === active ? 0 : -1
+    }
+    for (const panel of panels) {
+      const hide = panel !== links.get(active)
+      if (panel.hidden !== hide) panel.hidden = hide
+    }
+    schedule()
+  }
+
+  function select(tab) {
+    if (!enabled(tab)) return
+    if (selected === tab) {
+      render(tab)
+      reveal(tab)
+      return
+    }
+    const detail = { previousTab: selected, tab, panel: links.get(tab) }
+    if (!root.dispatchEvent(new CustomEvent('tab-beforechange', { bubbles: true, cancelable: true, detail }))) return
+    render(tab)
+    reveal(tab)
+    root.dispatchEvent(new CustomEvent('tab-change', { bubbles: true, detail }))
+  }
+
+  function update() {
+    const oldIndex = tabs.indexOf(selected)
+    const old = selected
+    list.setAttribute('role', 'tablist')
+    list.setAttribute('aria-orientation', vertical() ? 'vertical' : 'horizontal')
+    tabs = [...list.querySelectorAll(':scope > button')]
+    panels = [...content.children]
+    resize.disconnect()
+    resize.observe(list)
+    resize.observe(root)
+    const previous = links
+    links = new Map()
+    const unused = new Set(panels)
+    for (const panel of panels) {
+      panel.setAttribute('role', 'tabpanel')
+      if (!panel.hasAttribute('tabindex')) panel.tabIndex = 0
+    }
+    for (const tab of tabs) {
+      tab.type = 'button'
+      tab.setAttribute('role', 'tab')
+      resize.observe(tab)
+      const label = tab.querySelector(':scope > .label')
+      if (label) label.dataset.measure = label.textContent
+      const id = tab.getAttribute('aria-controls')
+      const panel = panels.find(p => p.id === id) || previous.get(tab)
+      if (unused.delete(panel)) links.set(tab, panel)
+    }
+    for (const tab of tabs) {
+      const panel = links.get(tab) || unused.values().next().value
+      if (!panel) continue
+      unused.delete(panel)
+      links.set(tab, panel)
+      tab.setAttribute('aria-controls', identify(panel))
+      panel.setAttribute('aria-labelledby', identify(tab))
+    }
+    if (root.hasAttribute('data-controls') && !controls.length) controls = [-1, 1].map(control)
+    if (!root.hasAttribute('data-controls') && controls.length) {
+      controls.forEach(b => b.remove())
+      controls = []
+    }
+    const active = tabs.find(t => enabled(t) && t.getAttribute('aria-selected') === 'true')
+      || tabs.slice(Math.max(oldIndex, 0)).find(enabled) || tabs.filter(enabled).at(-1)
+    render(active)
+    if (active !== old) {
+      reveal(active)
+      if (old && active) {
+        if (document.activeElement === old || (focused === old && document.activeElement === document.body)) active.focus({ preventScroll: true })
+        root.dispatchEvent(new CustomEvent('tab-change', { bubbles: true, detail: { previousTab: old, tab: active, panel: links.get(active) } }))
+      }
+    }
+  }
+
+  let focused
+  on(list, 'focusin', event => { focused = event.target })
+  on(list, 'focusout', () => {
+    setTimeout(() => {
+      if (!controller.signal.aborted && !list.contains(document.activeElement)) {
+        focused = null
+        tabs.forEach(tab => { tab.tabIndex = tab === selected ? 0 : -1 })
+      }
+    })
+  })
+  on(list, 'click', event => select(event.target.closest('button')))
+  on(list, 'keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return
+    const choices = tabs.filter(enabled)
+    const i = choices.indexOf(event.target)
+    if (i < 0) return
+    const next = vertical() ? 'ArrowDown' : rtl() ? 'ArrowLeft' : 'ArrowRight'
+    const prev = vertical() ? 'ArrowUp' : rtl() ? 'ArrowRight' : 'ArrowLeft'
+    const index = { Home: 0, End: choices.length - 1, [next]: (i + 1) % choices.length, [prev]: (i + choices.length - 1) % choices.length }[event.key]
+    if (index === undefined) return
+    event.preventDefault()
+    const target = choices[index]
+    if (root.dataset.activation !== 'manual') select(target)
+    tabs.forEach(tab => { tab.tabIndex = tab === target ? 0 : -1 })
+    target.focus({ preventScroll: true })
+    reveal(target)
+  })
+  on(list, 'scroll', schedule)
+  update()
+  function request(tab) {
+    select(tab)
+    if (tab !== selected) render(selected)
+  }
+  function destroy() {
+    controller.abort()
+    resize.disconnect()
+    cancelAnimationFrame(frame)
+    controls.forEach(b => b.remove())
+  }
+  return { list, content, update, request, isSelected: tab => tab === selected, destroy }
+}
+
+function register(root) {
+  const list = root.querySelector(':scope > .list')
+  const content = root.querySelector(':scope > .content')
+  const prior = instances.get(root)
+  if (prior && root.isConnected && prior.list === list && prior.content === content) return prior.update()
+  prior?.destroy()
+  instances.delete(root)
+  if (root.isConnected && list && content) instances.set(root, connect(root, list, content))
+}
+
+const observer = new MutationObserver(records => {
+  const roots = new Set()
+  for (const record of records) {
+    const node = record.target.nodeType === Node.TEXT_NODE ? record.target.parentElement : record.target
+    if (!node) continue
+    if (node.matches?.('.el-tab > .list > button > .label')) {
+      node.dataset.measure = node.textContent
+      continue
+    }
+    const root = node.closest?.('.el-tab')
+    if (record.attributeName === 'aria-selected' && node.matches('.el-tab > .list > button[aria-selected="true"]')) {
+      const entry = instances.get(root)
+      if (entry && !entry.isSelected(node)) entry.request(node)
+    }
+    if (root && record.attributeName !== 'aria-selected' && (node === root || node.parentElement === root || node.parentElement?.matches('.el-tab > .list'))) {
+      if (!node.hasAttribute('data-step')) roots.add(root)
+    }
+    if (record.attributeName === 'dir') node.querySelectorAll('.el-tab').forEach(el => roots.add(el))
+    for (const child of [...record.addedNodes, ...record.removedNodes]) {
+      if (child.matches?.('.el-tab')) roots.add(child)
+      child.querySelectorAll?.('.el-tab').forEach(el => roots.add(el))
+    }
+  }
+  roots.forEach(register)
+})
+observer.observe(document.documentElement, {
+  subtree: true, childList: true, characterData: true, attributes: true,
+  attributeFilter: ['aria-selected', 'dir', 'disabled', 'aria-disabled', 'hidden', 'data-controls', 'data-orientation', 'data-overflow', 'data-variant', 'data-align', 'data-equal']
+})
+document.querySelectorAll('.el-tab').forEach(register)

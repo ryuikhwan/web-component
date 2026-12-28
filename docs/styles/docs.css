@@ -882,3 +882,7 @@ h3.docs-heading {
     background: var(--color-surface-default);
   }
 }
+
+.docs-code-block__demo > .el-tab > .content:not([data-variant]) {
+  padding-block-start: var(--space-300);
+}
