@@ -59,7 +59,7 @@ function buildToc() {
     const jump = document.querySelector('#toc-jump')
     jump.hidden = false
     jump.addEventListener('click', () => {
-      const link = list.querySelector('[aria-current]') || links[0]
+      const link = list.querySelector('[aria-current]') || links.find(item => !item.hidden) || links[0]
       link.focus({ preventScroll: true })
       link.scrollIntoView({ block: 'center' })
     })
@@ -68,11 +68,16 @@ function buildToc() {
   let active
   function update() {
     const top = header.offsetHeight + 32
-    let index = 0
+    const visible = []
     headings.forEach((h, i) => {
-      if (h.getBoundingClientRect().top <= top) index = i
+      links[i].hidden = Boolean(h.closest('.docs-tabs > .content > [hidden]'))
+      if (!links[i].hidden) visible.push(i)
     })
-    if (scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2) index = links.length - 1
+    let index = visible[0]
+    visible.forEach(i => {
+      if (headings[i].getBoundingClientRect().top <= top) index = i
+    })
+    if (scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2) index = visible.at(-1)
     if (active === links[index]) return
     active?.removeAttribute('aria-current')
     active = links[index]
@@ -94,7 +99,28 @@ function buildToc() {
     })
   }, { passive: true })
   addEventListener('resize', update)
-  const target = headings.find(h => '#' + encodeURIComponent(h.id) === location.hash)
+  const find = hash => headings.find(h => '#' + encodeURIComponent(h.id) === hash)
+  const target = find(location.hash)
+  const tabs = content.querySelector(':scope > .docs-tabs')
+  if (tabs) {
+    function reveal(heading) {
+      const panel = heading?.closest('.docs-tabs > .content > [role="tabpanel"]')
+      if (!panel?.hidden) return false
+      tabs.querySelector(':scope > .list > [aria-controls="' + CSS.escape(panel.id) + '"]')?.click()
+      return !panel.hidden
+    }
+    tabs.addEventListener('tab-change', update)
+    // 같은 해시를 다시 눌러도 숨겨진 패널을 엽니다.
+    content.addEventListener('click', event => {
+      const link = event.target.closest('a[href^="#"]')
+      if (link && !event.defaultPrevented && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) reveal(find(link.hash))
+    })
+    addEventListener('hashchange', () => {
+      const heading = find(location.hash)
+      if (reveal(heading)) heading.scrollIntoView()
+    })
+    reveal(target)
+  }
   target?.scrollIntoView()
   update()
 }

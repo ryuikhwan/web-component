@@ -203,6 +203,10 @@
       &.docs-toc__link--sub {
         padding-inline-start: calc(var(--space-200) * 2);
       }
+
+      &[hidden] {
+        display: none;
+      }
     }
   }
 }
@@ -233,8 +237,16 @@
   }
 }
 
-.docs-section, .docs-content > .docs-block {
+.docs-section, :is(.docs-content, .docs-tabs > .content > [role="tabpanel"]) > .docs-block {
   margin-block-start: var(--space-1400);
+}
+
+.docs-tabs {
+  margin-block-start: var(--space-800);
+
+  > .content > [role="tabpanel"] > :first-child {
+    margin-block-start: var(--space-800);
+  }
 }
 
 .docs-block {
@@ -433,8 +445,16 @@ h3.docs-heading {
     }
   }
 
-  .docs-section, .docs-content > .docs-block {
+  .docs-section, :is(.docs-content, .docs-tabs > .content > [role="tabpanel"]) > .docs-block {
     margin-block-start: var(--space-900);
+  }
+
+  .docs-tabs {
+    margin-block-start: var(--space-600);
+
+    > .content > [role="tabpanel"] > :first-child {
+      margin-block-start: var(--space-600);
+    }
   }
 
   .docs-content {
