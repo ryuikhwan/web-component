@@ -1,10 +1,10 @@
 # Icon
 
-등록한 라이브러리의 아이콘을 표시합니다. [Iconography](../../docs/docs.html?page=iconography#library)에서 라이브러리를 선택하고 검색 버튼을 눌러 이름을 복사하세요. 폴더 구성, 생성기 등록과 선택 CSS 생성 방법도 같은 문서에 있습니다.
+등록한 라이브러리의 아이콘을 표시합니다. `data-name`은 확장자를 제외한 SVG 파일명입니다. Origin 라이브러리를 쓰면 `assets/icons/library/origin/origin-selected.css`를 연결하고, 그 매핑에 있는 이름만 표시됩니다.
 
 ## 연결과 사용
 
-공통 스타일 다음에 `components/icon/icon.css` 또는 `components/component.css`와 해당 라이브러리의 매핑 CSS를 연결합니다. 매핑이 참조하는 SVG 폴더의 상대 경로를 유지하세요. 표시용 JS나 초기화는 필요 없습니다.
+공통 스타일은 `styles/token.css`, `styles/base.css`, `styles/color-semantic.css`, `styles/theme.css` 순서로 연결합니다. 그다음 `components/icon/icon.css` 또는 `components/component.css`와 해당 라이브러리의 매핑 CSS를 연결합니다. 매핑이 참조하는 SVG 폴더의 상대 경로를 유지하세요. 표시용 JS나 초기화는 필요 없습니다.
 
 ```html
 <span class="el-icon" data-icon-library="origin" data-name="search-line" aria-hidden="true"></span>
@@ -21,7 +21,7 @@
 
 ## 접근성과 상태 변경
 
-장식 아이콘은 aria-hidden="true"로 숨깁니다. 의미가 있는 단독 그림은 role="img"와 aria-label을 사용하고, 아이콘 전용 버튼의 이름은 버튼에 둡니다. 상태에 따라 data-name과 접근 가능한 이름을 함께 변경합니다. [Icon 문서](../../docs/components/icon.html)에서 크기별 출력과 색상 상속을 확인합니다.
+장식 아이콘은 aria-hidden="true"로 숨깁니다. 의미가 있는 단독 그림은 role="img"와 aria-label을 사용하고, 아이콘 전용 버튼의 이름은 버튼에 둡니다. 상태에 따라 data-name과 접근 가능한 이름을 함께 변경합니다. 크기별 출력과 색상 상속을 확인합니다.
 
 ## 브라우저별 표시 방식
 

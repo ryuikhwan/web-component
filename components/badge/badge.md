@@ -1,6 +1,10 @@
 # Badge
 
-상태, 분류, 수량을 표시하는 인라인 요소입니다. 자체 클릭이나 선택 동작이 없고 초점을 받지 않습니다. [공통 스타일](../../README.md) 다음에 `components/badge/badge.css` 또는 `components/component.css`를 연결합니다. JS와 초기화가 필요 없습니다.
+상태, 분류, 수량을 표시하는 인라인 요소입니다. 자체 클릭이나 선택 동작이 없고 초점을 받지 않습니다.
+
+## 연결
+
+공통 스타일은 `styles/token.css`, `styles/base.css`, `styles/color-semantic.css`, `styles/theme.css` 순서로 연결합니다. 그다음 `components/badge/badge.css` 또는 `components/component.css`를 연결합니다. 아이콘을 넣으면 Icon 스타일과 매핑 CSS도 연결합니다. JS와 초기화가 필요 없습니다.
 
 ```html
 <span class="el-badge" data-color="positive" data-dot>온라인</span>
@@ -52,7 +56,7 @@ function showUnread(anchor, count) {
 }
 ```
 
-숫자 제한과 0을 숨길지는 서비스에서 결정합니다. 프레임워크에서는 같은 상태로 내용, hidden, 접근 가능한 이름을 렌더링하세요. [Badge 문서](../../docs/components/badge.html)에서 크기, 색상, 겹침과 동적 갱신을 검증합니다.
+숫자 제한과 0을 숨길지는 서비스에서 결정합니다. 프레임워크에서는 같은 상태로 내용, hidden, 접근 가능한 이름을 렌더링하세요. 크기, 색상, 겹침과 동적 갱신을 확인합니다.
 
 ## RTL
 

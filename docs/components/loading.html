@@ -54,7 +54,7 @@
 
 <div class="docs-block">
   <h2 class="docs-heading" id="size">Size</h2>
-  <p class="docs-desc">작은 크기부터 순서대로 표시합니다. 버튼 안에서는 크기를 생략하면 글자 크기에 맞춰집니다.</p>
+  <p class="docs-desc">작은 크기부터 순서대로 표시합니다. 크기는 왼쪽부터 <code class="docs-code">12px</code>, <code class="docs-code">14px</code>, <code class="docs-code">16px</code>, <code class="docs-code">20px</code>, <code class="docs-code">24px</code>, <code class="docs-code">32px</code>입니다. 버튼 안에서는 크기를 생략하면 글자 크기에 맞춰집니다. 한 변의 길이는 <code class="docs-code">--loading-size</code>로 직접 지정할 수 있습니다.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;span class="el-loading" data-size="2xs" aria-hidden="true"&gt;&lt;/span&gt;
 &lt;span class="el-loading" data-size="xs" aria-hidden="true"&gt;&lt;/span&gt;
 &lt;span class="el-loading" data-size="sm" aria-hidden="true"&gt;&lt;/span&gt;
@@ -106,7 +106,7 @@
 </div>
 
 <section class="docs-block docs-script">
-  <h2 class="docs-heading" id="script"><span class="el-icon" data-icon-library="origin" data-name="javascript-line" data-color="warning" aria-hidden="true"></span>Script</h2>
+  <h2 class="docs-heading" id="script"><span class="el-icon" data-icon-library="origin" data-name="javascript-line" data-color="warning" data-size="xl" aria-hidden="true"></span>Script</h2>
   <p class="docs-desc">일반 로딩은 CSS로 동작합니다. 전체 화면 예제는 네이티브 대화상자를 사용합니다. <code class="docs-code">commandfor</code> 미지원 환경에서는 통합 모듈 또는 아래 모듈이 <code class="docs-code">showModal()</code>로 엽니다. 여러 곳에서 사용하면 ID를 각각 다르게 지정하세요.</p>
   <pre data-language="HTML"><code>&lt;script type="module" src="components/loading/loading.js"&gt;&lt;/script&gt;</code></pre>
 </section>

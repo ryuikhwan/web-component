@@ -1,8 +1,10 @@
 # Tooltip
 
-## 역할과 연결
+짧은 보충 설명을 제공합니다. 입력 조건과 오류처럼 항상 읽어야 할 정보는 본문에 둡니다.
 
-짧은 보충 설명을 제공합니다. 입력 조건과 오류처럼 항상 읽어야 할 정보는 본문에 둡니다. [공통 스타일](../../README.md) 뒤에 개별 CSS와 JS를 연결하거나 통합 component.css와 component.js를 사용하세요. 둘을 중복으로 불러올 필요가 없습니다.
+## 연결
+
+공통 스타일은 `styles/token.css`, `styles/base.css`, `styles/color-semantic.css`, `styles/theme.css` 순서로 연결합니다. 그다음 개별 CSS와 JS를 연결하거나 통합 `components/component.css`와 `components/component.js`를 사용하세요. 둘을 중복으로 불러올 필요가 없습니다. 닫기 아이콘을 쓰면 아이콘 CSS와 라이브러리 매핑도 연결합니다.
 
 ```html
 <link rel="stylesheet" href="components/tooltip/tooltip.css">
@@ -25,6 +27,8 @@
 | data-position | top | top, bottom, left, right, start, end 중 선호 위치입니다. 공간에 따라 바뀔 수 있습니다. |
 | data-arrow | 없음 | 있으면 화살표가 표시됩니다. 끌 때 속성을 제거합니다. |
 | data-size | 생략 | sm은 짧은 설명에 맞춰 여백과 글자를 줄입니다. |
+
+말풍선 색은 `--el-tooltip-bg`, 글자색은 `--el-tooltip-fg`로 바꿉니다. 생략하면 `data-color`의 기본 색을 사용합니다.
 
 ## 클릭형
 
@@ -59,7 +63,7 @@ function updateMessage(root, message) {
 
 Popover API가 없으면 설명을 일반 내용으로 표시합니다. CSS Anchor Positioning이 없으면 화면 중앙에 표시합니다. Popover API를 지원하는 브라우저에서 JS를 생략하면 자동 연결이 작동하지 않습니다.
 
-[Tooltip 문서](../../docs/components/tooltip.html)에서 키보드, 포인터, 터치, 모서리 위치, 닫기, 비동기 문구 변경 및 제거 후 재삽입을 확인하세요.
+키보드, 포인터, 터치, 모서리 위치, 닫기, 비동기 문구 변경 및 제거 후 재삽입을 확인하세요.
 
 ## 브라우저별 표시 방식
 
