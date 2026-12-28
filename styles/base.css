@@ -113,9 +113,8 @@
   }
 
   :where(:focus-visible) {
-    outline: 3px solid CanvasText;
-    box-shadow: 0 0 0 5px Canvas;
-    outline-offset: 1px;
+    outline: var(--focus-ring-width) solid var(--color-stroke-focus);
+    outline-offset: var(--focus-ring-offset);
   }
 
   :where(:focus-visible, :target) {

@@ -81,7 +81,7 @@
       }
     }
 
-    &[data-check] .item[aria-current]:not([aria-current="false"]) {
+    &[data-check] .item:is([aria-current]:not([aria-current="false"]), [aria-checked="true"]) {
       text-decoration: none;
 
       &::after {
@@ -309,7 +309,7 @@
         outline-offset: calc(-1 * var(--stroke-width-md));
       }
 
-      &[aria-current]:not([aria-current="false"]) {
+      &:is([aria-current]:not([aria-current="false"]), [aria-checked="true"]) {
         background: var(--_item-active);
         font-weight: var(--font-weight-700);
         text-decoration: underline;
@@ -439,7 +439,7 @@
 
   @media (forced-colors: active) {
     .el-dropdown .indicator,
-    .el-dropdown .item[aria-current]::after,
+    .el-dropdown .item:is([aria-current], [aria-checked="true"])::after,
     .el-dropdown[data-indicator] > .el-button::after {
       forced-color-adjust: none;
       background-color: ButtonText;

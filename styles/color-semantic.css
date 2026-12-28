@@ -22,8 +22,8 @@
   --color-fg-default: var(--palette-gray-1200);
   --color-fg-muted: var(--palette-gray-1100);
   --color-fg-subtle: var(--palette-gray-1000);
-  --color-fg-placeholder: var(--palette-gray-800);
-  --color-fg-quiet: var(--palette-gray-800);
+  --color-fg-placeholder: var(--palette-gray-900);
+  --color-fg-quiet: var(--palette-gray-900);
   --color-fg-disabled: var(--palette-gray-600);
   --color-fg-inverse: var(--palette-white);
 
@@ -206,7 +206,7 @@
   --color-stroke-default: var(--palette-gray-800);
   --color-stroke-strong: var(--palette-gray-900);
   --color-stroke-disabled: var(--color-stroke-muted);
-  --color-stroke-focus: var(--color-brand-solid);
+  --color-stroke-focus: var(--palette-orange-800);
 
   /* Neutral · 낮은 강조의 중립 컨트롤 */
   --color-neutral-solid: var(--palette-gray-400);

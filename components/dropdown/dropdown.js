@@ -84,9 +84,10 @@ function connect(root, trigger, panel) {
   const items = () => [...panel.querySelectorAll('.item')].filter(el => !disabled(el) && el.getClientRects().length)
   let timer, searchTimer, search = '', preview = false
   const anchor = '--el-dropdown-' + ++sequence
-  const oldAnchor = trigger.style.anchorName
   const oldPosition = panel.style.positionAnchor
-  trigger.style.anchorName = anchor
+  const names = (trigger.style.anchorName || '').split(',').map(name => name.trim()).filter(Boolean)
+  if (!names.includes(anchor)) names.push(anchor)
+  trigger.style.anchorName = names.join(', ')
   panel.style.positionAnchor = anchor
   trigger.setAttribute('aria-controls', identify(panel))
   if (native) trigger.setAttribute('popovertarget', panel.id)
@@ -100,18 +101,30 @@ function connect(root, trigger, panel) {
     if (menu()) {
       trigger.setAttribute('aria-haspopup', 'menu')
       panel.setAttribute('role', 'menu')
-      if (!panel.hasAttribute('aria-label')) panel.setAttribute('aria-labelledby', identify(trigger))
+      if (!panel.hasAttribute('aria-label') && panel.getAttribute('aria-labelledby') !== identify(trigger)) panel.setAttribute('aria-labelledby', identify(trigger))
     } else if (panel.getAttribute('role') === 'menu') {
       trigger.removeAttribute('aria-haspopup')
       panel.removeAttribute('role')
       panel.removeAttribute('aria-labelledby')
     }
+    const check = root.hasAttribute('data-check')
     for (const el of panel.querySelectorAll(':scope > li:not(.divider), .item')) {
       if (menu()) {
         const action = el.classList.contains('item')
-        el.setAttribute('role', action ? 'menuitem' : 'none')
+        if (action && check) {
+          const on = el.getAttribute('aria-checked') === 'true' || (el.hasAttribute('aria-current') && el.getAttribute('aria-current') !== 'false')
+          if (el.getAttribute('role') !== 'menuitemradio') el.setAttribute('role', 'menuitemradio')
+          if (el.getAttribute('aria-checked') !== String(on)) el.setAttribute('aria-checked', String(on))
+          if (on && el.getAttribute('aria-current') !== 'true') el.setAttribute('aria-current', 'true')
+          else if (!on && el.getAttribute('aria-current') === 'true') el.removeAttribute('aria-current')
+        } else {
+          const role = action ? 'menuitem' : 'none'
+          if (el.getAttribute('role') !== role) el.setAttribute('role', role)
+          if (action && el.hasAttribute('aria-checked')) el.removeAttribute('aria-checked')
+        }
         if (action) el.tabIndex = -1
-      } else if (['menuitem', 'none'].includes(el.getAttribute('role'))) {
+      } else if (['menuitem', 'menuitemradio', 'none'].includes(el.getAttribute('role'))) {
+        if (el.getAttribute('role') === 'menuitemradio') el.removeAttribute('aria-checked')
         el.removeAttribute('role')
         el.removeAttribute('tabindex')
       }
@@ -239,7 +252,7 @@ function connect(root, trigger, panel) {
     controller.abort()
     resize.disconnect()
     opened.delete(entry)
-    trigger.style.anchorName = oldAnchor
+    trigger.style.anchorName = (trigger.style.anchorName || '').split(',').map(name => name.trim()).filter(name => name && name !== anchor).join(', ')
     panel.style.positionAnchor = oldPosition
     for (const name of ['aria-expanded', 'aria-controls', 'popovertarget', 'aria-haspopup']) trigger.removeAttribute(name)
   }
@@ -274,7 +287,7 @@ function records(records) {
 register({
   selector: '.el-dropdown',
   attributes: ['data-position', 'data-align', 'data-width', 'data-size', 'data-type', 'data-close',
-    'data-native', 'data-full-size', 'data-dropdown-trigger', 'data-arrow', 'disabled', 'aria-disabled', 'data-loading', 'hidden', 'dir'],
+    'data-native', 'data-full-size', 'data-dropdown-trigger', 'data-arrow', 'data-check', 'aria-current', 'aria-checked', 'disabled', 'aria-disabled', 'data-loading', 'hidden', 'dir'],
   records,
   start() { document.querySelectorAll('.el-dropdown').forEach(registerRoot) }
 })

@@ -27,6 +27,7 @@ MPA와 SPA 모두 공통 스타일에 components/component.css와 components/com
 - `data-orientation` `horizontal` 기본 · `vertical`
 - `data-overflow` `scroll` 기본 · `wrap`
 - `data-controls` 넘치면 원형 이전·다음 버튼을 표시합니다. 양 끝에서 다시 누르면 반대쪽 끝으로 이동합니다. 가로와 세로 모두 이동 버튼이 표시되는 동안만 스크롤바를 숨깁니다. 터치와 키보드 이동은 유지합니다.
+- `data-label-previous`, `data-label-next` 이동 버튼의 접근 가능한 이름입니다. 생략하면 `lang`이 `ko`로 시작할 때 `이전 탭 보기`, `다음 탭 보기`를 쓰고, 그 밖에는 `Previous tabs`, `Next tabs`를 씁니다.
 - `data-position` 세로 메뉴를 start(기본) 또는 end에 배치합니다. RTL에서는 좌우가 반전됩니다.
 - `data-border` `line`에 전체 기준선을 추가합니다.
 - `data-align` `start` 기본 · `center` · `end`
@@ -46,4 +47,4 @@ MPA와 SPA 모두 공통 스타일에 components/component.css와 components/com
 
 ## 접근성 지침
 
-목록에 `aria-label` 또는 `aria-labelledby`를 지정하세요. Tab으로 진입하고 가로는 좌우, 세로는 상하 방향키로 이동합니다. Home과 End로 처음과 끝에 이동하세요. 패널 첫 요소가 포커스를 받는다면 패널에 `tabindex="-1"`을 지정해 중복 정지를 줄이세요. RTL에서는 가로 방향키를 반전합니다. 두 테마에서 초점, 선택, 동작 줄이기와 스크롤 경계를 확인하세요.
+목록에 `aria-label` 또는 `aria-labelledby`를 지정하세요. Tab으로 진입하고 가로는 좌우, 세로는 상하 방향키로 이동합니다. Home과 End로 처음과 끝에 이동하세요. 패널 첫 요소가 포커스를 받는다면 패널에 `tabindex="-1"`을 지정해 중복 정지를 줄이세요. RTL에서는 가로 방향키를 반전합니다. 이동 버튼 이름은 페이지 언어와 맞추고, 기본 이름과 다르면 `data-label-previous`와 `data-label-next`로 지정하세요. 두 테마에서 초점, 선택, 동작 줄이기와 스크롤 경계를 확인하세요.

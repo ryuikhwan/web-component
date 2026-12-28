@@ -27,7 +27,7 @@ MPA와 SPA 모두 공통 스타일 다음에 `components/component.css`와 `<scr
 | data-size | md | xs, sm, md, lg, xl의 항목 최소 높이는 24, 28, 32, 40, 48px이다. |
 | data-width | auto | trigger는 버튼 너비, full은 루트 너비와 위치를 사용한다. |
 | data-close | auto | outside는 항목 실행 후 유지하고 manual은 외부 클릭에도 유지한다. 트리거 재클릭과 Escape로 닫는다. |
-| data-check | 생략 | aria-current 항목 끝에 체크 아이콘을 배치한다. |
+| data-check | 생략 | 현재 항목 끝에 체크 아이콘을 배치한다. 일반 목록은 `aria-current`, 명령 메뉴는 `menuitemradio`와 `aria-checked`를 사용한다. |
 | data-native | 생략 | 브라우저의 기본 팝오버로 제어한다. |
 | data-indicator | 생략 | 단일 버튼 끝에 펼침 표시를 추가한다. |
 | data-arrow | 생략 | 실제 배치 방향에 맞춰 패널 화살표를 그린다. |
@@ -56,4 +56,4 @@ MPA와 SPA 모두 공통 스타일 다음에 `components/component.css`와 `<scr
 
 ## 접근성 지침
 
-일반 목록은 버튼과 링크의 기본 역할과 Tab 순서를 유지한다. 명령 메뉴는 aria-haspopup="menu", role="menu", role="menuitem"과 트리거 이름을 연결한다. 명령 메뉴는 Enter·스페이스·아래 방향키로 첫 항목, 위 방향키로 마지막 항목에 진입한다. 위아래 방향키, Home, End, 문자로 이동하고 Tab으로 빠져나간다. Escape는 메뉴 내부 포커스를 트리거로 복원하며 외부 클릭은 이동한 포커스를 유지한다. 수동 모드는 트리거를 계속 조작할 수 있는 경우에만 사용한다.
+일반 목록은 버튼과 링크의 기본 역할과 Tab 순서를 유지한다. 명령 메뉴는 aria-haspopup="menu", role="menu", role="menuitem"과 트리거 이름을 연결한다. `data-check`와 함께 쓰면 항목은 `menuitemradio`이고 선택 여부는 `aria-checked`로 전달한다. 명령 메뉴는 Enter·스페이스·아래 방향키로 첫 항목, 위 방향키로 마지막 항목에 진입한다. 위아래 방향키, Home, End, 문자로 이동하고 Tab으로 빠져나간다. Escape는 메뉴 내부 포커스를 트리거로 복원하며 외부 클릭은 이동한 포커스를 유지한다. 수동 모드는 트리거를 계속 조작할 수 있는 경우에만 사용한다.

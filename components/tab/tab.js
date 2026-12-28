@@ -5,6 +5,14 @@ const instances = new Map()
 const owners = new WeakSet()
 const available = tab => tab && !tab.matches(':disabled, [hidden], [aria-disabled="true"]')
 
+function scrollLabel(root, step) {
+  const custom = root.getAttribute(step < 0 ? 'data-label-previous' : 'data-label-next')
+  if (custom) return custom
+  const lang = (root.closest('[lang]') || document.documentElement).getAttribute('lang') || ''
+  if (lang.toLowerCase().startsWith('ko')) return step < 0 ? '이전 탭 보기' : '다음 탭 보기'
+  return step < 0 ? 'Previous tabs' : 'Next tabs'
+}
+
 function identify(node) {
   // 복제본이 원본보다 앞에 삽입돼도 기존 연결을 유지합니다.
   const tree = treeOf(node)
@@ -62,7 +70,7 @@ function connect(root, list, content) {
     button.dataset.color = 'neutral'
     button.dataset.iconOnly = ''
     button.dataset.shape = 'circle'
-    button.setAttribute('aria-label', step < 0 ? '이전 탭 보기' : '다음 탭 보기')
+    button.setAttribute('aria-label', scrollLabel(root, step))
     const icon = document.createElement('span')
     icon.className = 'el-icon'
     icon.dataset.iconLibrary = 'origin'
@@ -93,6 +101,8 @@ function connect(root, list, content) {
     const overflow = !wrap && list[length] > room + 1
     const changed = controls.some(button => button.hidden === overflow)
     for (const button of controls) {
+      const label = scrollLabel(root, Number(button.dataset.step))
+      if (button.getAttribute('aria-label') !== label) button.setAttribute('aria-label', label)
       button.hidden = !overflow
       const prev = button.dataset.step === '-1'
       const direction = v ? (prev ? 'up' : 'down') : (prev !== rtl() ? 'left' : 'right')
@@ -273,7 +283,8 @@ function records(records) {
     if (root && record.attributeName !== 'aria-selected' && (node === root || node.parentElement === root || node.parentElement?.matches('.el-tab > .list'))) {
       if (!node.hasAttribute('data-step')) roots.add(root)
     }
-    if (record.attributeName === 'dir') node.querySelectorAll('.el-tab').forEach(el => roots.add(el))
+    if (record.attributeName === 'dir' || record.attributeName === 'lang') node.querySelectorAll('.el-tab').forEach(el => roots.add(el))
+    if (root && (record.attributeName === 'data-label-previous' || record.attributeName === 'data-label-next')) roots.add(root)
     for (const child of [...record.addedNodes, ...record.removedNodes]) {
       if (child.matches?.('.el-tab')) roots.add(child)
       child.querySelectorAll?.('.el-tab').forEach(el => roots.add(el))
@@ -285,7 +296,7 @@ function records(records) {
 register({
   selector: '.el-tab',
   characterData: true,
-  attributes: ['aria-selected', 'dir', 'disabled', 'aria-disabled', 'hidden', 'data-controls', 'data-orientation', 'data-position', 'data-overflow', 'data-variant', 'data-align', 'data-equal'],
+  attributes: ['aria-selected', 'dir', 'lang', 'disabled', 'aria-disabled', 'hidden', 'data-controls', 'data-orientation', 'data-position', 'data-overflow', 'data-variant', 'data-align', 'data-equal', 'data-label-previous', 'data-label-next'],
   records,
   start() { document.querySelectorAll('.el-tab').forEach(registerRoot) }
 })

@@ -24,7 +24,7 @@
     <dt class="docs-options__term"><code class="docs-code">data-overflow</code></dt>
     <dd class="docs-options__desc"><code class="docs-code">scroll</code> 기본 · <code class="docs-code">wrap</code></dd>
     <dt class="docs-options__term"><code class="docs-code">data-controls</code></dt>
-    <dd class="docs-options__desc">넘칠 때만 원형 이전·다음 버튼을 표시합니다. 양 끝에서는 반대쪽 끝으로 이동하며 선택은 유지됩니다.</dd>
+    <dd class="docs-options__desc">넘칠 때만 원형 이전·다음 버튼을 표시합니다. 양 끝에서는 반대쪽 끝으로 이동하며 선택은 유지됩니다. 버튼 이름은 <code class="docs-code">data-label-previous</code>와 <code class="docs-code">data-label-next</code>로 바꿉니다. 생략하면 한국어 문서에서는 이전·다음 탭 보기, 그 밖의 언어에서는 Previous tabs, Next tabs입니다.</dd>
     <dt class="docs-options__term"><code class="docs-code">data-border</code></dt>
     <dd class="docs-options__desc"><code class="docs-code">line</code>에 전체 기준선을 추가합니다.</dd>
     <dt class="docs-options__term"><code class="docs-code">data-align</code></dt>
@@ -653,7 +653,7 @@
 <div class="docs-block">
   <h2 class="docs-heading" id="rtl">RTL</h2>
   <p class="docs-desc">가로 방향키와 스크롤 버튼 방향이 반전됩니다.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-tab" dir="rtl" lang="ar" data-controls data-variant="line" style="max-inline-size: 14rem"&gt;
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-tab" dir="rtl" lang="ar" data-controls data-label-previous="علامات التبويب السابقة" data-label-next="علامات التبويب التالية" data-variant="line" style="max-inline-size: 14rem"&gt;
   &lt;div class="list" role="tablist" aria-label="الطلبات"&gt;
     &lt;button type="button" role="tab" aria-selected="true"&gt;&lt;span class="label"&gt;الكل&lt;/span&gt;&lt;/button&gt;
     &lt;button type="button" role="tab" aria-selected="false"&gt;&lt;span class="label"&gt;الطلبات&lt;/span&gt;&lt;/button&gt;
@@ -684,6 +684,6 @@
 
 <section class="docs-block docs-accessibility">
   <h2 class="docs-heading" id="accessibility"><span class="el-icon" data-icon-library="origin" data-name="accessibility-line" data-color="informative" data-size="xl" aria-hidden="true"></span>접근성 지침</h2>
-  <p class="docs-desc">목록에 <code class="docs-code">aria-label</code> 또는 <code class="docs-code">aria-labelledby</code>를 지정하세요. Tab으로 진입하고 가로는 좌우, 세로는 상하 방향키로 이동합니다. Home과 End로 처음과 끝에 이동하세요. 패널 첫 요소가 포커스를 받는다면 패널에 <code class="docs-code">tabindex="-1"</code>을 지정해 중복 정지를 줄이세요.</p>
+  <p class="docs-desc">목록에 <code class="docs-code">aria-label</code> 또는 <code class="docs-code">aria-labelledby</code>를 지정하세요. Tab으로 진입하고 가로는 좌우, 세로는 상하 방향키로 이동합니다. Home과 End로 처음과 끝에 이동하세요. 패널 첫 요소가 포커스를 받는다면 패널에 <code class="docs-code">tabindex="-1"</code>을 지정해 중복 정지를 줄이세요. 이동 버튼 이름은 페이지 언어에 맞추고, 기본 이름과 다르면 <code class="docs-code">data-label-previous</code>와 <code class="docs-code">data-label-next</code>를 지정하세요.</p>
   <p class="docs-desc">포커스와 선택을 구분하고, 두 테마와 강제 색상 모드에서 상태를 확인하세요. 동작 줄이기 설정에서는 선택선을 즉시 이동합니다.</p>
 </section>
