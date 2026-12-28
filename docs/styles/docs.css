@@ -25,35 +25,32 @@
     padding-inline: var(--space-900);
   }
 
+  .docs-header__wordmark,
   .docs-header__nav,
   .docs-header__actions {
     display: flex;
     align-items: center;
   }
 
+  .docs-header__wordmark {
+    gap: var(--space-100);
+
+    &::before {
+      content: "Y";
+    }
+
+    &::after {
+      content: "UI";
+      letter-spacing: var(--space-100);
+      margin-inline-end: calc(-1 * var(--space-100));
+    }
+  }
+
   .docs-header__logo {
-    letter-spacing: var(--space-100);
     font-size: var(--font-size-28);
     font-weight: var(--font-weight-900);
     color: var(--color-fg-default);
     text-decoration: none;
-  }
-
-  .docs-header__logo .youi-orb {
-    vertical-align: middle;
-    margin-inline-end: var(--space-100);
-    text-align: center;
-    letter-spacing: normal;
-    line-height: var(--youi-orb-size);
-
-    &:has(canvas) {
-      color: transparent;
-    }
-
-    canvas {
-      position: absolute;
-      inset: 0;
-    }
   }
 
   .docs-header__nav {
