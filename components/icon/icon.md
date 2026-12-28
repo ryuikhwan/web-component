@@ -21,3 +21,7 @@
 ## 접근성과 상태 변경
 
 장식 아이콘은 aria-hidden="true"로 숨깁니다. 의미가 있는 단독 그림은 role="img"와 aria-label을 사용하고, 아이콘 전용 버튼의 이름은 버튼에 둡니다. 상태에 따라 data-name과 접근 가능한 이름을 함께 변경합니다. [Icon 문서](../../docs/components/icon.html)에서 크기별 출력과 색상 상속을 확인합니다.
+
+## 브라우저별 표시 방식
+
+강제 색상 모드에서 마스크 아이콘은 시스템 글자색 `CanvasText`로 표시합니다. `@supports`로 `forced-color-adjust: preserve-parent-color` 지원을 확인하면 부모의 글자색을 따릅니다. 인라인 SVG에는 이 처리를 적용하지 않습니다.

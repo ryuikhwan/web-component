@@ -60,3 +60,7 @@ function updateMessage(root, message) {
 Popover API가 없으면 설명을 일반 내용으로 표시합니다. CSS Anchor Positioning이 없으면 화면 중앙에 표시합니다. Popover API를 지원하는 브라우저에서 JS를 생략하면 자동 연결이 작동하지 않습니다.
 
 [Tooltip 문서](../../docs/components/tooltip.html)에서 키보드, 포인터, 터치, 모서리 위치, 닫기, 비동기 문구 변경 및 제거 후 재삽입을 확인하세요.
+
+## 브라우저별 표시 방식
+
+`@supports`로 `overlay: auto`와 `transition-behavior: allow-discrete`를 모두 지원하는지 확인합니다. 지원하면 닫힘 효과가 끝날 때까지 툴팁을 최상위 레이어에 유지합니다. 미지원 환경에서는 열릴 때 투명도와 위치를 전환하고 닫을 때 바로 사라질 수 있습니다. 동작 줄이기를 켜면 전환을 생략합니다.

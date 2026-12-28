@@ -16,7 +16,6 @@
 	color-scheme: dark light;
 	tab-size: 2;
 	scrollbar-gutter: stable;
-	interpolate-size: allow-keywords;
 	line-height: 1.5;
 }
 
@@ -143,7 +142,10 @@
   --docs-nav-inline-size: 240px;
 	--docs-toc-inline-size: 220px;
   --docs-max-inline-size: 1680px;
-  interpolate-size: allow-keywords;
+
+  @supports (interpolate-size: allow-keywords) {
+    interpolate-size: allow-keywords;
+  }
 }
 
 html,

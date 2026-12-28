@@ -2,6 +2,10 @@
 
 빌드 없이 쓰는 HTML·CSS·JavaScript 컴포넌트입니다. 현재 Button, Icon, Tooltip, Badge, Loading을 사용할 수 있습니다. 나머지 폴더는 구현을 위한 골격입니다.
 
+## 브라우저 호환성
+
+공통 스타일은 `@supports (interpolate-size: allow-keywords)`를 통과할 때만 길이와 자동 크기 사이의 전환을 허용합니다. 미지원 환경에서는 자동 크기로 즉시 바뀝니다. 컴포넌트별 대체 동작은 [Icon](components/icon/icon.md)과 [Tooltip](components/tooltip/tooltip.md) 명세에서 확인하세요.
+
 ## 프로젝트에 적용
 
 저장소 루트와 같은 깊이의 HTML에서 아래 코드를 사용합니다. styles, components, assets의 상대 경로를 유지하세요. 서버 템플릿과 SPA 모두 CSS를 한 번 연결하면 됩니다.

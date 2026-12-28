@@ -25,7 +25,14 @@
     mask-repeat: no-repeat;
 
     @media (forced-colors: active) {
-      forced-color-adjust: preserve-parent-color;
+      /* 마스크의 배경이 강제 색상 모드에서 투명해지지 않도록 합니다. */
+      forced-color-adjust: none;
+      background-color: CanvasText;
+
+      @supports (forced-color-adjust: preserve-parent-color) {
+        forced-color-adjust: preserve-parent-color;
+        background-color: currentColor;
+      }
     }
   }
 
