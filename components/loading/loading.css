@@ -4,8 +4,8 @@
     box-sizing: border-box;
     display: inline-block;
     flex: none;
-    inline-size: var(--loading-size, 1em);
-    block-size: var(--loading-size, 1em);
+    inline-size: var(--_loading-size, 1em);
+    block-size: var(--_loading-size, 1em);
     vertical-align: middle;
     border-radius: 50%;
     background: conic-gradient(currentColor 28%, transparent 28% 32%, color-mix(in srgb, currentColor 20%, transparent) 32%);
@@ -15,29 +15,29 @@
 
   .el-loading {
     box-sizing: border-box;
-    --loading-size: var(--static-size-20);
+    --_loading-size: var(--loading-size, var(--static-size-20));
 
     &[hidden] {
       display: none;
     }
 
     &[data-size="2xs"] {
-      --loading-size: var(--static-size-12);
+      --_loading-size: var(--loading-size, var(--static-size-12));
     }
     &[data-size="xs"] {
-      --loading-size: var(--static-size-14);
+      --_loading-size: var(--loading-size, var(--static-size-14));
     }
     &[data-size="sm"] {
-      --loading-size: var(--static-size-16);
+      --_loading-size: var(--loading-size, var(--static-size-16));
     }
     &[data-size="md"] {
-      --loading-size: var(--static-size-20);
+      --_loading-size: var(--loading-size, var(--static-size-20));
     }
     &[data-size="lg"] {
-      --loading-size: var(--static-size-24);
+      --_loading-size: var(--loading-size, var(--static-size-24));
     }
     &[data-size="xl"] {
-      --loading-size: var(--static-size-32);
+      --_loading-size: var(--loading-size, var(--static-size-32));
     }
 
     &[data-color="primary"] {
@@ -78,7 +78,7 @@
         content: "";
         position: absolute;
         inset: 0;
-        border: max(1px, calc(var(--loading-size) / 12)) solid currentColor;
+        border: max(1px, calc(var(--_loading-size) / 12)) solid currentColor;
         border-radius: inherit;
         animation: el-loading-ripple 1.6s ease-out infinite;
       }
@@ -89,10 +89,10 @@
     }
 
     &[data-variant="dots"] {
-      --dot: radial-gradient(circle closest-side, currentColor 85%, transparent 100%);
+      --_dot: radial-gradient(circle closest-side, currentColor 85%, transparent 100%);
       border-radius: 0;
       mask: none;
-      background: var(--dot), var(--dot), var(--dot);
+      background: var(--_dot), var(--_dot), var(--_dot);
       background-size: 26% 26%;
       background-repeat: no-repeat;
       background-position: 0 50%, 50% 50%, 100% 50%;
@@ -145,8 +145,8 @@
   }
 
   dialog.el-loading-overlay {
-    --loading-backdrop: var(--color-bg-overlay-muted);
-    --loading-blur: var(--static-size-6);
+    --_loading-backdrop: var(--color-bg-overlay-muted);
+    --_loading-blur: var(--static-size-6);
     box-sizing: border-box;
     position: fixed;
     inset: 0;
@@ -183,8 +183,8 @@
     }
 
     &::backdrop {
-      background: var(--loading-backdrop, var(--color-bg-overlay-muted));
-      backdrop-filter: blur(var(--loading-blur, var(--static-size-6)));
+      background: var(--_loading-backdrop, var(--color-bg-overlay-muted));
+      backdrop-filter: blur(var(--_loading-blur, var(--static-size-6)));
       touch-action: none;
     }
   }

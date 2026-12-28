@@ -896,7 +896,7 @@ h3.docs-heading {
   --dropdown-indicator-size: var(--el-size-t4);
 
   > .content {
-    min-inline-size: min(calc(2 * var(--static-size-64)), 100dvw - 2 * var(--dropdown-edge));
+    min-inline-size: min(calc(2 * var(--static-size-64)), 100dvw - 2 * var(--_dropdown-edge));
   }
 }
 

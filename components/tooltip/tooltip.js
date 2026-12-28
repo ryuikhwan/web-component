@@ -65,7 +65,7 @@
     const shiftY = overflowShift(rect.top, rect.bottom, window.innerHeight);
     if (shiftX || shiftY) content.style.setProperty("translate", `${shiftX}px ${shiftY}px`);
 
-    const arrow = parseFloat(getComputedStyle(content).getPropertyValue("--el-tooltip-arrow"));
+    const arrow = parseFloat(getComputedStyle(content).getPropertyValue("--_el-tooltip-arrow"));
     const centerX = triggerRect.left + triggerRect.width / 2 - rect.left - shiftX;
     const centerY = triggerRect.top + triggerRect.height / 2 - rect.top - shiftY;
     content.dataset.side = sideOf(rect, triggerRect);

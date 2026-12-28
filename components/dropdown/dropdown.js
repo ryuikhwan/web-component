@@ -24,8 +24,8 @@ function position({ root, trigger, panel }) {
   const width = document.documentElement.clientWidth
   const height = document.documentElement.clientHeight
   const style = getComputedStyle(panel)
-  const gap = parseFloat(style.getPropertyValue('--dropdown-gap'))
-  const edge = parseFloat(style.getPropertyValue('--dropdown-edge'))
+  const gap = parseFloat(style.getPropertyValue('--_dropdown-gap'))
+  const edge = parseFloat(style.getPropertyValue('--_dropdown-edge'))
   const rtl = style.direction === 'rtl'
   const px = (key, n) => panel.style.setProperty('--dropdown-' + key, n + 'px')
   px('trigger-width', rect.width)
@@ -45,7 +45,7 @@ function position({ root, trigger, panel }) {
   if (room[side] < required + gap + edge && room[opposite[side]] > room[side]) side = opposite[side]
   const limit = height - 2 * edge
   const space = room[side] - edge - gap
-  px('room', lateral || space < parseFloat(style.getPropertyValue('--dropdown-height')) ? limit : Math.min(limit, space))
+  px('room', lateral || space < parseFloat(style.getPropertyValue('--_dropdown-height')) ? limit : Math.min(limit, space))
   const w = panel.offsetWidth
   const h = panel.offsetHeight
   const align = root.dataset.align

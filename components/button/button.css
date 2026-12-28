@@ -2,45 +2,45 @@
 
 @layer el.component {
   .el-button {
-    --button-surface: var(--el-button-bg);
-    --el-button-size: var(--el-size-m);
-    --el-button-padding-inline: var(--space-300);
-    --el-button-gap: var(--space-icon-gap);
-    --el-button-radius: var(--radius-sm);
-    --el-button-font-size: var(--font-size-sm);
-    --el-button-fg: var(--button-on);
-    --el-button-bg: var(--button-solid);
-    --el-button-bg-hover: var(--button-hover);
-    --el-button-bg-active: var(--button-active);
+    --_button-surface: var(--_el-button-bg);
+    --_el-button-size: var(--el-button-size, var(--el-size-m));
+    --_el-button-padding-inline: var(--el-button-padding-inline, var(--space-300));
+    --_el-button-gap: var(--el-button-gap, var(--space-icon-gap));
+    --_el-button-radius: var(--el-button-radius, var(--radius-sm));
+    --_el-button-font-size: var(--el-button-font-size, var(--font-size-sm));
+    --_el-button-fg: var(--el-button-fg, var(--_button-on));
+    --_el-button-bg: var(--el-button-bg, var(--_button-solid));
+    --_el-button-bg-hover: var(--el-button-bg-hover, var(--_button-hover));
+    --_el-button-bg-active: var(--el-button-bg-active, var(--_button-active));
 
-    --button-solid: var(--color-primary-solid);
-    --button-hover: var(--color-primary-solid-hover);
-    --button-active: var(--color-primary-solid-active);
-    --button-on: var(--color-primary-on-solid);
-    --button-fg: var(--color-primary-fg);
-    --button-soft-hover: var(--color-primary-ghost-hover);
-    --button-soft-active: var(--color-primary-ghost-active);
+    --_button-solid: var(--color-primary-solid);
+    --_button-hover: var(--color-primary-solid-hover);
+    --_button-active: var(--color-primary-solid-active);
+    --_button-on: var(--color-primary-on-solid);
+    --_button-fg: var(--color-primary-fg);
+    --_button-soft-hover: var(--color-primary-ghost-hover);
+    --_button-soft-active: var(--color-primary-ghost-active);
 
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--el-button-gap);
+    gap: var(--_el-button-gap);
     margin: 0;
     appearance: none;
     cursor: pointer;
     text-align: center;
 
     padding-block: var(--space-0);
-    padding-inline: var(--el-button-padding-inline);
-    min-inline-size: var(--el-button-size);
-    block-size: var(--el-button-size);
+    padding-inline: var(--_el-button-padding-inline);
+    min-inline-size: var(--_el-button-size);
+    block-size: var(--_el-button-size);
     border: none;
-    border-radius: var(--el-button-radius);
-    background-color: var(--button-surface);
-    color: var(--el-button-fg);
+    border-radius: var(--_el-button-radius);
+    background-color: var(--_button-surface);
+    color: var(--_el-button-fg);
     font-family: var(--font-family-sans);
-    font-size: var(--el-button-font-size);
+    font-size: var(--_el-button-font-size);
     font-weight: var(--font-weight-medium);
     line-height: var(--line-height-tight);
     white-space: nowrap;
@@ -50,7 +50,7 @@
 
     &[data-orientation="vertical"]:not(input, [data-icon-only]) {
       flex-direction: column;
-      min-block-size: var(--el-button-size);
+      min-block-size: var(--_el-button-size);
       block-size: auto;
       padding-block: var(--space-200);
       gap: var(--space-text-gap);
@@ -76,7 +76,7 @@
           z-index: -1;
           pointer-events: none;
           border-radius: inherit;
-          background-color: var(--button-surface);
+          background-color: var(--_button-surface);
           transition: background-color var(--duration-normal) var(--ease-standard),
             scale var(--duration-fast) var(--ease-standard);
         }
@@ -109,11 +109,11 @@
     }
 
     &:not(:disabled):hover {
-      --button-surface: var(--el-button-bg-hover);
+      --_button-surface: var(--_el-button-bg-hover);
     }
 
     &:not(:disabled):active {
-      --button-surface: var(--el-button-bg-active);
+      --_button-surface: var(--_el-button-bg-active);
     }
 
     &:disabled {
@@ -127,10 +127,10 @@
 
     /* VARIANT */
     &:is([data-variant="outline"], [data-variant="ghost"], [data-variant="text"], [data-variant="link"]) {
-      --el-button-fg: var(--button-fg);
-      --el-button-bg: transparent;
-      --el-button-bg-hover: var(--button-soft-hover);
-      --el-button-bg-active: var(--button-soft-active);
+      --_el-button-fg: var(--el-button-fg, var(--_button-fg));
+      --_el-button-bg: var(--el-button-bg, transparent);
+      --_el-button-bg-hover: var(--el-button-bg-hover, var(--_button-soft-hover));
+      --_el-button-bg-active: var(--el-button-bg-active, var(--_button-soft-active));
     }
 
     &[data-variant="outline"] {
@@ -140,8 +140,8 @@
     &:is([data-variant="text"], [data-variant="link"]) {
       padding-inline: 0;
       min-inline-size: auto;
-      --el-button-bg-hover: transparent;
-      --el-button-bg-active: transparent;
+      --_el-button-bg-hover: var(--el-button-bg-hover, transparent);
+      --_el-button-bg-active: var(--el-button-bg-active, transparent);
     }
 
     &[data-variant="link"] {
@@ -160,138 +160,138 @@
 
     /* COLOR */
     &[data-color="brand"] {
-      --button-solid: var(--color-brand-solid);
-      --button-hover: var(--color-brand-solid-hover);
-      --button-active: var(--color-brand-solid-active);
-      --button-on: var(--color-brand-on-solid);
-      --button-fg: var(--color-brand-fg);
-      --button-soft-hover: var(--color-brand-ghost-hover);
-      --button-soft-active: var(--color-brand-ghost-active);
+      --_button-solid: var(--color-brand-solid);
+      --_button-hover: var(--color-brand-solid-hover);
+      --_button-active: var(--color-brand-solid-active);
+      --_button-on: var(--color-brand-on-solid);
+      --_button-fg: var(--color-brand-fg);
+      --_button-soft-hover: var(--color-brand-ghost-hover);
+      --_button-soft-active: var(--color-brand-ghost-active);
     }
 
     &[data-color="secondary"] {
-      --button-solid: var(--color-secondary-solid);
-      --button-hover: var(--color-secondary-solid-hover);
-      --button-active: var(--color-secondary-solid-active);
-      --button-on: var(--color-secondary-on-solid);
-      --button-fg: var(--color-secondary-fg);
-      --button-soft-hover: var(--color-secondary-ghost-hover);
-      --button-soft-active: var(--color-secondary-ghost-active);
+      --_button-solid: var(--color-secondary-solid);
+      --_button-hover: var(--color-secondary-solid-hover);
+      --_button-active: var(--color-secondary-solid-active);
+      --_button-on: var(--color-secondary-on-solid);
+      --_button-fg: var(--color-secondary-fg);
+      --_button-soft-hover: var(--color-secondary-ghost-hover);
+      --_button-soft-active: var(--color-secondary-ghost-active);
     }
 
     &[data-color="neutral"] {
-      --button-solid: var(--color-neutral-solid);
-      --button-hover: var(--color-neutral-solid-hover);
-      --button-active: var(--color-neutral-solid-active);
-      --button-on: var(--color-neutral-on-solid);
-      --button-fg: var(--color-neutral-fg);
-      --button-soft-hover: var(--color-neutral-ghost-hover);
-      --button-soft-active: var(--color-neutral-ghost-active);
+      --_button-solid: var(--color-neutral-solid);
+      --_button-hover: var(--color-neutral-solid-hover);
+      --_button-active: var(--color-neutral-solid-active);
+      --_button-on: var(--color-neutral-on-solid);
+      --_button-fg: var(--color-neutral-fg);
+      --_button-soft-hover: var(--color-neutral-ghost-hover);
+      --_button-soft-active: var(--color-neutral-ghost-active);
     }
 
     &[data-color="inverse"] {
-      --button-solid: var(--color-inverse-solid);
-      --button-hover: var(--color-inverse-solid-hover);
-      --button-active: var(--color-inverse-solid-active);
-      --button-on: var(--color-inverse-on-solid);
-      --button-fg: var(--color-inverse-fg);
-      --button-soft-hover: var(--color-inverse-ghost-hover);
-      --button-soft-active: var(--color-inverse-ghost-active);
+      --_button-solid: var(--color-inverse-solid);
+      --_button-hover: var(--color-inverse-solid-hover);
+      --_button-active: var(--color-inverse-solid-active);
+      --_button-on: var(--color-inverse-on-solid);
+      --_button-fg: var(--color-inverse-fg);
+      --_button-soft-hover: var(--color-inverse-ghost-hover);
+      --_button-soft-active: var(--color-inverse-ghost-active);
     }
 
     &[data-color="negative"] {
-      --button-solid: var(--color-negative-solid);
-      --button-hover: var(--color-negative-solid-hover);
-      --button-active: var(--color-negative-solid-active);
-      --button-on: var(--color-negative-on-solid);
-      --button-fg: var(--color-negative-fg);
-      --button-soft-hover: var(--color-negative-ghost-hover);
-      --button-soft-active: var(--color-negative-ghost-active);
+      --_button-solid: var(--color-negative-solid);
+      --_button-hover: var(--color-negative-solid-hover);
+      --_button-active: var(--color-negative-solid-active);
+      --_button-on: var(--color-negative-on-solid);
+      --_button-fg: var(--color-negative-fg);
+      --_button-soft-hover: var(--color-negative-ghost-hover);
+      --_button-soft-active: var(--color-negative-ghost-active);
     }
 
     &[data-color="positive"] {
-      --button-solid: var(--color-positive-solid);
-      --button-hover: var(--color-positive-solid-hover);
-      --button-active: var(--color-positive-solid-active);
-      --button-on: var(--color-positive-on-solid);
-      --button-fg: var(--color-positive-fg);
-      --button-soft-hover: var(--color-positive-ghost-hover);
-      --button-soft-active: var(--color-positive-ghost-active);
+      --_button-solid: var(--color-positive-solid);
+      --_button-hover: var(--color-positive-solid-hover);
+      --_button-active: var(--color-positive-solid-active);
+      --_button-on: var(--color-positive-on-solid);
+      --_button-fg: var(--color-positive-fg);
+      --_button-soft-hover: var(--color-positive-ghost-hover);
+      --_button-soft-active: var(--color-positive-ghost-active);
     }
 
     &[data-color="warning"] {
-      --button-solid: var(--color-warning-solid);
-      --button-hover: var(--color-warning-solid-hover);
-      --button-active: var(--color-warning-solid-active);
-      --button-on: var(--color-warning-on-solid);
-      --button-fg: var(--color-warning-fg);
-      --button-soft-hover: var(--color-warning-ghost-hover);
-      --button-soft-active: var(--color-warning-ghost-active);
+      --_button-solid: var(--color-warning-solid);
+      --_button-hover: var(--color-warning-solid-hover);
+      --_button-active: var(--color-warning-solid-active);
+      --_button-on: var(--color-warning-on-solid);
+      --_button-fg: var(--color-warning-fg);
+      --_button-soft-hover: var(--color-warning-ghost-hover);
+      --_button-soft-active: var(--color-warning-ghost-active);
     }
 
     &[data-color="informative"] {
-      --button-solid: var(--color-informative-solid);
-      --button-hover: var(--color-informative-solid-hover);
-      --button-active: var(--color-informative-solid-active);
-      --button-on: var(--color-informative-on-solid);
-      --button-fg: var(--color-informative-fg);
-      --button-soft-hover: var(--color-informative-ghost-hover);
-      --button-soft-active: var(--color-informative-ghost-active);
+      --_button-solid: var(--color-informative-solid);
+      --_button-hover: var(--color-informative-solid-hover);
+      --_button-active: var(--color-informative-solid-active);
+      --_button-on: var(--color-informative-on-solid);
+      --_button-fg: var(--color-informative-fg);
+      --_button-soft-hover: var(--color-informative-ghost-hover);
+      --_button-soft-active: var(--color-informative-ghost-active);
     }
 
     /* SIZE */
     &[data-size="2xs"],
     .el-button-group[data-size="2xs"] > & {
-      --el-button-size: var(--el-size-s2);
-      --el-button-padding-inline: var(--space-150);
-      --el-button-gap: var(--space-100);
-      --el-button-radius: var(--radius-2xs);
-      --el-button-font-size: var(--font-size-2xs);
+      --_el-button-size: var(--el-button-size, var(--el-size-s2));
+      --_el-button-padding-inline: var(--el-button-padding-inline, var(--space-150));
+      --_el-button-gap: var(--el-button-gap, var(--space-100));
+      --_el-button-radius: var(--el-button-radius, var(--radius-2xs));
+      --_el-button-font-size: var(--el-button-font-size, var(--font-size-2xs));
     }
 
     &[data-size="xs"],
     .el-button-group[data-size="xs"] > & {
-      --el-button-size: var(--el-size-s3);
-      --el-button-padding-inline: var(--space-200);
-      --el-button-gap: var(--space-100);
-      --el-button-radius: var(--radius-xs);
-      --el-button-font-size: var(--font-size-xs);
+      --_el-button-size: var(--el-button-size, var(--el-size-s3));
+      --_el-button-padding-inline: var(--el-button-padding-inline, var(--space-200));
+      --_el-button-gap: var(--el-button-gap, var(--space-100));
+      --_el-button-radius: var(--el-button-radius, var(--radius-xs));
+      --_el-button-font-size: var(--el-button-font-size, var(--font-size-xs));
     }
 
     &[data-size="sm"],
     .el-button-group[data-size="sm"] > & {
-      --el-button-size: var(--el-size-s4);
-      --el-button-padding-inline: var(--space-250);
-      --el-button-gap: var(--space-150);
-      --el-button-radius: var(--radius-sm);
-      --el-button-font-size: var(--font-size-sm);
+      --_el-button-size: var(--el-button-size, var(--el-size-s4));
+      --_el-button-padding-inline: var(--el-button-padding-inline, var(--space-250));
+      --_el-button-gap: var(--el-button-gap, var(--space-150));
+      --_el-button-radius: var(--el-button-radius, var(--radius-sm));
+      --_el-button-font-size: var(--el-button-font-size, var(--font-size-sm));
     }
 
     &[data-size="md"],
     .el-button-group[data-size="md"] > & {
-      --el-button-size: var(--el-size-m);
-      --el-button-padding-inline: var(--space-300);
-      --el-button-gap: var(--space-icon-gap);
-      --el-button-radius: var(--radius-sm);
-      --el-button-font-size: var(--font-size-sm);
+      --_el-button-size: var(--el-button-size, var(--el-size-m));
+      --_el-button-padding-inline: var(--el-button-padding-inline, var(--space-300));
+      --_el-button-gap: var(--el-button-gap, var(--space-icon-gap));
+      --_el-button-radius: var(--el-button-radius, var(--radius-sm));
+      --_el-button-font-size: var(--el-button-font-size, var(--font-size-sm));
     }
 
     &[data-size="lg"],
     .el-button-group[data-size="lg"] > & {
-      --el-button-size: var(--el-size-l2);
-      --el-button-padding-inline: var(--space-400);
-      --el-button-gap: var(--space-200);
-      --el-button-radius: var(--radius-md);
-      --el-button-font-size: var(--font-size-md);
+      --_el-button-size: var(--el-button-size, var(--el-size-l2));
+      --_el-button-padding-inline: var(--el-button-padding-inline, var(--space-400));
+      --_el-button-gap: var(--el-button-gap, var(--space-200));
+      --_el-button-radius: var(--el-button-radius, var(--radius-md));
+      --_el-button-font-size: var(--el-button-font-size, var(--font-size-md));
     }
 
     &[data-size="xl"],
     .el-button-group[data-size="xl"] > & {
-      --el-button-size: var(--el-size-l3);
-      --el-button-padding-inline: var(--space-500);
-      --el-button-gap: var(--space-200);
-      --el-button-radius: var(--radius-md);
-      --el-button-font-size: var(--font-size-lg);
+      --_el-button-size: var(--el-button-size, var(--el-size-l3));
+      --_el-button-padding-inline: var(--el-button-padding-inline, var(--space-500));
+      --_el-button-gap: var(--el-button-gap, var(--space-200));
+      --_el-button-radius: var(--el-button-radius, var(--radius-md));
+      --_el-button-font-size: var(--el-button-font-size, var(--font-size-lg));
     }
 
     /* SHAPE */
@@ -305,7 +305,7 @@
 
     &[data-icon-only] {
       padding: 0;
-      inline-size: var(--el-button-size);
+      inline-size: var(--_el-button-size);
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -323,7 +323,7 @@
     }
 
     > .el-loading:not([data-size]) {
-      --loading-size: 1em;
+      --_loading-size: var(--loading-size, 1em);
     }
 
     &:not([data-loading]) > .el-loading,
