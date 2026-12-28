@@ -12,11 +12,22 @@
     --tab-solid: var(--color-primary-solid);
     --tab-on-solid: var(--color-primary-on-solid);
     --tab-soft: var(--color-primary-soft);
+    box-sizing: border-box;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
     inline-size: 100%;
     min-inline-size: 0;
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    &[hidden] {
+      display: none;
+    }
 
     &[data-color="brand"] {
       --tab-fg: var(--color-brand-fg);
@@ -157,8 +168,12 @@
         gap: var(--space-100);
         min-block-size: var(--tab-height);
         min-inline-size: var(--el-size-s3);
+        margin: 0;
+        padding-block: 0;
         padding-inline: var(--tab-padding);
         border: 0;
+        appearance: none;
+        text-align: start;
         background: transparent;
         color: var(--color-fg-muted);
         font: inherit;

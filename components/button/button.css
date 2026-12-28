@@ -26,6 +26,10 @@
     align-items: center;
     justify-content: center;
     gap: var(--el-button-gap);
+    margin: 0;
+    appearance: none;
+    cursor: pointer;
+    text-align: center;
 
     padding-block: var(--space-0);
     padding-inline: var(--el-button-padding-inline);
@@ -114,6 +118,11 @@
 
     &:disabled {
       opacity: var(--opacity-disabled);
+      cursor: not-allowed;
+    }
+
+    &[hidden] {
+      display: none;
     }
 
     /* VARIANT */

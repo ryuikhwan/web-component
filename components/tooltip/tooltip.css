@@ -18,6 +18,10 @@
       box-sizing: border-box;
     }
 
+    &[hidden] {
+      display: none;
+    }
+
     &[data-color="primary"] {
       --el-tooltip-bg: var(--color-primary-solid);
       --el-tooltip-fg: var(--color-primary-on-solid);
@@ -144,6 +148,8 @@
         color: inherit;
         cursor: pointer;
         appearance: none;
+        font: inherit;
+        text-align: center;
 
         .el-icon {
           inline-size: var(--el-size-t4);

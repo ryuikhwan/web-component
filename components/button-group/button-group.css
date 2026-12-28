@@ -2,9 +2,14 @@
   .el-button-group {
     --group-gap: var(--space-200);
     --group-line: var(--stroke-width-sm);
+    box-sizing: border-box;
     display: inline-flex;
     vertical-align: middle;
     isolation: isolate;
+
+    &[hidden] {
+      display: none;
+    }
 
     &[data-size="2xs"] {
       --group-gap: var(--space-50);

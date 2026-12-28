@@ -1,6 +1,7 @@
 @layer el.component {
   .el-loading,
   .el-button[data-loading]:not(:has(> .el-loading))::before {
+    box-sizing: border-box;
     display: inline-block;
     flex: none;
     inline-size: var(--loading-size, 1em);
@@ -13,7 +14,12 @@
   }
 
   .el-loading {
+    box-sizing: border-box;
     --loading-size: var(--static-size-20);
+
+    &[hidden] {
+      display: none;
+    }
 
     &[data-size="2xs"] {
       --loading-size: var(--static-size-12);
@@ -141,6 +147,7 @@
   dialog.el-loading-overlay {
     --loading-backdrop: var(--color-bg-overlay-muted);
     --loading-blur: var(--static-size-6);
+    box-sizing: border-box;
     position: fixed;
     inset: 0;
     margin: auto;
@@ -159,6 +166,20 @@
       display: grid;
       justify-items: center;
       gap: var(--space-component-gap);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    > p {
+      margin: 0;
+    }
+
+    &[hidden] {
+      display: none;
     }
 
     &::backdrop {
