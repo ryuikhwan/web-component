@@ -8,6 +8,10 @@
   border: var(--docs-code-block-rule);
   border-radius: var(--radius-lg);
   background: var(--color-surface-default);
+
+  & + .docs-desc {
+    margin-block-start: var(--space-400);
+  }
 }
 
 .docs-code-block__track {
@@ -193,9 +197,5 @@
 .docs-snippet {
   .docs-code-block__source {
     border-block-start: none;
-  }
-
-  & + .docs-desc {
-    margin-block-start: var(--space-400);
   }
 }
