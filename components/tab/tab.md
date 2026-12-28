@@ -1,6 +1,10 @@
 # Tab
 
-MPA와 SPA 모두 공통 스타일에 components/component.css와 components/component.js 모듈을 한 번 연결합니다. 개별 사용 시 tab.css와 tab.js를 연결하고 컨트롤에는 Button, Icon CSS와 Origin 선택 매핑을 추가하세요.
+관련 콘텐츠를 한 영역에서 전환합니다. 페이지 이동에는 링크를 사용합니다.
+
+## 연결
+
+공통 스타일은 `styles/token.css`, `styles/base.css`, `styles/color-semantic.css`, `styles/theme.css` 순서로 연결합니다. MPA와 SPA 모두 그다음 `components/component.css`와 `components/component.js` 모듈을 한 번 연결합니다. 개별 사용 시 `components/tab/tab.css`와 `components/tab/tab.js`를 연결하고, 스크롤 버튼에는 `components/button/button.css`, `components/icon/icon.css`, Origin 선택 매핑을 추가합니다.
 
 ```html
 <div class="el-tab">
@@ -27,6 +31,7 @@ MPA와 SPA 모두 공통 스타일에 components/component.css와 components/com
 - `data-orientation` `horizontal` 기본 · `vertical`
 - `data-overflow` `scroll` 기본 · `wrap`
 - `data-controls` 넘치면 원형 이전·다음 버튼을 표시합니다. 양 끝에서 다시 누르면 반대쪽 끝으로 이동합니다. 가로와 세로 모두 이동 버튼이 표시되는 동안만 스크롤바를 숨깁니다. 터치와 키보드 이동은 유지합니다.
+- `data-label-previous`, `data-label-next` 이동 버튼의 접근 가능한 이름입니다. 생략하면 `lang`이 `ko`로 시작할 때 `이전 탭 보기`, `다음 탭 보기`를 쓰고, 그 밖에는 `Previous tabs`, `Next tabs`를 씁니다.
 - `data-position` 세로 메뉴를 start(기본) 또는 end에 배치합니다. RTL에서는 좌우가 반전됩니다.
 - `data-border` `line`에 전체 기준선을 추가합니다.
 - `data-align` `start` 기본 · `center` · `end`
@@ -36,7 +41,7 @@ MPA와 SPA 모두 공통 스타일에 components/component.css와 components/com
 - `disabled / hidden` 선택할 수 없는 버튼에는 `disabled`, 숨길 버튼에는 `hidden`을 지정합니다.
 - `.content` 기본은 여백과 테두리가 없습니다. `data-border`로 테두리를 표시하고 `data-shape`로 `square`(기본) 또는 `rounded`를 선택합니다. `data-no-padding`으로 안쪽 여백을 제거합니다.
 
-버튼과 패널은 목록과 콘텐츠의 직계 자식입니다. aria-controls로 패널 ID를 지정하거나 순서로 자동 연결합니다. 세로 메뉴는 --el-tab-max-height로 제한합니다. 마스크 미지원 시 흐림 없이 스크롤합니다.
+버튼과 패널은 목록과 콘텐츠의 직계 자식입니다. `aria-controls`로 패널 ID를 지정하거나 순서로 자동 연결합니다. 세로 메뉴는 `--el-tab-max-height`로 제한합니다. 마스크 미지원 시 흐림 없이 스크롤합니다.
 
 ## 이벤트와 갱신
 
@@ -46,4 +51,4 @@ MPA와 SPA 모두 공통 스타일에 components/component.css와 components/com
 
 ## 접근성 지침
 
-목록에 `aria-label` 또는 `aria-labelledby`를 지정하세요. Tab으로 진입하고 가로는 좌우, 세로는 상하 방향키로 이동합니다. Home과 End로 처음과 끝에 이동하세요. 패널 첫 요소가 포커스를 받는다면 패널에 `tabindex="-1"`을 지정해 중복 정지를 줄이세요. RTL에서는 가로 방향키를 반전합니다. 두 테마에서 초점, 선택, 동작 줄이기와 스크롤 경계를 확인하세요.
+목록에 `aria-label` 또는 `aria-labelledby`를 지정하세요. Tab으로 진입하고 가로는 좌우, 세로는 상하 방향키로 이동합니다. Home과 End로 처음과 끝에 이동하세요. 패널 첫 요소가 포커스를 받는다면 패널에 `tabindex="-1"`을 지정해 중복 정지를 줄이세요. RTL에서는 가로 방향키를 반전합니다. 이동 버튼 이름은 페이지 언어와 맞추고, 기본 이름과 다르면 `data-label-previous`와 `data-label-next`로 지정하세요. 두 테마에서 초점, 선택, 동작 줄이기와 스크롤 경계를 확인하세요.

@@ -1,144 +1,151 @@
-.el-button-group {
-  --group-gap: var(--space-200);
-  --group-line: var(--stroke-width-sm);
-  display: inline-flex;
-  vertical-align: middle;
-  isolation: isolate;
+@layer el.component {
+  .el-button-group {
+    --_group-gap: var(--space-200);
+    --_group-line: var(--stroke-width-sm);
+    box-sizing: border-box;
+    display: inline-flex;
+    vertical-align: middle;
+    isolation: isolate;
 
-  &[data-size="2xs"] {
-    --group-gap: var(--space-50);
-  }
-
-  &:is([data-size="xs"], [data-size="sm"]) {
-    --group-gap: var(--space-100);
-  }
-
-  &[data-size="xl"] {
-    --group-gap: var(--space-300);
-  }
-
-  > .el-button {
-    flex-shrink: 0;
-
-    &:focus-visible {
-      position: relative;
-      z-index: 1;
+    &[hidden] {
+      display: none;
     }
-  }
 
-  &[data-shape="pill"] > .el-button {
-    border-radius: var(--radius-full);
-  }
+    &[data-size="2xs"] {
+      --_group-gap: var(--space-50);
+    }
 
-  &[data-shape="square"] > .el-button {
-    border-radius: 0;
-  }
+    &:is([data-size="xs"], [data-size="sm"]) {
+      --_group-gap: var(--space-100);
+    }
 
-  &[data-shape="rounded"] > .el-button {
-    border-radius: var(--el-button-radius);
-  }
-
-  &[data-full-size] {
-    inline-size: 100%;
+    &[data-size="xl"] {
+      --_group-gap: var(--space-300);
+    }
 
     > .el-button {
-      flex-grow: 1;
+      flex-shrink: 0;
+
+      &:focus-visible {
+        position: relative;
+        z-index: 1;
+      }
     }
-  }
 
-  &[data-orientation="vertical"] {
-    flex-direction: column;
-
-    > .el-button {
-      inline-size: auto;
-      flex-grow: 0;
+    &[data-shape="pill"] > .el-button {
+      border-radius: var(--radius-full);
     }
-  }
 
-  &[data-equal]:not([data-orientation="vertical"]) {
-    display: inline-grid;
-    grid-auto-flow: column;
-    grid-auto-columns: 1fr;
+    &[data-shape="square"] > .el-button {
+      border-radius: 0;
+    }
 
-    > .el-button {
+    &[data-shape="rounded"] > .el-button {
+      border-radius: var(--_el-button-radius);
+    }
+
+    &[data-full-size] {
       inline-size: 100%;
-    }
-  }
 
-  &[data-layout="separated"] {
-    gap: var(--group-gap);
-
-    &[data-wrap]:not([data-orientation="vertical"]) {
-      display: inline-flex;
-      flex-wrap: wrap;
-      max-inline-size: 100%;
-
-      &[data-equal] > .el-button {
-        flex: 1 0 0;
-        inline-size: auto;
-        min-inline-size: max-content;
-      }
-    }
-  }
-
-  &:not([data-layout="separated"]) {
-    > .el-button:is([data-variant="text"], [data-variant="link"]):not([data-icon-only]) {
-      padding-inline: var(--el-button-padding-inline);
-    }
-
-    /* 뒤에 오는 버튼이 경계선을 하나만 그립니다. */
-    > .el-button:not([hidden]) ~ .el-button:not([data-variant="outline"]) {
-      --divider: color-mix(in srgb, currentColor 72%, transparent);
-      --length: 100%;
-      background-image: linear-gradient(var(--divider), var(--divider));
-      background-repeat: no-repeat;
-      background-size: var(--group-line) var(--length);
-      background-position: left center;
-
-      &:dir(rtl) {
-        background-position: right center;
-      }
-
-      &:is([data-variant="text"], [data-variant="link"]) {
-        --length: 55%;
-      }
-
-      @media (forced-colors: active) {
-        border-inline-start: var(--group-line) solid ButtonText;
-      }
-    }
-
-    &:not([data-orientation="vertical"]) {
-      > .el-button:has(~ .el-button:not([hidden])) {
-        border-start-end-radius: 0;
-        border-end-end-radius: 0;
-        border-inline-end-width: 0;
-      }
-
-      > .el-button:not([hidden]) ~ .el-button {
-        border-start-start-radius: 0;
-        border-end-start-radius: 0;
+      > .el-button {
+        flex-grow: 1;
       }
     }
 
     &[data-orientation="vertical"] {
-      > .el-button:has(~ .el-button:not([hidden])) {
-        border-end-start-radius: 0;
-        border-end-end-radius: 0;
-        border-block-end-width: 0;
+      flex-direction: column;
+
+      > .el-button {
+        inline-size: auto;
+        flex-grow: 0;
+      }
+    }
+
+    &[data-equal]:not([data-orientation="vertical"]) {
+      display: inline-grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+
+      > .el-button {
+        inline-size: 100%;
+      }
+    }
+
+    &[data-layout="separated"] {
+      gap: var(--_group-gap);
+
+      &[data-wrap]:not([data-orientation="vertical"]) {
+        display: inline-flex;
+        flex-wrap: wrap;
+        max-inline-size: 100%;
+
+        &[data-equal] > .el-button {
+          flex: 1 0 0;
+          inline-size: auto;
+          min-inline-size: max-content;
+        }
+      }
+    }
+
+    &:not([data-layout="separated"]) {
+      > .el-button:is([data-variant="text"], [data-variant="link"]):not([data-icon-only]) {
+        padding-inline: var(--_el-button-padding-inline);
       }
 
-      > .el-button:not([hidden]) ~ .el-button {
-        border-start-start-radius: 0;
-        border-start-end-radius: 0;
+      /* 뒤에 오는 버튼이 경계선을 하나만 그립니다. */
+      > .el-button:not([hidden]) ~ .el-button:not([data-variant="outline"]) {
+        --_divider: color-mix(in srgb, currentColor 72%, transparent);
+        --_length: 100%;
+        background-image: linear-gradient(var(--_divider), var(--_divider));
+        background-repeat: no-repeat;
+        background-size: var(--_group-line) var(--_length);
+        background-position: left center;
 
-        &:not([data-variant="outline"]) {
-          background-size: var(--length) var(--group-line);
-          background-position: center top;
+        &:dir(rtl) {
+          background-position: right center;
+        }
 
-          @media (forced-colors: active) {
-            border-inline-start: 0;
-            border-block-start: var(--group-line) solid ButtonText;
+        &:is([data-variant="text"], [data-variant="link"]) {
+          --_length: 55%;
+        }
+
+        @media (forced-colors: active) {
+          border-inline-start: var(--_group-line) solid ButtonText;
+        }
+      }
+
+      &:not([data-orientation="vertical"]) {
+        > .el-button:has(~ .el-button:not([hidden])) {
+          border-start-end-radius: 0;
+          border-end-end-radius: 0;
+          border-inline-end-width: 0;
+        }
+
+        > .el-button:not([hidden]) ~ .el-button {
+          border-start-start-radius: 0;
+          border-end-start-radius: 0;
+        }
+      }
+
+      &[data-orientation="vertical"] {
+        > .el-button:has(~ .el-button:not([hidden])) {
+          border-end-start-radius: 0;
+          border-end-end-radius: 0;
+          border-block-end-width: 0;
+        }
+
+        > .el-button:not([hidden]) ~ .el-button {
+          border-start-start-radius: 0;
+          border-start-end-radius: 0;
+
+          &:not([data-variant="outline"]) {
+            background-size: var(--_length) var(--_group-line);
+            background-position: center top;
+
+            @media (forced-colors: active) {
+              border-inline-start: 0;
+              border-block-start: var(--_group-line) solid ButtonText;
+            }
           }
         }
       }

@@ -1,6 +1,10 @@
 # Loading
 
-MPA와 SPA 모두 공통 스타일 다음에 `components/loading/loading.css` 또는 통합 `components/component.css`를 한 번 연결합니다. 일반 표시는 CSS로 동작합니다. spinner는 회전하는 고리, dots는 세 점, ring은 중심에서 퍼지는 파동입니다.
+완료 시점을 알 수 없는 작업이 진행 중임을 표시합니다.
+
+## 연결
+
+공통 스타일은 `styles/token.css`, `styles/base.css`, `styles/color-semantic.css`, `styles/theme.css` 순서로 연결합니다. MPA와 SPA 모두 그다음 `components/loading/loading.css` 또는 통합 `components/component.css`를 한 번 연결합니다. 일반 표시는 CSS로 동작합니다. spinner는 회전하는 고리, dots는 세 점, ring은 중심에서 퍼지는 파동입니다. 전체 화면 대화상자 명령이 없는 환경에서는 `components/loading/loading.js` 또는 `components/component.js`를 연결합니다.
 
 ```html
 <span role="status"><span class="el-loading" aria-hidden="true"></span> 불러오는 중</span>
@@ -12,7 +16,7 @@ MPA와 SPA 모두 공통 스타일 다음에 `components/loading/loading.css` �
 | data-size | md | 2xs, xs, sm, md, lg, xl 순으로 12, 14, 16, 20, 24, 32px |
 | data-color | 부모 글자색 상속 | primary, brand, secondary, neutral, inverse, positive, negative, warning, informative |
 
-버튼 안에서 크기를 생략하면 1em입니다. [Button](../button/button.md)의 data-loading으로 표시를 제어합니다. 별도 이미지나 SVG가 필요하면 서비스에서 자체 마크업으로 구현합니다.
+버튼 안에서 크기를 생략하면 1em입니다. `--loading-size`로 한 변의 길이를 직접 지정할 수 있습니다. 버튼의 `data-loading`이 있을 때만 버튼 안 로딩이 보입니다. 별도 이미지나 SVG가 필요하면 서비스에서 자체 마크업으로 구현합니다.
 
 비동기 요청을 시작할 때 갱신 영역에 aria-busy="true"를 설정하고 영역 밖의 status에 진행 문구를 넣습니다. 완료와 실패 모두 표시를 제거하고 aria-busy를 해제합니다. 실패하면 원인과 재시도 방법을 안내합니다. 동작 줄이기를 켜면 세 모양 모두 정지합니다.
 

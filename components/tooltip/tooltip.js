@@ -1,3 +1,5 @@
+import { elementById, register } from "../registry.js";
+
 (() => {
   if (!HTMLElement.prototype.showPopover) return;
   // 같은 문서에서 서로 다른 번들이 다시 실행되어도 이벤트를 한 번만 연결합니다.
@@ -10,9 +12,22 @@
   const VIEWPORT_PADDING = 8;
 
   let serial = 0;
+  const instances = new Map();
 
   const normalize = (text) => (text ?? "").replace(/\s+/g, " ").trim();
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+  const anchorNames = (element) => (element.style.anchorName || "").split(",").map((name) => name.trim()).filter(Boolean);
+  const addAnchor = (element, name) => {
+    const names = anchorNames(element);
+    if (!names.includes(name)) names.push(name);
+    element.style.anchorName = names.join(", ");
+  };
+  const removeAnchor = (element, name) => {
+    element.style.anchorName = anchorNames(element).filter((item) => item !== name).join(", ");
+  };
+
+  const triggerOf = (root) => root.querySelector(":scope > button, :scope > a, :scope > .el-dropdown > button, :scope > .el-dropdown > .el-button-group > [data-dropdown-trigger]");
 
   const accessibleName = (element) => {
     const labelledBy = element.getAttribute("aria-labelledby");
@@ -20,7 +35,7 @@
       return normalize(
         labelledBy
           .split(/\s+/)
-          .map((id) => document.getElementById(id)?.textContent ?? "")
+          .map((id) => elementById(element, id)?.textContent ?? "")
           .join(" ")
       );
     }
@@ -65,7 +80,7 @@
     const shiftY = overflowShift(rect.top, rect.bottom, window.innerHeight);
     if (shiftX || shiftY) content.style.setProperty("translate", `${shiftX}px ${shiftY}px`);
 
-    const arrow = parseFloat(getComputedStyle(content).getPropertyValue("--el-tooltip-arrow"));
+    const arrow = parseFloat(getComputedStyle(content).getPropertyValue("--_el-tooltip-arrow"));
     const centerX = triggerRect.left + triggerRect.width / 2 - rect.left - shiftX;
     const centerY = triggerRect.top + triggerRect.height / 2 - rect.top - shiftY;
     content.dataset.side = sideOf(rect, triggerRect);
@@ -75,7 +90,6 @@
 
   const disabled = (trigger) => trigger.matches(':disabled, [aria-disabled="true"], [data-loading]');
   const opened = new Map();
-  const instances = new WeakMap();
   const resize = new ResizeObserver(() => schedule());
   let frame = 0;
 
@@ -176,68 +190,99 @@
     else trigger.removeAttribute("aria-describedby");
   };
 
-  const sync = (root) => {
-    const trigger = root.querySelector(":scope > button, :scope > a");
-    const content = root.querySelector(":scope > .content");
-    const click = root.dataset.trigger === "click";
-    let item = instances.get(root);
-    if (item && (!root.isConnected || item.trigger !== trigger || item.content !== content || item.click !== click)) {
+  const identify = (element) => {
+    if (!element.id || elementById(element, element.id) !== element) {
+      let id;
+      do id = `el-tooltip-${++serial}`;
+      while (elementById(element, id));
+      element.id = id;
+    }
+    return element.id;
+  };
+
+  function connect(root, trigger, content, click) {
+    const item = { root, trigger, content, click };
+    if (!content.id || elementById(content, content.id) !== content) {
+      let id;
+      do id = `el-tooltip-${++serial}`;
+      while (elementById(content, id));
+      content.id = id;
+    }
+    const name = `--el-anchor-${++serial}`;
+    item.anchor = name;
+    addAnchor(trigger, name);
+    content.style.setProperty("position-anchor", name);
+    content.popover = click ? "auto" : "hint";
+    if (!click && content.popover !== "hint") content.popover = "manual";
+    if (!click && trigger.matches(":focus, :hover")) show(item);
+
+    function update() {
+      if (disabled(trigger)) dismiss(item);
+      else if (!hasMessage(content)) {
+        if (content.matches(":popover-open")) content.hidePopover();
+      } else if (active === item && !content.matches(":popover-open") && trigger.matches(":focus, :hover")) {
+        show(item);
+      }
+      if (click) {
+        if (content.getAttribute("role") !== "dialog") content.setAttribute("role", "dialog");
+        if (!content.hasAttribute("aria-label") && (!content.hasAttribute("aria-labelledby") || item.labelled)) {
+          const name = identify(trigger);
+          if (content.getAttribute("aria-labelledby") !== name) content.setAttribute("aria-labelledby", name);
+          item.labelled = true;
+        }
+        if (trigger.getAttribute("popovertarget") !== content.id) trigger.setAttribute("popovertarget", content.id);
+        const expanded = String(content.matches(":popover-open"));
+        if (trigger.getAttribute("aria-expanded") !== expanded) trigger.setAttribute("aria-expanded", expanded);
+        const close = content.querySelector(":scope > .close");
+        if (close) {
+          close.setAttribute("popovertarget", content.id);
+          close.setAttribute("popovertargetaction", "hide");
+        }
+      } else {
+        if (item.labelled) {
+          content.removeAttribute("aria-labelledby");
+          item.labelled = false;
+        }
+        if (content.getAttribute("role") !== "tooltip") content.setAttribute("role", "tooltip");
+        const text = normalize(content.textContent);
+        describe(item, text && text !== accessibleName(trigger));
+      }
+      if (opened.has(content)) schedule();
+    }
+
+    function destroy() {
       dismiss(item);
-      track(item.content);
+      track(content);
       describe(item, false);
-      if (item.click) {
-        const close = item.content.querySelector(":scope > .close");
+      if (click) {
+        const close = content.querySelector(":scope > .close");
         close?.removeAttribute("popovertarget");
         close?.removeAttribute("popovertargetaction");
-        item.trigger.removeAttribute("popovertarget");
-        item.trigger.removeAttribute("aria-expanded");
+        trigger.removeAttribute("popovertarget");
+        trigger.removeAttribute("aria-expanded");
       }
-      item.trigger.style.removeProperty("anchor-name");
-      item.content.style.removeProperty("position-anchor");
-      instances.delete(root);
-      item = null;
+      if (item.labelled) content.removeAttribute("aria-labelledby");
+      if (content.getAttribute("role") === "dialog") content.removeAttribute("role");
+      removeAnchor(trigger, name);
+      content.style.removeProperty("position-anchor");
     }
-    if (!root.isConnected || !trigger || !content) return;
-    if (!item) {
-      item = { trigger, content, click };
-      instances.set(root, item);
-      if (!content.id || document.getElementById(content.id) !== content) {
-        let id;
-        do {
-          id = `el-tooltip-${++serial}`;
-        } while (document.getElementById(id));
-        content.id = id;
-      }
-      const name = `--el-anchor-${++serial}`;
-      trigger.style.setProperty("anchor-name", name);
-      content.style.setProperty("position-anchor", name);
-      content.popover = click ? "auto" : "hint";
-      if (!click && content.popover !== "hint") content.popover = "manual";
-      // 지연 삽입 시 포인터나 초점이 먼저 도착했을 수 있습니다.
-      if (!click && trigger.matches(":focus, :hover")) show(item);
-    }
-    if (disabled(trigger)) dismiss(item);
-    else if (!hasMessage(content)) {
-      if (content.matches(":popover-open")) content.hidePopover();
-    } else if (active === item && !content.matches(":popover-open") && trigger.matches(":focus, :hover")) {
-      show(item);
-    }
-    if (click) {
-      content.removeAttribute("role");
-      trigger.setAttribute("popovertarget", content.id);
-      trigger.setAttribute("aria-expanded", String(content.matches(":popover-open")));
-      const close = content.querySelector(":scope > .close");
-      if (close) {
-        close.setAttribute("popovertarget", content.id);
-        close.setAttribute("popovertargetaction", "hide");
-      }
-    } else {
-      content.setAttribute("role", "tooltip");
-      const text = normalize(content.textContent);
-      describe(item, text && text !== accessibleName(trigger));
-    }
-    if (opened.has(content)) schedule();
-  };
+
+    item.update = update;
+    item.destroy = destroy;
+    update();
+    return item;
+  }
+
+  function registerRoot(root) {
+    const trigger = triggerOf(root);
+    const content = root.querySelector(":scope > .content");
+    const click = root.dataset.trigger === "click";
+    const previous = instances.get(root);
+    if (previous && root.isConnected && previous.trigger === trigger && previous.content === content && previous.click === click) return previous.update();
+    previous?.destroy();
+    instances.delete(root);
+    if (root.isConnected && trigger && content) instances.set(root, connect(root, trigger, content, click));
+  }
 
   document.addEventListener("beforetoggle", (event) => {
     const item = instances.get(event.target.parentElement);
@@ -248,35 +293,44 @@
 
   document.addEventListener("toggle", (event) => {
     const item = instances.get(event.target.parentElement);
-    if (item?.content !== event.target) return;
-    const open = event.newState === "open";
-    if (!open && active === item && hasMessage(item.content)) {
-      clearTimeout(timer);
-      item.pending = false;
-      active = null;
+    if (item?.content === event.target) {
+      const open = event.newState === "open";
+      if (!open && active === item && hasMessage(item.content)) {
+        clearTimeout(timer);
+        item.pending = false;
+        active = null;
+      }
+      if (item.click) item.trigger.setAttribute("aria-expanded", String(open));
+      track(item.content, open ? item.trigger : null);
+      return;
     }
-    if (item.click) item.trigger.setAttribute("aria-expanded", String(open));
-    track(item.content, open ? item.trigger : null);
+    // 드롭다운이 열리면 같은 트리거의 힌트 설명을 닫습니다.
+    if (event.newState !== "open") return;
+    const dropdown = event.target.closest?.(".el-dropdown");
+    if (!dropdown || event.target !== dropdown.querySelector(":scope > .content")) return;
+    const tip = dropdown.closest(".el-tooltip");
+    const hint = tip && instances.get(tip);
+    if (hint && !hint.click) dismiss(hint);
   }, true);
 
-  document.querySelectorAll(".el-tooltip").forEach(sync);
-  // 변경된 하위 트리만 검색하고 같은 루트는 한 번만 처리합니다.
-  const observer = new MutationObserver((records) => {
-    const roots = new Set();
-    for (const record of records) {
-      const target = record.target.nodeType === 1 ? record.target : record.target.parentElement;
-      const root = target?.closest(".el-tooltip");
-      if (root) roots.add(root);
-      for (const node of [...record.addedNodes, ...record.removedNodes]) {
-        if (node.nodeType !== 1) continue;
-        if (node.matches(".el-tooltip")) roots.add(node);
-        node.querySelectorAll(".el-tooltip").forEach((child) => roots.add(child));
+  register({
+    selector: ".el-tooltip",
+    characterData: true,
+    attributes: ["disabled", "aria-disabled", "data-loading", "data-trigger", "aria-label", "aria-labelledby", "data-position", "data-arrow", "data-size"],
+    start() { document.querySelectorAll(".el-tooltip").forEach(registerRoot); },
+    records(records) {
+      const roots = new Set();
+      for (const record of records) {
+        const target = record.target.nodeType === 1 ? record.target : record.target.parentElement;
+        const root = target?.closest(".el-tooltip");
+        if (root) roots.add(root);
+        for (const node of [...record.addedNodes, ...record.removedNodes]) {
+          if (node.nodeType !== 1) continue;
+          if (node.matches(".el-tooltip")) roots.add(node);
+          node.querySelectorAll(".el-tooltip").forEach((child) => roots.add(child));
+        }
       }
-    }
-    roots.forEach(sync);
-  });
-  observer.observe(document.documentElement, {
-    subtree: true, childList: true, characterData: true,
-    attributeFilter: ["disabled", "aria-disabled", "data-loading", "data-trigger", "aria-label", "aria-labelledby", "data-position", "data-arrow", "data-size"],
+      roots.forEach(registerRoot);
+    },
   });
 })();

@@ -1,4 +1,6 @@
 /* YOUI · 디자인 토큰 */
+@layer el.reset, el.base, el.component;
+
 @import url("../assets/fonts/pretendard/variable/pretendardvariable.css");
 @import url("../assets/fonts/pretendard/static/pretendard.css");
 

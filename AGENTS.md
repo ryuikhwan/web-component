@@ -2,7 +2,7 @@
 
 - 저장소 루트가 배포 루트다. 구조와 빠른 시작은 README.md를 따른다. 비어 있는 컴포넌트 폴더는 다음 구현을 위한 자리다.
 - 별도 요청이 없으면 재사용 코드의 클래스, 이벤트, ID, API, 내부 식별자에 서비스명을 붙이지 않는다. 클래스는 el- 접두사를 사용한다.
-- 기존 마크업과 data-* 계약을 우선한다. 컴포넌트마다 components/<name>/에 CSS, 필요한 JS, 한국어 명세를 두고 docs/components/<name>.html에 복사 가능한 예제를 둔다.
+- 기존 마크업과 data-* 계약을 우선한다. 컴포넌트마다 components/<name>/에 CSS, 필요한 JS, 한국어 명세를 두고 docs/components/<name>.html에 복사 가능한 예제를 둔다. 명세는 그 파일만으로 연결, 속성, 예제, 접근성을 읽을 수 있게 작성한다. 문서 사이트 링크는 보조로만 둔다.
 - MPA, SPA, 폐쇄망에서 빌드나 패키지 설치 없이 사용한다. 네이티브 HTML과 CSS를 우선하고 필요한 동작만 표준 JS로 구현한다. 동적 삽입과 속성 변경에 별도 초기화를 요구하지 않는다.
 - 최신 안정판 Chrome, Edge, Firefox, Safari(iOS 포함)에서 공통으로 지원하는 최신 표준 CSS와 브라우저 API를 우선 사용한다. Chromium 전용 기능은 가급적 피하고, 꼭 필요하면 선택적 개선에만 쓴다. 먼저 공통 기능으로 동작과 접근성을 보장한 뒤 CSS는 `@supports`, JS는 브라우저 이름 대신 기능 감지로 분기한다. 지원·미지원 경로를 모두 검증하고 차이와 대체 동작을 컴포넌트 명세와 문서에 적는다. 새 기능을 도입하기 전에 MDN 호환성 표나 Web Platform Baseline으로 지원 범위를 확인한다.
 - 모든 컴포넌트는 HTML dir을 상속하고 CSS 논리 속성을 우선한다. RTL에서도 DOM 순서를 유지하며 방향 아이콘과 물리 좌표는 별도로 검토한다. 문서에 RTL 예제를 넣고 양방향 배치와 키보드·터치 동작을 검증한다.
@@ -19,7 +19,7 @@
 ## 현재 구성과 문서 계약
 
 - 개편 전 구현은 설계 참고용이다. 현재 배포 경로와 동작은 루트 README, components/<name>/<name>.md, 실제 CSS와 JS를 함께 확인한다. 구현이 끝난 항목은 Button, Button Group, Dropdown, Tab, Icon, Tooltip, Badge, Loading이다.
-- 스타일은 token.css → base.css → color-semantic.css → theme.css → component.css 순서다. 파일 아이콘의 매핑은 별도로 연결한다. 통합 component.js에는 실제 동작이 필요한 모듈만 등록한다. Button, Button Group, Icon, Badge, Loading의 일반 표시에는 실행 JS를 추가하지 않는다. 전체 화면 Loading만 선언형 대화상자 명령의 대체 모듈을 사용한다.
+- 스타일은 token.css → base.css → color-semantic.css → theme.css → component.css 순서다. `token.css`가 `el.reset`, `el.base`, `el.component` 레이어 순서를 선언한다. 컴포넌트 CSS는 `el.component`에 두고, 전역 초기화 없이도 같은 모양을 유지한다. 공개 변수는 요소에 선언하지 않고 기본값으로만 읽으며, 내부 변수는 `--_` 접두사를 쓴다. 파일 아이콘의 매핑은 별도로 연결한다. 통합 component.js에는 실제 동작이 필요한 모듈만 등록한다. Button, Button Group, Icon, Badge, Loading의 일반 표시에는 실행 JS를 추가하지 않는다. 전체 화면 Loading만 선언형 대화상자 명령의 대체 모듈을 사용한다.
 - Button의 보이는 문구는 button의 span.label 또는 input의 value에 두고 아이콘 전용 버튼에는 aria-label을 제공한다. 기본 본문은 14px이며 브랜드와 주요 동작의 색상은 별도로 관리한다.
 - Button은 네이티브 폼과 disabled를 보존한다. data-loading은 표시만 담당한다. 향후 토글을 구현할 때 aria-pressed="mixed"는 외부 지정값으로만 받고 선택 상태와 같은 모양을 유지한다. 클릭 후 true로 전환하며 추가 속성이나 아이콘을 만들지 않는다.
 - 설명의 속성, 값, 단위와 파일 경로는 code.docs-code로 표시한다. 실행하지 않는 설치 예제는 pre[data-language] > code로 작성한다.
@@ -39,7 +39,7 @@
 1. docs/scripts/navigation.js에 그룹과 파일명을 지정하고 docs/components에 본문 파일을 둔다. 메뉴 마크업과 카운트는 docs.js에서 만든다. h1은 목차에 넣지 않는다.
 2. 컴포넌트 페이지에는 한 줄 용도, 파일과 순서, 속성·기본값, 최소 예제, 접근성 및 상태별 설명을 적는다. 새 컴포넌트는 HTML 원문 하나로 예제와 복사 내용을 만든다.
 3. 실행 JS가 있으면 접근성 지침 앞에 Tooltip의 .docs-script 구조로 Script 박스를 둔다. 한국어로 파일 연결, 자동 동작, 서비스 책임, 키보드와 터치, 브라우저 대체 동작을 적는다. JS가 없으면 그 사실을 사용법에 적는다.
-4. 명세에는 MPA와 SPA의 적용 방법, 공개 속성, 이벤트, 비동기 갱신 및 실패 복구, 확인 항목을 함께 갱신한다. 계획한 기능과 구현된 기능을 구분한다.
+4. 명세에는 MPA와 SPA의 적용 방법, 공개 속성, 공개 변수, 이벤트, 비동기 갱신 및 실패 복구, 확인 항목을 함께 갱신한다. 파일 하나만 받아도 사용할 수 있게 공통 스타일 순서와 필요한 파일 경로를 적는다. 계획한 기능과 구현된 기능을 구분한다.
 5. Foundation은 docs.js에서 실제 CSS 선언과 활성 테마의 값을 읽고 docs/styles/docs.css에서 .docs-table과 미리보기를 관리한다. 토큰은 var(--이름), 아이콘은 data-name 값만 복사한다. CSS와 다른 매핑을 문서에 중복 작성하지 않는다.
 
 ## 컴포넌트 속성 설계 지침
@@ -66,7 +66,7 @@
 
 ### 상태와 접근성
 
-네이티브 요소의 type, disabled, readonly, hidden을 우선합니다. 탭 선택은 aria-selected, 토글 버튼은 aria-pressed, 펼침은 aria-expanded, 현재 위치는 aria-current로 관리합니다. ARIA 값은 해당 역할에 맞게 true 또는 false로 갱신합니다.
+네이티브 요소의 type, disabled, readonly, hidden을 우선합니다. 탭 선택은 aria-selected, 토글 버튼은 aria-pressed, 펼침은 aria-expanded, 현재 위치는 aria-current로 관리합니다. 명령 메뉴에서 현재 항목을 고를 때는 menuitemradio와 aria-checked를 사용합니다. ARIA 값은 해당 역할에 맞게 true 또는 false로 갱신합니다.
 
 `data-loading`은 진행 표시를 제어합니다. 중복 실행을 막을 때는 disabled를 함께 적용하고 처리 영역에는 aria-busy를 지정합니다. 아이콘 전용 버튼은 aria-label이나 aria-labelledby로 이름을 제공하고 장식 아이콘은 aria-hidden="true"로 숨깁니다.
 

@@ -8,7 +8,7 @@
   <h2 class="docs-heading" id="usage">사용법과 속성</h2>
   <dl class="docs-options">
     <dt class="docs-options__term"><code class="docs-code">data-check</code></dt>
-    <dd class="docs-options__desc">현재 항목의 끝에 체크 표시를 붙입니다.</dd>
+    <dd class="docs-options__desc">현재 항목의 끝에 체크 표시를 붙입니다. 일반 목록은 <code class="docs-code">aria-current</code>, 명령 메뉴는 <code class="docs-code">aria-checked</code>로 선택을 전달합니다.</dd>
     <dt class="docs-options__term"><code class="docs-code">data-native</code></dt>
     <dd class="docs-options__desc">버튼과 목록을 직접 연결하고 브라우저의 Popover API로 열고 닫습니다.</dd>
     <dt class="docs-options__term"><code class="docs-code">data-position</code></dt>
@@ -452,6 +452,18 @@
 </div>
 
 <div class="docs-block">
+  <h2 class="docs-heading" id="menu-check">Menu Check</h2>
+  <p class="docs-desc">명령 메뉴에서 현재 항목을 고를 때는 <code class="docs-code">data-check</code>를 함께 씁니다. 선택한 항목에 <code class="docs-code">aria-checked="true"</code>를 지정하고, 선택이 바뀌면 함께 갱신하세요. 모듈은 항목을 <code class="docs-code">menuitemradio</code>로 연결합니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-dropdown" data-type="menu" data-check data-indicator&gt;
+  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;보기&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="auto"&gt;
+    &lt;li&gt;&lt;button type="button" class="item" aria-checked="true"&gt;&lt;span class="label"&gt;목록&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;격자&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre></article>
+</div>
+
+<div class="docs-block">
   <h2 class="docs-heading" id="rtl">RTL</h2>
   <p class="docs-desc"><code class="docs-code">start</code>와 <code class="docs-code">end</code>는 글 방향을 따릅니다. <code class="docs-code">left</code>와 <code class="docs-code">right</code>는 화면 좌우를 유지합니다.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-dropdown" dir="rtl" lang="ar" data-position="start" data-arrow&gt;
@@ -497,7 +509,7 @@
   <h2 class="docs-heading" id="accessibility"><span class="el-icon" data-icon-library="origin" data-name="accessibility-line" data-color="informative" data-size="xl" aria-hidden="true"></span>접근성 지침</h2>
   <dl>
     <dt>이름과 상태</dt>
-    <dd>트리거에 동작을 나타내는 이름을 제공하세요. 아이콘만 쓰면 <code class="docs-code">aria-label</code>을 지정합니다. 모듈은 <code class="docs-code">aria-controls</code>와 <code class="docs-code">aria-expanded</code>를 동기화합니다.</dd>
+    <dd>트리거에 동작을 나타내는 이름을 제공하세요. 아이콘만 쓰면 <code class="docs-code">aria-label</code>을 지정합니다. 모듈은 <code class="docs-code">aria-controls</code>와 <code class="docs-code">aria-expanded</code>를 동기화합니다. 명령 메뉴에서 현재 항목을 고를 때는 <code class="docs-code">data-check</code>를 쓰고, 선택 항목이 <code class="docs-code">menuitemradio</code>와 <code class="docs-code">aria-checked</code>로 읽히는지 확인하세요.</dd>
     <dt>키보드</dt>
     <dd>일반 목록은 <code class="docs-code">Tab</code>으로 이동합니다. 명령 메뉴는 위아래 방향키와 <code class="docs-code">Home</code>, <code class="docs-code">End</code>로 탐색하고 <code class="docs-code">Enter</code> 또는 스페이스 키로 실행합니다. <code class="docs-code">Escape</code>로 닫으면 메뉴 내부 포커스가 트리거로 돌아갑니다.</dd>
     <dt>터치와 확대</dt>

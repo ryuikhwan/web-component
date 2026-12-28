@@ -2,7 +2,7 @@
 
 빌드 없이 쓰는 HTML·CSS·JavaScript 컴포넌트입니다. 현재 Button, Button Group, Dropdown, Tab, Icon, Tooltip, Badge, Loading을 사용할 수 있습니다. 나머지 폴더는 구현을 위한 골격입니다.
 
-[컴포넌트 속성 설계 지침과 기존 마크업 변경표](AGENTS.md#컴포넌트-속성-설계-지침)
+각 컴포넌트의 사용법은 `components/<name>/<name>.md`에 있습니다. 속성 이름과 값의 공통 규칙은 [컴포넌트 속성 설계 지침과 기존 마크업 변경표](AGENTS.md#컴포넌트-속성-설계-지침)를 따릅니다.
 
 ## 브라우저 호환성
 
