@@ -15,10 +15,10 @@
 <link rel="stylesheet" href="styles/base.css">
 <link rel="stylesheet" href="styles/color-semantic.css">
 <link rel="stylesheet" href="components/component.css">
-<link rel="stylesheet" href="assets/icons/library/remixIcon/remix-selected.css">
+<link rel="stylesheet" href="assets/icons/library/origin/origin-selected.css">
 
 <button type="button" class="el-button">
-  <span class="el-icon" data-icon-library="remix" data-name="search-line" aria-hidden="true"></span>
+  <span class="el-icon" data-icon-library="origin" data-name="search-line" aria-hidden="true"></span>
   <span class="label">검색</span>
 </button>
 ```

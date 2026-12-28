@@ -3,6 +3,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const root = path.join(__dirname, '../icons/library')
 const libraries = {
+  origin: { folder: 'origin', includeAll: true },
   remix: {
     folder: 'remixIcon',
     selected: ['sun-line', 'moon-line', 'menu-line', 'close-line', 'expand-left-right-line',
@@ -20,7 +21,7 @@ function collect(dir, files = []) {
 }
 
 const catalog = []
-for (const [library, { folder, selected = [] }] of Object.entries(libraries)) {
+for (const [library, { folder, selected = [], includeAll }] of Object.entries(libraries)) {
   const dir = path.join(root, folder)
   const icons = new Map()
   const categories = new Map()
@@ -42,7 +43,7 @@ for (const [library, { folder, selected = [] }] of Object.entries(libraries)) {
       '/* assets/utility/icon-generator.js 자동 생성 */\n' + rules.join('\n') + '\n')
   }
   write('', [...icons.values()])
-  write('-selected', [...new Set(selected)].map(name => icons.get(name)))
+  write('-selected', includeAll ? [...icons.values()] : [...new Set(selected)].map(name => icons.get(name)))
   catalog.push({ library, folder, categories: Object.fromEntries(categories) })
   console.log(library, icons.size, '개')
 }

@@ -1,5 +1,25 @@
 [
   {
+    "library": "origin",
+    "folder": "origin",
+    "categories": {
+      "General": [
+        "accessibility-line",
+        "add-line",
+        "check-line",
+        "close-line",
+        "expand-left-right-line",
+        "file-copy-line",
+        "javascript-line",
+        "menu-line",
+        "moon-line",
+        "notification-3-line",
+        "search-line",
+        "sun-line"
+      ]
+    }
+  },
+  {
     "library": "remix",
     "folder": "remixIcon",
     "categories": {

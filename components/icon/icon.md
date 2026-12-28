@@ -7,12 +7,13 @@
 공통 스타일 다음에 `components/icon/icon.css` 또는 `components/component.css`와 해당 라이브러리의 매핑 CSS를 연결합니다. 매핑이 참조하는 SVG 폴더의 상대 경로를 유지하세요. 표시용 JS나 초기화는 필요 없습니다.
 
 ```html
-<span class="el-icon" data-icon-library="remix" data-name="search-line" aria-hidden="true"></span>
+<span class="el-icon" data-icon-library="origin" data-name="search-line" aria-hidden="true"></span>
 ```
 
 - `data-icon-library`는 등록 키입니다.
 - `data-name`은 확장자를 제외한 파일명입니다. 선택 매핑에 없는 이름은 표시되지 않습니다.
-- `data-size`를 생략하면 글자 크기에 비례해 1.15em으로 표시합니다. 아이콘은 부모의 currentColor를 따릅니다.
+- `data-size`를 생략하면 글자 크기에 비례해 1.15em으로 표시합니다. 기본 색상은 부모의 currentColor를 따릅니다.
+- `data-color`로 primary, brand, secondary, neutral, inverse, positive, negative, warning, informative 중 하나를 지정합니다. 인라인 SVG의 fill 또는 stroke에는 currentColor를 사용하세요.
 
 | data-size | 2xs | xs | sm | md | lg | xl |
 | --- | --- | --- | --- | --- | --- | --- |

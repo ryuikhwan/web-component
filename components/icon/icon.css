@@ -40,6 +40,42 @@
     mask-image: none;
   }
 
+  &[data-color="primary"] {
+    color: var(--color-primary-fg);
+  }
+
+  &[data-color="brand"] {
+    color: var(--color-brand-fg);
+  }
+
+  &[data-color="secondary"] {
+    color: var(--color-secondary-fg);
+  }
+
+  &[data-color="neutral"] {
+    color: var(--color-neutral-fg);
+  }
+
+  &[data-color="inverse"] {
+    color: var(--color-inverse-fg);
+  }
+
+  &[data-color="positive"] {
+    color: var(--color-positive-fg);
+  }
+
+  &[data-color="negative"] {
+    color: var(--color-negative-fg);
+  }
+
+  &[data-color="warning"] {
+    color: var(--color-warning-fg);
+  }
+
+  &[data-color="informative"] {
+    color: var(--color-informative-fg);
+  }
+
   &[data-mirror]:dir(rtl) {
     transform: scaleX(-1);
   }

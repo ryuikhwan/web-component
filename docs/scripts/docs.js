@@ -342,11 +342,15 @@ async function renderIcons() {
   const results = content.querySelector('#icon-results')
   const count = content.querySelector('#icon-count')
   const root = '../assets/icons/library/'
+  const exampleMapping = document.createElement('link')
+  exampleMapping.rel = 'stylesheet'
+  exampleMapping.href = root + 'remixIcon/remix-selected.css'
+  document.head.append(exampleMapping)
   const response = await fetch(root + 'catalog.json')
   if (!response.ok) throw Error('아이콘 목록을 불러올 수 없습니다.')
   const catalog = await response.json()
   for (const { library: key } of catalog) {
-    library.add(new Option(key === 'remix' ? 'Remix Icon' : key, key))
+    library.add(new Option(({ origin: 'Origin', remix: 'Remix Icon' })[key] ?? key, key))
   }
 
   // 화면에 접근하거나 키보드가 먼저 도달했을 때만 SVG와 Tooltip을 연결합니다.

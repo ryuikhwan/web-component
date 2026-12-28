@@ -7,6 +7,15 @@
   background-color: var(--color-bg-canvas);
 }
 
+.docs-header, #drawer {
+  background-color: var(--color-bg-canvas);
+
+  @supports (backdrop-filter: blur(1px)) {
+    background-color: color-mix(in srgb, var(--color-bg-canvas) 88%, transparent);
+    backdrop-filter: blur(var(--static-size-4)) saturate(180%);
+  }
+}
+
 .docs-header {
   position: fixed;
   top: 0;
@@ -14,8 +23,6 @@
   inline-size: 100%;
   block-size: var(--header-height);
   z-index: var(--z-sticky);
-  background-color: color-mix(in srgb, var(--color-bg-canvas) 88%, transparent);
-  backdrop-filter: blur(var(--static-size-4)) saturate(180%);
 
   .docs-header__inner {
     display: flex;
@@ -322,14 +329,13 @@ h3.docs-heading {
   margin: 0;
   width: 100vw;
   height: 100dvh;
-  background: var(--color-surface-default);
   color: var(--color-fg-default);
   overflow-y: auto;
   overscroll-behavior: contain;
   padding-bottom: env(safe-area-inset-bottom);
 
   &::backdrop {
-    background: var(--color-bg-overlay);
+    background: transparent;
   }
 
   form {
@@ -745,26 +751,17 @@ h3.docs-heading {
 .docs-script, .docs-accessibility {
   margin-block-start: var(--space-1400);
   padding: clamp(var(--space-400), 3vw, var(--space-800));
-  border: var(--stroke-width-sm) solid var(--color-primary-soft-stroke);
   border-radius: var(--radius-lg);
-  background: var(--color-surface-default);
+  background: color-mix(in srgb, var(--color-informative-soft) 55%, var(--color-surface-default));
 
-  &.docs-script .docs-heading {
+  &.docs-script {
+    background: color-mix(in srgb, var(--color-warning-soft) 55%, var(--color-surface-default));
+  }
+
+  .docs-heading {
     display: flex;
     align-items: center;
-    gap: var(--space-250);
-
-    &::before {
-      content: "JS";
-      display: grid;
-      place-items: center;
-      inline-size: var(--el-size-m);
-      block-size: var(--el-size-m);
-      border-radius: var(--radius-sm);
-      background: var(--color-primary-soft);
-      color: var(--color-primary-fg);
-      font: var(--typo-label-sm);
-    }
+    gap: var(--space-200);
   }
 
   > pre {

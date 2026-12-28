@@ -31,7 +31,7 @@ README의 공통 스타일과 `button.css`를 연결합니다. `button.css`는 `
 
 ```html
 <button type="button" class="el-button" data-shape="icon-circle" aria-label="추가">
-  <span class="el-icon" data-icon-library="remix" data-name="add-line" aria-hidden="true"></span>
+  <span class="el-icon" data-icon-library="origin" data-name="add-line" aria-hidden="true"></span>
 </button>
 ```
 
