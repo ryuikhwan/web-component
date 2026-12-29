@@ -1,0 +1,277 @@
+<hgroup class="docs-content__header">
+  <h1 class="docs-content__title">Popover</h1>
+  <p class="docs-desc">버튼 옆에 작은 패널을 열어 현재 화면을 유지하면서 정보를 확인하거나 값을 편집할 수 있습니다.</p>
+</hgroup>
+<ul class="docs-content-list docs-note">
+  <li>styles/foundation.css 또는 styles/global.css 다음에 components/component.css와 모듈 components/component.js를 연결하세요.</li>
+  <li>짧은 설명은 Tooltip, 작업 목록은 Dropdown, 배경 조작을 막아야 하는 작업은 Modal을 사용하세요.</li>
+  <li>닫기 아이콘을 사용할 때는 Origin의 close-line을 연결하세요.</li>
+</ul>
+
+<div class="uix-tab docs-tabs" data-variant="line" data-border data-color="neutral" data-size="md">
+  <div class="list" role="tablist" aria-label="Popover">
+    <button type="button" role="tab" aria-selected="true"><span class="label">Guide</span></button>
+    <button type="button" role="tab" aria-selected="false"><span class="label">JavaScript</span></button>
+  </div>
+  <div class="content">
+    <div role="tabpanel">
+<section class="docs-block">
+  <h2 class="docs-heading" id="structure" data-description="마크업의 각 요소와 역할을 연결해 보여줍니다.">Structure</h2>
+  <figure class="docs-structure" aria-labelledby="structure">
+    <pre data-language="HTML"><code>&lt;div class="uix-popover" data-arrow&gt;
+  &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;배송 안내&lt;/span&gt;&lt;/button&gt;
+  &lt;div class="content" popover="auto"&gt;
+    &lt;header class="header"&gt;
+      &lt;h3 class="title"&gt;발송 시간&lt;/h3&gt;
+      &lt;p class="description"&gt;공휴일은 제외됩니다.&lt;/p&gt;
+      &lt;button type="button" class="uix-button close" data-color="neutral" data-icon-only data-variant="text" aria-label="닫기"&gt;
+        &lt;span class="uix-icon" data-icon-library="origin" data-name="close-line" aria-hidden="true"&gt;&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/header&gt;
+    &lt;div class="body"&gt;평일 오후 2시까지 결제하면 당일 발송합니다.&lt;/div&gt;
+    &lt;footer class="footer"&gt;
+      &lt;button type="button" class="uix-button" data-popover-close&gt;&lt;span class="label"&gt;확인&lt;/span&gt;&lt;/button&gt;
+    &lt;/footer&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    <figcaption>
+      <ol role="list">
+        <li data-line="2"><strong>Trigger</strong>클릭하거나 키보드로 패널을 엽니다.</li>
+        <li data-line="3"><strong>Content</strong>버튼과 연결되는 비모달 대화상자입니다.</li>
+        <li data-line="4"><strong>Header</strong>제목, 설명과 닫기 버튼을 선택해 넣습니다.</li>
+        <li data-line="11"><strong>Body</strong>폼이나 차트 등 HTML을 배치합니다.</li>
+        <li data-line="12"><strong>Footer</strong>확인과 취소 같은 작업을 배치합니다.</li>
+      </ol>
+    </figcaption>
+  </figure>
+</section>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="basic-usage" data-description="버튼으로 패널을 열고 닫습니다.">Basic Usage</h2>
+  <p class="docs-desc">버튼을 다시 누르거나 바깥을 클릭하면 닫힙니다. 제목과 설명은 패널의 이름과 설명으로 자동 연결됩니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-popover" data-arrow&gt;
+  &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;배송 안내&lt;/span&gt;&lt;/button&gt;
+  &lt;div class="content" popover="auto"&gt;
+    &lt;header class="header"&gt;
+      &lt;h3 class="title"&gt;발송 시간&lt;/h3&gt;
+      &lt;p class="description"&gt;공휴일은 제외됩니다.&lt;/p&gt;
+      &lt;button type="button" class="uix-button close" data-color="neutral" data-icon-only data-variant="text" aria-label="닫기"&gt;
+        &lt;span class="uix-icon" data-icon-library="origin" data-name="close-line" aria-hidden="true"&gt;&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/header&gt;
+    &lt;div class="body"&gt;평일 오후 2시까지 결제하면 당일 발송합니다.&lt;/div&gt;
+    &lt;footer class="footer"&gt;
+      &lt;button type="button" class="uix-button" data-popover-close&gt;&lt;span class="label"&gt;확인&lt;/span&gt;&lt;/button&gt;
+    &lt;/footer&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></article>
+</section>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="usage-properties" data-description="위치와 모양을 설정합니다.">Usage &amp; Properties</h2>
+  <dl class="docs-options">
+    <dt class="docs-options__term"><code class="docs-code">data-position</code></dt>
+    <dd class="docs-options__desc"><code class="docs-code">bottom<span class="uix-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code> <code class="docs-code">top</code> <code class="docs-code">left</code> <code class="docs-code">right</code> <code class="docs-code">start</code> <code class="docs-code">end</code></dd>
+    <dt class="docs-options__term"><code class="docs-code">data-align</code></dt>
+    <dd class="docs-options__desc"><code class="docs-code">start<span class="uix-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code> <code class="docs-code">center</code> <code class="docs-code">end</code></dd>
+    <dt class="docs-options__term"><code class="docs-code">data-arrow</code></dt>
+    <dd class="docs-options__desc">기본은 화살표 없음입니다. 루트에 속성을 붙이면 버튼 방향을 가리킵니다.</dd>
+    <dt class="docs-options__term"><code class="docs-code">data-border="none"</code></dt>
+    <dd class="docs-options__desc">헤더와 푸터 각각에 지정해 구분선을 숨깁니다.</dd>
+    <dt class="docs-options__term"><code class="docs-code">data-popover-close</code></dt>
+    <dd class="docs-options__desc">패널을 닫을 버튼에 지정합니다. 헤더의 .close 버튼은 자동으로 닫습니다.</dd>
+    <dt class="docs-options__term"><code class="docs-code">--uix-popover-arrow-size</code></dt>
+    <dd class="docs-options__desc">화살표 크기와 버튼 간격은 각각 기본 8px입니다. 크기를 키울 때는 <code class="docs-code">--uix-popover-gap</code>도 함께 조절하세요.</dd>
+    <dt class="docs-options__term"><code class="docs-code">--uix-popover-width</code></dt>
+    <dd class="docs-options__desc">기본 너비는 20rem(320px)입니다. 화면 가장자리에는 여백을 남깁니다.</dd>
+    <dt class="docs-options__term"><code class="docs-code">--uix-popover-max-height</code></dt>
+    <dd class="docs-options__desc">기본 최대 높이는 80dvh입니다. 내용이 길면 본문을 스크롤합니다.</dd>
+  </dl>
+</section>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="position" data-description="공간이 부족하면 반대 방향으로 전환합니다.">Position</h2>
+  <p class="docs-desc">위치와 정렬은 루트에 지정합니다. start와 end는 쓰기 방향을 따릅니다. 좌우 공간이 모두 부족하면 위나 아래로 열립니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-popover" data-position="top" data-align="center" data-arrow style="--uix-popover-width: 12rem"&gt;
+  &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;Top&lt;/span&gt;&lt;/button&gt;
+  &lt;div class="content" popover="auto"&gt;
+    &lt;div class="body"&gt;공간에 맞춰 위치를 조정합니다.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="uix-popover" data-position="bottom" data-align="center" data-arrow style="--uix-popover-width: 12rem"&gt;
+  &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;Bottom&lt;/span&gt;&lt;/button&gt;
+  &lt;div class="content" popover="auto"&gt;
+    &lt;div class="body"&gt;공간에 맞춰 위치를 조정합니다.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="uix-popover" data-position="left" data-align="center" data-arrow style="--uix-popover-width: 12rem"&gt;
+  &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;Left&lt;/span&gt;&lt;/button&gt;
+  &lt;div class="content" popover="auto"&gt;
+    &lt;div class="body"&gt;공간에 맞춰 위치를 조정합니다.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="uix-popover" data-position="right" data-align="center" data-arrow style="--uix-popover-width: 12rem"&gt;
+  &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;Right&lt;/span&gt;&lt;/button&gt;
+  &lt;div class="content" popover="auto"&gt;
+    &lt;div class="body"&gt;공간에 맞춰 위치를 조정합니다.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></article>
+</section>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="alignment" data-description="버튼을 기준으로 패널을 정렬합니다.">Alignment</h2>
+  <p class="docs-desc">화살표를 생략해도 같은 기준으로 정렬됩니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-popover" data-align="start"&gt;
+  &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;Start&lt;/span&gt;&lt;/button&gt;
+  &lt;div class="content" popover="auto"&gt;
+    &lt;div class="body"&gt;버튼과 패널의 정렬을 비교하세요.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="uix-popover" data-align="center"&gt;
+  &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;Center&lt;/span&gt;&lt;/button&gt;
+  &lt;div class="content" popover="auto"&gt;
+    &lt;div class="body"&gt;버튼과 패널의 정렬을 비교하세요.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="uix-popover" data-align="end"&gt;
+  &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;End&lt;/span&gt;&lt;/button&gt;
+  &lt;div class="content" popover="auto"&gt;
+    &lt;div class="body"&gt;버튼과 패널의 정렬을 비교하세요.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></article>
+</section>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="form" data-description="여러 입력값을 한 패널에서 편집합니다.">Form</h2>
+  <p class="docs-desc">입력하거나 선택해도 패널은 열려 있습니다. 초기화는 폼의 기본값을 복원하고 닫기는 현재 입력을 유지합니다. 서버 저장은 서비스에서 연결하세요.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-popover" data-arrow data-align="end"&gt;
+  &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;보고서 설정&lt;/span&gt;&lt;/button&gt;
+  &lt;div class="content" popover="auto"&gt;
+    &lt;header class="header"&gt;
+      &lt;h3 class="title"&gt;보고서 설정&lt;/h3&gt;
+      &lt;p class="description"&gt;발송할 내용을 선택하세요.&lt;/p&gt;
+      &lt;button type="button" class="uix-button close" data-color="neutral" data-icon-only data-variant="text" aria-label="닫기"&gt;
+        &lt;span class="uix-icon" data-icon-library="origin" data-name="close-line" aria-hidden="true"&gt;&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/header&gt;
+    &lt;div class="body"&gt;
+      &lt;form id="report-options"&gt;
+        &lt;button type="submit" hidden disabled&gt;&lt;/button&gt;
+        &lt;p&gt;&lt;label&gt;보고서 이름 &lt;input name="title" value="주간 요약" autofocus&gt;&lt;/label&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;label&gt;주기 &lt;select name="period"&gt;&lt;option&gt;매주&lt;/option&gt;&lt;option&gt;매월&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/p&gt;
+        &lt;label&gt;&lt;input type="checkbox" name="chart" checked&gt; 차트 포함&lt;/label&gt;
+      &lt;/form&gt;
+    &lt;/div&gt;
+    &lt;footer class="footer"&gt;
+      &lt;button class="uix-button" type="reset" form="report-options" data-variant="outline"&gt;&lt;span class="label"&gt;초기화&lt;/span&gt;&lt;/button&gt;
+      &lt;button type="button" class="uix-button" data-popover-close&gt;&lt;span class="label"&gt;닫기&lt;/span&gt;&lt;/button&gt;
+    &lt;/footer&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></article>
+</section>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="chart" data-description="차트와 선택 요소를 함께 배치합니다.">Chart</h2>
+  <p class="docs-desc">헤더의 닫기 버튼을 생략하고 하단에 확인 버튼을 둔 예제입니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-popover" data-arrow&gt;
+  &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;조회 추이&lt;/span&gt;&lt;/button&gt;
+  &lt;div class="content" popover="auto"&gt;
+    &lt;header class="header"&gt;
+      &lt;h3 class="title"&gt;주간 조회 수&lt;/h3&gt;
+      &lt;p class="description"&gt;최근 2주 비교&lt;/p&gt;
+    &lt;/header&gt;
+    &lt;div class="body"&gt;
+      &lt;span class="uix-badge" data-color="positive" data-shape="pill"&gt;전주 대비 +20%&lt;/span&gt;
+      &lt;svg viewBox="0 0 240 90" role="img" aria-label="지난주 100회, 이번 주 120회" fill="currentColor"&gt;
+        &lt;rect x="35" y="20" width="70" height="70" opacity=".5"&gt;&lt;/rect&gt;
+        &lt;rect x="135" y="6" width="70" height="84"&gt;&lt;/rect&gt;
+      &lt;/svg&gt;
+      &lt;p&gt;지난주 100회 · 이번 주 120회&lt;/p&gt;
+      &lt;label&gt;&lt;input type="checkbox"&gt; 보고서에 포함&lt;/label&gt;
+    &lt;/div&gt;
+    &lt;footer class="footer"&gt;
+      &lt;button type="button" class="uix-button" data-popover-close&gt;&lt;span class="label"&gt;확인&lt;/span&gt;&lt;/button&gt;
+    &lt;/footer&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></article>
+</section>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="rtl" data-description="오른쪽에서 왼쪽으로 읽는 화면에서 위치를 확인합니다.">RTL</h2>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-popover" dir="rtl" lang="ar" data-position="end" data-arrow&gt;
+  &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;تفاصيل الشحن&lt;/span&gt;&lt;/button&gt;
+  &lt;div class="content" popover="auto"&gt;
+    &lt;header class="header"&gt;
+      &lt;h3 class="title"&gt;الشحن&lt;/h3&gt;
+    &lt;/header&gt;
+    &lt;div class="body"&gt;يتم الشحن خلال يومين.&lt;/div&gt;
+    &lt;footer class="footer"&gt;
+      &lt;button type="button" class="uix-button" data-popover-close&gt;&lt;span class="label"&gt;إغلاق&lt;/span&gt;&lt;/button&gt;
+    &lt;/footer&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></article>
+</section>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="browser-support" data-description="브라우저별 표시와 닫기 동작을 설명합니다.">Browser Support</h2>
+  <p class="docs-desc">Popover API는 패널을 최상위 레이어에 표시합니다. 미지원 환경에서는 고정 좌표와 외부 클릭·Escape 처리로 대체하므로 상위 요소의 변형이나 잘림에 영향을 받을 수 있습니다. CSS 앵커를 지원하지 않아도 스크립트가 좌표를 계산합니다.</p>
+</section>
+    </div>
+    <div role="tabpanel" hidden>
+<div class="docs-block" id="script">
+  <p class="docs-desc">통합 모듈을 사용하지 않는 페이지에서는 아래 모듈을 한 번 연결하세요.</p>
+  <pre data-language="HTML"><code>&lt;script type="module" src="components/popover/popover.js"&gt;&lt;/script&gt;</code></pre>
+</div>
+
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="methods" data-description="코드로 패널을 제어합니다.">Methods</h2>
+  <p class="docs-desc">open(), close(), toggle()은 성공 여부를 반환합니다. 비동기 작업이 있으면 Promise로 결과를 받습니다. 전역 모듈 component.global.js를 사용하면 window.UIX에서 같은 함수를 호출할 수 있습니다.</p>
+  <pre data-language="JavaScript"><code>import { getOrCreateInstance } from './components/component.js'
+
+const root = document.querySelector('.uix-popover')
+const panel = getOrCreateInstance(root)
+await panel.open()
+// await panel.close()
+// await panel.toggle()</code></pre>
+</section>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="events" data-description="전환 전후의 이벤트를 구독합니다.">Events</h2>
+  <p class="docs-desc">버튼과 API로 전환할 때 popover:beforeopen과 popover:beforeclose에서 preventDefault()로 취소하거나 detail.waitUntil()로 대기합니다. 실패하면 popover:error가 발생합니다. 브라우저가 직접 닫는 Escape와 외부 클릭은 사전 취소할 수 없으므로 결과 이벤트에서 상태를 동기화하세요.</p>
+  <pre data-language="JavaScript"><code>root.addEventListener('popover:beforeopen', ({ detail }) =&gt; {
+  // detail.waitUntil(loadData(detail.signal))
+})
+root.addEventListener('popover:error', ({ detail }) =&gt; {
+  console.error(detail.action, detail.error)
+})
+root.addEventListener('popover:open', ({ detail }) =&gt; {
+  console.log(detail.trigger, detail.panel)
+})
+root.addEventListener('popover:close', () =&gt; console.log('닫힘'))</code></pre>
+</section>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="dynamic-content" data-description="동적으로 추가한 콘텐츠와 연결합니다.">Dynamic Content</h2>
+  <p class="docs-desc">문서에 삽입한 패널은 자동으로 연결됩니다. 차트를 표시할 때는 열린 후 크기를 측정하세요. 폼 제출은 유효성 검사와 저장이 끝난 뒤 close()를 호출하세요.</p>
+  <pre data-language="JavaScript"><code>import { init, refresh, destroy, reset } from './components/component.js'
+
+init(root)     // 삽입 직후 바로 연결
+refresh(root)  // 외부 레이아웃 변경 후 위치 갱신
+destroy(root)  // 연결 해제
+reset(root)    // 다시 연결</code></pre>
+</section>
+    </div>
+  </div>
+</div>
+<section class="docs-block docs-accessibility">
+  <h2 class="docs-heading" id="accessibility"><span class="uix-icon" data-icon-library="origin" data-name="accessibility-line" data-color="informative" data-size="xl" aria-hidden="true"></span>접근성 지침</h2>
+  <dl>
+    <dt>이름과 설명</dt>
+    <dd>제목이 없으면 호출 버튼의 이름을 사용합니다. 아이콘 버튼에는 aria-label을 지정하세요. 차트에는 수치와 의미를 텍스트로도 제공하세요.</dd>
+    <dt>키보드와 터치</dt>
+    <dd>Enter, Space 또는 탭으로 엽니다. 기본 포커스는 패널로 이동하며 첫 입력에 autofocus를 지정할 수 있습니다. Tab과 Shift+Tab으로 배경까지 이동할 수 있습니다.</dd>
+    <dt>닫기</dt>
+    <dd>Escape와 바깥 클릭 외에도 긴 작업에는 명시적인 닫기 버튼을 제공하세요. 버튼으로 닫으면 호출 위치로 돌아갑니다. 입력 중인 값이 닫기만으로 저장되거나 사라지지 않도록 하세요.</dd>
+  </dl>
+</section>

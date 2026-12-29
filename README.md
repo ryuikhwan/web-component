@@ -1,6 +1,6 @@
 # YOUI
 
-빌드 없이 쓰는 HTML·CSS·JavaScript 컴포넌트입니다. 현재 Button, Button Group, Dropdown, Tab, Icon, Tooltip, Badge, Loading, Modal을 사용할 수 있습니다. 나머지 폴더는 구현을 위한 골격입니다.
+빌드 없이 쓰는 HTML·CSS·JavaScript 컴포넌트입니다. 현재 Button, Button Group, Dropdown, Tab, Icon, Tooltip, Badge, Loading, Modal, Popover를 사용할 수 있습니다. 나머지 폴더는 구현을 위한 골격입니다.
 
 각 컴포넌트의 사용법은 `components/<name>/<name>.md`에 있습니다. 속성 이름과 값의 공통 규칙은 [컴포넌트 속성 설계 지침과 기존 마크업 변경표](AGENTS.md#컴포넌트-속성-설계-지침)를 따릅니다.
 
@@ -41,13 +41,14 @@
 | [Button Group](components/button-group/button-group.md) | components/button/button.css + components/button-group/button-group.css | 없음 |
 | [Icon](components/icon/icon.md) | components/icon/icon.css + 파일 아이콘 매핑 | 없음 |
 | [Loading](components/loading/loading.md) | components/loading/loading.css | 전체 화면 명령 대체용 components/loading/loading.js |
+| [Popover](components/popover/popover.md) | components/popover/popover.css + Button, Icon | components/popover/popover.js |
 | [Modal](components/modal/modal.md) | components/modal/modal.css + Button, Icon | 명령 호환 및 이벤트 연동용 components/modal/modal.js |
 | [Badge](components/badge/badge.md) | components/badge/badge.css | 없음 |
 | [Dropdown](components/dropdown/dropdown.md) | components/button/button.css + components/dropdown/dropdown.css | components/dropdown/dropdown.js |
 | [Tab](components/tab/tab.md) | components/tab/tab.css (스크롤 버튼은 Button과 Icon 및 Origin 매핑 추가) | components/tab/tab.js |
 | [Tooltip](components/tooltip/tooltip.md) | components/tooltip/tooltip.css | components/tooltip/tooltip.js |
 
-전체 화면 Loading, Dropdown, Modal, Tab 또는 Tooltip 사용 시 통합 스타일과 함께 다음 모듈을 한 번 연결합니다. 서버가 JS 파일을 올바른 JavaScript MIME 형식으로 제공해야 합니다. 동적으로 마크업을 추가해도 별도 초기화가 필요 없습니다.
+전체 화면 Loading, Dropdown, Modal, Popover, Tab 또는 Tooltip 사용 시 통합 스타일과 함께 다음 모듈을 한 번 연결합니다. 서버가 JS 파일을 올바른 JavaScript MIME 형식으로 제공해야 합니다. 동적으로 마크업을 추가해도 별도 초기화가 필요 없습니다.
 
 ```html
 <script type="module" src="components/component.js"></script>
@@ -82,7 +83,7 @@ Token과 Typography는 styles/token.css, styles/control.css, styles/typography.c
 
 ## JavaScript 연동
 
-Dropdown, Modal, Tab, Tooltip, Loading 문서에서 Guide는 마크업과 속성, JavaScript는 연동 예제를 다룹니다. Loading은 dialog의 showModal()과 close()로 제어합니다.
+Dropdown, Modal, Popover, Tab, Tooltip, Loading 문서에서 Guide는 마크업과 속성, JavaScript는 연동 예제를 다룹니다. Loading은 dialog의 showModal()과 close()로 제어합니다.
 
 일반 페이지에서는 component.js가 동적으로 삽입한 마크업도 처리합니다. 렌더링 직후 동기적으로 접근해야 할 때는 다음처럼 사용합니다.
 
