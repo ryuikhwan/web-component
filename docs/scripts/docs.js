@@ -355,16 +355,21 @@ function renderReference(container) {
   const fields = container.querySelectorAll('[data-value]')
   function updateValues() {
     const root = getComputedStyle(document.documentElement)
+    const rootSize = parseFloat(root.fontSize)
     const family = root.getPropertyValue('--font-family-sans').trim()
     const values = [...fields].map(field => {
       const key = field.dataset.value
       const value = root.getPropertyValue(key).trim()
-      return key.startsWith('--typo-') && family ? value.replace(family, 'var(--font-family-sans)') : value
+      const display = key.startsWith('--typo-') && family ? value.replace(family, 'var(--font-family-sans)') : value
+      return display.replace(/(-?\d*\.?\d+)rem\b/g, (length, number) => {
+        const pixels = Number((Number(number) * rootSize).toFixed(2))
+        return `${length} (${pixels}px)`
+      })
     })
     fields.forEach((field, i) => { field.textContent = values[i] })
   }
   updateValues()
-  new MutationObserver(updateValues).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-mode'] })
+  new MutationObserver(updateValues).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-mode', 'data-scale', 'data-density', 'style'] })
   matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', updateValues)
 }
 
