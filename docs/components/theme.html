@@ -8,11 +8,11 @@
 </ul>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="preview">테마 비교</h2>
+  <h2 class="docs-heading" id="preview" data-description="같은 요소를 서로 다른 테마와 화면 모드로 비교합니다.">Theme Comparison</h2>
   <p class="docs-desc">같은 버튼, 배지, 아이콘을 네 가지 조합으로 표시합니다. 헤더 설정을 바꿔도 아래 영역은 지정한 색상을 유지합니다.</p>
   <div class="docs-theme-grid">
     <section data-theme="default" data-mode="light">
-      <h3>Default · Light</h3>
+      <h3 data-description="기본 테마의 밝은 화면입니다.">Default · Light</h3>
       <div class="docs-theme-controls">
         <button type="button" class="uix-button" data-color="primary"><span class="label">저장</span></button>
         <span class="uix-badge" data-color="brand" data-variant="soft">Brand</span>
@@ -20,7 +20,7 @@
       </div>
     </section>
     <section data-theme="default" data-mode="dark">
-      <h3>Default · Dark</h3>
+      <h3 data-description="기본 테마의 어두운 화면입니다.">Default · Dark</h3>
       <div class="docs-theme-controls">
         <button type="button" class="uix-button" data-color="primary"><span class="label">저장</span></button>
         <span class="uix-badge" data-color="brand" data-variant="soft">Brand</span>
@@ -28,7 +28,7 @@
       </div>
     </section>
     <section data-theme="ocean" data-mode="light">
-      <h3>Ocean · Light</h3>
+      <h3 data-description="오션 테마의 밝은 화면입니다.">Ocean · Light</h3>
       <div class="docs-theme-controls">
         <button type="button" class="uix-button" data-color="primary"><span class="label">저장</span></button>
         <span class="uix-badge" data-color="brand" data-variant="soft">Brand</span>
@@ -36,7 +36,7 @@
       </div>
     </section>
     <section data-theme="ocean" data-mode="dark">
-      <h3>Ocean · Dark</h3>
+      <h3 data-description="오션 테마의 어두운 화면입니다.">Ocean · Dark</h3>
       <div class="docs-theme-controls">
         <button type="button" class="uix-button" data-color="primary"><span class="label">저장</span></button>
         <span class="uix-badge" data-color="brand" data-variant="soft">Brand</span>
@@ -47,7 +47,7 @@
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="setup">연결과 기본값</h2>
+  <h2 class="docs-heading" id="setup" data-description="테마를 불러오는 순서와 기본 조합입니다.">Setup &amp; Defaults</h2>
   <ul class="docs-content-list">
     <li>기본값은 Default와 Light입니다.</li>
     <li>기존 <code class="docs-code">data-theme="dark"</code>는 <code class="docs-code">data-mode="dark"</code>로 옮기세요.</li>
@@ -61,7 +61,7 @@
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="mode">화면 모드</h2>
+  <h2 class="docs-heading" id="mode" data-description="라이트, 다크 또는 시스템 설정을 선택합니다.">Color Mode</h2>
   <ul class="docs-content-list">
     <li>라이트와 다크는 <code class="docs-code">data-mode</code>에 각각 <code class="docs-code">light</code>, <code class="docs-code">dark</code>를 지정합니다. 브라우저의 기본 폼과 스크롤바에도 color-scheme이 적용됩니다.</li>
     <li>시스템 설정은 운영체제가 선택한 밝기를 따릅니다.</li>
@@ -78,7 +78,7 @@ system.addEventListener('change', syncMode)
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="scope">영역별 테마</h2>
+  <h2 class="docs-heading" id="scope" data-description="화면 일부에 별도의 테마와 밝기를 지정합니다.">Scoped Themes</h2>
   <ul class="docs-content-list">
     <li>독립 영역에는 두 속성을 함께 지정하세요.</li>
     <li>영역에서 팔레트, 역할 색상, 그림자가 다시 계산됩니다.</li>
@@ -93,7 +93,7 @@ system.addEventListener('change', syncMode)
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="custom">사용자 테마 만들기</h2>
+  <h2 class="docs-heading" id="custom" data-description="역할별 색상을 재정의해 프로젝트 테마를 만듭니다.">Custom Themes</h2>
   <ul class="docs-content-list">
     <li><code class="docs-code">styles/themes/custom.css</code>에 변경할 역할만 작성하고 <code class="docs-code">data-theme="custom"</code>을 지정하세요.</li>
     <li>비어 있는 템플릿은 Default와 같습니다.</li>

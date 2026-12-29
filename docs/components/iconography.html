@@ -16,7 +16,7 @@
   <div class="content">
     <div role="tabpanel">
       <div class="docs-block">
-        <h2 class="docs-heading" id="guidelines">Design Guidelines</h2>
+        <h2 class="docs-heading" id="guidelines" data-description="아이콘의 의미와 표현을 일관되게 유지하는 기준입니다.">Design Guidelines</h2>
         <ul class="docs-content-list">
           <li>같은 동작에는 같은 아이콘을 사용하세요.</li>
           <li>한 그룹 안에서는 선 굵기와 모서리 형태를 맞추고, 선택 상태는 색상과 함께 체크 표시나 채움으로 구분하세요.</li>
@@ -25,7 +25,7 @@
       </div>
 
       <div class="docs-block">
-        <h2 class="docs-heading" id="grid">Grid &amp; Size</h2>
+        <h2 class="docs-heading" id="grid" data-description="아이콘의 기준 좌표와 표시 크기를 정합니다.">Grid &amp; Size</h2>
         <ul class="docs-content-list">
           <li>Origin은 24 × 24 SVG 좌표계를 사용합니다.</li>
           <li>정사각형 안에서 도형의 비율을 유지하고, 작은 크기에서도 선과 여백이 구분되는지 확인하세요.</li>
@@ -34,10 +34,10 @@
       </div>
 
       <section class="docs-section">
-        <h2 class="docs-heading" id="registration">Registration</h2>
+        <h2 class="docs-heading" id="registration" data-description="새 아이콘 라이브러리를 프로젝트에 추가합니다.">Registration</h2>
 
       <div class="docs-block">
-        <h3 class="docs-heading" id="folder">1. 라이브러리 폴더 만들기</h3>
+        <h3 class="docs-heading" id="folder" data-description="아이콘 파일을 라이브러리와 카테고리별로 정리합니다.">1. Create a Library Folder</h3>
         <ul class="docs-content-list">
           <li><code class="docs-code">assets/icons/library/</code> 아래에 라이브러리별 폴더를 만듭니다.</li>
           <li>아래 예시에서는 기존 Remix Icon 옆에 프로젝트용 폴더를 만들고, 직접 준비한 SVG 두 개를 용도별로 넣습니다.</li>
@@ -59,7 +59,7 @@
       </div>
 
       <div class="docs-block">
-        <h3 class="docs-heading" id="register">2. 생성기에 등록하기</h3>
+        <h3 class="docs-heading" id="register" data-description="생성기가 읽을 아이콘 폴더를 등록합니다.">2. Register the Library</h3>
         <ul class="docs-content-list">
           <li><code class="docs-code">assets/utility/icon-generator.js</code>의 <code class="docs-code">libraries</code> 객체 안에 아래 항목을 넣으세요.</li>
           <li>기존 항목과 쉼표로 구분하고, 문서에서 사용하는 기존 선택 목록은 유지합니다.</li>
@@ -79,7 +79,7 @@
       </div>
 
       <div class="docs-block">
-        <h3 class="docs-heading" id="generate">3. 생성기 실행하기</h3>
+        <h3 class="docs-heading" id="generate" data-description="아이콘 목록과 스타일 파일을 생성합니다.">3. Run the Generator</h3>
         <ul class="docs-content-list">
           <li>Node.js가 있는 개발 환경에서 저장소 루트로 이동한 뒤 실행합니다.</li>
           <li>패키지 설치는 필요 없습니다.</li>
@@ -103,7 +103,7 @@
       </div>
 
       <div class="docs-block">
-        <h3 class="docs-heading" id="usage">4. 화면에 연결하기</h3>
+        <h3 class="docs-heading" id="usage" data-description="페이지에 필요한 스타일과 아이콘 파일을 연결합니다.">4. Load the Icons</h3>
         <ul class="docs-content-list">
           <li>서비스에는 아이콘 공통 CSS, 라이브러리의 전체 또는 선택 CSS 한 개와 참조 SVG를 복사합니다.</li>
           <li>아래 예제는 프로젝트용 폴더를 등록하고 생성기를 실행한 뒤 사용할 수 있습니다.</li>
@@ -127,7 +127,7 @@
 
     <div role="tabpanel" hidden>
       <section class="docs-section">
-        <h2 class="docs-heading" id="library">Library</h2>
+        <h2 class="docs-heading" id="library" data-description="아이콘을 검색하고 필요한 이름을 복사합니다.">Library</h2>
         <ol class="docs-content-list">
           <li>라이브러리와 스타일을 선택하세요.</li>
           <li>아이콘 이름을 입력하세요. 여러 이름은 공백이나 쉼표로 구분하고, 전체 목록을 보려면 검색어를 비워 두세요.</li>

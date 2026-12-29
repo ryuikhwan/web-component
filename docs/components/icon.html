@@ -8,7 +8,7 @@
 </ul>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="usage">사용법과 속성</h2>
+  <h2 class="docs-heading" id="usage" data-description="마크업에 지정할 수 있는 속성과 기본값입니다.">Usage &amp; Properties</h2>
   <dl class="docs-options">
     <dt class="docs-options__term"><code class="docs-code">data-icon-library</code></dt>
     <dd class="docs-options__desc">
@@ -49,13 +49,13 @@
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="basic-usage">기본 사용</h2>
+  <h2 class="docs-heading" id="basic-usage" data-description="기본 설정으로 사용하는 최소 예제입니다.">Basic Usage</h2>
   <p class="docs-desc">이름은 확장자를 제외한 파일명입니다. 선택 매핑을 사용한다면 해당 이름이 포함돼 있어야 합니다.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;span class="uix-icon" data-icon-library="origin" data-name="notification-3-line" role="img" aria-label="알림"&gt;&lt;/span&gt;</code></pre></article>
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="color">Color</h2>
+  <h2 class="docs-heading" id="color" data-description="용도와 상태에 맞는 색상을 선택합니다.">Color</h2>
   <ul class="docs-content-list">
     <li>기본은 부모의 글자색을 따릅니다.</li>
     <li>독립적인 색상이 필요하면 <code class="docs-code">data-color</code>를 지정하세요.</li>
@@ -73,7 +73,7 @@
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="size">Size</h2>
+  <h2 class="docs-heading" id="size" data-description="크기별로 실제 화면에 표시되는 모습을 비교합니다.">Size</h2>
   <ul class="docs-content-list">
     <li>크기를 생략하면 글자 크기에 따라 <code class="docs-code">1.15em</code>으로 표시됩니다.</li>
     <li><code class="docs-code">data-size</code>를 지정하면 왼쪽부터 <code class="docs-code">12px</code>, <code class="docs-code">12px</code>, <code class="docs-code">14px</code>, <code class="docs-code">16px</code>, <code class="docs-code">20px</code>, <code class="docs-code">20px</code>입니다.</li>
@@ -87,7 +87,7 @@
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="button">Button</h2>
+  <h2 class="docs-heading" id="button" data-description="버튼 안에 아이콘을 배치하고 크기를 맞춥니다.">Button</h2>
   <p class="docs-desc">아이콘만 있는 버튼에는 <code class="docs-code">aria-label</code>로 동작을 설명하고 아이콘 자체는 보조 기술에서 숨깁니다.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" data-variant="ghost" data-icon-only data-shape="square" aria-label="검색"&gt;
   &lt;span class="uix-icon" data-icon-library="origin" data-name="search-line" aria-hidden="true"&gt;&lt;/span&gt;
@@ -95,7 +95,7 @@
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="forced-colors">강제 색상 모드</h2>
+  <h2 class="docs-heading" id="forced-colors" data-description="사용자가 지정한 시스템 색상으로 아이콘을 표시합니다.">Forced Colors</h2>
   <ul class="docs-content-list">
     <li>강제 색상 모드에서 마스크 아이콘은 시스템 글자색 <code class="docs-code">CanvasText</code>로 표시합니다.</li>
     <li><code class="docs-code">@supports</code>로 <code class="docs-code">forced-color-adjust: preserve-parent-color</code> 지원을 확인하면 부모의 글자색을 따릅니다.</li>
@@ -104,7 +104,7 @@
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="rtl">RTL</h2>
+  <h2 class="docs-heading" id="rtl" data-description="오른쪽에서 왼쪽으로 읽는 언어에서의 배치와 동작입니다.">RTL</h2>
   <ul class="docs-content-list">
     <li>뒤로 가기처럼 방향에 따라 의미가 바뀌는 아이콘에만 <code class="docs-code">data-mirror</code>를 붙이세요.</li>
     <li>RTL에서 좌우를 반전합니다.</li>

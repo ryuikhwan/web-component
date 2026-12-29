@@ -497,11 +497,46 @@ html:has(#drawer[open]) {
   margin-block-start: var(--space-16);
 }
 
+.docs-heading-hint {
+  vertical-align: top;
+
+  > .uix-button {
+    font: inherit;
+    color: inherit;
+    text-align: start;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    block-size: auto;
+    min-block-size: var(--space-24);
+    cursor: help;
+
+    &:is(:hover, :focus-visible) {
+      text-decoration: underline dotted;
+      text-underline-offset: var(--space-4);
+    }
+  }
+
+  > .content {
+    word-break: keep-all;
+  }
+}
+
+.docs-heading-description {
+  display: block;
+  margin-block-start: var(--space-6);
+  color: var(--color-fg-subtle);
+  font: var(--typo-body-compact);
+}
+
+.docs-note, .docs-accessibility {
+  border: var(--stroke-sm) solid var(--color-stroke-subtle);
+  background: var(--color-surface-raised);
+  border-radius: var(--radius-lg);
+}
+
 .docs-note {
   padding: var(--layout-component-gap) var(--space-16);
   margin-block-start: var(--layout-component-gap);
-  border-radius: var(--radius-md);
-  background: var(--color-neutral-soft);
   color: var(--color-fg-muted);
   font: var(--typo-body-compact);
   overflow-wrap: anywhere;
@@ -876,8 +911,6 @@ ol.docs-content-list {
 .docs-accessibility {
   margin-block-start: var(--space-56);
   padding: clamp(var(--space-16), 3vw, var(--space-32));
-  border-radius: var(--radius-lg);
-  background: var(--color-surface-raised);
 
   .docs-heading {
     display: flex;

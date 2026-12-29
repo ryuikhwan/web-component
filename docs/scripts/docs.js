@@ -1,3 +1,4 @@
+import { getInstance } from '../../components/core/lifecycle.js'
 import { setupDrawer } from './docs-header.js'
 import { navigation, defaultPage } from './navigation.js'
 import { mountExamples } from './code-block.js'
@@ -44,6 +45,37 @@ let currentPage
 const nav = createNavigation()
 setupDrawer(nav, toc)
 
+function describeHeading(heading) {
+  const text = heading.dataset.description
+  if (!text) return
+  heading.lang = 'en'
+  if (!HTMLElement.prototype.showPopover) {
+    append(heading, 'span', 'docs-heading-description', text).lang = 'ko'
+    return
+  }
+
+  const title = heading.textContent
+  const root = document.createElement('span')
+  root.className = 'uix-tooltip docs-heading-hint'
+  root.dataset.position = 'right'
+  root.dataset.arrow = ''
+  const trigger = append(root, 'button', 'uix-button', '')
+  trigger.type = 'button'
+  trigger.dataset.variant = 'text'
+  trigger.dataset.color = 'neutral'
+  append(trigger, 'span', 'label', title)
+  const hint = append(root, 'span', 'content', text)
+  hint.lang = 'ko'
+  hint.setAttribute('role', 'tooltip')
+  hint.setAttribute('popover', 'hint')
+  heading.replaceChildren(root)
+  // 터치와 버튼 클릭 시 자동으로 초점을 옮기지 않는 브라우저도 지원합니다.
+  trigger.addEventListener('click', () => {
+    trigger.focus({ preventScroll: true })
+    getInstance(root)?.open()
+  })
+}
+
 function buildToc() {
   const headings = [...content.querySelectorAll('h2, h3:not(.docs-icon-title)')]
     .filter(heading => !heading.closest('.docs-code-block__demo'))
@@ -52,6 +84,10 @@ function buildToc() {
     const link = append(list, 'a', 'docs-toc__link', heading.textContent)
     link.classList.toggle('docs-toc__link--sub', heading.matches('h3'))
     link.href = '#' + encodeURIComponent(heading.id)
+    if (heading.dataset.description) {
+      link.lang = 'en'
+      describeHeading(heading)
+    }
     heading.tabIndex = -1
     return link
   })
@@ -149,9 +185,9 @@ const typeSections = [
   ['typo-body', 'Body', '설명과 긴 본문에 사용합니다. compact는 공간이 좁은 목록에 적합합니다.'],
   ['typo-label', 'Label', '버튼과 입력 항목을 식별하는 짧은 문구입니다.'],
   ['typo-caption', 'Caption', '날짜와 단위처럼 내용을 보충하는 작은 문구에 적용합니다.'],
-  ['font-family', '글꼴', '첫 번째 글꼴을 불러오지 못하면 뒤에 적힌 글꼴을 순서대로 사용합니다.'],
-  ['font-weight', '글자 굵기', '기본 본문부터 강조 문구까지 필요한 굵기를 선택하세요.'],
-  ['line-height', '줄 높이', '단위 없는 배수입니다. 글자 크기가 바뀌어도 줄 간격 비율이 유지됩니다.']
+  ['font-family', 'Font Family', '첫 번째 글꼴을 불러오지 못하면 뒤에 적힌 글꼴을 순서대로 사용합니다.'],
+  ['font-weight', 'Font Weight', '기본 본문부터 강조 문구까지 필요한 굵기를 선택하세요.'],
+  ['line-height', 'Line Height', '단위 없는 배수입니다. 글자 크기가 바뀌어도 줄 간격 비율이 유지됩니다.']
 ]
 
 const colorRoles = {
@@ -316,7 +352,10 @@ function renderReference(container) {
   describe(container, 'docs-hint', '토큰 이름을 누르면 CSS에 사용할 var(--변수명)이 복사됩니다.')
   function group(id, title, desc, level = 'h2') {
     const block = append(container, 'section', 'docs-block', '')
-    append(block, level, 'docs-heading', title).id = id
+    const heading = append(block, level, 'docs-heading', title)
+    heading.id = id
+    const summary = Array.isArray(desc) ? desc[0] : desc
+    heading.dataset.description = summary?.split(/(?<=다\.) /)[0] || '이 색상 계열의 단계별 값과 토큰입니다.'
     if (Array.isArray(desc)) {
       const list = append(block, 'ul', 'docs-content-list', '')
       for (const item of desc) describe(list, '', item, 'li')
