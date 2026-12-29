@@ -18,7 +18,7 @@ function identify(node) {
   const tree = treeOf(node)
   if (!node.id || (!owners.has(node) && tree.querySelectorAll('#' + CSS.escape(node.id)).length > 1)) {
     let id
-    do { id = 'el-tab-' + ++sequence } while (elementById(node, id))
+    do { id = 'uix-tab-' + ++sequence } while (elementById(node, id))
     node.id = id
   }
   owners.add(node)
@@ -64,7 +64,7 @@ function connect(root, list, content) {
   function control(step) {
     const button = document.createElement('button')
     button.type = 'button'
-    button.className = 'el-button'
+    button.className = 'uix-button'
     button.dataset.step = step
     button.dataset.variant = 'text'
     button.dataset.color = 'neutral'
@@ -72,7 +72,7 @@ function connect(root, list, content) {
     button.dataset.shape = 'circle'
     button.setAttribute('aria-label', scrollLabel(root, step))
     const icon = document.createElement('span')
-    icon.className = 'el-icon'
+    icon.className = 'uix-icon'
     icon.dataset.iconLibrary = 'origin'
     icon.setAttribute('aria-hidden', 'true')
     button.append(icon)
@@ -271,32 +271,32 @@ function records(records) {
   for (const record of records) {
     const node = record.target.nodeType === Node.TEXT_NODE ? record.target.parentElement : record.target
     if (!node) continue
-    if (node.matches?.('.el-tab > .list > button > .label')) {
+    if (node.matches?.('.uix-tab > .list > button > .label')) {
       node.dataset.measure = node.textContent
       continue
     }
-    const root = node.closest?.('.el-tab')
-    if (record.attributeName === 'aria-selected' && node.matches('.el-tab > .list > button[aria-selected="true"]')) {
+    const root = node.closest?.('.uix-tab')
+    if (record.attributeName === 'aria-selected' && node.matches('.uix-tab > .list > button[aria-selected="true"]')) {
       const entry = instances.get(root)
       if (entry && !entry.isSelected(node)) entry.request(node)
     }
-    if (root && record.attributeName !== 'aria-selected' && (node === root || node.parentElement === root || node.parentElement?.matches('.el-tab > .list'))) {
+    if (root && record.attributeName !== 'aria-selected' && (node === root || node.parentElement === root || node.parentElement?.matches('.uix-tab > .list'))) {
       if (!node.hasAttribute('data-step')) roots.add(root)
     }
-    if (record.attributeName === 'dir' || record.attributeName === 'lang') node.querySelectorAll('.el-tab').forEach(el => roots.add(el))
+    if (record.attributeName === 'dir' || record.attributeName === 'lang') node.querySelectorAll('.uix-tab').forEach(el => roots.add(el))
     if (root && (record.attributeName === 'data-label-previous' || record.attributeName === 'data-label-next')) roots.add(root)
     for (const child of [...record.addedNodes, ...record.removedNodes]) {
-      if (child.matches?.('.el-tab')) roots.add(child)
-      child.querySelectorAll?.('.el-tab').forEach(el => roots.add(el))
+      if (child.matches?.('.uix-tab')) roots.add(child)
+      child.querySelectorAll?.('.uix-tab').forEach(el => roots.add(el))
     }
   }
   roots.forEach(registerRoot)
 }
 
 register({
-  selector: '.el-tab',
+  selector: '.uix-tab',
   characterData: true,
   attributes: ['aria-selected', 'dir', 'lang', 'disabled', 'aria-disabled', 'hidden', 'data-controls', 'data-orientation', 'data-position', 'data-overflow', 'data-variant', 'data-align', 'data-equal', 'data-label-previous', 'data-label-next'],
   records,
-  start() { document.querySelectorAll('.el-tab').forEach(registerRoot) }
+  start() { document.querySelectorAll('.uix-tab').forEach(registerRoot) }
 })

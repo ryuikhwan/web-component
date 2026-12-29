@@ -8,7 +8,7 @@
 
 | 원문 | 위치 | 적용 기준과 확인 방법 |
 | --- | --- | --- |
-| 3. 스크롤 전파 | [문서 메뉴](styles/docs.css)의 `#drawer`, [공통 스타일](../styles/base.css)의 모달 처리 | 이미 `overscroll-behavior: contain`과 모달이 열릴 때의 문서 스크롤 제한을 함께 쓴다. 메뉴 맨 위·아래에서 계속 스크롤해도 본문 위치가 바뀌지 않아야 한다. 메뉴가 화면보다 짧을 때도 확인한다. 속성 지원만으로 모달의 스크롤 동작까지 판별할 수 없다. |
+| 3. 스크롤 전파 | [문서 메뉴](docs/styles/docs.css)의 `#drawer`, [전체 화면 로딩](components/loading/loading.css)의 모달 처리 | 이미 `overscroll-behavior: contain`과 모달이 열릴 때의 문서 스크롤 제한을 함께 쓴다. 메뉴 맨 위·아래에서 계속 스크롤해도 본문 위치가 바뀌지 않아야 한다. 메뉴가 화면보다 짧을 때도 확인한다. 속성 지원만으로 모달의 스크롤 동작까지 판별할 수 없다. |
 | 14. 앵커 위치와 변환 | [Tooltip CSS](../components/tooltip/tooltip.css), [Tooltip JS](../components/tooltip/tooltip.js) | 기본 앵커 배치와 미지원 시 중앙 배치를 유지한다. `position-anchor` 문법 지원은 변환된 요소 추적을 보장하지 않는다. 버튼의 부모에 `transform`을 적용한 뒤 스크롤·확대·화면 모서리에서 위치와 설명 가림을 확인한다. |
 
 ## 2. 다음 변경 때 사용할 수 있는 패턴

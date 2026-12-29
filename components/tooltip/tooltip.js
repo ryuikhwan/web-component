@@ -3,7 +3,7 @@ import { elementById, register } from "../registry.js";
 (() => {
   if (!HTMLElement.prototype.showPopover) return;
   // 같은 문서에서 서로 다른 번들이 다시 실행되어도 이벤트를 한 번만 연결합니다.
-  const installed = Symbol.for("el-tooltip");
+  const installed = Symbol.for("uix-tooltip");
   if (document[installed]) return;
   Object.defineProperty(document, installed, { value: true });
 
@@ -27,7 +27,7 @@ import { elementById, register } from "../registry.js";
     element.style.anchorName = anchorNames(element).filter((item) => item !== name).join(", ");
   };
 
-  const triggerOf = (root) => root.querySelector(":scope > button, :scope > a, :scope > .el-dropdown > button, :scope > .el-dropdown > .el-button-group > [data-dropdown-trigger]");
+  const triggerOf = (root) => root.querySelector(":scope > button, :scope > a, :scope > .uix-dropdown > button, :scope > .uix-dropdown > .uix-button-group > [data-dropdown-trigger]");
 
   const accessibleName = (element) => {
     const labelledBy = element.getAttribute("aria-labelledby");
@@ -80,12 +80,12 @@ import { elementById, register } from "../registry.js";
     const shiftY = overflowShift(rect.top, rect.bottom, window.innerHeight);
     if (shiftX || shiftY) content.style.setProperty("translate", `${shiftX}px ${shiftY}px`);
 
-    const arrow = parseFloat(getComputedStyle(content).getPropertyValue("--_el-tooltip-arrow"));
+    const arrow = parseFloat(getComputedStyle(content).getPropertyValue("--_uix-tooltip-arrow"));
     const centerX = triggerRect.left + triggerRect.width / 2 - rect.left - shiftX;
     const centerY = triggerRect.top + triggerRect.height / 2 - rect.top - shiftY;
     content.dataset.side = sideOf(rect, triggerRect);
-    content.style.setProperty("--el-tooltip-arrow-x", `${clamp(centerX, arrow, rect.width - arrow)}px`);
-    content.style.setProperty("--el-tooltip-arrow-y", `${clamp(centerY, arrow, rect.height - arrow)}px`);
+    content.style.setProperty("--uix-tooltip-arrow-x", `${clamp(centerX, arrow, rect.width - arrow)}px`);
+    content.style.setProperty("--uix-tooltip-arrow-y", `${clamp(centerY, arrow, rect.height - arrow)}px`);
   };
 
   const disabled = (trigger) => trigger.matches(':disabled, [aria-disabled="true"], [data-loading]');
@@ -152,7 +152,7 @@ import { elementById, register } from "../registry.js";
 
   const onInteraction = (event) => {
     if (event.pointerType === "touch") return;
-    const item = instances.get(event.target.closest?.(".el-tooltip"));
+    const item = instances.get(event.target.closest?.(".uix-tooltip"));
     if (!item || item.click) return;
     const { trigger, content } = item;
     const target = trigger.contains(event.target) ? trigger : content;
@@ -193,7 +193,7 @@ import { elementById, register } from "../registry.js";
   const identify = (element) => {
     if (!element.id || elementById(element, element.id) !== element) {
       let id;
-      do id = `el-tooltip-${++serial}`;
+      do id = `uix-tooltip-${++serial}`;
       while (elementById(element, id));
       element.id = id;
     }
@@ -204,11 +204,11 @@ import { elementById, register } from "../registry.js";
     const item = { root, trigger, content, click };
     if (!content.id || elementById(content, content.id) !== content) {
       let id;
-      do id = `el-tooltip-${++serial}`;
+      do id = `uix-tooltip-${++serial}`;
       while (elementById(content, id));
       content.id = id;
     }
-    const name = `--el-anchor-${++serial}`;
+    const name = `--uix-anchor-${++serial}`;
     item.anchor = name;
     addAnchor(trigger, name);
     content.style.setProperty("position-anchor", name);
@@ -306,28 +306,28 @@ import { elementById, register } from "../registry.js";
     }
     // 드롭다운이 열리면 같은 트리거의 힌트 설명을 닫습니다.
     if (event.newState !== "open") return;
-    const dropdown = event.target.closest?.(".el-dropdown");
+    const dropdown = event.target.closest?.(".uix-dropdown");
     if (!dropdown || event.target !== dropdown.querySelector(":scope > .content")) return;
-    const tip = dropdown.closest(".el-tooltip");
+    const tip = dropdown.closest(".uix-tooltip");
     const hint = tip && instances.get(tip);
     if (hint && !hint.click) dismiss(hint);
   }, true);
 
   register({
-    selector: ".el-tooltip",
+    selector: ".uix-tooltip",
     characterData: true,
     attributes: ["disabled", "aria-disabled", "data-loading", "data-trigger", "aria-label", "aria-labelledby", "data-position", "data-arrow", "data-size"],
-    start() { document.querySelectorAll(".el-tooltip").forEach(registerRoot); },
+    start() { document.querySelectorAll(".uix-tooltip").forEach(registerRoot); },
     records(records) {
       const roots = new Set();
       for (const record of records) {
         const target = record.target.nodeType === 1 ? record.target : record.target.parentElement;
-        const root = target?.closest(".el-tooltip");
+        const root = target?.closest(".uix-tooltip");
         if (root) roots.add(root);
         for (const node of [...record.addedNodes, ...record.removedNodes]) {
           if (node.nodeType !== 1) continue;
-          if (node.matches(".el-tooltip")) roots.add(node);
-          node.querySelectorAll(".el-tooltip").forEach((child) => roots.add(child));
+          if (node.matches(".uix-tooltip")) roots.add(node);
+          node.querySelectorAll(".uix-tooltip").forEach((child) => roots.add(child));
         }
       }
       roots.forEach(registerRoot);

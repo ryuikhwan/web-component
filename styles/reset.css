@@ -1,0 +1,17 @@
+@layer uix.reset {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :where(input, button, textarea, select) {
+    font: inherit;
+    color: inherit;
+  }
+
+  :where(img, picture, video, canvas) {
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+}

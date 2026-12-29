@@ -8,7 +8,7 @@ let sequence = 0
 
 function identify(element) {
   if (!element.id || elementById(element, element.id) !== element) {
-    do element.id = 'el-dropdown-' + ++sequence
+    do element.id = 'uix-dropdown-' + ++sequence
     while (elementById(element, element.id) !== element)
   }
   return element.id
@@ -83,7 +83,7 @@ function connect(root, trigger, panel) {
   const manual = () => root.dataset.close === 'manual'
   const items = () => [...panel.querySelectorAll('.item')].filter(el => !disabled(el) && el.getClientRects().length)
   let timer, searchTimer, search = '', preview = false
-  const anchor = '--el-dropdown-' + ++sequence
+  const anchor = '--uix-dropdown-' + ++sequence
   const oldPosition = panel.style.positionAnchor
   const names = (trigger.style.anchorName || '').split(',').map(name => name.trim()).filter(Boolean)
   if (!names.includes(anchor)) names.push(anchor)
@@ -261,7 +261,7 @@ function connect(root, trigger, panel) {
 }
 
 function registerRoot(root) {
-  const trigger = root.hasAttribute('data-native') ? null : root.querySelector(':scope > button, :scope > .el-button-group > button[data-dropdown-trigger]')
+  const trigger = root.hasAttribute('data-native') ? null : root.querySelector(':scope > button, :scope > .uix-button-group > button[data-dropdown-trigger]')
   const panel = root.querySelector(':scope > .content')
   const previous = instances.get(root)
   if (previous && previous.trigger === trigger && previous.panel === panel && root.isConnected) return previous.update()
@@ -274,22 +274,22 @@ function records(records) {
   const roots = new Set()
   for (const record of records) {
     if (record.attributeName === 'dir') schedule()
-    const root = record.target.closest?.('.el-dropdown')
+    const root = record.target.closest?.('.uix-dropdown')
     if (root) roots.add(root)
     for (const node of [...record.addedNodes, ...record.removedNodes]) {
-      if (node.matches?.('.el-dropdown')) roots.add(node)
-      node.querySelectorAll?.('.el-dropdown').forEach(el => roots.add(el))
+      if (node.matches?.('.uix-dropdown')) roots.add(node)
+      node.querySelectorAll?.('.uix-dropdown').forEach(el => roots.add(el))
     }
   }
   roots.forEach(registerRoot)
 }
 
 register({
-  selector: '.el-dropdown',
+  selector: '.uix-dropdown',
   attributes: ['data-position', 'data-align', 'data-width', 'data-size', 'data-type', 'data-close',
     'data-native', 'data-full-size', 'data-dropdown-trigger', 'data-arrow', 'data-check', 'aria-current', 'aria-checked', 'disabled', 'aria-disabled', 'data-loading', 'hidden', 'dir'],
   records,
-  start() { document.querySelectorAll('.el-dropdown').forEach(registerRoot) }
+  start() { document.querySelectorAll('.uix-dropdown').forEach(registerRoot) }
 })
 
 document.addEventListener('pointerdown', event => {

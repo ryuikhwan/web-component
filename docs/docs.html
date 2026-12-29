@@ -9,10 +9,7 @@
   <script src="scripts/appearance.js"></script>
 
   <!-- SYSTEM STYLES -->
-  <link rel="stylesheet" href="../styles/token.css">
-  <link rel="stylesheet" href="../styles/base.css">
-  <link rel="stylesheet" href="../styles/color-semantic.css">
-  <link rel="stylesheet" href="../styles/theme.css">
+  <link rel="stylesheet" href="../styles/global.css">
 
   <link rel="stylesheet" href="../components/component.css">
   <link rel="stylesheet" href="../assets/icons/library/origin/origin-selected.css">
@@ -45,8 +42,8 @@
         </nav>
 
         <div class="docs-header__actions">
-          <div class="el-dropdown" data-check data-align="end" data-size="md" data-indicator>
-            <button id="theme" data-size="sm" type="button" class="el-button" data-variant="text" data-color="neutral" aria-label="색상 테마">
+          <div class="uix-dropdown" data-check data-align="end" data-size="md" data-indicator>
+            <button id="theme" data-size="sm" type="button" class="uix-button" data-variant="text" data-color="neutral" aria-label="색상 테마">
               <span class="label">Default</span>
             </button>
             <ul class="content" popover="auto" aria-label="색상 테마">
@@ -55,9 +52,9 @@
               <li><button type="button" class="item" value="ocean"><span class="label">Ocean</span></button></li>
             </ul>
           </div>
-          <div class="el-dropdown" data-check data-align="end" data-size="md">
-            <button id="mode" type="button" class="el-button" data-variant="text" data-color="neutral" data-icon-only data-shape="circle" aria-label="화면 모드">
-              <span class="el-icon" data-icon-library="origin" data-name="sun-line" aria-hidden="true"></span>
+          <div class="uix-dropdown" data-check data-align="end" data-size="md">
+            <button id="mode" type="button" class="uix-button" data-variant="text" data-color="neutral" data-icon-only data-shape="circle" aria-label="화면 모드">
+              <span class="uix-icon" data-icon-library="origin" data-name="sun-line" aria-hidden="true"></span>
             </button>
             <ul class="content" popover="auto" aria-label="화면 모드">
               <li class="title" aria-hidden="true">화면 모드</li>
@@ -66,8 +63,8 @@
               <li><button type="button" class="item" value="dark"><span class="label">다크</span></button></li>
             </ul>
           </div>
-          <button id="menu" type="button" class="el-button" data-variant="text" data-color="neutral" data-icon-only data-shape="circle" aria-label="메뉴 열기" aria-controls="drawer" aria-haspopup="dialog" aria-expanded="false">
-            <span class="el-icon" data-icon-library="origin" data-name="menu-line" aria-hidden="true"></span>
+          <button id="menu" type="button" class="uix-button" data-variant="text" data-color="neutral" data-icon-only data-shape="circle" aria-label="메뉴 열기" aria-controls="drawer" aria-haspopup="dialog" aria-expanded="false">
+            <span class="uix-icon" data-icon-library="origin" data-name="menu-line" aria-hidden="true"></span>
           </button>
         </div>
       </div>
@@ -86,11 +83,11 @@
   </div>
   <dialog id="drawer" aria-label="문서 메뉴" autofocus>
     <form method="dialog">
-      <button id="toc-jump" type="button" class="el-button" data-variant="text" data-size="sm" data-color="neutral" hidden>
+      <button id="toc-jump" type="button" class="uix-button" data-variant="text" data-size="sm" data-color="neutral" hidden>
         <span class="label">목차로 이동</span>
-        <span class="el-icon" data-icon-library="origin" data-name="arrow-down-line" data-size="sm" aria-hidden="true"></span>
+        <span class="uix-icon" data-icon-library="origin" data-name="arrow-down-line" data-size="sm" aria-hidden="true"></span>
       </button>
-      <button type="submit" class="el-button" data-variant="text" data-color="neutral" data-icon-only data-shape="square" aria-label="메뉴 닫기">
+      <button type="submit" class="uix-button" data-variant="text" data-color="neutral" data-icon-only data-shape="square" aria-label="메뉴 닫기">
         <span class="docs-close" aria-hidden="true"></span>
       </button>
     </form>
@@ -102,7 +99,7 @@
         <div class="docs-code-block__demo"></div>
 
         <div class="docs-code-block__grip" role="separator" tabindex="0" aria-label="예제 너비" aria-orientation="vertical">
-          <span class="el-icon" data-icon-library="origin" data-name="expand-left-right-line" aria-hidden="true"></span>
+          <span class="uix-icon" data-icon-library="origin" data-name="expand-left-right-line" aria-hidden="true"></span>
         </div>
       </div>
     </div>
@@ -113,15 +110,15 @@
           <span class="docs-code-block__tab">HTML</span>
         </div>
 
-        <button type="button" class="el-button" data-variant="ghost" data-size="sm" data-color="neutral" data-icon-only data-shape="rounded" aria-label="코드 복사">
-          <span class="el-icon" data-icon-library="origin" data-name="file-copy-line" aria-hidden="true"></span>
+        <button type="button" class="uix-button" data-variant="ghost" data-size="sm" data-color="neutral" data-icon-only data-shape="rounded" aria-label="코드 복사">
+          <span class="uix-icon" data-icon-library="origin" data-name="file-copy-line" aria-hidden="true"></span>
         </button>
       </div>
 
       <div class="docs-code-block__code">
         <pre tabindex="0"><code class="language-html"></code></pre>
         <div class="docs-code-block__fade"></div>
-        <button type="button" class="el-button docs-code-block__more" data-size="sm" data-color="inverse" hidden><span class="label">더 보기</span></button>
+        <button type="button" class="uix-button docs-code-block__more" data-size="sm" data-color="inverse" hidden><span class="label">더 보기</span></button>
       </div>
     </div>
   </template>

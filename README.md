@@ -13,20 +13,21 @@
 저장소 루트와 같은 깊이의 HTML에서 아래 코드를 사용합니다. styles, components, assets의 상대 경로를 유지하세요. 서버 템플릿과 SPA 모두 CSS를 한 번 연결하면 됩니다.
 
 ```html
-<link rel="stylesheet" href="styles/token.css">
-<link rel="stylesheet" href="styles/base.css">
-<link rel="stylesheet" href="styles/color-semantic.css">
-<link rel="stylesheet" href="styles/theme.css">
+<link rel="stylesheet" href="styles/global.css">
 <link rel="stylesheet" href="components/component.css">
 <link rel="stylesheet" href="assets/icons/library/origin/origin-selected.css">
 
-<button type="button" class="el-button">
-  <span class="el-icon" data-icon-library="origin" data-name="search-line" aria-hidden="true"></span>
+<button type="button" class="uix-button">
+  <span class="uix-icon" data-icon-library="origin" data-name="search-line" aria-hidden="true"></span>
   <span class="label">검색</span>
 </button>
 ```
 
-base.css에는 전역 리셋이 있습니다. 기존 프로젝트에서는 기본 요소와 폼 스타일의 영향을 확인하세요. Button만 쓸 때는 component.css 대신 components/button/button.css를 연결하고 아이콘 매핑을 생략할 수 있습니다. 기존 `data-theme="dark"`는 `data-mode="dark"`로 옮기세요. html 또는 독립 영역에 `data-mode="light|dark"`와 `data-theme="default|ocean|custom"`을 함께 지정합니다. 기본값은 light와 default입니다. [Theme](docs/docs.html?page=theme)에서 시스템 연동과 사용자 정의 방법을 확인하세요.
+기존 프로젝트에는 `styles/global.css` 대신 `styles/foundation.css`를 연결하면 토큰과 색상, 테마만 적용합니다. 두 파일을 동시에 연결할 필요는 없습니다. 기존 접두어 `el-`은 클래스와 컴포넌트 변수에서 `uix-`로 변경했습니다. 공통 크기 토큰 `--el-size-*`는 그대로 사용합니다.
+
+`global.css`는 Foundation에 표준 초기화(reset), 사이트 기본값(base), HTML 요소 디자인(elements), 문서 간격(prose), 접근성 클래스(utility)를 추가합니다. 제목과 문단 사이 간격은 일반 화면에서 레이아웃으로 정하고 긴 글에는 `.uix-prose`를 사용합니다. 제외할 영역은 `.uix-not-prose`로 감쌉니다. 기존 화면의 특정 영역에 문서 스타일만 적용하려면 Foundation 다음에 `styles/prose.css`를 연결합니다.
+
+ Button만 쓸 때는 component.css 대신 components/button/button.css를 연결하고 아이콘 매핑을 생략할 수 있습니다. 기존 `data-theme="dark"`는 `data-mode="dark"`로 옮기세요. html 또는 독립 영역에 `data-mode="light|dark"`와 `data-theme="default|ocean|custom"`을 함께 지정합니다. 기본값은 light와 default입니다. [Theme](docs/docs.html?page=theme)에서 시스템 연동과 사용자 정의 방법을 확인하세요.
 
 포커스 표시는 CSS `:focus-visible`로 브라우저의 입력 방식 판정을 따릅니다. 텍스트 입력란은 포인터로 선택해도 표시될 수 있습니다. `docs/scripts/appearance.js`는 문서 헤더와 설정 저장 전용입니다.
 
@@ -49,8 +50,8 @@ base.css에는 전역 리셋이 있습니다. 기존 프로젝트에서는 기�
 
 ```html
 <script type="module" src="components/component.js"></script>
-<div class="el-tooltip" data-arrow>
-  <button type="button" class="el-button"><span class="label">저장</span></button>
+<div class="uix-tooltip" data-arrow>
+  <button type="button" class="uix-button"><span class="label">저장</span></button>
   <div class="content" popover="hint" role="tooltip">현재 기기에만 저장됩니다.</div>
 </div>
 ```
@@ -70,7 +71,7 @@ Token과 Typography는 styles/token.css, Color는 styles/color-semantic.css와 �
 
 ```html
 <article class="docs-code-block">
-  <pre><code class="language-html">&lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;저장&lt;/span&gt;&lt;/button&gt;</code></pre>
+  <pre><code class="language-html">&lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;저장&lt;/span&gt;&lt;/button&gt;</code></pre>
 </article>
 ```
 

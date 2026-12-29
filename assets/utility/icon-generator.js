@@ -33,7 +33,7 @@ for (const [library, { folder, selected = [], includeAll }] of Object.entries(li
     if (!categories.has(group)) categories.set(group, [])
     categories.get(group).push(name)
     const url = path.relative(dir, file).split(path.sep).map(encodeURIComponent).join('/')
-    const selector = '.el-icon[data-icon-library=' + JSON.stringify(library) + '][data-name=' + JSON.stringify(name) + ']'
+    const selector = '.uix-icon[data-icon-library=' + JSON.stringify(library) + '][data-name=' + JSON.stringify(name) + ']'
     icons.set(name, selector + ' { mask-image: url("./' + url + '"); }')
   }
   if (!icons.size) throw Error('SVG 파일 없음 ' + folder)

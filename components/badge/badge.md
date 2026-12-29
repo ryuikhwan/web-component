@@ -4,12 +4,12 @@
 
 ## 연결
 
-공통 스타일은 `styles/token.css`, `styles/base.css`, `styles/color-semantic.css`, `styles/theme.css` 순서로 연결합니다. 그다음 `components/badge/badge.css` 또는 `components/component.css`를 연결합니다. 아이콘을 넣으면 Icon 스타일과 매핑 CSS도 연결합니다. JS와 초기화가 필요 없습니다.
+공통 디자인 토큰은 `styles/foundation.css`로 연결합니다. 전역 스타일도 사용하려면 대신 `styles/global.css`를 연결합니다. 그다음 `components/badge/badge.css` 또는 `components/component.css`를 연결합니다. 아이콘을 넣으면 Icon 스타일과 매핑 CSS도 연결합니다. JS와 초기화가 필요 없습니다.
 
 ```html
-<span class="el-badge" data-color="positive" data-dot>온라인</span>
-<span class="el-badge" data-type="count" data-color="negative">3</span>
-<span class="el-badge" data-type="dot" data-color="primary" role="img" aria-label="새 소식"></span>
+<span class="uix-badge" data-color="positive" data-dot>온라인</span>
+<span class="uix-badge" data-type="count" data-color="negative">3</span>
+<span class="uix-badge" data-type="dot" data-color="primary" role="img" aria-label="새 소식"></span>
 ```
 
 ## 속성
@@ -38,18 +38,18 @@
 
 ## 수량 갱신
 
-기준 요소와 배지를 .el-badge-anchor 안에 형제로 배치합니다. 배지는 위쪽 끝에 겹치며 포인터 입력을 가로채지 않습니다. 상위 요소의 overflow와 여백을 확인하세요.
+기준 요소와 배지를 .uix-badge-anchor 안에 형제로 배치합니다. 배지는 위쪽 끝에 겹치며 포인터 입력을 가로채지 않습니다. 상위 요소의 overflow와 여백을 확인하세요.
 
 ```html
-<span class="el-badge-anchor">
-  <button type="button" class="el-button"><span class="label">알림</span></button>
-  <span class="el-badge" data-type="count" data-color="negative" aria-hidden="true" hidden></span>
+<span class="uix-badge-anchor">
+  <button type="button" class="uix-button"><span class="label">알림</span></button>
+  <span class="uix-badge" data-type="count" data-color="negative" aria-hidden="true" hidden></span>
 </span>
 ```
 
 ```js
 function showUnread(anchor, count) {
-  const badge = anchor.querySelector('.el-badge')
+  const badge = anchor.querySelector('.uix-badge')
   badge.hidden = count === 0
   badge.textContent = count > 99 ? '99+' : String(count)
   anchor.querySelector('button').setAttribute('aria-label', '알림 ' + count + '개')

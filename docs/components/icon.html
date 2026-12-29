@@ -2,7 +2,7 @@
   <h1 class="docs-content__title">Icon</h1>
   <p class="docs-desc">등록한 라이브러리에서 아이콘을 골라 표시합니다. 라이브러리 등록과 이름 검색은 <a href="?page=iconography#library">Iconography</a>에서 확인하세요.</p>
 </hgroup>
-<p class="docs-note">공통 스타일 다음에 <code class="docs-code">components/icon/icon.css</code>와 사용하는 라이브러리의 매핑 CSS를 연결하세요. 별도 JS 없이 부모의 <code class="docs-code">currentColor</code>를 따릅니다.</p>
+<p class="docs-note"><code class="docs-code">styles/foundation.css</code> 또는 <code class="docs-code">styles/global.css</code> 다음에 <code class="docs-code">components/icon/icon.css</code>와 사용하는 라이브러리의 매핑 CSS를 연결하세요. 별도 JS 없이 부모의 <code class="docs-code">currentColor</code>를 따릅니다.</p>
 
 <div class="docs-block">
   <h2 class="docs-heading" id="usage">사용법과 속성</h2>
@@ -48,39 +48,39 @@
 <div class="docs-block">
   <h2 class="docs-heading" id="basic-usage">기본 사용</h2>
   <p class="docs-desc">이름은 확장자를 제외한 파일명입니다. 선택 매핑을 사용한다면 해당 이름이 포함돼 있어야 합니다.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="el-icon" data-icon-library="origin" data-name="notification-3-line" role="img" aria-label="알림"&gt;&lt;/span&gt;</code></pre></article>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="uix-icon" data-icon-library="origin" data-name="notification-3-line" role="img" aria-label="알림"&gt;&lt;/span&gt;</code></pre></article>
 </div>
 
 <div class="docs-block">
   <h2 class="docs-heading" id="color">Color</h2>
   <p class="docs-desc">기본은 부모의 글자색을 따릅니다. 독립적인 색상이 필요하면 <code class="docs-code">data-color</code>를 지정하세요. 인라인 SVG는 fill 또는 stroke에 currentColor를 사용하세요.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="el-icon" data-icon-library="origin" data-name="notification-3-line" data-color="primary" data-size="xl" aria-hidden="true"&gt;&lt;/span&gt;
-&lt;span class="el-icon" data-icon-library="origin" data-name="notification-3-line" data-color="brand" data-size="xl" aria-hidden="true"&gt;&lt;/span&gt;
-&lt;span class="el-icon" data-icon-library="origin" data-name="notification-3-line" data-color="secondary" data-size="xl" aria-hidden="true"&gt;&lt;/span&gt;
-&lt;span class="el-icon" data-icon-library="origin" data-name="notification-3-line" data-color="neutral" data-size="xl" aria-hidden="true"&gt;&lt;/span&gt;
-&lt;span class="el-icon" data-icon-library="origin" data-name="notification-3-line" data-color="inverse" data-size="xl" aria-hidden="true"&gt;&lt;/span&gt;
-&lt;span class="el-icon" data-icon-library="origin" data-name="notification-3-line" data-color="positive" data-size="xl" aria-hidden="true"&gt;&lt;/span&gt;
-&lt;span class="el-icon" data-icon-library="origin" data-name="notification-3-line" data-color="negative" data-size="xl" aria-hidden="true"&gt;&lt;/span&gt;
-&lt;span class="el-icon" data-icon-library="origin" data-name="notification-3-line" data-color="warning" data-size="xl" aria-hidden="true"&gt;&lt;/span&gt;
-&lt;span class="el-icon" data-icon-library="origin" data-name="notification-3-line" data-color="informative" data-size="xl" aria-hidden="true"&gt;&lt;/span&gt;</code></pre></article>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="uix-icon" data-icon-library="origin" data-name="notification-3-line" data-color="primary" data-size="xl" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;span class="uix-icon" data-icon-library="origin" data-name="notification-3-line" data-color="brand" data-size="xl" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;span class="uix-icon" data-icon-library="origin" data-name="notification-3-line" data-color="secondary" data-size="xl" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;span class="uix-icon" data-icon-library="origin" data-name="notification-3-line" data-color="neutral" data-size="xl" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;span class="uix-icon" data-icon-library="origin" data-name="notification-3-line" data-color="inverse" data-size="xl" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;span class="uix-icon" data-icon-library="origin" data-name="notification-3-line" data-color="positive" data-size="xl" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;span class="uix-icon" data-icon-library="origin" data-name="notification-3-line" data-color="negative" data-size="xl" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;span class="uix-icon" data-icon-library="origin" data-name="notification-3-line" data-color="warning" data-size="xl" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;span class="uix-icon" data-icon-library="origin" data-name="notification-3-line" data-color="informative" data-size="xl" aria-hidden="true"&gt;&lt;/span&gt;</code></pre></article>
 </div>
 
 <div class="docs-block">
   <h2 class="docs-heading" id="size">Size</h2>
   <p class="docs-desc">크기를 생략하면 글자 크기에 따라 <code class="docs-code">1.15em</code>으로 표시됩니다. <code class="docs-code">data-size</code>를 지정하면 왼쪽부터 <code class="docs-code">12px</code>, <code class="docs-code">12px</code>, <code class="docs-code">14px</code>, <code class="docs-code">16px</code>, <code class="docs-code">20px</code>, <code class="docs-code">20px</code>입니다.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="el-icon" data-icon-library="origin" data-name="sun-line" data-size="2xs" aria-hidden="true"&gt;&lt;/span&gt;
-&lt;span class="el-icon" data-icon-library="origin" data-name="sun-line" data-size="xs" aria-hidden="true"&gt;&lt;/span&gt;
-&lt;span class="el-icon" data-icon-library="origin" data-name="sun-line" data-size="sm" aria-hidden="true"&gt;&lt;/span&gt;
-&lt;span class="el-icon" data-icon-library="origin" data-name="sun-line" data-size="md" aria-hidden="true"&gt;&lt;/span&gt;
-&lt;span class="el-icon" data-icon-library="origin" data-name="sun-line" data-size="lg" aria-hidden="true"&gt;&lt;/span&gt;
-&lt;span class="el-icon" data-icon-library="origin" data-name="sun-line" data-size="xl" aria-hidden="true"&gt;&lt;/span&gt;</code></pre></article>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="uix-icon" data-icon-library="origin" data-name="sun-line" data-size="2xs" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;span class="uix-icon" data-icon-library="origin" data-name="sun-line" data-size="xs" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;span class="uix-icon" data-icon-library="origin" data-name="sun-line" data-size="sm" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;span class="uix-icon" data-icon-library="origin" data-name="sun-line" data-size="md" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;span class="uix-icon" data-icon-library="origin" data-name="sun-line" data-size="lg" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;span class="uix-icon" data-icon-library="origin" data-name="sun-line" data-size="xl" aria-hidden="true"&gt;&lt;/span&gt;</code></pre></article>
 </div>
 
 <div class="docs-block">
   <h2 class="docs-heading" id="button">Button</h2>
   <p class="docs-desc">아이콘만 있는 버튼에는 <code class="docs-code">aria-label</code>로 동작을 설명하고 아이콘 자체는 보조 기술에서 숨깁니다.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="el-button" data-variant="ghost" data-icon-only data-shape="square" aria-label="검색"&gt;
-  &lt;span class="el-icon" data-icon-library="origin" data-name="search-line" aria-hidden="true"&gt;&lt;/span&gt;
+  <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" data-variant="ghost" data-icon-only data-shape="square" aria-label="검색"&gt;
+  &lt;span class="uix-icon" data-icon-library="origin" data-name="search-line" aria-hidden="true"&gt;&lt;/span&gt;
 &lt;/button&gt;</code></pre></article>
 </div>
 
@@ -92,12 +92,12 @@
 <div class="docs-block">
   <h2 class="docs-heading" id="rtl">RTL</h2>
   <p class="docs-desc">뒤로 가기처럼 방향에 따라 의미가 바뀌는 아이콘에만 <code class="docs-code">data-mirror</code>를 붙이세요. RTL에서 좌우를 반전합니다. 검색, 로고, 재생 아이콘은 기본 모양을 유지합니다.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="el-icon" data-mirror dir="ltr" role="img" aria-label="다음"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/&gt;&lt;/svg&gt;&lt;/span&gt;
-&lt;span class="el-icon" data-mirror dir="rtl" lang="ar" role="img" aria-label="التالي"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/&gt;&lt;/svg&gt;&lt;/span&gt;</code></pre></article>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="uix-icon" data-mirror dir="ltr" role="img" aria-label="다음"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/&gt;&lt;/svg&gt;&lt;/span&gt;
+&lt;span class="uix-icon" data-mirror dir="rtl" lang="ar" role="img" aria-label="التالي"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/&gt;&lt;/svg&gt;&lt;/span&gt;</code></pre></article>
 </div>
 
 <section class="docs-block docs-accessibility">
-  <h2 class="docs-heading" id="accessibility"><span class="el-icon" data-icon-library="origin" data-name="accessibility-line" data-color="informative" data-size="xl" aria-hidden="true"></span>접근성 지침</h2>
+  <h2 class="docs-heading" id="accessibility"><span class="uix-icon" data-icon-library="origin" data-name="accessibility-line" data-color="informative" data-size="xl" aria-hidden="true"></span>접근성 지침</h2>
   <dl>
     <dt>장식과 정보</dt>
     <dd>옆 문구와 의미가 같으면 <code class="docs-code">aria-hidden="true"</code>로 중복 낭독을 막으세요. 아이콘만으로 정보를 전달하면 <code class="docs-code">role="img"</code>와 <code class="docs-code">aria-label="알림"</code>처럼 의미를 담은 이름을 제공합니다.</dd>

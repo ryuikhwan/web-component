@@ -5,6 +5,19 @@
   --docs-touch-size: 44px;
 }
 
+:where(.docs-header a, .docs-nav__item, .docs-toc__link) {
+  text-decoration: none;
+  color: inherit;
+}
+
+button.docs-copy {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  text-align: start;
+  cursor: pointer;
+}
+
 .docs-wrapper {
   min-height: 100svh;
   background-color: var(--color-bg-canvas);
@@ -339,7 +352,14 @@ h3.docs-heading {
   }
 }
 
+html:has(#drawer[open]) {
+  overflow: hidden;
+}
+
 #drawer {
+  border: 0;
+  max-width: none;
+  max-height: none;
   inset: 0;
   margin: 0;
   width: 100vw;
@@ -892,7 +912,7 @@ h3.docs-heading {
   }
 }
 
-.docs-header__actions .el-dropdown {
+.docs-header__actions .uix-dropdown {
   --dropdown-indicator-size: var(--el-size-t4);
 
   > .content {
@@ -930,6 +950,6 @@ h3.docs-heading {
   }
 }
 
-.docs-code-block__demo > .el-tab > .content:not([data-border]) {
+.docs-code-block__demo > .uix-tab > .content:not([data-border]) {
   padding-block-start: var(--space-300);
 }

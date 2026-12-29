@@ -22,7 +22,7 @@ function createNavigation() {
   for (const [group, entries] of Object.entries(navigation)) {
     if (!entries.length) continue
     const label = append(nav, 'span', 'docs-label', group)
-    const count = append(label, 'span', 'el-badge', String(entries.length))
+    const count = append(label, 'span', 'uix-badge', String(entries.length))
     count.dataset.type = 'count'
     count.dataset.size = '2xs'
     count.dataset.shape = 'pill'
@@ -187,7 +187,7 @@ function addHint(button, text) {
     button.before(root)
     root.append(button)
   }
-  root.classList.add('el-tooltip', 'docs-hint-trigger')
+  root.classList.add('uix-tooltip', 'docs-hint-trigger')
   root.dataset.size = 'sm'
   root.dataset.arrow = ''
   const hint = append(root, 'div', 'content', text)
@@ -196,7 +196,7 @@ function addHint(button, text) {
   return hint
 }
 
-const live = append(document.body, 'span', 'visually-hidden', '')
+const live = append(document.body, 'span', 'uix-visually-hidden', '')
 live.setAttribute('role', 'status')
 const resets = new WeakMap()
 
@@ -298,7 +298,11 @@ function referenceTable(parent, keys, kind, title) {
 
 function renderReference(container) {
   const section = container.dataset.reference
-  const sheet = name => document.querySelector('link[href="../styles/' + name + '.css"]').sheet
+  const globalSheet = document.querySelector('link[href="../styles/global.css"]').sheet
+  const imported = (source, name) => [...source.cssRules].find(rule =>
+    rule.type === CSSRule.IMPORT_RULE && rule.href.endsWith(name + '.css')
+  ).styleSheet
+  const sheet = name => imported(imported(globalSheet, 'foundation'), name)
   function describe(parent, className, text) {
     const paragraph = append(parent, 'p', className, '')
     const parts = text.split(/(var\(--[^)]+\)|--[a-z0-9-]+|data-[a-z-]+|[0-9.]+(?:px|ms)|on-solid|solid|disabled|border-radius|box-shadow|z-index)/g)
@@ -424,7 +428,7 @@ async function renderIcons() {
         const cell = append(grid, 'div', 'docs-icon-cell', '')
         const button = copyButton(cell, name, name)
         const icon = document.createElement('span')
-        icon.className = 'el-icon'
+        icon.className = 'uix-icon'
         icon.dataset.iconLibrary = selected.library
         icon.dataset.size = 'xl'
         icon.setAttribute('aria-hidden', 'true')
@@ -476,8 +480,8 @@ async function loadPage() {
     }
   }
   mountExamples(content, enableCopy)
-  for (const button of content.querySelectorAll('.docs-code-block__demo .el-button[aria-label]')) {
-    if (!button.closest('.el-tooltip, .el-dropdown, .el-button-group')) addHint(button, button.getAttribute('aria-label'))
+  for (const button of content.querySelectorAll('.docs-code-block__demo .uix-button[aria-label]')) {
+    if (!button.closest('.uix-tooltip, .uix-dropdown, .uix-button-group')) addHint(button, button.getAttribute('aria-label'))
   }
   buildToc()
 }

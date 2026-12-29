@@ -4,6 +4,6 @@ if (!('commandForElement' in HTMLButtonElement.prototype)) {
     const button = event.target.closest('button[commandfor][command="show-modal"]')
     if (!button || event.defaultPrevented || button.disabled) return
     const dialog = document.getElementById(button.getAttribute('commandfor'))
-    if (dialog?.matches('dialog.el-loading-overlay:not([open])')) dialog.showModal()
+    if (dialog?.matches('dialog.uix-loading-overlay:not([open])')) dialog.showModal()
   })
 }

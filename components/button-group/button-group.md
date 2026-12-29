@@ -4,12 +4,12 @@
 
 ## 연결
 
-공통 스타일은 `styles/token.css`, `styles/base.css`, `styles/color-semantic.css`, `styles/theme.css` 순서로 연결합니다. MPA와 SPA 모두 그다음 `components/component.css`를 연결합니다. 개별 사용 시 `components/button/button.css` 다음에 `components/button-group/button-group.css`를 연결하고 Loading 상대 경로를 유지합니다. JS 초기화나 전용 이벤트는 없습니다.
+공통 디자인 토큰은 `styles/foundation.css`로 연결합니다. 전역 스타일도 사용하려면 대신 `styles/global.css`를 연결합니다. MPA와 SPA 모두 그다음 `components/component.css`를 연결합니다. 개별 사용 시 `components/button/button.css` 다음에 `components/button-group/button-group.css`를 연결하고 Loading 상대 경로를 유지합니다. JS 초기화나 전용 이벤트는 없습니다.
 
 ```html
-<div class="el-button-group" role="group" aria-label="문서 편집">
-  <button type="button" class="el-button"><span class="label">복사</span></button>
-  <input type="button" class="el-button" value="수정">
+<div class="uix-button-group" role="group" aria-label="문서 편집">
+  <button type="button" class="uix-button"><span class="label">복사</span></button>
+  <input type="button" class="uix-button" value="수정">
 </div>
 ```
 
@@ -25,7 +25,7 @@
 | data-equal | 없음 | 가로에서 너비를 균등하게 나눕니다. |
 | data-wrap | 없음 | 분리형 가로 배치만 줄바꿈합니다. equal과 함께 쓰면 줄마다 가용 공간을 나누되 긴 문구의 최소 너비를 유지합니다. |
 
-마지막 세 속성은 지우면 해제됩니다. 너비 속성은 그룹에 지정합니다. 직접 자식으로 `.el-button`만 넣습니다. 개별 버튼의 색상과 variant를 사용하며 연결형은 끝 모서리만 유지합니다. 다음 버튼이 경계를 그리므로 outline은 한 줄만 표시합니다. text와 link에는 구분선 앞뒤 여백을 둡니다.
+마지막 세 속성은 지우면 해제됩니다. 너비 속성은 그룹에 지정합니다. 직접 자식으로 `.uix-button`만 넣습니다. 개별 버튼의 색상과 variant를 사용하며 연결형은 끝 모서리만 유지합니다. 다음 버튼이 경계를 그리므로 outline은 한 줄만 표시합니다. text와 link에는 구분선 앞뒤 여백을 둡니다.
 
 ## 상태와 RTL
 

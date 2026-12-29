@@ -1,7 +1,7 @@
 # YOUI 작업 원칙
 
 - 저장소 루트가 배포 루트다. 구조와 빠른 시작은 README.md를 따른다. 비어 있는 컴포넌트 폴더는 다음 구현을 위한 자리다.
-- 별도 요청이 없으면 재사용 코드의 클래스, 이벤트, ID, API, 내부 식별자에 서비스명을 붙이지 않는다. 클래스는 el- 접두사를 사용한다.
+- 별도 요청이 없으면 재사용 코드의 클래스, 이벤트, ID, API, 내부 식별자에 서비스명을 붙이지 않는다. 클래스는 uix- 접두사를 사용한다.
 - 기존 마크업과 data-* 계약을 우선한다. 컴포넌트마다 components/<name>/에 CSS, 필요한 JS, 한국어 명세를 두고 docs/components/<name>.html에 복사 가능한 예제를 둔다. 명세는 그 파일만으로 연결, 속성, 예제, 접근성을 읽을 수 있게 작성한다. 문서 사이트 링크는 보조로만 둔다.
 - MPA, SPA, 폐쇄망에서 빌드나 패키지 설치 없이 사용한다. 네이티브 HTML과 CSS를 우선하고 필요한 동작만 표준 JS로 구현한다. 동적 삽입과 속성 변경에 별도 초기화를 요구하지 않는다.
 - 최신 안정판 Chrome, Edge, Firefox, Safari(iOS 포함)에서 공통으로 지원하는 최신 표준 CSS와 브라우저 API를 우선 사용한다. Chromium 전용 기능은 가급적 피하고, 꼭 필요하면 선택적 개선에만 쓴다. 먼저 공통 기능으로 동작과 접근성을 보장한 뒤 CSS는 `@supports`, JS는 브라우저 이름 대신 기능 감지로 분기한다. 지원·미지원 경로를 모두 검증하고 차이와 대체 동작을 컴포넌트 명세와 문서에 적는다. 새 기능을 도입하기 전에 MDN 호환성 표나 Web Platform Baseline으로 지원 범위를 확인한다.
@@ -19,7 +19,7 @@
 ## 현재 구성과 문서 계약
 
 - 개편 전 구현은 설계 참고용이다. 현재 배포 경로와 동작은 루트 README, components/<name>/<name>.md, 실제 CSS와 JS를 함께 확인한다. 구현이 끝난 항목은 Button, Button Group, Dropdown, Tab, Icon, Tooltip, Badge, Loading이다.
-- 스타일은 token.css → base.css → color-semantic.css → theme.css → component.css 순서다. `token.css`가 `el.reset`, `el.base`, `el.component` 레이어 순서를 선언한다. 컴포넌트 CSS는 `el.component`에 두고, 전역 초기화 없이도 같은 모양을 유지한다. 공개 변수는 요소에 선언하지 않고 기본값으로만 읽으며, 내부 변수는 `--_` 접두사를 쓴다. 파일 아이콘의 매핑은 별도로 연결한다. 통합 component.js에는 실제 동작이 필요한 모듈만 등록한다. Button, Button Group, Icon, Badge, Loading의 일반 표시에는 실행 JS를 추가하지 않는다. 전체 화면 Loading만 선언형 대화상자 명령의 대체 모듈을 사용한다.
+- styles/foundation.css(토큰·색상·테마) 또는 styles/global.css(Foundation과 reset, base, elements, prose, utility)를 연결하고 component.css를 연결한다. 레이어는 uix.reset과 uix.base만 사용한다. 컴포넌트는 레이어 밖에서 전역 초기화 없이 동작하도록 작성한다. HTML 기본 디자인은 elements.css, 문서 간격은 .uix-prose로 한정하고 .uix-not-prose와 컴포넌트 내부를 제외한다. 공통 --el-size-* 토큰은 유지한다. 공개 변수는 요소에 선언하지 않고 기본값으로만 읽으며, 내부 변수는 `--_` 접두사를 쓴다. 파일 아이콘의 매핑은 별도로 연결한다. 통합 component.js에는 실제 동작이 필요한 모듈만 등록한다. Button, Button Group, Icon, Badge, Loading의 일반 표시에는 실행 JS를 추가하지 않는다. 전체 화면 Loading만 선언형 대화상자 명령의 대체 모듈을 사용한다.
 - Button의 보이는 문구는 button의 span.label 또는 input의 value에 두고 아이콘 전용 버튼에는 aria-label을 제공한다. 기본 본문은 14px이며 브랜드와 주요 동작의 색상은 별도로 관리한다.
 - Button은 네이티브 폼과 disabled를 보존한다. data-loading은 표시만 담당한다. 향후 토글을 구현할 때 aria-pressed="mixed"는 외부 지정값으로만 받고 선택 상태와 같은 모양을 유지한다. 클릭 후 true로 전환하며 추가 속성이나 아이콘을 만들지 않는다.
 - 설명의 속성, 값, 단위와 파일 경로는 code.docs-code로 표시한다. 실행하지 않는 설치 예제는 pre[data-language] > code로 작성한다.
@@ -86,7 +86,7 @@
 
 ### 작성과 검증
 
-클래스는 el-로 시작하고 속성 값과 이벤트는 소문자와 하이픈을 사용합니다. 재사용 코드에 서비스명을 넣지 않습니다. 역할별 색상과 크기 토큰을 사용하고 모드, 테마, RTL, 키보드 포커스, 터치, 동작 줄이기를 확인합니다. 공개 속성을 바꾸면 명세, 문서 예제, 생성되는 마크업과 변경표를 함께 갱신합니다.
+클래스는 uix-로 시작하고 속성 값과 이벤트는 소문자와 하이픈을 사용합니다. 재사용 코드에 서비스명을 넣지 않습니다. 역할별 색상과 크기 토큰을 사용하고 모드, 테마, RTL, 키보드 포커스, 터치, 동작 줄이기를 확인합니다. 공개 속성을 바꾸면 명세, 문서 예제, 생성되는 마크업과 변경표를 함께 갱신합니다.
 
 - CSS 변수는 컴포넌트명과 역할을 풀어 쓴다. 의미를 추측해야 하는 약어는 피한다. 마크업으로 교체할 수 없는 화살표와 상태 아이콘은 컴포넌트 상단에 크기와 이미지 등 사용자 정의 변수를 선언하고 명세에 기록한다.
 - 문서 제목 아래에는 개념과 용도를 쓰고 설치와 사용 안내는 별도 .docs-note에 둔다. RTL 예제는 아랍어와 lang="ar"를 사용한다.

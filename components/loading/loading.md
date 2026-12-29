@@ -4,10 +4,10 @@
 
 ## 연결
 
-공통 스타일은 `styles/token.css`, `styles/base.css`, `styles/color-semantic.css`, `styles/theme.css` 순서로 연결합니다. MPA와 SPA 모두 그다음 `components/loading/loading.css` 또는 통합 `components/component.css`를 한 번 연결합니다. 일반 표시는 CSS로 동작합니다. spinner는 회전하는 고리, dots는 세 점, ring은 중심에서 퍼지는 파동입니다. 전체 화면 대화상자 명령이 없는 환경에서는 `components/loading/loading.js` 또는 `components/component.js`를 연결합니다.
+공통 디자인 토큰은 `styles/foundation.css`로 연결합니다. 전역 스타일도 사용하려면 대신 `styles/global.css`를 연결합니다. MPA와 SPA 모두 그다음 `components/loading/loading.css` 또는 통합 `components/component.css`를 한 번 연결합니다. 일반 표시는 CSS로 동작합니다. spinner는 회전하는 고리, dots는 세 점, ring은 중심에서 퍼지는 파동입니다. 전체 화면 대화상자 명령이 없는 환경에서는 `components/loading/loading.js` 또는 `components/component.js`를 연결합니다.
 
 ```html
-<span role="status"><span class="el-loading" aria-hidden="true"></span> 불러오는 중</span>
+<span role="status"><span class="uix-loading" aria-hidden="true"></span> 불러오는 중</span>
 ```
 
 | 속성 | 기본 | 지원 값 |
@@ -34,6 +34,6 @@ RTL에서는 `dots`가 오른쪽부터 순서대로 움직입니다. 스피너�
 
 ## 전체 화면 표시
 
-`dialog.el-loading-overlay`를 `showModal()`로 열면 배경은 비활성화되고 스크롤은 잠깁니다. `open` 속성만 직접 설정하면 모달이 되지 않습니다. 명령 버튼에 `command="show-modal"`과 대화상자 ID를 가리키는 `commandfor`를 지정하세요. 선언형 명령 미지원 환경에는 통합 모듈 또는 loading.js를 연결합니다. 흐림 미지원 환경에서도 반투명 배경은 유지됩니다.
+`dialog.uix-loading-overlay`를 `showModal()`로 열면 배경은 비활성화되고 스크롤은 잠깁니다. `open` 속성만 직접 설정하면 모달이 되지 않습니다. 명령 버튼에 `command="show-modal"`과 대화상자 ID를 가리키는 `commandfor`를 지정하세요. 선언형 명령 미지원 환경에는 통합 모듈 또는 loading.js를 연결합니다. 흐림 미지원 환경에서도 반투명 배경은 유지됩니다.
 
 작업 상태는 이름이 있는 대화상자 안에서 알립니다. 취소와 Escape가 실제 요청 중단으로 이어지도록 처리하고 완료·실패·화면 이탈 시 열린 대화상자를 닫으세요. 닫은 뒤 원래 버튼으로 초점이 돌아오는지 확인하세요.

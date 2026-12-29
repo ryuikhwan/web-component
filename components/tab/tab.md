@@ -4,10 +4,10 @@
 
 ## 연결
 
-공통 스타일은 `styles/token.css`, `styles/base.css`, `styles/color-semantic.css`, `styles/theme.css` 순서로 연결합니다. MPA와 SPA 모두 그다음 `components/component.css`와 `components/component.js` 모듈을 한 번 연결합니다. 개별 사용 시 `components/tab/tab.css`와 `components/tab/tab.js`를 연결하고, 스크롤 버튼에는 `components/button/button.css`, `components/icon/icon.css`, Origin 선택 매핑을 추가합니다.
+공통 디자인 토큰은 `styles/foundation.css`로 연결합니다. 전역 스타일도 사용하려면 대신 `styles/global.css`를 연결합니다. MPA와 SPA 모두 그다음 `components/component.css`와 `components/component.js` 모듈을 한 번 연결합니다. 개별 사용 시 `components/tab/tab.css`와 `components/tab/tab.js`를 연결하고, 스크롤 버튼에는 `components/button/button.css`, `components/icon/icon.css`, Origin 선택 매핑을 추가합니다.
 
 ```html
-<div class="el-tab">
+<div class="uix-tab">
   <div class="list" role="tablist" aria-label="주문 상태">
     <button type="button" role="tab" aria-selected="true"><span class="label">전체</span></button>
     <button type="button" role="tab" aria-selected="false"><span class="label">진행중</span></button>
@@ -41,7 +41,7 @@
 - `disabled / hidden` 선택할 수 없는 버튼에는 `disabled`, 숨길 버튼에는 `hidden`을 지정합니다.
 - `.content` 기본은 여백과 테두리가 없습니다. `data-border`로 테두리를 표시하고 `data-shape`로 `square`(기본) 또는 `rounded`를 선택합니다. `data-no-padding`으로 안쪽 여백을 제거합니다.
 
-버튼과 패널은 목록과 콘텐츠의 직계 자식입니다. `aria-controls`로 패널 ID를 지정하거나 순서로 자동 연결합니다. 세로 메뉴는 `--el-tab-max-height`로 제한합니다. 마스크 미지원 시 흐림 없이 스크롤합니다.
+버튼과 패널은 목록과 콘텐츠의 직계 자식입니다. `aria-controls`로 패널 ID를 지정하거나 순서로 자동 연결합니다. 세로 메뉴는 `--uix-tab-max-height`로 제한합니다. 마스크 미지원 시 흐림 없이 스크롤합니다.
 
 ## 이벤트와 갱신
 

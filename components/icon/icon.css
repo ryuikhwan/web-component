@@ -1,117 +1,115 @@
-@layer el.component {
-  .el-icon {
+.uix-icon {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.15em;
+  block-size: 1.15em;
+  margin: 0;
+  color: inherit;
+  line-height: 0;
+  vertical-align: middle;
+
+  &[hidden] {
+    display: none;
+  }
+
+  *,
+  *::before,
+  *::after {
     box-sizing: border-box;
-    display: inline-flex;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    inline-size: 1.15em;
-    block-size: 1.15em;
-    margin: 0;
-    color: inherit;
-    line-height: 0;
-    vertical-align: middle;
+  }
 
-    &[hidden] {
-      display: none;
-    }
+  &[data-name]:not(:has(> svg)) {
+    background-color: currentColor;
+    mask-image: linear-gradient(transparent, transparent);
+    mask-position: center;
+    mask-size: contain;
+    mask-repeat: no-repeat;
 
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
+    @media (forced-colors: active) {
+      /* 마스크의 배경이 강제 색상 모드에서 투명해지지 않도록 합니다. */
+      forced-color-adjust: none;
+      background-color: CanvasText;
 
-    &[data-name]:not(:has(> svg)) {
-      background-color: currentColor;
-      mask-image: linear-gradient(transparent, transparent);
-      mask-position: center;
-      mask-size: contain;
-      mask-repeat: no-repeat;
-
-      @media (forced-colors: active) {
-        /* 마스크의 배경이 강제 색상 모드에서 투명해지지 않도록 합니다. */
-        forced-color-adjust: none;
-        background-color: CanvasText;
-
-        @supports (forced-color-adjust: preserve-parent-color) {
-          forced-color-adjust: preserve-parent-color;
-          background-color: currentColor;
-        }
+      @supports (forced-color-adjust: preserve-parent-color) {
+        forced-color-adjust: preserve-parent-color;
+        background-color: currentColor;
       }
     }
+  }
 
-    &[data-icon-library][data-name]:has(> svg) {
-      mask-image: none;
-    }
+  &[data-icon-library][data-name]:has(> svg) {
+    mask-image: none;
+  }
 
-    &[data-color="primary"] {
-      color: var(--color-primary-fg);
-    }
+  &[data-color="primary"] {
+    color: var(--color-primary-fg);
+  }
 
-    &[data-color="brand"] {
-      color: var(--color-brand-fg);
-    }
+  &[data-color="brand"] {
+    color: var(--color-brand-fg);
+  }
 
-    &[data-color="secondary"] {
-      color: var(--color-secondary-fg);
-    }
+  &[data-color="secondary"] {
+    color: var(--color-secondary-fg);
+  }
 
-    &[data-color="neutral"] {
-      color: var(--color-neutral-fg);
-    }
+  &[data-color="neutral"] {
+    color: var(--color-neutral-fg);
+  }
 
-    &[data-color="inverse"] {
-      color: var(--color-inverse-fg);
-    }
+  &[data-color="inverse"] {
+    color: var(--color-inverse-fg);
+  }
 
-    &[data-color="positive"] {
-      color: var(--color-positive-fg);
-    }
+  &[data-color="positive"] {
+    color: var(--color-positive-fg);
+  }
 
-    &[data-color="negative"] {
-      color: var(--color-negative-fg);
-    }
+  &[data-color="negative"] {
+    color: var(--color-negative-fg);
+  }
 
-    &[data-color="warning"] {
-      color: var(--color-warning-fg);
-    }
+  &[data-color="warning"] {
+    color: var(--color-warning-fg);
+  }
 
-    &[data-color="informative"] {
-      color: var(--color-informative-fg);
-    }
+  &[data-color="informative"] {
+    color: var(--color-informative-fg);
+  }
 
-    &[data-mirror]:dir(rtl) {
-      transform: scaleX(-1);
-    }
+  &[data-mirror]:dir(rtl) {
+    transform: scaleX(-1);
+  }
 
-    > svg {
-      display: block;
-      inline-size: 100%;
-      block-size: 100%;
-      max-inline-size: 100%;
-    }
+  > svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    max-inline-size: 100%;
+  }
 
-    &[data-size="2xs"],
-    &[data-size="xs"] {
-      inline-size: var(--el-size-t4);
-      block-size: var(--el-size-t4);
-    }
+  &[data-size="2xs"],
+  &[data-size="xs"] {
+    inline-size: var(--el-size-t4);
+    block-size: var(--el-size-t4);
+  }
 
-    &[data-size="sm"] {
-      inline-size: calc(var(--el-size-t4) + var(--space-50));
-      block-size: calc(var(--el-size-t4) + var(--space-50));
-    }
+  &[data-size="sm"] {
+    inline-size: calc(var(--el-size-t4) + var(--space-50));
+    block-size: calc(var(--el-size-t4) + var(--space-50));
+  }
 
-    &[data-size="md"] {
-      inline-size: var(--el-size-s1);
-      block-size: var(--el-size-s1);
-    }
+  &[data-size="md"] {
+    inline-size: var(--el-size-s1);
+    block-size: var(--el-size-s1);
+  }
 
-    &[data-size="lg"],
-    &[data-size="xl"] {
-      inline-size: var(--el-size-s2);
-      block-size: var(--el-size-s2);
-    }
+  &[data-size="lg"],
+  &[data-size="xl"] {
+    inline-size: var(--el-size-s2);
+    block-size: var(--el-size-s2);
   }
 }

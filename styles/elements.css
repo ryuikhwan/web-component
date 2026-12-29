@@ -1,0 +1,67 @@
+@layer uix.base {
+  :where(h1) {
+    font: var(--typo-display-lg);
+  }
+  :where(h2) {
+    font: var(--typo-display-md);
+  }
+  :where(h3) {
+    font: var(--typo-heading-lg);
+  }
+  :where(h4) {
+    font: var(--typo-heading-md);
+  }
+  :where(h5) {
+    font: var(--typo-heading-sm);
+  }
+  :where(h6) {
+    font: var(--typo-label-md);
+  }
+  :where(p) {
+    font: var(--typo-body-sm);
+  }
+  :where(strong, b) {
+    font-weight: var(--font-weight-bold);
+  }
+  :where(small) {
+    font-size: var(--font-size-xs);
+  }
+
+  :where(a[href]) {
+    color: var(--color-primary-fg);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  :where(ul, ol) {
+    padding-inline-start: var(--space-600);
+  }
+
+  :where(blockquote) {
+    padding-inline-start: var(--space-400);
+    border-inline-start: var(--stroke-width-md) solid var(--color-stroke-subtle);
+  }
+
+  :where(code, pre) {
+    font-family: ui-monospace, monospace;
+  }
+
+  :where(pre) {
+    overflow: auto;
+    tab-size: 2;
+  }
+
+  :where(hr) {
+    border: 0;
+    border-block-start: var(--stroke-width-sm) solid var(--color-stroke-subtle);
+  }
+
+  :where(table) {
+    border-collapse: collapse;
+  }
+  :where(th, td) {
+    text-align: start;
+    padding: var(--space-200);
+    border-block-end: var(--stroke-width-sm) solid var(--color-stroke-subtle);
+  }
+}

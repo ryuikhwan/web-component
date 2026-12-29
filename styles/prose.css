@@ -1,0 +1,36 @@
+@layer uix.base {
+  /* 문서의 직접 자식만 다뤄 중첩한 메뉴와 폼의 배치를 유지합니다. */
+  :where(.uix-prose) {
+    > :where(h1, h2, h3, h4, h5, h6, p, ul, ol, pre, blockquote, hr, table, figure):not(:where(.uix-not-prose)) {
+      margin-block: 0;
+
+      &:not(:first-child) {
+        margin-block-start: var(--space-400);
+      }
+    }
+
+    > :where(h1, h2, h3, h4, h5, h6):not(:first-child, .uix-not-prose) {
+      margin-block-start: var(--space-800);
+    }
+
+    > :where(h1, h2, h3, h4, h5, h6) + :where(p, ul, ol, pre, blockquote, table, figure):not(.uix-not-prose) {
+      margin-block-start: var(--space-300);
+    }
+
+    > :where(p, ul, ol, blockquote):not(.uix-not-prose) {
+      line-height: var(--line-height-relaxed);
+      overflow-wrap: anywhere;
+    }
+
+    > :where(ul, ol):not(.uix-not-prose) > li + li:not(.uix-not-prose) {
+      margin-block-start: var(--space-200);
+    }
+
+    > :where(pre, blockquote):not(.uix-not-prose) {
+      padding: var(--space-400);
+      background-color: var(--color-surface-recessed);
+      border-radius: var(--radius-md);
+      overflow: auto;
+    }
+  }
+}

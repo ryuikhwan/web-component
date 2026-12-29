@@ -4,10 +4,10 @@
 
 ## 연결과 사용
 
-공통 스타일은 `styles/token.css`, `styles/base.css`, `styles/color-semantic.css`, `styles/theme.css` 순서로 연결합니다. 그다음 `components/icon/icon.css` 또는 `components/component.css`와 해당 라이브러리의 매핑 CSS를 연결합니다. 매핑이 참조하는 SVG 폴더의 상대 경로를 유지하세요. 표시용 JS나 초기화는 필요 없습니다.
+공통 디자인 토큰은 `styles/foundation.css`로 연결합니다. 전역 스타일도 사용하려면 대신 `styles/global.css`를 연결합니다. 그다음 `components/icon/icon.css` 또는 `components/component.css`와 해당 라이브러리의 매핑 CSS를 연결합니다. 매핑이 참조하는 SVG 폴더의 상대 경로를 유지하세요. 표시용 JS나 초기화는 필요 없습니다.
 
 ```html
-<span class="el-icon" data-icon-library="origin" data-name="search-line" aria-hidden="true"></span>
+<span class="uix-icon" data-icon-library="origin" data-name="search-line" aria-hidden="true"></span>
 ```
 
 - `data-icon-library`는 등록 키입니다.

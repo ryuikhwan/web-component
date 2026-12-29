@@ -2,15 +2,15 @@
   <h1 class="docs-content__title">Tooltip</h1>
   <p class="docs-desc">버튼이나 링크를 가리키거나 키보드로 초점을 옮겼을 때 짧은 설명을 보여줍니다. 필수 정보는 본문에도 표시하세요.</p>
 </hgroup>
-<p class="docs-note">공통 스타일 다음에 <code class="docs-code">components/component.css</code>와 <code class="docs-code">components/component.js</code>를 한 번 연결합니다. 닫기 아이콘은 라이브러리의 선택 CSS를 연결하세요. 트리거와 설명은 <code class="docs-code">.el-tooltip</code>의 바로 아래에 둡니다. Dropdown 버튼에 설명을 붙일 때는 <code class="docs-code">.el-dropdown</code>을 바로 아래에 둡니다.</p>
+<p class="docs-note"><code class="docs-code">styles/foundation.css</code> 또는 <code class="docs-code">styles/global.css</code> 다음에 <code class="docs-code">components/component.css</code>와 <code class="docs-code">components/component.js</code>를 한 번 연결합니다. 닫기 아이콘은 라이브러리의 선택 CSS를 연결하세요. 트리거와 설명은 <code class="docs-code">.uix-tooltip</code>의 바로 아래에 둡니다. Dropdown 버튼에 설명을 붙일 때는 <code class="docs-code">.uix-dropdown</code>을 바로 아래에 둡니다.</p>
 
 <div class="docs-block">
   <h2 class="docs-heading" id="usage">사용법과 속성</h2>
   <dl class="docs-options">
     <dt class="docs-options__term"><code class="docs-code">data-trigger</code></dt>
-    <dd class="docs-options__desc"><code class="docs-code">hover<span class="el-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code> · <code class="docs-code">click</code></dd>
+    <dd class="docs-options__desc"><code class="docs-code">hover<span class="uix-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code> · <code class="docs-code">click</code></dd>
     <dt class="docs-options__term"><code class="docs-code">data-position</code></dt>
-    <dd class="docs-options__desc"><code class="docs-code">top<span class="el-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code> · <code class="docs-code">bottom</code> · <code class="docs-code">left</code> · <code class="docs-code">right</code> · <code class="docs-code">start</code> · <code class="docs-code">end</code></dd>
+    <dd class="docs-options__desc"><code class="docs-code">top<span class="uix-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code> · <code class="docs-code">bottom</code> · <code class="docs-code">left</code> · <code class="docs-code">right</code> · <code class="docs-code">start</code> · <code class="docs-code">end</code></dd>
     <dt class="docs-options__term"><code class="docs-code">data-arrow</code></dt>
     <dd class="docs-options__desc">속성이 있으면 말풍선 화살표를 표시합니다. 숨기려면 제거하세요.</dd>
     <dt class="docs-options__term"><code class="docs-code">data-size</code></dt>
@@ -21,7 +21,7 @@
       <code class="docs-code">brand</code>
       <code class="docs-code">secondary</code>
       <code class="docs-code">neutral</code>
-      <code class="docs-code">inverse<span class="el-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code>
+      <code class="docs-code">inverse<span class="uix-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code>
       <code class="docs-code">positive</code>
       <code class="docs-code">negative</code>
       <code class="docs-code">warning</code>
@@ -33,8 +33,8 @@
 <div class="docs-block">
   <h2 class="docs-heading" id="basic-usage">기본 사용</h2>
   <p class="docs-desc">포인터를 올리거나 <code class="docs-code">Tab</code>으로 이동하세요. 설명으로 포인터를 옮겨도 열린 상태가 유지됩니다. <code class="docs-code">Escape</code>로 닫습니다.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-tooltip"&gt;
-  &lt;button type="button" class="el-button" data-variant="outline"&gt;&lt;span class="label"&gt;임시 저장&lt;/span&gt;&lt;/button&gt;
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-tooltip"&gt;
+  &lt;button type="button" class="uix-button" data-variant="outline"&gt;&lt;span class="label"&gt;임시 저장&lt;/span&gt;&lt;/button&gt;
   &lt;div class="content" popover="hint" role="tooltip"&gt;현재 기기에만 저장됩니다.&lt;/div&gt;
 &lt;/div&gt;</code></pre></article>
 </div>
@@ -42,20 +42,20 @@
 <div class="docs-block">
   <h2 class="docs-heading" id="position">위치와 화살표</h2>
   <p class="docs-desc">원하는 위치를 지정합니다. 브라우저의 앵커 위치 지정 지원 여부와 남은 공간에 따라 실제 위치가 달라질 수 있습니다.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-tooltip" data-position="top" data-size="sm" data-arrow&gt;
-  &lt;button type="button" class="el-button" data-variant="outline"&gt;&lt;span class="label"&gt;위&lt;/span&gt;&lt;/button&gt;
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-tooltip" data-position="top" data-size="sm" data-arrow&gt;
+  &lt;button type="button" class="uix-button" data-variant="outline"&gt;&lt;span class="label"&gt;위&lt;/span&gt;&lt;/button&gt;
   &lt;div class="content" popover="hint" role="tooltip"&gt;새 창에서 열립니다.&lt;/div&gt;
 &lt;/div&gt;
-&lt;div class="el-tooltip" data-position="bottom" data-size="sm" data-arrow&gt;
-  &lt;button type="button" class="el-button" data-variant="outline"&gt;&lt;span class="label"&gt;아래&lt;/span&gt;&lt;/button&gt;
+&lt;div class="uix-tooltip" data-position="bottom" data-size="sm" data-arrow&gt;
+  &lt;button type="button" class="uix-button" data-variant="outline"&gt;&lt;span class="label"&gt;아래&lt;/span&gt;&lt;/button&gt;
   &lt;div class="content" popover="hint" role="tooltip"&gt;새 창에서 열립니다.&lt;/div&gt;
 &lt;/div&gt;
-&lt;div class="el-tooltip" data-position="left" data-size="sm" data-arrow&gt;
-  &lt;button type="button" class="el-button" data-variant="outline"&gt;&lt;span class="label"&gt;왼쪽&lt;/span&gt;&lt;/button&gt;
+&lt;div class="uix-tooltip" data-position="left" data-size="sm" data-arrow&gt;
+  &lt;button type="button" class="uix-button" data-variant="outline"&gt;&lt;span class="label"&gt;왼쪽&lt;/span&gt;&lt;/button&gt;
   &lt;div class="content" popover="hint" role="tooltip"&gt;새 창에서 열립니다.&lt;/div&gt;
 &lt;/div&gt;
-&lt;div class="el-tooltip" data-position="right" data-size="sm" data-arrow&gt;
-  &lt;button type="button" class="el-button" data-variant="outline"&gt;&lt;span class="label"&gt;오른쪽&lt;/span&gt;&lt;/button&gt;
+&lt;div class="uix-tooltip" data-position="right" data-size="sm" data-arrow&gt;
+  &lt;button type="button" class="uix-button" data-variant="outline"&gt;&lt;span class="label"&gt;오른쪽&lt;/span&gt;&lt;/button&gt;
   &lt;div class="content" popover="hint" role="tooltip"&gt;새 창에서 열립니다.&lt;/div&gt;
 &lt;/div&gt;</code></pre></article>
 </div>
@@ -63,53 +63,53 @@
 
 <div class="docs-block">
   <h2 class="docs-heading" id="color">Color</h2>
-  <p class="docs-desc"><code class="docs-code">data-color</code>는 <code class="docs-code">el-tooltip</code>에 지정합니다. 기본값은 <code class="docs-code">inverse</code>이며 배경과 화살표가 같은 색으로 바뀝니다. 버튼 색은 별도로 지정할 수 있습니다.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-tooltip" data-color="primary" data-arrow&gt;
-  &lt;button type="button" class="el-button" data-color="primary" data-variant="outline"&gt;&lt;span class="label"&gt;primary&lt;/span&gt;&lt;/button&gt;
+  <p class="docs-desc"><code class="docs-code">data-color</code>는 <code class="docs-code">uix-tooltip</code>에 지정합니다. 기본값은 <code class="docs-code">inverse</code>이며 배경과 화살표가 같은 색으로 바뀝니다. 버튼 색은 별도로 지정할 수 있습니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-tooltip" data-color="primary" data-arrow&gt;
+  &lt;button type="button" class="uix-button" data-color="primary" data-variant="outline"&gt;&lt;span class="label"&gt;primary&lt;/span&gt;&lt;/button&gt;
   &lt;div class="content" popover="hint" role="tooltip"&gt;primary 색상 안내&lt;/div&gt;
 &lt;/div&gt;
-&lt;div class="el-tooltip" data-color="brand" data-arrow&gt;
-  &lt;button type="button" class="el-button" data-color="brand" data-variant="outline"&gt;&lt;span class="label"&gt;brand&lt;/span&gt;&lt;/button&gt;
+&lt;div class="uix-tooltip" data-color="brand" data-arrow&gt;
+  &lt;button type="button" class="uix-button" data-color="brand" data-variant="outline"&gt;&lt;span class="label"&gt;brand&lt;/span&gt;&lt;/button&gt;
   &lt;div class="content" popover="hint" role="tooltip"&gt;brand 색상 안내&lt;/div&gt;
 &lt;/div&gt;
-&lt;div class="el-tooltip" data-color="secondary" data-arrow&gt;
-  &lt;button type="button" class="el-button" data-color="secondary" data-variant="outline"&gt;&lt;span class="label"&gt;secondary&lt;/span&gt;&lt;/button&gt;
+&lt;div class="uix-tooltip" data-color="secondary" data-arrow&gt;
+  &lt;button type="button" class="uix-button" data-color="secondary" data-variant="outline"&gt;&lt;span class="label"&gt;secondary&lt;/span&gt;&lt;/button&gt;
   &lt;div class="content" popover="hint" role="tooltip"&gt;secondary 색상 안내&lt;/div&gt;
 &lt;/div&gt;
-&lt;div class="el-tooltip" data-color="neutral" data-arrow&gt;
-  &lt;button type="button" class="el-button" data-color="neutral" data-variant="outline"&gt;&lt;span class="label"&gt;neutral&lt;/span&gt;&lt;/button&gt;
+&lt;div class="uix-tooltip" data-color="neutral" data-arrow&gt;
+  &lt;button type="button" class="uix-button" data-color="neutral" data-variant="outline"&gt;&lt;span class="label"&gt;neutral&lt;/span&gt;&lt;/button&gt;
   &lt;div class="content" popover="hint" role="tooltip"&gt;neutral 색상 안내&lt;/div&gt;
 &lt;/div&gt;
-&lt;div class="el-tooltip" data-color="inverse" data-arrow&gt;
-  &lt;button type="button" class="el-button" data-color="inverse" data-variant="outline"&gt;&lt;span class="label"&gt;inverse&lt;/span&gt;&lt;/button&gt;
+&lt;div class="uix-tooltip" data-color="inverse" data-arrow&gt;
+  &lt;button type="button" class="uix-button" data-color="inverse" data-variant="outline"&gt;&lt;span class="label"&gt;inverse&lt;/span&gt;&lt;/button&gt;
   &lt;div class="content" popover="hint" role="tooltip"&gt;inverse 색상 안내&lt;/div&gt;
 &lt;/div&gt;
-&lt;div class="el-tooltip" data-color="positive" data-arrow&gt;
-  &lt;button type="button" class="el-button" data-color="positive" data-variant="outline"&gt;&lt;span class="label"&gt;positive&lt;/span&gt;&lt;/button&gt;
+&lt;div class="uix-tooltip" data-color="positive" data-arrow&gt;
+  &lt;button type="button" class="uix-button" data-color="positive" data-variant="outline"&gt;&lt;span class="label"&gt;positive&lt;/span&gt;&lt;/button&gt;
   &lt;div class="content" popover="hint" role="tooltip"&gt;positive 색상 안내&lt;/div&gt;
 &lt;/div&gt;
-&lt;div class="el-tooltip" data-color="negative" data-arrow&gt;
-  &lt;button type="button" class="el-button" data-color="negative" data-variant="outline"&gt;&lt;span class="label"&gt;negative&lt;/span&gt;&lt;/button&gt;
+&lt;div class="uix-tooltip" data-color="negative" data-arrow&gt;
+  &lt;button type="button" class="uix-button" data-color="negative" data-variant="outline"&gt;&lt;span class="label"&gt;negative&lt;/span&gt;&lt;/button&gt;
   &lt;div class="content" popover="hint" role="tooltip"&gt;negative 색상 안내&lt;/div&gt;
 &lt;/div&gt;
-&lt;div class="el-tooltip" data-color="warning" data-arrow&gt;
-  &lt;button type="button" class="el-button" data-color="warning" data-variant="outline"&gt;&lt;span class="label"&gt;warning&lt;/span&gt;&lt;/button&gt;
+&lt;div class="uix-tooltip" data-color="warning" data-arrow&gt;
+  &lt;button type="button" class="uix-button" data-color="warning" data-variant="outline"&gt;&lt;span class="label"&gt;warning&lt;/span&gt;&lt;/button&gt;
   &lt;div class="content" popover="hint" role="tooltip"&gt;warning 색상 안내&lt;/div&gt;
 &lt;/div&gt;
-&lt;div class="el-tooltip" data-color="informative" data-arrow&gt;
-  &lt;button type="button" class="el-button" data-color="informative" data-variant="outline"&gt;&lt;span class="label"&gt;informative&lt;/span&gt;&lt;/button&gt;
+&lt;div class="uix-tooltip" data-color="informative" data-arrow&gt;
+  &lt;button type="button" class="uix-button" data-color="informative" data-variant="outline"&gt;&lt;span class="label"&gt;informative&lt;/span&gt;&lt;/button&gt;
   &lt;div class="content" popover="hint" role="tooltip"&gt;informative 색상 안내&lt;/div&gt;
 &lt;/div&gt;</code></pre></article>
 </div>
 <div class="docs-block">
   <h2 class="docs-heading" id="click">클릭으로 여는 도움말</h2>
   <p class="docs-desc">터치 화면이거나 닫기 버튼이 필요하면 클릭형 팝오버를 사용하세요. 설명은 <code class="docs-code">.body</code>, 닫기 버튼은 <code class="docs-code">.close</code>에 둡니다. 이 모드에는 <code class="docs-code">role="tooltip"</code>을 사용하지 않습니다. 모듈이 패널을 <code class="docs-code">dialog</code>로 연결하고, 이름이 없으면 트리거 이름을 사용합니다.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-tooltip" data-trigger="click" data-position="bottom" data-arrow&gt;
-  &lt;button class="el-button" type="button"&gt;&lt;span class="label"&gt;배송 안내&lt;/span&gt;&lt;/button&gt;
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-tooltip" data-trigger="click" data-position="bottom" data-arrow&gt;
+  &lt;button class="uix-button" type="button"&gt;&lt;span class="label"&gt;배송 안내&lt;/span&gt;&lt;/button&gt;
   &lt;div class="content" popover="auto"&gt;
     &lt;div class="body"&gt;영업일 기준 2~3일 내에 도착합니다.&lt;/div&gt;
     &lt;button type="button" class="close" aria-label="닫기"&gt;
-      &lt;span class="el-icon" data-icon-library="origin" data-name="close-line" data-size="xs" aria-hidden="true"&gt;&lt;/span&gt;
+      &lt;span class="uix-icon" data-icon-library="origin" data-name="close-line" data-size="xs" aria-hidden="true"&gt;&lt;/span&gt;
     &lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre></article>
@@ -118,18 +118,18 @@
 <div class="docs-block">
   <h2 class="docs-heading" id="rtl">RTL</h2>
   <p class="docs-desc">화면 기준 좌우는 <code class="docs-code">left</code>, <code class="docs-code">right</code>로 지정합니다. 글 방향을 따르는 <code class="docs-code">start</code>와 <code class="docs-code">end</code>는 RTL에서 각각 오른쪽과 왼쪽을 우선합니다. 공간이 부족하면 실제 표시 위치가 바뀔 수 있습니다.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-tooltip" dir="rtl" lang="ar" data-position="start" data-arrow&gt;
-  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;البداية&lt;/span&gt;&lt;/button&gt;
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-tooltip" dir="rtl" lang="ar" data-position="start" data-arrow&gt;
+  &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;البداية&lt;/span&gt;&lt;/button&gt;
   &lt;div class="content" popover="hint" role="tooltip"&gt;على اليمين أولاً&lt;/div&gt;
 &lt;/div&gt;
-&lt;div class="el-tooltip" dir="rtl" lang="ar" data-position="end" data-arrow&gt;
-  &lt;button type="button" class="el-button"&gt;&lt;span class="label"&gt;النهاية&lt;/span&gt;&lt;/button&gt;
+&lt;div class="uix-tooltip" dir="rtl" lang="ar" data-position="end" data-arrow&gt;
+  &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;النهاية&lt;/span&gt;&lt;/button&gt;
   &lt;div class="content" popover="hint" role="tooltip"&gt;على اليسار أولاً&lt;/div&gt;
 &lt;/div&gt;</code></pre></article>
 </div>
 
 <section class="docs-block docs-script">
-  <h2 class="docs-heading" id="script"><span class="el-icon" data-icon-library="origin" data-name="javascript-line" data-color="warning" data-size="xl" aria-hidden="true"></span>Script</h2>
+  <h2 class="docs-heading" id="script"><span class="uix-icon" data-icon-library="origin" data-name="javascript-line" data-color="warning" data-size="xl" aria-hidden="true"></span>Script</h2>
   <p class="docs-desc">문서마다 한 번만 연결합니다. 통합 <code class="docs-code">components/component.js</code>를 쓰고 있다면 아래 개별 파일은 생략하세요.</p>
   <pre><code>&lt;script type="module" src="components/tooltip/tooltip.js"&gt;&lt;/script&gt;</code></pre>
   <dl>
@@ -145,7 +145,7 @@
 </section>
 
 <section class="docs-block docs-accessibility">
-  <h2 class="docs-heading" id="accessibility"><span class="el-icon" data-icon-library="origin" data-name="accessibility-line" data-color="informative" data-size="xl" aria-hidden="true"></span>접근성 지침</h2>
+  <h2 class="docs-heading" id="accessibility"><span class="uix-icon" data-icon-library="origin" data-name="accessibility-line" data-color="informative" data-size="xl" aria-hidden="true"></span>접근성 지침</h2>
   <dl>
     <dt>설명 연결</dt>
     <dd>버튼 자체에 동작을 알 수 있는 이름을 제공하세요. 호버형은 <code class="docs-code">aria-describedby</code>로 추가 설명을 연결합니다. Dropdown 버튼에도 연결할 수 있고, 메뉴가 열리면 설명은 닫힙니다. 클릭형 패널은 대화상자로 읽히며, 이름을 직접 주려면 <code class="docs-code">aria-label</code>을 지정하세요. 필수 안내는 본문에도 표시하고 링크나 버튼은 호버형 설명 안에 넣지 마세요.</dd>

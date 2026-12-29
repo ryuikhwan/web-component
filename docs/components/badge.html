@@ -2,7 +2,7 @@
   <h1 class="docs-content__title">Badge</h1>
   <p class="docs-desc">상태, 분류, 수량을 짧게 표시합니다. 배지 자체에는 클릭이나 선택 동작이 없습니다.</p>
 </hgroup>
-<p class="docs-note">공통 스타일 다음에 <code class="docs-code">components/badge/badge.css</code> 또는 통합 <code class="docs-code">components/component.css</code>를 연결합니다. 초기화와 별도 JS는 필요 없습니다.</p>
+<p class="docs-note"><code class="docs-code">styles/foundation.css</code> 또는 <code class="docs-code">styles/global.css</code> 다음에 <code class="docs-code">components/badge/badge.css</code> 또는 통합 <code class="docs-code">components/component.css</code>를 연결합니다. 초기화와 별도 JS는 필요 없습니다.</p>
 
 <div class="docs-block">
   <h2 class="docs-heading" id="usage">사용법과 속성</h2>
@@ -10,14 +10,14 @@
   <dl class="docs-options">
     <dt class="docs-options__term"><code class="docs-code">data-type</code></dt>
     <dd class="docs-options__desc">
-      <code class="docs-code">label<span class="el-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code>
+      <code class="docs-code">label<span class="uix-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code>
       <code class="docs-code">count</code>
       <code class="docs-code">dot</code>
       <p>라벨은 <code class="docs-code">soft</code>와 <code class="docs-code">rounded</code>, 수량은 <code class="docs-code">solid</code>와 <code class="docs-code">pill</code>이 기본입니다. 상태 점은 <code class="docs-code">solid</code>가 기본이며 항상 원형입니다.</p>
     </dd>
     <dt class="docs-options__term"><code class="docs-code">data-variant</code></dt>
     <dd class="docs-options__desc">
-      <code class="docs-code">soft<span class="el-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code>
+      <code class="docs-code">soft<span class="uix-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code>
       <code class="docs-code">solid</code>
       <code class="docs-code">outline</code>
       <code class="docs-code">text</code>
@@ -27,7 +27,7 @@
       <code class="docs-code">primary</code>
       <code class="docs-code">brand</code>
       <code class="docs-code">secondary</code>
-      <code class="docs-code">neutral<span class="el-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code>
+      <code class="docs-code">neutral<span class="uix-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code>
       <code class="docs-code">inverse</code>
       <code class="docs-code">positive</code>
       <code class="docs-code">negative</code>
@@ -36,7 +36,7 @@
     </dd>
     <dt class="docs-options__term"><code class="docs-code">data-shape</code></dt>
     <dd class="docs-options__desc">
-      <code class="docs-code">rounded<span class="el-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code>
+      <code class="docs-code">rounded<span class="uix-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code>
       <code class="docs-code">pill</code>
     </dd>
     <dt class="docs-options__term"><code class="docs-code">data-size</code></dt>
@@ -44,7 +44,7 @@
       <code class="docs-code">2xs</code>
       <code class="docs-code">xs</code>
       <code class="docs-code">sm</code>
-      <code class="docs-code">md<span class="el-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code>
+      <code class="docs-code">md<span class="uix-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code>
       <code class="docs-code">lg</code>
       <code class="docs-code">xl</code>
     </dd>
@@ -62,116 +62,116 @@
 <div class="docs-block">
   <h2 class="docs-heading" id="basic-usage">기본 사용</h2>
   <p class="docs-desc">기본 라벨은 <code class="docs-code">neutral</code> 색상과 <code class="docs-code">soft</code> 배경, <code class="docs-code">rounded</code> 모서리를 사용합니다. 짧은 문구로 상태를 명확히 알려 주세요.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="el-badge"&gt;검토 중&lt;/span&gt;
-&lt;span class="el-badge" data-color="positive" data-shape="pill"&gt;완료&lt;/span&gt;
-&lt;span class="el-badge" data-dot data-variant="text" data-color="positive"&gt;온라인&lt;/span&gt;</code></pre></article>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="uix-badge"&gt;검토 중&lt;/span&gt;
+&lt;span class="uix-badge" data-color="positive" data-shape="pill"&gt;완료&lt;/span&gt;
+&lt;span class="uix-badge" data-dot data-variant="text" data-color="positive"&gt;온라인&lt;/span&gt;</code></pre></article>
 </div>
 
 <div class="docs-block">
   <h2 class="docs-heading" id="type">Type</h2>
   <p class="docs-desc"><code class="docs-code">count</code>는 <code class="docs-code">solid</code>와 <code class="docs-code">pill</code>이 기본이며 자릿수에 따라 너비가 늘어납니다. <code class="docs-code">dot</code>은 빈 요소로 작성하고 점만 의미를 전달할 때는 접근 가능한 이름을 제공하세요.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="el-badge" data-color="primary"&gt;진행 중&lt;/span&gt;
-&lt;span class="el-badge" data-type="count" data-color="negative"&gt;12&lt;/span&gt;
-&lt;span class="el-badge" data-type="count" data-color="negative"&gt;99+&lt;/span&gt;
-&lt;span class="el-badge" data-type="dot" data-color="positive" role="img" aria-label="온라인"&gt;&lt;/span&gt;</code></pre></article>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="uix-badge" data-color="primary"&gt;진행 중&lt;/span&gt;
+&lt;span class="uix-badge" data-type="count" data-color="negative"&gt;12&lt;/span&gt;
+&lt;span class="uix-badge" data-type="count" data-color="negative"&gt;99+&lt;/span&gt;
+&lt;span class="uix-badge" data-type="dot" data-color="positive" role="img" aria-label="온라인"&gt;&lt;/span&gt;</code></pre></article>
 </div>
 
 <div class="docs-block">
   <h2 class="docs-heading" id="variant">Variant</h2>
   <p class="docs-desc">배경과 윤곽선으로 강조 정도를 정합니다. <code class="docs-code">text</code>는 좌우 여백을 제거합니다.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="el-badge" data-variant="soft" data-color="primary"&gt;soft&lt;/span&gt;
-&lt;span class="el-badge" data-variant="solid" data-color="primary"&gt;solid&lt;/span&gt;
-&lt;span class="el-badge" data-variant="outline" data-color="primary"&gt;outline&lt;/span&gt;
-&lt;span class="el-badge" data-variant="text" data-color="primary"&gt;text&lt;/span&gt;</code></pre></article>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="uix-badge" data-variant="soft" data-color="primary"&gt;soft&lt;/span&gt;
+&lt;span class="uix-badge" data-variant="solid" data-color="primary"&gt;solid&lt;/span&gt;
+&lt;span class="uix-badge" data-variant="outline" data-color="primary"&gt;outline&lt;/span&gt;
+&lt;span class="uix-badge" data-variant="text" data-color="primary"&gt;text&lt;/span&gt;</code></pre></article>
 </div>
 
 <div class="docs-block">
   <h2 class="docs-heading" id="color">Color</h2>
   <p class="docs-desc">색으로만 의미를 전달하지 않도록 상태 문구를 함께 표시하세요. 각 색은 <code class="docs-code">soft</code>, <code class="docs-code">solid</code>, <code class="docs-code">outline</code>, <code class="docs-code">text</code>에 적용합니다.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="el-badge" data-color="primary"&gt;primary&lt;/span&gt;
-&lt;span class="el-badge" data-color="brand"&gt;brand&lt;/span&gt;
-&lt;span class="el-badge" data-color="secondary"&gt;secondary&lt;/span&gt;
-&lt;span class="el-badge" data-color="neutral"&gt;neutral&lt;/span&gt;
-&lt;span class="el-badge" data-color="inverse"&gt;inverse&lt;/span&gt;
-&lt;span class="el-badge" data-color="positive"&gt;positive&lt;/span&gt;
-&lt;span class="el-badge" data-color="negative"&gt;negative&lt;/span&gt;
-&lt;span class="el-badge" data-color="warning"&gt;warning&lt;/span&gt;
-&lt;span class="el-badge" data-color="informative"&gt;informative&lt;/span&gt;
+  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="uix-badge" data-color="primary"&gt;primary&lt;/span&gt;
+&lt;span class="uix-badge" data-color="brand"&gt;brand&lt;/span&gt;
+&lt;span class="uix-badge" data-color="secondary"&gt;secondary&lt;/span&gt;
+&lt;span class="uix-badge" data-color="neutral"&gt;neutral&lt;/span&gt;
+&lt;span class="uix-badge" data-color="inverse"&gt;inverse&lt;/span&gt;
+&lt;span class="uix-badge" data-color="positive"&gt;positive&lt;/span&gt;
+&lt;span class="uix-badge" data-color="negative"&gt;negative&lt;/span&gt;
+&lt;span class="uix-badge" data-color="warning"&gt;warning&lt;/span&gt;
+&lt;span class="uix-badge" data-color="informative"&gt;informative&lt;/span&gt;
 &lt;br&gt;
-&lt;span class="el-badge" data-variant="solid" data-color="primary"&gt;primary&lt;/span&gt;
-&lt;span class="el-badge" data-variant="solid" data-color="brand"&gt;brand&lt;/span&gt;
-&lt;span class="el-badge" data-variant="solid" data-color="secondary"&gt;secondary&lt;/span&gt;
-&lt;span class="el-badge" data-variant="solid" data-color="neutral"&gt;neutral&lt;/span&gt;
-&lt;span class="el-badge" data-variant="solid" data-color="inverse"&gt;inverse&lt;/span&gt;
-&lt;span class="el-badge" data-variant="solid" data-color="positive"&gt;positive&lt;/span&gt;
-&lt;span class="el-badge" data-variant="solid" data-color="negative"&gt;negative&lt;/span&gt;
-&lt;span class="el-badge" data-variant="solid" data-color="warning"&gt;warning&lt;/span&gt;
-&lt;span class="el-badge" data-variant="solid" data-color="informative"&gt;informative&lt;/span&gt;
+&lt;span class="uix-badge" data-variant="solid" data-color="primary"&gt;primary&lt;/span&gt;
+&lt;span class="uix-badge" data-variant="solid" data-color="brand"&gt;brand&lt;/span&gt;
+&lt;span class="uix-badge" data-variant="solid" data-color="secondary"&gt;secondary&lt;/span&gt;
+&lt;span class="uix-badge" data-variant="solid" data-color="neutral"&gt;neutral&lt;/span&gt;
+&lt;span class="uix-badge" data-variant="solid" data-color="inverse"&gt;inverse&lt;/span&gt;
+&lt;span class="uix-badge" data-variant="solid" data-color="positive"&gt;positive&lt;/span&gt;
+&lt;span class="uix-badge" data-variant="solid" data-color="negative"&gt;negative&lt;/span&gt;
+&lt;span class="uix-badge" data-variant="solid" data-color="warning"&gt;warning&lt;/span&gt;
+&lt;span class="uix-badge" data-variant="solid" data-color="informative"&gt;informative&lt;/span&gt;
 &lt;br&gt;
-&lt;span class="el-badge" data-variant="outline" data-color="primary"&gt;primary&lt;/span&gt;
-&lt;span class="el-badge" data-variant="outline" data-color="brand"&gt;brand&lt;/span&gt;
-&lt;span class="el-badge" data-variant="outline" data-color="secondary"&gt;secondary&lt;/span&gt;
-&lt;span class="el-badge" data-variant="outline" data-color="neutral"&gt;neutral&lt;/span&gt;
-&lt;span class="el-badge" data-variant="outline" data-color="inverse"&gt;inverse&lt;/span&gt;
-&lt;span class="el-badge" data-variant="outline" data-color="positive"&gt;positive&lt;/span&gt;
-&lt;span class="el-badge" data-variant="outline" data-color="negative"&gt;negative&lt;/span&gt;
-&lt;span class="el-badge" data-variant="outline" data-color="warning"&gt;warning&lt;/span&gt;
-&lt;span class="el-badge" data-variant="outline" data-color="informative"&gt;informative&lt;/span&gt;
+&lt;span class="uix-badge" data-variant="outline" data-color="primary"&gt;primary&lt;/span&gt;
+&lt;span class="uix-badge" data-variant="outline" data-color="brand"&gt;brand&lt;/span&gt;
+&lt;span class="uix-badge" data-variant="outline" data-color="secondary"&gt;secondary&lt;/span&gt;
+&lt;span class="uix-badge" data-variant="outline" data-color="neutral"&gt;neutral&lt;/span&gt;
+&lt;span class="uix-badge" data-variant="outline" data-color="inverse"&gt;inverse&lt;/span&gt;
+&lt;span class="uix-badge" data-variant="outline" data-color="positive"&gt;positive&lt;/span&gt;
+&lt;span class="uix-badge" data-variant="outline" data-color="negative"&gt;negative&lt;/span&gt;
+&lt;span class="uix-badge" data-variant="outline" data-color="warning"&gt;warning&lt;/span&gt;
+&lt;span class="uix-badge" data-variant="outline" data-color="informative"&gt;informative&lt;/span&gt;
 &lt;br&gt;
-&lt;span class="el-badge" data-variant="text" data-color="primary"&gt;primary&lt;/span&gt;
-&lt;span class="el-badge" data-variant="text" data-color="brand"&gt;brand&lt;/span&gt;
-&lt;span class="el-badge" data-variant="text" data-color="secondary"&gt;secondary&lt;/span&gt;
-&lt;span class="el-badge" data-variant="text" data-color="neutral"&gt;neutral&lt;/span&gt;
-&lt;span class="el-badge" data-variant="text" data-color="inverse"&gt;inverse&lt;/span&gt;
-&lt;span class="el-badge" data-variant="text" data-color="positive"&gt;positive&lt;/span&gt;
-&lt;span class="el-badge" data-variant="text" data-color="negative"&gt;negative&lt;/span&gt;
-&lt;span class="el-badge" data-variant="text" data-color="warning"&gt;warning&lt;/span&gt;
-&lt;span class="el-badge" data-variant="text" data-color="informative"&gt;informative&lt;/span&gt;</code></pre></article>
+&lt;span class="uix-badge" data-variant="text" data-color="primary"&gt;primary&lt;/span&gt;
+&lt;span class="uix-badge" data-variant="text" data-color="brand"&gt;brand&lt;/span&gt;
+&lt;span class="uix-badge" data-variant="text" data-color="secondary"&gt;secondary&lt;/span&gt;
+&lt;span class="uix-badge" data-variant="text" data-color="neutral"&gt;neutral&lt;/span&gt;
+&lt;span class="uix-badge" data-variant="text" data-color="inverse"&gt;inverse&lt;/span&gt;
+&lt;span class="uix-badge" data-variant="text" data-color="positive"&gt;positive&lt;/span&gt;
+&lt;span class="uix-badge" data-variant="text" data-color="negative"&gt;negative&lt;/span&gt;
+&lt;span class="uix-badge" data-variant="text" data-color="warning"&gt;warning&lt;/span&gt;
+&lt;span class="uix-badge" data-variant="text" data-color="informative"&gt;informative&lt;/span&gt;</code></pre></article>
 </div>
 
 <div class="docs-block">
   <h2 class="docs-heading" id="size">Size</h2>
   <p class="docs-desc">기본 <code class="docs-code">md</code> 높이는 <code class="docs-code">20px</code>입니다. 최소 높이는 순서대로 <code class="docs-code">14px</code>, <code class="docs-code">16px</code>, <code class="docs-code">18px</code>, <code class="docs-code">20px</code>, <code class="docs-code">24px</code>, <code class="docs-code">28px</code>입니다.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="el-badge" data-size="2xs"&gt;2xs&lt;/span&gt;
-&lt;span class="el-badge" data-size="xs"&gt;xs&lt;/span&gt;
-&lt;span class="el-badge" data-size="sm"&gt;sm&lt;/span&gt;
-&lt;span class="el-badge" data-size="md"&gt;md&lt;/span&gt;
-&lt;span class="el-badge" data-size="lg"&gt;lg&lt;/span&gt;
-&lt;span class="el-badge" data-size="xl"&gt;xl&lt;/span&gt;</code></pre></article>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="uix-badge" data-size="2xs"&gt;2xs&lt;/span&gt;
+&lt;span class="uix-badge" data-size="xs"&gt;xs&lt;/span&gt;
+&lt;span class="uix-badge" data-size="sm"&gt;sm&lt;/span&gt;
+&lt;span class="uix-badge" data-size="md"&gt;md&lt;/span&gt;
+&lt;span class="uix-badge" data-size="lg"&gt;lg&lt;/span&gt;
+&lt;span class="uix-badge" data-size="xl"&gt;xl&lt;/span&gt;</code></pre></article>
 </div>
 
 <div class="docs-block">
   <h2 class="docs-heading" id="icon">Icon</h2>
   <p class="docs-desc">장식 아이콘은 <code class="docs-code">aria-hidden="true"</code>로 숨깁니다. 아이콘 CSS와 매핑을 함께 연결하세요.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="el-badge" data-color="positive"&gt;
-  &lt;span class="el-icon" data-icon-library="origin" data-name="check-line" aria-hidden="true"&gt;&lt;/span&gt;
+  <article class="docs-code-block"><pre><code class="language-html">&lt;span class="uix-badge" data-color="positive"&gt;
+  &lt;span class="uix-icon" data-icon-library="origin" data-name="check-line" aria-hidden="true"&gt;&lt;/span&gt;
   &lt;span class="label"&gt;승인됨&lt;/span&gt;
 &lt;/span&gt;</code></pre></article>
 </div>
 
 <div class="docs-block">
   <h2 class="docs-heading" id="anchor">겹침 배치</h2>
-  <p class="docs-desc"><code class="docs-code">el-badge-anchor</code> 안에 버튼과 배지를 형제로 둡니다. 수량이 바뀌면 배지의 <code class="docs-code">textContent</code>와 버튼의 접근 가능한 이름을 함께 갱신하세요. 수량이 없을 때 숨기려면 <code class="docs-code">hidden</code>을 사용합니다.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-badge-anchor"&gt;
-  &lt;button type="button" class="el-button" data-color="neutral" aria-label="알림 3개"&gt;
-    &lt;span class="el-icon" data-icon-library="origin" data-name="notification-3-line" aria-hidden="true"&gt;&lt;/span&gt;
+  <p class="docs-desc"><code class="docs-code">uix-badge-anchor</code> 안에 버튼과 배지를 형제로 둡니다. 수량이 바뀌면 배지의 <code class="docs-code">textContent</code>와 버튼의 접근 가능한 이름을 함께 갱신하세요. 수량이 없을 때 숨기려면 <code class="docs-code">hidden</code>을 사용합니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-badge-anchor"&gt;
+  &lt;button type="button" class="uix-button" data-color="neutral" aria-label="알림 3개"&gt;
+    &lt;span class="uix-icon" data-icon-library="origin" data-name="notification-3-line" aria-hidden="true"&gt;&lt;/span&gt;
     &lt;span class="label"&gt;알림&lt;/span&gt;
   &lt;/button&gt;
-  &lt;span class="el-badge" data-type="count" data-color="negative" aria-hidden="true"&gt;3&lt;/span&gt;
+  &lt;span class="uix-badge" data-type="count" data-color="negative" aria-hidden="true"&gt;3&lt;/span&gt;
 &lt;/div&gt;</code></pre></article>
 </div>
 
 <div class="docs-block">
   <h2 class="docs-heading" id="rtl">RTL</h2>
   <p class="docs-desc">겹친 배지는 글이 끝나는 쪽의 위 모서리에 붙습니다. RTL에서는 왼쪽 위에 표시됩니다.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="el-badge-anchor" dir="rtl" lang="ar"&gt;
-  &lt;button type="button" class="el-button" aria-label="الإشعارات (٣)"&gt;&lt;span class="label"&gt;الإشعارات&lt;/span&gt;&lt;/button&gt;
-  &lt;span class="el-badge" data-type="count" data-color="negative" aria-hidden="true"&gt;٣&lt;/span&gt;
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-badge-anchor" dir="rtl" lang="ar"&gt;
+  &lt;button type="button" class="uix-button" aria-label="الإشعارات (٣)"&gt;&lt;span class="label"&gt;الإشعارات&lt;/span&gt;&lt;/button&gt;
+  &lt;span class="uix-badge" data-type="count" data-color="negative" aria-hidden="true"&gt;٣&lt;/span&gt;
 &lt;/div&gt;</code></pre></article>
 </div>
 
 <section class="docs-block docs-accessibility">
-  <h2 class="docs-heading" id="accessibility"><span class="el-icon" data-icon-library="origin" data-name="accessibility-line" data-color="informative" data-size="xl" aria-hidden="true"></span>접근성 지침</h2>
+  <h2 class="docs-heading" id="accessibility"><span class="uix-icon" data-icon-library="origin" data-name="accessibility-line" data-color="informative" data-size="xl" aria-hidden="true"></span>접근성 지침</h2>
   <dl>
     <dt>상태 구분</dt>
     <dd>성공과 실패는 색상에 더해 ‘완료’, ‘실패’처럼 문구로 구분하세요. 점만 표시한다면 주변에 상태 문구를 제공하거나 <code class="docs-code">role="img"</code>와 <code class="docs-code">aria-label="온라인"</code>을 지정합니다.</dd>

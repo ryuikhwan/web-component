@@ -4,10 +4,10 @@
 
 ## 연결
 
-공통 스타일은 `styles/token.css`, `styles/base.css`, `styles/color-semantic.css`, `styles/theme.css` 순서로 연결합니다. 그다음 `components/button/button.css` 또는 통합 `components/component.css`를 연결합니다. `button.css`는 `../loading/loading.css`를 불러오므로 상대 경로를 유지합니다. 아이콘을 쓰면 `components/icon/icon.css`와 라이브러리 매핑 CSS를 추가합니다. 컴포넌트 JS나 초기화가 필요 없습니다.
+공통 디자인 토큰은 `styles/foundation.css`로 연결합니다. 전역 스타일도 사용하려면 대신 `styles/global.css`를 연결합니다. 그다음 `components/button/button.css` 또는 통합 `components/component.css`를 연결합니다. `button.css`는 `../loading/loading.css`를 불러오므로 상대 경로를 유지합니다. 아이콘을 쓰면 `components/icon/icon.css`와 라이브러리 매핑 CSS를 추가합니다. 컴포넌트 JS나 초기화가 필요 없습니다.
 
 ```html
-<button type="button" class="el-button">
+<button type="button" class="uix-button">
   <span class="label">저장</span>
 </button>
 ```
@@ -36,16 +36,16 @@
 속성 존재 여부로 작동하는 항목은 끌 때 제거합니다. disabled="false"도 비활성입니다. 아이콘 전용 버튼에는 반드시 접근 가능한 이름을 제공합니다.
 
 ```html
-<button type="button" class="el-button" data-icon-only data-shape="circle" aria-label="추가">
-  <span class="el-icon" data-icon-library="origin" data-name="add-line" aria-hidden="true"></span>
+<button type="button" class="uix-button" data-icon-only data-shape="circle" aria-label="추가">
+  <span class="uix-icon" data-icon-library="origin" data-name="add-line" aria-hidden="true"></span>
 </button>
 ```
 
-일반 버튼은 누르면 배경과 테두리만 98%로 줄어듭니다. 라벨과 아이콘, 클릭 영역은 고정됩니다. 축소 효과를 끄려면 버튼에 `--el-button-press-scale: 1`을 지정합니다. 그룹 내 일반 버튼과 input에는 적용되지 않습니다.
+일반 버튼은 누르면 배경과 테두리만 98%로 줄어듭니다. 라벨과 아이콘, 클릭 영역은 고정됩니다. 축소 효과를 끄려면 버튼에 `--uix-button-press-scale: 1`을 지정합니다. 그룹 내 일반 버튼과 input에는 적용되지 않습니다.
 
-아이콘 전용 모양에 `data-variant="text"`를 조합하면 버튼 영역과 키보드 포커스는 유지되고 배경은 항상 투명합니다. 누르는 동안 직계 자식인 `.el-icon`만 90%로 축소됩니다. 호버와 누름에 배경이 필요하면 `ghost`를 사용합니다.
+아이콘 전용 모양에 `data-variant="text"`를 조합하면 버튼 영역과 키보드 포커스는 유지되고 배경은 항상 투명합니다. 누르는 동안 직계 자식인 `.uix-icon`만 90%로 축소됩니다. 호버와 누름에 배경이 필요하면 `ghost`를 사용합니다.
 
-직계 자식으로 `<span class="el-loading" data-variant="dots" aria-hidden="true"></span>`을 두면 `data-loading`이 있을 때만 표시됩니다. 생략하면 기본 spinner가 나타납니다. 아이콘 전용 버튼은 처리 중 기존 아이콘을 숨깁니다.
+직계 자식으로 `<span class="uix-loading" data-variant="dots" aria-hidden="true"></span>`을 두면 `data-loading`이 있을 때만 표시됩니다. 생략하면 기본 spinner가 나타납니다. 아이콘 전용 버튼은 처리 중 기존 아이콘을 숨깁니다.
 
 ## 공개 변수
 
@@ -53,16 +53,16 @@
 
 | 변수 | 용도 |
 | --- | --- |
-| `--el-button-size` | 높이 |
-| `--el-button-padding-inline` | 가로 여백 |
-| `--el-button-gap` | 아이콘과 라벨 간격 |
-| `--el-button-radius` | 모서리 |
-| `--el-button-font-size` | 글자 크기 |
-| `--el-button-fg` | 글자색 |
-| `--el-button-bg` | 배경 |
-| `--el-button-bg-hover` | 호버 배경 |
-| `--el-button-bg-active` | 누름 배경 |
-| `--el-button-press-scale` | 누름 축소 비율. 기본은 `0.98`입니다. |
+| `--uix-button-size` | 높이 |
+| `--uix-button-padding-inline` | 가로 여백 |
+| `--uix-button-gap` | 아이콘과 라벨 간격 |
+| `--uix-button-radius` | 모서리 |
+| `--uix-button-font-size` | 글자 크기 |
+| `--uix-button-fg` | 글자색 |
+| `--uix-button-bg` | 배경 |
+| `--uix-button-bg-hover` | 호버 배경 |
+| `--uix-button-bg-active` | 누름 배경 |
+| `--uix-button-press-scale` | 누름 축소 비율. 기본은 `0.98`입니다. |
 
 ## 외부 상태와 접근성
 
@@ -85,7 +85,7 @@ function updateSaveButton(button, busy, canSave) {
 
 ## Input Button
 
-`<input type="button" class="el-button" value="확인">`은 일반 실행용입니다. 폼에서는 `submit`으로 제출하거나 `reset`으로 초기값을 복원합니다. 크기, 색상, 변형, 텍스트용 모양, 전체 너비와 disabled를 지원합니다. 아이콘이나 진행 표시가 필요하면 button을 사용하세요. Button Group에서 두 요소를 함께 쓸 수 있습니다.
+`<input type="button" class="uix-button" value="확인">`은 일반 실행용입니다. 폼에서는 `submit`으로 제출하거나 `reset`으로 초기값을 복원합니다. 크기, 색상, 변형, 텍스트용 모양, 전체 너비와 disabled를 지원합니다. 아이콘이나 진행 표시가 필요하면 button을 사용하세요. Button Group에서 두 요소를 함께 쓸 수 있습니다.
 
 ## RTL
 

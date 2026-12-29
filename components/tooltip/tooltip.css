@@ -1,278 +1,276 @@
-@layer el.component {
-  .el-tooltip {
-    --_el-tooltip-bg: var(--el-tooltip-bg, var(--color-inverse-solid));
-    --_el-tooltip-fg: var(--el-tooltip-fg, var(--color-inverse-on-solid));
-    --_el-tooltip-gap: var(--space-100);
-    --_el-tooltip-arrow: var(--space-150);
-    --_el-tooltip-shift: var(--space-50);
-    --_el-tooltip-enter: 0, var(--_el-tooltip-shift);
+.uix-tooltip {
+  --_uix-tooltip-bg: var(--uix-tooltip-bg, var(--color-inverse-solid));
+  --_uix-tooltip-fg: var(--uix-tooltip-fg, var(--color-inverse-on-solid));
+  --_uix-tooltip-gap: var(--space-100);
+  --_uix-tooltip-arrow: var(--space-150);
+  --_uix-tooltip-shift: var(--space-50);
+  --_uix-tooltip-enter: 0, var(--_uix-tooltip-shift);
 
+  box-sizing: border-box;
+  display: inline-flex;
+  max-inline-size: 100%;
+  vertical-align: middle;
+
+  *,
+  *::before,
+  *::after {
     box-sizing: border-box;
-    display: inline-flex;
-    max-inline-size: 100%;
-    vertical-align: middle;
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    &[hidden] {
-      display: none;
-    }
-
-    &[data-color="primary"] {
-      --_el-tooltip-bg: var(--el-tooltip-bg, var(--color-primary-solid));
-      --_el-tooltip-fg: var(--el-tooltip-fg, var(--color-primary-on-solid));
-    }
-
-    &[data-color="brand"] {
-      --_el-tooltip-bg: var(--el-tooltip-bg, var(--color-brand-solid));
-      --_el-tooltip-fg: var(--el-tooltip-fg, var(--color-brand-on-solid));
-    }
-
-    &[data-color="secondary"] {
-      --_el-tooltip-bg: var(--el-tooltip-bg, var(--color-secondary-solid));
-      --_el-tooltip-fg: var(--el-tooltip-fg, var(--color-secondary-on-solid));
-    }
-
-    &[data-color="neutral"] {
-      --_el-tooltip-bg: var(--el-tooltip-bg, var(--color-neutral-solid));
-      --_el-tooltip-fg: var(--el-tooltip-fg, var(--color-neutral-on-solid));
-    }
-
-    &[data-color="positive"] {
-      --_el-tooltip-bg: var(--el-tooltip-bg, var(--color-positive-solid));
-      --_el-tooltip-fg: var(--el-tooltip-fg, var(--color-positive-on-solid));
-    }
-
-    &[data-color="negative"] {
-      --_el-tooltip-bg: var(--el-tooltip-bg, var(--color-negative-solid));
-      --_el-tooltip-fg: var(--el-tooltip-fg, var(--color-negative-on-solid));
-    }
-
-    &[data-color="warning"] {
-      --_el-tooltip-bg: var(--el-tooltip-bg, var(--color-warning-solid));
-      --_el-tooltip-fg: var(--el-tooltip-fg, var(--color-warning-on-solid));
-    }
-
-    &[data-color="informative"] {
-      --_el-tooltip-bg: var(--el-tooltip-bg, var(--color-informative-solid));
-      --_el-tooltip-fg: var(--el-tooltip-fg, var(--color-informative-on-solid));
-    }
-
-    &[data-arrow] {
-      /* 회전한 정사각형의 대각선 절반만큼 화살표가 돌출됩니다. */
-      --_el-tooltip-gap: calc(var(--space-100) + var(--_el-tooltip-arrow) / sqrt(2));
-    }
-
-    &[data-size="sm"] > .content {
-      max-inline-size: min(180px, calc(100vw - var(--space-800)));
-      padding: var(--space-100) var(--space-150);
-      font-size: var(--font-size-2xs);
-    }
-
-    > .content {
-      position: fixed;
-      inset: auto;
-      inline-size: max-content;
-      max-inline-size: min(240px, calc(100vw - var(--space-800)));
-      margin: var(--_el-tooltip-gap);
-      padding: var(--space-150) var(--space-200);
-      border: 0;
-      border-radius: var(--radius-sm);
-      background: var(--_el-tooltip-bg);
-      color: var(--_el-tooltip-fg);
-      box-shadow: var(--shadow-md);
-      font-family: var(--font-family-sans);
-      font-size: var(--font-size-xs);
-      font-weight: var(--font-weight-400);
-      line-height: var(--line-height-normal);
-      letter-spacing: 0;
-      text-align: start;
-      overflow-wrap: anywhere;
-      overflow: visible;
-      opacity: 0;
-      transform: translate(var(--_el-tooltip-enter));
-      transition-property: opacity, transform;
-      transition-duration: var(--duration-fast);
-      transition-timing-function: var(--ease-standard);
-
-      @supports (overlay: auto) and (transition-behavior: allow-discrete) {
-        transition-property: opacity, transform, overlay, display;
-        transition-behavior: allow-discrete;
-      }
-
-      position-area: block-start;
-      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline, block-start, block-end;
-
-      &:popover-open {
-        opacity: 1;
-        transform: translate(0, 0);
-      }
-
-      > .body {
-        max-block-size: calc(100dvh - var(--space-800));
-        overflow: auto;
-        display: grid;
-        gap: var(--space-150);
-        color: inherit;
-        font: inherit;
-      }
-
-      p,
-      ul,
-      ol,
-      a,
-      li {
-        margin: 0;
-        color: inherit;
-        font: inherit;
-      }
-
-      > .close {
-        position: absolute;
-        inset-block-start: var(--space-100);
-        inset-inline-end: var(--space-100);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        inline-size: var(--el-size-s3);
-        block-size: var(--el-size-s3);
-        margin: 0;
-        padding: 0;
-        border: 0;
-        border-radius: var(--radius-xs);
-        background: transparent;
-        color: inherit;
-        cursor: pointer;
-        appearance: none;
-        font: inherit;
-        text-align: center;
-
-        .el-icon {
-          inline-size: var(--el-size-t4);
-          block-size: var(--el-size-t4);
-        }
-
-        &:focus {
-          outline: none;
-        }
-
-        &:focus-visible {
-          outline: var(--focus-ring-width) solid var(--color-stroke-focus);
-          outline-offset: var(--focus-ring-offset);
-        }
-
-        @media (hover: hover) {
-          &:hover {
-            background: var(--color-neutral-ghost-hover);
-          }
-        }
-
-        &:active {
-          background: var(--color-neutral-ghost-active);
-        }
-      }
-    }
-
-    &[data-position="bottom"] {
-      --_el-tooltip-enter: 0, calc(var(--_el-tooltip-shift) * -1);
-    }
-
-    &[data-position="bottom"] > .content {
-      position-area: block-end;
-    }
-
-    &:is([data-position="left"], [data-position="start"]:dir(ltr), [data-position="end"]:dir(rtl)) {
-      --_el-tooltip-enter: var(--_el-tooltip-shift), 0;
-    }
-
-    &:is([data-position="left"], [data-position="start"]:dir(ltr), [data-position="end"]:dir(rtl)) > .content {
-      position-area: left;
-    }
-
-    &:is([data-position="right"], [data-position="end"]:dir(ltr), [data-position="start"]:dir(rtl)) {
-      --_el-tooltip-enter: calc(var(--_el-tooltip-shift) * -1), 0;
-    }
-
-    &:is([data-position="right"], [data-position="end"]:dir(ltr), [data-position="start"]:dir(rtl)) > .content {
-      position-area: right;
-    }
-
-    /* JS는 화면 왼쪽을 기준으로 화살표 좌표를 계산합니다. */
-    &[data-arrow] > .content::after {
-      --_el-tooltip-arrow-half: calc(var(--_el-tooltip-arrow) / 2);
-
-      content: "";
-      position: absolute;
-      inset-block-start: calc(var(--el-tooltip-arrow-y, 50%) - var(--_el-tooltip-arrow-half));
-      left: calc(var(--el-tooltip-arrow-x, 50%) - var(--_el-tooltip-arrow-half));
-      inline-size: var(--_el-tooltip-arrow);
-      block-size: var(--_el-tooltip-arrow);
-      background: var(--_el-tooltip-bg);
-      rotate: 45deg;
-    }
-
-    &[data-arrow] > .content[data-side="top"]::after {
-      inset-block-start: calc(100% - var(--_el-tooltip-arrow-half));
-    }
-
-    &[data-arrow] > .content[data-side="bottom"]::after {
-      inset-block-start: calc(var(--_el-tooltip-arrow-half) * -1);
-    }
-
-    &[data-arrow] > .content[data-side="left"]::after {
-      left: calc(100% - var(--_el-tooltip-arrow-half));
-    }
-
-    &[data-arrow] > .content[data-side="right"]::after {
-      left: calc(var(--_el-tooltip-arrow-half) * -1);
-    }
-
-    &[data-trigger="click"] > .content {
-      max-inline-size: min(280px, calc(100vw - var(--space-800)));
-      padding: var(--space-300);
-      padding-inline-end: var(--space-700);
-    }
   }
 
-  @starting-style {
-    .el-tooltip .content:popover-open {
-      opacity: 0;
-      transform: translate(var(--_el-tooltip-enter));
-    }
+  &[hidden] {
+    display: none;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .el-tooltip .content {
-      transition: none;
-      transform: none;
-    }
+  &[data-color="primary"] {
+    --_uix-tooltip-bg: var(--uix-tooltip-bg, var(--color-primary-solid));
+    --_uix-tooltip-fg: var(--uix-tooltip-fg, var(--color-primary-on-solid));
   }
 
-  @supports not (position-area: block-start) {
-    .el-tooltip > .content:popover-open {
-      inset: 0;
-      margin: auto;
-      block-size: fit-content;
-
-      &::after {
-        display: none;
-      }
-    }
+  &[data-color="brand"] {
+    --_uix-tooltip-bg: var(--uix-tooltip-bg, var(--color-brand-solid));
+    --_uix-tooltip-fg: var(--uix-tooltip-fg, var(--color-brand-on-solid));
   }
 
-  @supports not selector(:popover-open) {
-    .el-tooltip > .content {
-      position: static;
+  &[data-color="secondary"] {
+    --_uix-tooltip-bg: var(--uix-tooltip-bg, var(--color-secondary-solid));
+    --_uix-tooltip-fg: var(--uix-tooltip-fg, var(--color-secondary-on-solid));
+  }
+
+  &[data-color="neutral"] {
+    --_uix-tooltip-bg: var(--uix-tooltip-bg, var(--color-neutral-solid));
+    --_uix-tooltip-fg: var(--uix-tooltip-fg, var(--color-neutral-on-solid));
+  }
+
+  &[data-color="positive"] {
+    --_uix-tooltip-bg: var(--uix-tooltip-bg, var(--color-positive-solid));
+    --_uix-tooltip-fg: var(--uix-tooltip-fg, var(--color-positive-on-solid));
+  }
+
+  &[data-color="negative"] {
+    --_uix-tooltip-bg: var(--uix-tooltip-bg, var(--color-negative-solid));
+    --_uix-tooltip-fg: var(--uix-tooltip-fg, var(--color-negative-on-solid));
+  }
+
+  &[data-color="warning"] {
+    --_uix-tooltip-bg: var(--uix-tooltip-bg, var(--color-warning-solid));
+    --_uix-tooltip-fg: var(--uix-tooltip-fg, var(--color-warning-on-solid));
+  }
+
+  &[data-color="informative"] {
+    --_uix-tooltip-bg: var(--uix-tooltip-bg, var(--color-informative-solid));
+    --_uix-tooltip-fg: var(--uix-tooltip-fg, var(--color-informative-on-solid));
+  }
+
+  &[data-arrow] {
+    /* 회전한 정사각형의 대각선 절반만큼 화살표가 돌출됩니다. */
+    --_uix-tooltip-gap: calc(var(--space-100) + var(--_uix-tooltip-arrow) / sqrt(2));
+  }
+
+  &[data-size="sm"] > .content {
+    max-inline-size: min(180px, calc(100vw - var(--space-800)));
+    padding: var(--space-100) var(--space-150);
+    font-size: var(--font-size-2xs);
+  }
+
+  > .content {
+    position: fixed;
+    inset: auto;
+    inline-size: max-content;
+    max-inline-size: min(240px, calc(100vw - var(--space-800)));
+    margin: var(--_uix-tooltip-gap);
+    padding: var(--space-150) var(--space-200);
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: var(--_uix-tooltip-bg);
+    color: var(--_uix-tooltip-fg);
+    box-shadow: var(--shadow-md);
+    font-family: var(--font-family-sans);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-400);
+    line-height: var(--line-height-normal);
+    letter-spacing: 0;
+    text-align: start;
+    overflow-wrap: anywhere;
+    overflow: visible;
+    opacity: 0;
+    transform: translate(var(--_uix-tooltip-enter));
+    transition-property: opacity, transform;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-standard);
+
+    @supports (overlay: auto) and (transition-behavior: allow-discrete) {
+      transition-property: opacity, transform, overlay, display;
+      transition-behavior: allow-discrete;
+    }
+
+    position-area: block-start;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline, block-start, block-end;
+
+    &:popover-open {
       opacity: 1;
-      transform: none;
+      transform: translate(0, 0);
     }
 
-    .el-tooltip > .content > .close {
+    > .body {
+      max-block-size: calc(100dvh - var(--space-800));
+      overflow: auto;
+      display: grid;
+      gap: var(--space-150);
+      color: inherit;
+      font: inherit;
+    }
+
+    p,
+    ul,
+    ol,
+    a,
+    li {
+      margin: 0;
+      color: inherit;
+      font: inherit;
+    }
+
+    > .close {
+      position: absolute;
+      inset-block-start: var(--space-100);
+      inset-inline-end: var(--space-100);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      inline-size: var(--el-size-s3);
+      block-size: var(--el-size-s3);
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: var(--radius-xs);
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      appearance: none;
+      font: inherit;
+      text-align: center;
+
+      .uix-icon {
+        inline-size: var(--el-size-t4);
+        block-size: var(--el-size-t4);
+      }
+
+      &:focus {
+        outline: none;
+      }
+
+      &:focus-visible {
+        outline: var(--focus-ring-width) solid var(--color-stroke-focus);
+        outline-offset: var(--focus-ring-offset);
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          background: var(--color-neutral-ghost-hover);
+        }
+      }
+
+      &:active {
+        background: var(--color-neutral-ghost-active);
+      }
+    }
+  }
+
+  &[data-position="bottom"] {
+    --_uix-tooltip-enter: 0, calc(var(--_uix-tooltip-shift) * -1);
+  }
+
+  &[data-position="bottom"] > .content {
+    position-area: block-end;
+  }
+
+  &:is([data-position="left"], [data-position="start"]:dir(ltr), [data-position="end"]:dir(rtl)) {
+    --_uix-tooltip-enter: var(--_uix-tooltip-shift), 0;
+  }
+
+  &:is([data-position="left"], [data-position="start"]:dir(ltr), [data-position="end"]:dir(rtl)) > .content {
+    position-area: left;
+  }
+
+  &:is([data-position="right"], [data-position="end"]:dir(ltr), [data-position="start"]:dir(rtl)) {
+    --_uix-tooltip-enter: calc(var(--_uix-tooltip-shift) * -1), 0;
+  }
+
+  &:is([data-position="right"], [data-position="end"]:dir(ltr), [data-position="start"]:dir(rtl)) > .content {
+    position-area: right;
+  }
+
+  /* JS는 화면 왼쪽을 기준으로 화살표 좌표를 계산합니다. */
+  &[data-arrow] > .content::after {
+    --_uix-tooltip-arrow-half: calc(var(--_uix-tooltip-arrow) / 2);
+
+    content: "";
+    position: absolute;
+    inset-block-start: calc(var(--uix-tooltip-arrow-y, 50%) - var(--_uix-tooltip-arrow-half));
+    left: calc(var(--uix-tooltip-arrow-x, 50%) - var(--_uix-tooltip-arrow-half));
+    inline-size: var(--_uix-tooltip-arrow);
+    block-size: var(--_uix-tooltip-arrow);
+    background: var(--_uix-tooltip-bg);
+    rotate: 45deg;
+  }
+
+  &[data-arrow] > .content[data-side="top"]::after {
+    inset-block-start: calc(100% - var(--_uix-tooltip-arrow-half));
+  }
+
+  &[data-arrow] > .content[data-side="bottom"]::after {
+    inset-block-start: calc(var(--_uix-tooltip-arrow-half) * -1);
+  }
+
+  &[data-arrow] > .content[data-side="left"]::after {
+    left: calc(100% - var(--_uix-tooltip-arrow-half));
+  }
+
+  &[data-arrow] > .content[data-side="right"]::after {
+    left: calc(var(--_uix-tooltip-arrow-half) * -1);
+  }
+
+  &[data-trigger="click"] > .content {
+    max-inline-size: min(280px, calc(100vw - var(--space-800)));
+    padding: var(--space-300);
+    padding-inline-end: var(--space-700);
+  }
+}
+
+@starting-style {
+  .uix-tooltip .content:popover-open {
+    opacity: 0;
+    transform: translate(var(--_uix-tooltip-enter));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uix-tooltip .content {
+    transition: none;
+    transform: none;
+  }
+}
+
+@supports not (position-area: block-start) {
+  .uix-tooltip > .content:popover-open {
+    inset: 0;
+    margin: auto;
+    block-size: fit-content;
+
+    &::after {
       display: none;
     }
+  }
+}
+
+@supports not selector(:popover-open) {
+  .uix-tooltip > .content {
+    position: static;
+    opacity: 1;
+    transform: none;
+  }
+
+  .uix-tooltip > .content > .close {
+    display: none;
   }
 }

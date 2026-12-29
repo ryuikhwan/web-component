@@ -4,13 +4,13 @@
 
 ## 연결
 
-공통 스타일은 `styles/token.css`, `styles/base.css`, `styles/color-semantic.css`, `styles/theme.css` 순서로 연결합니다. 그다음 개별 CSS와 JS를 연결하거나 통합 `components/component.css`와 `components/component.js`를 사용하세요. 둘을 중복으로 불러올 필요가 없습니다. 닫기 아이콘을 쓰면 아이콘 CSS와 라이브러리 매핑도 연결합니다.
+공통 디자인 토큰은 `styles/foundation.css`로 연결합니다. 전역 스타일도 사용하려면 대신 `styles/global.css`를 연결합니다. 그다음 개별 CSS와 JS를 연결하거나 통합 `components/component.css`와 `components/component.js`를 사용하세요. 둘을 중복으로 불러올 필요가 없습니다. 닫기 아이콘을 쓰면 아이콘 CSS와 라이브러리 매핑도 연결합니다.
 
 ```html
 <link rel="stylesheet" href="components/tooltip/tooltip.css">
 <script type="module" src="components/tooltip/tooltip.js"></script>
 
-<div class="el-tooltip" data-arrow>
+<div class="uix-tooltip" data-arrow>
   <button type="button"><span class="label">저장</span></button>
   <div class="content" popover="hint" role="tooltip">현재 기기에만 저장됩니다.</div>
 </div>
@@ -18,7 +18,7 @@
 
 ## 구조와 속성
 
-루트의 직계 자식으로 트리거 한 개와 .content 한 개를 둡니다. 호버형에는 버튼 또는 href가 있는 링크를 씁니다. 트리거가 Dropdown이면 루트 바로 아래에 `.el-dropdown`을 두고, 설명은 그 안의 버튼에 연결됩니다. 설명 안에 조작 요소를 넣지 않습니다. 닫기 같은 조작이 필요하면 클릭형을 사용합니다. 클릭형과 Dropdown은 같은 버튼의 `popovertarget`을 함께 쓰지 않습니다.
+루트의 직계 자식으로 트리거 한 개와 .content 한 개를 둡니다. 호버형에는 버튼 또는 href가 있는 링크를 씁니다. 트리거가 Dropdown이면 루트 바로 아래에 `.uix-dropdown`을 두고, 설명은 그 안의 버튼에 연결됩니다. 설명 안에 조작 요소를 넣지 않습니다. 닫기 같은 조작이 필요하면 클릭형을 사용합니다. 클릭형과 Dropdown은 같은 버튼의 `popovertarget`을 함께 쓰지 않습니다.
 
 | 루트 속성 | 기본값 | 동작 |
 | --- | --- | --- |
@@ -28,12 +28,12 @@
 | data-arrow | 없음 | 있으면 화살표가 표시됩니다. 끌 때 속성을 제거합니다. |
 | data-size | 생략 | sm은 짧은 설명에 맞춰 여백과 글자를 줄입니다. |
 
-말풍선 색은 `--el-tooltip-bg`, 글자색은 `--el-tooltip-fg`로 바꿉니다. 생략하면 `data-color`의 기본 색을 사용합니다.
+말풍선 색은 `--uix-tooltip-bg`, 글자색은 `--uix-tooltip-fg`로 바꿉니다. 생략하면 `data-color`의 기본 색을 사용합니다.
 
 ## 클릭형
 
 ```html
-<div class="el-tooltip" data-trigger="click" data-position="bottom">
+<div class="uix-tooltip" data-trigger="click" data-position="bottom">
   <button type="button"><span class="label">배송 안내</span></button>
   <div class="content" popover="auto">
     <div class="body">영업일 기준 2~3일 내에 도착합니다.</div>

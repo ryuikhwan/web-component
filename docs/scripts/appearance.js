@@ -21,7 +21,7 @@
     if (!document.body) return
     const dark = root.dataset.mode === 'dark'
     document.querySelector('.youi-orb').dataset.type = dark ? 'light' : 'dark'
-    document.querySelector('#mode .el-icon').dataset.name = dark ? 'moon-line' : 'sun-line'
+    document.querySelector('#mode .uix-icon').dataset.name = dark ? 'moon-line' : 'sun-line'
     for (const [key, value] of [['mode', preference], ['theme', theme]]) {
       const trigger = document.getElementById(key)
       const panel = trigger.nextElementSibling

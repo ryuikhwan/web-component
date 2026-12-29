@@ -11,33 +11,33 @@
     <section data-theme="default" data-mode="light">
       <h3>Default · Light</h3>
       <div class="docs-theme-controls">
-        <button type="button" class="el-button" data-color="primary"><span class="label">저장</span></button>
-        <span class="el-badge" data-color="brand" data-variant="soft">Brand</span>
-        <span class="el-icon" data-icon-library="origin" data-name="notification-3-line" data-size="xl" data-color="primary" role="img" aria-label="알림"></span>
+        <button type="button" class="uix-button" data-color="primary"><span class="label">저장</span></button>
+        <span class="uix-badge" data-color="brand" data-variant="soft">Brand</span>
+        <span class="uix-icon" data-icon-library="origin" data-name="notification-3-line" data-size="xl" data-color="primary" role="img" aria-label="알림"></span>
       </div>
     </section>
     <section data-theme="default" data-mode="dark">
       <h3>Default · Dark</h3>
       <div class="docs-theme-controls">
-        <button type="button" class="el-button" data-color="primary"><span class="label">저장</span></button>
-        <span class="el-badge" data-color="brand" data-variant="soft">Brand</span>
-        <span class="el-icon" data-icon-library="origin" data-name="notification-3-line" data-size="xl" data-color="primary" role="img" aria-label="알림"></span>
+        <button type="button" class="uix-button" data-color="primary"><span class="label">저장</span></button>
+        <span class="uix-badge" data-color="brand" data-variant="soft">Brand</span>
+        <span class="uix-icon" data-icon-library="origin" data-name="notification-3-line" data-size="xl" data-color="primary" role="img" aria-label="알림"></span>
       </div>
     </section>
     <section data-theme="ocean" data-mode="light">
       <h3>Ocean · Light</h3>
       <div class="docs-theme-controls">
-        <button type="button" class="el-button" data-color="primary"><span class="label">저장</span></button>
-        <span class="el-badge" data-color="brand" data-variant="soft">Brand</span>
-        <span class="el-icon" data-icon-library="origin" data-name="notification-3-line" data-size="xl" data-color="primary" role="img" aria-label="알림"></span>
+        <button type="button" class="uix-button" data-color="primary"><span class="label">저장</span></button>
+        <span class="uix-badge" data-color="brand" data-variant="soft">Brand</span>
+        <span class="uix-icon" data-icon-library="origin" data-name="notification-3-line" data-size="xl" data-color="primary" role="img" aria-label="알림"></span>
       </div>
     </section>
     <section data-theme="ocean" data-mode="dark">
       <h3>Ocean · Dark</h3>
       <div class="docs-theme-controls">
-        <button type="button" class="el-button" data-color="primary"><span class="label">저장</span></button>
-        <span class="el-badge" data-color="brand" data-variant="soft">Brand</span>
-        <span class="el-icon" data-icon-library="origin" data-name="notification-3-line" data-size="xl" data-color="primary" role="img" aria-label="알림"></span>
+        <button type="button" class="uix-button" data-color="primary"><span class="label">저장</span></button>
+        <span class="uix-badge" data-color="brand" data-variant="soft">Brand</span>
+        <span class="uix-icon" data-icon-library="origin" data-name="notification-3-line" data-size="xl" data-color="primary" role="img" aria-label="알림"></span>
       </div>
     </section>
   </div>
@@ -48,10 +48,7 @@
   <p class="docs-desc">기본값은 Default와 Light입니다. 기존 <code class="docs-code">data-theme="dark"</code>는 <code class="docs-code">data-mode="dark"</code>로 옮기세요. 기본 테마는 color-semantic.css에 정의되어 있습니다.</p>
   <pre data-language="HTML"><code>&lt;html lang="ko" data-theme="ocean" data-mode="light"&gt;
 &lt;head&gt;
-  &lt;link rel="stylesheet" href="styles/token.css"&gt;
-  &lt;link rel="stylesheet" href="styles/base.css"&gt;
-  &lt;link rel="stylesheet" href="styles/color-semantic.css"&gt;
-  &lt;link rel="stylesheet" href="styles/theme.css"&gt;
+  &lt;link rel="stylesheet" href="styles/global.css"&gt;
   &lt;link rel="stylesheet" href="components/component.css"&gt;
 &lt;/head&gt;</code></pre>
 </div>
@@ -74,7 +71,7 @@ system.addEventListener('change', syncMode)
   <p class="docs-desc">독립 영역에는 두 속성을 함께 지정하세요. 영역에서 팔레트, 역할 색상, 그림자가 다시 계산됩니다. 표면과 글자색에는 해당 영역의 토큰을 직접 연결하세요.</p>
   <pre data-language="HTML"><code>&lt;section data-theme="ocean" data-mode="dark"
   style="background:var(--color-bg-canvas); color:var(--color-fg-default)"&gt;
-  &lt;button type="button" class="el-button" data-color="primary"&gt;
+  &lt;button type="button" class="uix-button" data-color="primary"&gt;
     &lt;span class="label"&gt;저장&lt;/span&gt;
   &lt;/button&gt;
 &lt;/section&gt;</code></pre>
@@ -94,7 +91,7 @@ system.addEventListener('change', syncMode)
 </div>
 
 <section class="docs-block docs-accessibility">
-  <h2 class="docs-heading" id="accessibility"><span class="el-icon" data-icon-library="origin" data-name="accessibility-line" data-color="informative" data-size="xl" aria-hidden="true"></span>접근성 지침</h2>
+  <h2 class="docs-heading" id="accessibility"><span class="uix-icon" data-icon-library="origin" data-name="accessibility-line" data-color="informative" data-size="xl" aria-hidden="true"></span>접근성 지침</h2>
   <dl>
     <dt>색상 대비</dt>
     <dd>각 모드에서 일반 글자는 4.5:1, 큰 글자와 조작에 필요한 시각 정보는 3:1 이상을 확보하세요. solid와 on-solid 조합을 기본, 호버, 누름 상태에서 확인하세요.</dd>
