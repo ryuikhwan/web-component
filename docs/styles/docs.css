@@ -277,8 +277,11 @@ button.docs-copy {
   }
 }
 
-.docs-heading {
+.docs-heading, .docs-block[id] {
   scroll-margin-top: calc(var(--header-height) + var(--space-20));
+}
+
+.docs-heading {
   font: var(--typo-heading-lg);
   margin-bottom: var(--space-12);
 }
@@ -869,12 +872,12 @@ ol.docs-content-list {
   }
 }
 
-/* 컴포넌트 실행 안내 */
-.docs-script, .docs-accessibility {
+/* 접근성 지침 */
+.docs-accessibility {
   margin-block-start: var(--space-56);
   padding: clamp(var(--space-16), 3vw, var(--space-32));
   border-radius: var(--radius-lg);
-  background: var(--color-informative-soft);
+  background: var(--color-surface-raised);
 
   .docs-heading {
     display: flex;

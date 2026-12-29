@@ -130,16 +130,14 @@
 
     </div>
     <div role="tabpanel" hidden>
-<section class="docs-block docs-script">
-  <h2 class="docs-heading" id="script"><span class="uix-icon" data-icon-library="origin" data-name="javascript-line" data-color="warning" data-size="xl" aria-hidden="true"></span>Script</h2>
+<div class="docs-block" id="script">
+  <p class="docs-desc">일반 로딩은 CSS만으로 동작합니다. 전체 화면 로딩은 브라우저의 <code class="docs-code">dialog</code>를 사용합니다.</p>
+  <pre data-language="HTML"><code>&lt;script type="module" src="components/loading/loading.js"&gt;&lt;/script&gt;</code></pre>
   <ul class="docs-content-list">
-    <li>일반 로딩은 CSS로 동작합니다.</li>
-    <li>전체 화면 예제는 네이티브 대화상자를 사용합니다.</li>
-    <li><code class="docs-code">commandfor</code> 미지원 환경에서는 통합 모듈 또는 아래 모듈이 <code class="docs-code">showModal()</code>로 엽니다.</li>
+    <li><code class="docs-code">commandfor</code> 미지원 환경에서는 통합 모듈 또는 위 모듈이 <code class="docs-code">showModal()</code>로 엽니다.</li>
     <li>여러 곳에서 사용하면 ID를 각각 다르게 지정하세요.</li>
   </ul>
-  <pre data-language="HTML"><code>&lt;script type="module" src="components/loading/loading.js"&gt;&lt;/script&gt;</code></pre>
-</section>
+</div>
 
 <section class="docs-block">
   <h2 class="docs-heading" id="methods">Methods</h2>

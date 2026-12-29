@@ -159,21 +159,16 @@
 
     </div>
     <div role="tabpanel" hidden>
-<section class="docs-block docs-script">
-  <h2 class="docs-heading" id="script"><span class="uix-icon" data-icon-library="origin" data-name="javascript-line" data-color="warning" data-size="xl" aria-hidden="true"></span>Script</h2>
-  <p class="docs-desc">문서마다 한 번만 연결합니다. 통합 <code class="docs-code">components/component.js</code>를 쓰고 있다면 아래 개별 파일은 생략하세요.</p>
-  <pre><code>&lt;script type="module" src="components/tooltip/tooltip.js"&gt;&lt;/script&gt;</code></pre>
-  <dl>
-    <dt>자동으로 처리하는 동작</dt>
-    <dd>동적으로 추가한 요소도 감지합니다. 호버와 포커스는 <code class="docs-code">200ms</code> 후 열리고, 포인터와 초점이 모두 벗어나면 <code class="docs-code">450ms</code> 후 닫힙니다. 설명 ID와 <code class="docs-code">aria-describedby</code>를 연결하고 클릭형은 <code class="docs-code">aria-expanded</code>를 갱신합니다.</dd>
-    <dt>서비스에서 관리할 상태</dt>
-    <dd>응답이 오면 설명 요소의 <code class="docs-code">textContent</code>를 갱신하세요. 클릭형은 <code class="docs-code">.body</code>만 바꿔야 닫기 버튼이 유지됩니다. 빈 내용, <code class="docs-code">disabled</code>, <code class="docs-code">aria-disabled="true"</code>, <code class="docs-code">data-loading</code> 상태에서는 열리지 않습니다. 업무 동작 차단에는 네이티브 <code class="docs-code">disabled</code>를 사용하세요.</dd>
-    <dt>전환 효과</dt>
-    <dd><code class="docs-code">@supports</code>로 <code class="docs-code">overlay: auto</code>와 <code class="docs-code">transition-behavior: allow-discrete</code>를 모두 지원하는지 확인합니다. 지원하면 닫힘 효과가 끝날 때까지 툴팁을 최상위 레이어에 유지합니다. 미지원 환경에서는 열릴 때 투명도와 위치를 전환하고 닫을 때 바로 사라질 수 있습니다. 동작 줄이기를 켜면 전환을 생략합니다.</dd>
-    <dt>브라우저와 접근성</dt>
-    <dd>열기와 닫기는 Popover API를 사용합니다. 지원하지 않으면 설명을 본문에 표시하고, CSS 앵커 위치 지정을 지원하지 않으면 화면 가운데에 표시합니다. 클릭형은 바깥 클릭, <code class="docs-code">Escape</code>, 닫기 버튼으로 닫습니다.</dd>
-  </dl>
-</section>
+<div class="docs-block" id="script">
+  <p class="docs-desc">통합 모듈 <code class="docs-code">components/component.js</code>를 사용하지 않는 경우에만 아래 파일을 한 번 연결하세요.</p>
+  <pre data-language="HTML"><code>&lt;script type="module" src="components/tooltip/tooltip.js"&gt;&lt;/script&gt;</code></pre>
+  <ul class="docs-content-list">
+    <li>동적으로 추가한 요소도 감지합니다. 호버와 포커스는 <code class="docs-code">200ms</code> 후 열리고, 포인터와 초점이 모두 벗어나면 <code class="docs-code">450ms</code> 후 닫힙니다. 설명 ID와 <code class="docs-code">aria-describedby</code>를 연결하고 클릭형은 <code class="docs-code">aria-expanded</code>를 갱신합니다.</li>
+    <li>응답이 오면 설명 요소의 <code class="docs-code">textContent</code>를 갱신하세요. 클릭형은 <code class="docs-code">.body</code>만 바꿔야 닫기 버튼이 유지됩니다. 빈 내용, <code class="docs-code">disabled</code>, <code class="docs-code">aria-disabled="true"</code>, <code class="docs-code">data-loading</code> 상태에서는 열리지 않습니다. 업무 동작 차단에는 네이티브 <code class="docs-code">disabled</code>를 사용하세요.</li>
+    <li><code class="docs-code">@supports</code>로 <code class="docs-code">overlay: auto</code>와 <code class="docs-code">transition-behavior: allow-discrete</code>를 모두 지원하는지 확인합니다. 지원하면 닫힘 효과가 끝날 때까지 툴팁을 최상위 레이어에 유지합니다. 미지원 환경에서는 열릴 때 투명도와 위치를 전환하고 닫을 때 바로 사라질 수 있습니다. 동작 줄이기를 켜면 전환을 생략합니다.</li>
+    <li>열기와 닫기는 Popover API를 사용합니다. 지원하지 않으면 설명을 본문에 표시하고, CSS 앵커 위치 지정을 지원하지 않으면 화면 가운데에 표시합니다. 클릭형은 바깥 클릭, <code class="docs-code">Escape</code>, 닫기 버튼으로 닫습니다.</li>
+  </ul>
+</div>
 
 <section class="docs-block">
   <h2 class="docs-heading" id="methods">Methods</h2>

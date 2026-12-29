@@ -99,7 +99,7 @@ function buildToc() {
     })
   }, { passive: true })
   addEventListener('resize', update)
-  const find = hash => headings.find(h => '#' + encodeURIComponent(h.id) === hash)
+  const find = hash => hash === '#script' ? content.querySelector('.docs-block#script') : headings.find(h => '#' + encodeURIComponent(h.id) === hash)
   const target = find(location.hash)
   const tabs = content.querySelector(':scope > .docs-tabs')
   if (tabs) {
