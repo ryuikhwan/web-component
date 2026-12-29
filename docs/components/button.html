@@ -105,16 +105,18 @@
 </div>
 
 <div class="docs-section">
-  <h2 class="docs-heading" id="basic-usage" data-description="기본 설정으로 사용하는 최소 예제입니다.">Basic Usage</h2>
-  <p class="docs-desc">속성을 생략하면 <code class="docs-code">solid</code>, <code class="docs-code">primary</code>, <code class="docs-code">md</code>, <code class="docs-code">rounded</code>이 기본값입니다. 보이는 글씨는 <code class="docs-code">span.label</code>에 넣습니다.</p>
+  <h2 class="docs-heading" id="examples" data-description="상황에 맞게 속성을 조합하는 예제입니다.">Examples</h2>
 
-  <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button"&gt;
+  <div class="docs-block">
+    <h3 class="docs-heading" id="basic-usage" data-description="기본 설정으로 사용하는 최소 예제입니다.">Basic Usage</h3>
+    <p class="docs-desc">속성을 생략하면 <code class="docs-code">solid</code>, <code class="docs-code">primary</code>, <code class="docs-code">md</code>, <code class="docs-code">rounded</code>이 기본값입니다. 보이는 글씨는 <code class="docs-code">span.label</code>에 넣습니다.</p>
+
+    <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button"&gt;
   &lt;span class="label"&gt;Button&lt;/span&gt;
 &lt;/button&gt;</code></pre></article>
-</div>
+  </div>
 
-<div class="docs-section">
-  <h2 class="docs-heading" id="examples" data-description="상황에 맞게 속성을 조합하는 예제입니다.">Examples</h2>
+
 
   <div class="docs-block">
     <h3 class="docs-heading" id="variant" data-description="배경과 테두리로 강조 정도를 조절합니다.">Variant</h3>
@@ -250,27 +252,26 @@
 
     <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" disabled&gt;&lt;span class="label"&gt;저장&lt;/span&gt;&lt;/button&gt;</code></pre></article>
   </div>
-</div>
 
-<div class="docs-block">
-  <h2 class="docs-heading" id="input-button" data-description="입력 요소로 일반 버튼과 제출, 초기화 동작을 구성합니다.">Input Button</h2>
-  <ul class="docs-content-list">
-    <li><code class="docs-code">button</code>은 일반 동작, <code class="docs-code">submit</code>은 폼 제출, <code class="docs-code">reset</code>은 초기값 복원에 사용합니다.</li>
-    <li>예제는 폼 밖에 있습니다.</li>
-    <li>입력 버튼에는 아이콘과 로딩 요소를 넣을 수 없습니다.</li>
-    <li>여러 동작은 <a href="?page=button-group">Button Group</a>으로 묶으세요.</li>
-  </ul>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;input type="button" class="uix-button" value="확인"&gt;
+  <div class="docs-block">
+    <h3 class="docs-heading" id="input-button" data-description="입력 요소로 일반 버튼과 제출, 초기화 동작을 구성합니다.">Input Button</h3>
+    <ul class="docs-content-list">
+      <li><code class="docs-code">button</code>은 일반 동작, <code class="docs-code">submit</code>은 폼 제출, <code class="docs-code">reset</code>은 초기값 복원에 사용합니다.</li>
+      <li>예제는 폼 밖에 있습니다.</li>
+      <li>입력 버튼에는 아이콘과 로딩 요소를 넣을 수 없습니다.</li>
+      <li>여러 동작은 <a href="?page=button-group">Button Group</a>으로 묶으세요.</li>
+    </ul>
+    <article class="docs-code-block"><pre><code class="language-html">&lt;input type="button" class="uix-button" value="확인"&gt;
 &lt;input type="submit" class="uix-button" value="저장" data-color="positive"&gt;
 &lt;input type="reset" class="uix-button" value="초기화" data-variant="outline"&gt;
 &lt;input type="button" class="uix-button" value="비활성" disabled&gt;
 &lt;input type="button" class="uix-button" value="계속" data-shape="pill" data-size="lg" data-full-size&gt;</code></pre></article>
-</div>
+  </div>
 
-<div class="docs-block">
-  <h2 class="docs-heading" id="vertical" data-description="버튼 안의 아이콘과 문구를 위아래로 배치합니다.">Vertical</h2>
-  <p class="docs-desc">내용은 중앙에 정렬하고 줄 수에 맞춰 높이를 늘립니다. 버튼 그룹의 방향과 독립적으로 설정합니다.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" data-orientation="vertical"&gt;
+  <div class="docs-block">
+    <h3 class="docs-heading" id="vertical" data-description="버튼 안의 아이콘과 문구를 위아래로 배치합니다.">Vertical</h3>
+    <p class="docs-desc">내용은 중앙에 정렬하고 줄 수에 맞춰 높이를 늘립니다. 버튼 그룹의 방향과 독립적으로 설정합니다.</p>
+    <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" data-orientation="vertical"&gt;
   &lt;span class="uix-icon" data-icon-library="origin" data-name="search-line" aria-hidden="true"&gt;&lt;/span&gt;
   &lt;span class="label"&gt;검색&lt;/span&gt;
 &lt;/button&gt;
@@ -278,12 +279,13 @@
   &lt;span class="label"&gt;알림 보기&lt;/span&gt;
   &lt;span class="label"&gt;새 소식 3개&lt;/span&gt;
 &lt;/button&gt;</code></pre></article>
-</div>
+  </div>
 
-<div class="docs-block">
-  <h2 class="docs-heading" id="rtl" data-description="오른쪽에서 왼쪽으로 읽는 언어에서의 배치와 동작입니다.">RTL</h2>
-  <p class="docs-desc">아이콘과 문구는 상위 요소의 <code class="docs-code">dir</code>에 따라 배치됩니다. 입력 버튼은 <code class="docs-code">value</code>에 문구를 지정하세요.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" dir="rtl" lang="ar"&gt;&lt;span class="uix-icon" data-icon-library="origin" data-name="search-line" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="label"&gt;بحث&lt;/span&gt;&lt;/button&gt;</code></pre></article>
+  <div class="docs-block">
+    <h3 class="docs-heading" id="rtl" data-description="오른쪽에서 왼쪽으로 읽는 언어에서의 배치와 동작입니다.">RTL</h3>
+    <p class="docs-desc">아이콘과 문구는 상위 요소의 <code class="docs-code">dir</code>에 따라 배치됩니다. 입력 버튼은 <code class="docs-code">value</code>에 문구를 지정하세요.</p>
+    <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" dir="rtl" lang="ar"&gt;&lt;span class="uix-icon" data-icon-library="origin" data-name="search-line" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="label"&gt;بحث&lt;/span&gt;&lt;/button&gt;</code></pre></article>
+  </div>
 </div>
 
 <section class="docs-block docs-accessibility">

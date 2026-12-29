@@ -44,27 +44,6 @@
 </section>
 
 <section class="docs-block">
-  <h2 class="docs-heading" id="basic" data-description="기본 설정으로 사용하는 최소 예제입니다.">Basic Usage</h2>
-  <p class="docs-desc">열기 버튼의 <code class="docs-code">commandfor</code>와 대화상자의 <code class="docs-code">id</code>를 맞추세요. 제목은 <code class="docs-code">aria-labelledby</code>로 연결합니다. 헤더가 없으면 <code class="docs-code">aria-label</code>로 이름을 제공하세요.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" commandfor="info" command="show-modal"&gt;
-  &lt;span class="label"&gt;안내 열기&lt;/span&gt;
-&lt;/button&gt;
-&lt;dialog class="uix-modal" id="info" aria-labelledby="info-title"&gt;
-  &lt;header class="header"&gt;
-    &lt;h2 class="title" id="info-title"&gt;저장 완료&lt;/h2&gt;
-    &lt;button type="button" class="uix-button close" data-color="neutral" data-icon-only data-variant="text" aria-label="닫기" commandfor="info" command="request-close"&gt;
-      &lt;span class="uix-icon" data-icon-library="origin" data-name="close-line" aria-hidden="true"&gt;&lt;/span&gt;
-    &lt;/button&gt;
-  &lt;/header&gt;
-  &lt;div class="body"&gt;변경 사항을 저장했습니다. 다음 로그인부터 새 설정이 적용됩니다.&lt;/div&gt;
-  &lt;footer class="footer"&gt;
-    &lt;button type="button" class="uix-button" commandfor="info" command="request-close" data-color="neutral"&gt;
-      &lt;span class="label"&gt;닫기&lt;/span&gt;
-    &lt;/button&gt;
-  &lt;/footer&gt;
-&lt;/dialog&gt;</code></pre></article>
-</section>
-<section class="docs-block">
   <h2 class="docs-heading" id="usage" data-description="마크업에 지정할 수 있는 속성과 기본값입니다.">Usage &amp; Properties</h2>
   <dl class="docs-options">
     <dt class="docs-options__term"><code class="docs-code">data-size</code></dt>
@@ -86,8 +65,33 @@
   </dl>
 </section>
 
+<div class="docs-section">
+  <h2 class="docs-heading" id="examples" data-description="상황에 맞게 속성을 조합하는 예제입니다.">Examples</h2>
+
 <section class="docs-block">
-  <h2 class="docs-heading" id="size" data-description="크기별로 실제 화면에 표시되는 모습을 비교합니다.">Size</h2>
+  <h3 class="docs-heading" id="basic" data-description="기본 설정으로 사용하는 최소 예제입니다.">Basic Usage</h3>
+  <p class="docs-desc">열기 버튼의 <code class="docs-code">commandfor</code>와 대화상자의 <code class="docs-code">id</code>를 맞추세요. 제목은 <code class="docs-code">aria-labelledby</code>로 연결합니다. 헤더가 없으면 <code class="docs-code">aria-label</code>로 이름을 제공하세요.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" commandfor="info" command="show-modal"&gt;
+  &lt;span class="label"&gt;안내 열기&lt;/span&gt;
+&lt;/button&gt;
+&lt;dialog class="uix-modal" id="info" aria-labelledby="info-title"&gt;
+  &lt;header class="header"&gt;
+    &lt;h2 class="title" id="info-title"&gt;저장 완료&lt;/h2&gt;
+    &lt;button type="button" class="uix-button close" data-color="neutral" data-icon-only data-variant="text" aria-label="닫기" commandfor="info" command="request-close"&gt;
+      &lt;span class="uix-icon" data-icon-library="origin" data-name="close-line" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/header&gt;
+  &lt;div class="body"&gt;변경 사항을 저장했습니다. 다음 로그인부터 새 설정이 적용됩니다.&lt;/div&gt;
+  &lt;footer class="footer"&gt;
+    &lt;button type="button" class="uix-button" commandfor="info" command="request-close" data-color="neutral"&gt;
+      &lt;span class="label"&gt;닫기&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;</code></pre></article>
+</section>
+
+<section class="docs-block">
+  <h3 class="docs-heading" id="size" data-description="크기별로 실제 화면에 표시되는 모습을 비교합니다.">Size</h3>
   <p class="docs-desc">기본 너비는 루트 16px 기준입니다. 화면이 좁아지면 좌우 여백을 남기고 줄어듭니다.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" commandfor="size-sm" command="show-modal"&gt;
   &lt;span class="label"&gt;sm&lt;/span&gt;
@@ -143,7 +147,7 @@
 </section>
 
 <section class="docs-block">
-  <h2 class="docs-heading" id="responsive" data-description="화면 너비에 따라 모달을 전체 화면으로 전환합니다.">Responsive</h2>
+  <h3 class="docs-heading" id="responsive" data-description="화면 너비에 따라 모달을 전체 화면으로 전환합니다.">Responsive</h3>
   <p class="docs-desc">실제 브라우저 너비가 40rem(640px) 이하일 때만 여백과 모서리를 제거합니다. 화면의 안전 영역은 유지합니다.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" commandfor="mobile" command="show-modal"&gt;
   &lt;span class="label"&gt;모바일 전체 화면&lt;/span&gt;
@@ -165,7 +169,7 @@
 </section>
 
 <section class="docs-block">
-  <h2 class="docs-heading" id="full" data-description="모달을 가로, 세로 또는 화면 전체로 확장합니다.">Full Size</h2>
+  <h3 class="docs-heading" id="full" data-description="모달을 가로, 세로 또는 화면 전체로 확장합니다.">Full Size</h3>
   <p class="docs-desc">가로와 세로를 각각 확장할 수 있습니다. <code class="docs-code">both</code>는 바깥 여백을 유지하고 <code class="docs-code">screen</code>은 화면 전체를 채웁니다.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" commandfor="full-width" command="show-modal"&gt;
   &lt;span class="label"&gt;width&lt;/span&gt;
@@ -238,7 +242,7 @@
 </section>
 
 <section class="docs-block">
-  <h2 class="docs-heading" id="border" data-description="헤더와 푸터의 구분선을 각각 표시하거나 숨깁니다.">Borders</h2>
+  <h3 class="docs-heading" id="border" data-description="헤더와 푸터의 구분선을 각각 표시하거나 숨깁니다.">Borders</h3>
   <p class="docs-desc">기본으로 두 구분선이 표시됩니다. 양쪽 모두 숨기려면 헤더와 푸터에 각각 <code class="docs-code">data-border="none"</code>을 추가하세요.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" commandfor="border-header" command="show-modal"&gt;
   &lt;span class="label"&gt;헤더 선 숨기기&lt;/span&gt;
@@ -285,7 +289,7 @@
 </section>
 
 <section class="docs-block">
-  <h2 class="docs-heading" id="sticky" data-description="본문을 스크롤해도 헤더와 푸터가 제자리에 남습니다.">Sticky</h2>
+  <h3 class="docs-heading" id="sticky" data-description="본문을 스크롤해도 헤더와 푸터가 제자리에 남습니다.">Sticky</h3>
   <p class="docs-desc">기본은 모달 전체가 스크롤됩니다. 헤더나 푸터 중 하나에 <code class="docs-code">data-sticky</code>를 지정하면 두 영역은 제자리에 남고 본문만 가로·세로로 스크롤됩니다. 양쪽 고정 예제에서 가로 스크롤도 확인하세요.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" commandfor="sticky-0" command="show-modal"&gt;
   &lt;span class="label"&gt;기본&lt;/span&gt;
@@ -562,7 +566,7 @@
 </section>
 
 <section class="docs-block">
-  <h2 class="docs-heading" id="footer" data-description="하단 버튼과 버튼 그룹의 정렬을 지정합니다.">Footer</h2>
+  <h3 class="docs-heading" id="footer" data-description="하단 버튼과 버튼 그룹의 정렬을 지정합니다.">Footer</h3>
   <p class="docs-desc">기본은 끝 정렬입니다. <code class="docs-code">between</code>은 시작 쪽에 버튼 하나를, 끝 쪽에 <a href="?page=button-group">Button Group</a>을 배치할 때 사용합니다. 그룹 안의 간격과 너비는 그룹에서 지정하세요.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" commandfor="align-start" command="show-modal"&gt;
   &lt;span class="label"&gt;start&lt;/span&gt;
@@ -640,7 +644,7 @@
 </section>
 
 <section class="docs-block">
-  <h2 class="docs-heading" id="closing" data-description="바깥 클릭과 Escape로 닫을 수 있는지 설정합니다.">Close Behavior</h2>
+  <h3 class="docs-heading" id="closing" data-description="바깥 클릭과 Escape로 닫을 수 있는지 설정합니다.">Close Behavior</h3>
   <p class="docs-desc">기본은 Escape와 명시적 닫기를 허용합니다. <code class="docs-code">any</code>는 바깥 클릭도 허용합니다. <code class="docs-code">none</code>에는 반드시 닫기 버튼을 제공하세요.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" commandfor="policy-closerequest" command="show-modal"&gt;
   &lt;span class="label"&gt;closerequest&lt;/span&gt;
@@ -696,7 +700,7 @@
 </section>
 
 <section class="docs-block">
-  <h2 class="docs-heading" id="scroll" data-description="모달이 열려 있는 동안 배경 스크롤을 제어합니다.">Background Scroll</h2>
+  <h3 class="docs-heading" id="scroll" data-description="모달이 열려 있는 동안 배경 스크롤을 제어합니다.">Background Scroll</h3>
   <p class="docs-desc"><code class="docs-code">allow</code>는 배경 스크롤만 허용합니다. 다른 모달이나 전체 화면 Loading이 잠금을 유지하는 동안에는 페이지가 움직이지 않습니다.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" commandfor="scroll-lock" command="show-modal"&gt;
   &lt;span class="label"&gt;lock&lt;/span&gt;
@@ -735,7 +739,7 @@
 </section>
 
 <section class="docs-block">
-  <h2 class="docs-heading" id="alert" data-description="즉시 판단이 필요한 작업에 확인과 취소를 제공합니다.">Alert Dialog</h2>
+  <h3 class="docs-heading" id="alert" data-description="즉시 판단이 필요한 작업에 확인과 취소를 제공합니다.">Alert Dialog</h3>
   <p class="docs-desc">즉각적인 판단이 필요한 경우에만 <code class="docs-code">role="alertdialog"</code>를 사용하세요. 취소에 먼저 포커스를 두고 결과는 <code class="docs-code">returnValue</code>로 확인합니다.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" commandfor="remove" command="show-modal"&gt;
   &lt;span class="label"&gt;삭제 확인&lt;/span&gt;
@@ -759,7 +763,7 @@
 </section>
 
 <section class="docs-block">
-  <h2 class="docs-heading" id="form" data-description="입력값을 검증하고 제출 결과를 대화상자에서 반환합니다.">Form</h2>
+  <h3 class="docs-heading" id="form" data-description="입력값을 검증하고 제출 결과를 대화상자에서 반환합니다.">Form</h3>
   <p class="docs-desc">푸터의 제출 버튼은 <code class="docs-code">form</code>으로 본문의 폼에 연결합니다. <code class="docs-code">method="dialog"</code>는 유효성 검사 후 대화상자를 닫고 버튼 값을 반환합니다. 서버 전송은 별도로 처리하세요.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" commandfor="profile" command="show-modal"&gt;
   &lt;span class="label"&gt;프로필 수정&lt;/span&gt;
@@ -791,7 +795,7 @@
 </section>
 
 <section class="docs-block">
-  <h2 class="docs-heading" id="nested" data-description="모달 안에서 탭, 드롭다운, 툴팁을 함께 사용합니다.">Nested Components</h2>
+  <h3 class="docs-heading" id="nested" data-description="모달 안에서 탭, 드롭다운, 툴팁을 함께 사용합니다.">Nested Components</h3>
   <p class="docs-desc">모달 안의 탭, 드롭다운, 툴팁은 같은 모듈로 연결됩니다. Escape는 열린 상위 레이어부터 닫습니다.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" commandfor="settings" command="show-modal"&gt;
   &lt;span class="label"&gt;계정 설정&lt;/span&gt;
@@ -843,7 +847,7 @@
 </section>
 
 <section class="docs-block">
-  <h2 class="docs-heading" id="nested-modal" data-description="현재 대화상자 위에 추가 확인 창을 엽니다.">Nested Modal</h2>
+  <h3 class="docs-heading" id="nested-modal" data-description="현재 대화상자 위에 추가 확인 창을 엽니다.">Nested Modal</h3>
   <p class="docs-desc">두 번째 확인이 꼭 필요한 경우에만 사용하세요. 안쪽 창을 닫으면 첫 번째 창으로 돌아옵니다.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" commandfor="outer" command="show-modal"&gt;
   &lt;span class="label"&gt;문서 검토&lt;/span&gt;
@@ -883,7 +887,7 @@
 </section>
 
 <section class="docs-block">
-  <h2 class="docs-heading" id="loading" data-description="작업이 끝날 때까지 모달 위에 로딩을 표시합니다.">Loading</h2>
+  <h3 class="docs-heading" id="loading" data-description="작업이 끝날 때까지 모달 위에 로딩을 표시합니다.">Loading</h3>
   <p class="docs-desc">로딩을 닫으면 작업하던 모달로 돌아갑니다. 실제 저장을 중단하려면 서비스에서 요청 취소도 연결하세요.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" commandfor="document-save" command="show-modal"&gt;
   &lt;span class="label"&gt;문서 저장&lt;/span&gt;
@@ -918,7 +922,7 @@
 </section>
 
 <section class="docs-block">
-  <h2 class="docs-heading" id="custom" data-description="CSS 변수로 크기와 배경 등 기본 스타일을 조정합니다.">Customization</h2>
+  <h3 class="docs-heading" id="custom" data-description="CSS 변수로 크기와 배경 등 기본 스타일을 조정합니다.">Customization</h3>
   <p class="docs-desc">배경, 너비, 여백, 모서리와 그림자는 모달별로 조절할 수 있습니다. 기본 백드롭은 라이트 모드에서 흰색, 다크 모드에서 검은색이며 불투명도 52%와 6px 블러를 적용합니다.</p>
   <pre data-language="CSS"><code>#info {
   --uix-modal-width: 30rem;
@@ -930,7 +934,7 @@
 </section>
 
 <section class="docs-block">
-  <h2 class="docs-heading" id="rtl" data-description="오른쪽에서 왼쪽으로 읽는 언어에서의 배치와 동작입니다.">RTL</h2>
+  <h3 class="docs-heading" id="rtl" data-description="오른쪽에서 왼쪽으로 읽는 언어에서의 배치와 동작입니다.">RTL</h3>
   <p class="docs-desc">닫기 버튼과 푸터 정렬은 <code class="docs-code">dir</code>을 상속합니다.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;div dir="rtl" lang="ar"&gt;
   &lt;button type="button" class="uix-button" commandfor="arabic" command="show-modal"&gt;
@@ -952,6 +956,8 @@
   &lt;/dialog&gt;
 &lt;/div&gt;</code></pre></article>
 </section>
+
+</div>
 
 <section class="docs-block">
   <h2 class="docs-heading" id="browser-support" data-description="브라우저 지원 여부에 따른 동작 차이를 확인합니다.">Browser Support</h2>

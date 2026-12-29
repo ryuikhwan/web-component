@@ -48,14 +48,17 @@
   </dl>
 </div>
 
+<div class="docs-section">
+  <h2 class="docs-heading" id="examples" data-description="상황에 맞게 속성을 조합하는 예제입니다.">Examples</h2>
+
 <div class="docs-block">
-  <h2 class="docs-heading" id="basic-usage" data-description="기본 설정으로 사용하는 최소 예제입니다.">Basic Usage</h2>
+  <h3 class="docs-heading" id="basic-usage" data-description="기본 설정으로 사용하는 최소 예제입니다.">Basic Usage</h3>
   <p class="docs-desc">진행 문구를 함께 제공하고 장식용 로딩 표시는 보조 기술에서 숨깁니다. 완료하거나 실패하면 로딩 표시를 제거하고 결과를 안내하세요.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;span role="status"&gt;&lt;span class="uix-loading" aria-hidden="true"&gt;&lt;/span&gt; 불러오는 중&lt;/span&gt;</code></pre></article>
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="variant" data-description="회전, 점, 파동으로 진행 중인 상태를 표현합니다.">Variant</h2>
+  <h3 class="docs-heading" id="variant" data-description="회전, 점, 파동으로 진행 중인 상태를 표현합니다.">Variant</h3>
   <ul class="docs-content-list">
     <li>회전하는 스피너, 왼쪽부터 차례로 튀는 세 점, 중심에서 바깥으로 퍼지는 두 겹의 링입니다.</li>
     <li>동작 줄이기 설정에서는 모두 정지합니다.</li>
@@ -67,7 +70,7 @@
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="size" data-description="크기별로 실제 화면에 표시되는 모습을 비교합니다.">Size</h2>
+  <h3 class="docs-heading" id="size" data-description="크기별로 실제 화면에 표시되는 모습을 비교합니다.">Size</h3>
   <ul class="docs-content-list">
     <li>작은 크기부터 순서대로 표시합니다.</li>
     <li>크기는 왼쪽부터 <code class="docs-code">12px</code>, <code class="docs-code">14px</code>, <code class="docs-code">16px</code>, <code class="docs-code">20px</code>, <code class="docs-code">24px</code>, <code class="docs-code">32px</code>입니다.</li>
@@ -83,7 +86,7 @@
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="color" data-description="용도와 상태에 맞는 색상을 선택합니다.">Color</h2>
+  <h3 class="docs-heading" id="color" data-description="용도와 상태에 맞는 색상을 선택합니다.">Color</h3>
   <p class="docs-desc">색상을 생략하면 부모의 글자색을 따릅니다. 아래 예제는 속성 목록의 색상 순서와 같습니다.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;span class="uix-loading" data-color="primary" aria-hidden="true"&gt;&lt;/span&gt;
 &lt;span class="uix-loading" data-color="brand" aria-hidden="true"&gt;&lt;/span&gt;
@@ -97,7 +100,7 @@
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="button" data-description="작업을 처리하는 동안 버튼 안에 로딩을 표시합니다.">Button</h2>
+  <h3 class="docs-heading" id="button" data-description="작업을 처리하는 동안 버튼 안에 로딩을 표시합니다.">Button</h3>
   <p class="docs-desc">버튼에 <code class="docs-code">data-loading</code>을 추가하면 지정한 모양이 나타납니다. 로딩 요소를 생략하면 기본 스피너가 표시됩니다.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" data-loading aria-busy="true" disabled&gt;
   &lt;span class="uix-loading" data-variant="ring" aria-hidden="true"&gt;&lt;/span&gt;
@@ -106,7 +109,7 @@
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="fullscreen" data-description="화면을 덮고 작업이 끝날 때까지 배경 조작을 막습니다.">Full Screen</h2>
+  <h3 class="docs-heading" id="fullscreen" data-description="화면을 덮고 작업이 끝날 때까지 배경 조작을 막습니다.">Full Screen</h3>
   <ul class="docs-content-list">
     <li>화면 전체의 조작을 잠시 막아야 할 때 사용합니다.</li>
     <li>작업 완료와 실패 시 <code class="docs-code">close()</code>를 호출하고 취소 시 진행 중인 요청도 중단하세요.</li>
@@ -123,7 +126,7 @@
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="rtl" data-description="오른쪽에서 왼쪽으로 읽는 언어에서의 배치와 동작입니다.">RTL</h2>
+  <h3 class="docs-heading" id="rtl" data-description="오른쪽에서 왼쪽으로 읽는 언어에서의 배치와 동작입니다.">RTL</h3>
   <p class="docs-desc">RTL에서는 <code class="docs-code">dots</code>가 오른쪽부터 순서대로 움직입니다. 스피너는 시계 방향으로 회전하며 링은 중심에서 퍼집니다.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;span role="status" dir="rtl" lang="ar"&gt;&lt;span class="uix-loading" data-variant="dots" aria-hidden="true"&gt;&lt;/span&gt; جار التحميل&lt;/span&gt;</code></pre></article>
 </div>
@@ -137,6 +140,8 @@
     <li><code class="docs-code">commandfor</code> 미지원 환경에서는 통합 모듈 또는 위 모듈이 <code class="docs-code">showModal()</code>로 엽니다.</li>
     <li>여러 곳에서 사용하면 ID를 각각 다르게 지정하세요.</li>
   </ul>
+</div>
+
 </div>
 
 <section class="docs-block">

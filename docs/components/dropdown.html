@@ -48,34 +48,6 @@
 </section>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="native" data-description="브라우저가 목록을 최상위 레이어에 열고 닫습니다.">Native Popover</h2>
-  <ul class="docs-content-list">
-    <li>브라우저가 열기, 외부 클릭 닫기와 Escape를 처리합니다.</li>
-    <li>CSS 앵커를 지원하면 버튼 쪽에, 미지원 시 화면 중앙에 표시합니다.</li>
-    <li><code class="docs-code">popovertarget</code>과 <code class="docs-code">id</code>를 고유한 값으로 맞추세요.</li>
-  </ul>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-dropdown" data-native data-indicator&gt;
-  &lt;button type="button" class="uix-button" popovertarget="related-pages"&gt;&lt;span class="label"&gt;관련 문서&lt;/span&gt;&lt;/button&gt;
-  &lt;ul class="content" id="related-pages" popover="auto"&gt;
-    &lt;li&gt;&lt;a class="item" href="?page=button"&gt;Button&lt;/a&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;a class="item" href="?page=button-group"&gt;Button Group&lt;/a&gt;&lt;/li&gt;
-  &lt;/ul&gt;
-&lt;/div&gt;</code></pre></article>
-</div>
-
-<div class="docs-block">
-  <h2 class="docs-heading" id="implementation" data-description="제목을 눌러 스크립트 없이 내용을 펼치거나 접습니다.">Details / Summary</h2>
-  <p class="docs-desc">HTML과 CSS로 버튼 아래에 목록을 펼칩니다. 바깥 클릭과 Escape로 닫으려면 네이티브 팝오버를 사용하세요. <code class="docs-code">details.open</code>으로도 열고 닫을 수 있습니다.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;details class="uix-dropdown" data-indicator&gt;
-  &lt;summary class="uix-button"&gt;&lt;span class="label"&gt;관련 문서&lt;/span&gt;&lt;/summary&gt;
-  &lt;ul class="content"&gt;
-    &lt;li&gt;&lt;a class="item" href="?page=button"&gt;Button&lt;/a&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;a class="item" href="?page=button-group"&gt;Button Group&lt;/a&gt;&lt;/li&gt;
-  &lt;/ul&gt;
-&lt;/details&gt;</code></pre></article>
-</div>
-
-<div class="docs-block">
   <h2 class="docs-heading" id="usage" data-description="마크업에 지정할 수 있는 속성과 기본값입니다.">Usage &amp; Properties</h2>
   <dl class="docs-options">
     <dt class="docs-options__term"><code class="docs-code">data-check</code></dt>
@@ -162,8 +134,39 @@
   </dl>
 </div>
 
+<div class="docs-section">
+  <h2 class="docs-heading" id="examples" data-description="상황에 맞게 속성을 조합하는 예제입니다.">Examples</h2>
+
 <div class="docs-block">
-  <h2 class="docs-heading" id="basic-usage" data-description="모듈이 버튼과 목록을 연결하고 키보드 이동을 처리합니다.">JavaScript Enhancement</h2>
+  <h3 class="docs-heading" id="native" data-description="브라우저가 목록을 최상위 레이어에 열고 닫습니다.">Native Popover</h3>
+  <ul class="docs-content-list">
+    <li>브라우저가 열기, 외부 클릭 닫기와 Escape를 처리합니다.</li>
+    <li>CSS 앵커를 지원하면 버튼 쪽에, 미지원 시 화면 중앙에 표시합니다.</li>
+    <li><code class="docs-code">popovertarget</code>과 <code class="docs-code">id</code>를 고유한 값으로 맞추세요.</li>
+  </ul>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-dropdown" data-native data-indicator&gt;
+  &lt;button type="button" class="uix-button" popovertarget="related-pages"&gt;&lt;span class="label"&gt;관련 문서&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" id="related-pages" popover="auto"&gt;
+    &lt;li&gt;&lt;a class="item" href="?page=button"&gt;Button&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class="item" href="?page=button-group"&gt;Button Group&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre></article>
+</div>
+
+<div class="docs-block">
+  <h3 class="docs-heading" id="implementation" data-description="제목을 눌러 스크립트 없이 내용을 펼치거나 접습니다.">Details / Summary</h3>
+  <p class="docs-desc">HTML과 CSS로 버튼 아래에 목록을 펼칩니다. 바깥 클릭과 Escape로 닫으려면 네이티브 팝오버를 사용하세요. <code class="docs-code">details.open</code>으로도 열고 닫을 수 있습니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;details class="uix-dropdown" data-indicator&gt;
+  &lt;summary class="uix-button"&gt;&lt;span class="label"&gt;관련 문서&lt;/span&gt;&lt;/summary&gt;
+  &lt;ul class="content"&gt;
+    &lt;li&gt;&lt;a class="item" href="?page=button"&gt;Button&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class="item" href="?page=button-group"&gt;Button Group&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/details&gt;</code></pre></article>
+</div>
+
+<div class="docs-block">
+  <h3 class="docs-heading" id="basic-usage" data-description="모듈이 버튼과 목록을 연결하고 키보드 이동을 처리합니다.">JavaScript Enhancement</h3>
   <p class="docs-desc">버튼과 <code class="docs-code">.content</code>를 직접 자식으로 둡니다. 버튼을 다시 누르거나 바깥을 클릭하면 닫힙니다.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-dropdown"&gt;
   &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;더보기&lt;/span&gt;&lt;/button&gt;
@@ -176,7 +179,7 @@
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="panel-color" data-description="목록 배경과 현재 선택한 항목을 구분합니다.">Panel Color &amp; Current</h2>
+  <h3 class="docs-heading" id="panel-color" data-description="목록 배경과 현재 선택한 항목을 구분합니다.">Panel Color &amp; Current</h3>
   <ul class="docs-content-list">
     <li>목록의 <code class="docs-code">data-color</code>로 표면을 옅게 강조합니다.</li>
     <li>기본은 중립 표면입니다.</li>
@@ -193,7 +196,7 @@
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="position" data-description="버튼을 기준으로 목록이 열리는 방향을 정합니다.">Position</h2>
+  <h3 class="docs-heading" id="position" data-description="버튼을 기준으로 목록이 열리는 방향을 정합니다.">Position</h3>
   <p class="docs-desc">화면 가장자리에서 공간이 부족하면 반대 방향을 먼저 시도하고 남은 영역에 맞춥니다.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-dropdown" data-position="bottom"&gt;
   &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;bottom&lt;/span&gt;&lt;/button&gt;
@@ -246,7 +249,7 @@
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="align" data-description="버튼과 목록의 시작, 가운데 또는 끝을 맞춥니다.">Align</h2>
+  <h3 class="docs-heading" id="align" data-description="버튼과 목록의 시작, 가운데 또는 끝을 맞춥니다.">Align</h3>
   <p class="docs-desc">위아래로 열릴 때는 글 방향을 따릅니다. 좌우로 열릴 때는 위, 중앙, 아래 순으로 정렬합니다.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-dropdown" data-align="start"&gt;
   &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;start&lt;/span&gt;&lt;/button&gt;
@@ -275,7 +278,7 @@
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="trigger" data-description="목록을 여는 클릭과 호버 동작을 설정합니다.">Trigger</h2>
+  <h3 class="docs-heading" id="trigger" data-description="목록을 여는 클릭과 호버 동작을 설정합니다.">Trigger</h3>
   <ul class="docs-content-list">
     <li>마우스를 올리면 잠시 후 열립니다.</li>
     <li>메뉴로 이동하는 중에는 닫힘을 늦춥니다.</li>
@@ -300,7 +303,7 @@
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="size" data-description="크기별로 실제 화면에 표시되는 모습을 비교합니다.">Size</h2>
+  <h3 class="docs-heading" id="size" data-description="크기별로 실제 화면에 표시되는 모습을 비교합니다.">Size</h3>
   <p class="docs-desc">기본 밀도와 루트 16px에서 항목 최소 높이는 20, 24, 28, 32, 36, 40, 48, 56px입니다.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-dropdown" data-size="2xs"&gt;
   &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;2xs&lt;/span&gt;&lt;/button&gt;
@@ -369,7 +372,7 @@
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="width" data-description="목록의 너비를 지정하거나 버튼 너비에 맞춥니다.">Width</h2>
+  <h3 class="docs-heading" id="width" data-description="목록의 너비를 지정하거나 버튼 너비에 맞춥니다.">Width</h3>
   <ul class="docs-content-list">
     <li><code class="docs-code">trigger</code>는 버튼 너비, <code class="docs-code">full</code>은 컨테이너 너비를 따릅니다.</li>
     <li>자동 너비와 최대 높이는 <code class="docs-code">--uix-dropdown-width</code>, <code class="docs-code">--uix-dropdown-max-height</code>로 조절합니다.</li>
@@ -401,7 +404,7 @@
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="color" data-description="용도와 상태에 맞는 색상을 선택합니다.">Color</h2>
+  <h3 class="docs-heading" id="color" data-description="용도와 상태에 맞는 색상을 선택합니다.">Color</h3>
   <p class="docs-desc">버튼과 항목의 색상을 각각 지정하세요. 항목은 <code class="docs-code">neutral</code>이 기본입니다.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-dropdown"&gt;
   &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;항목 색상&lt;/span&gt;&lt;/button&gt;
@@ -420,7 +423,7 @@
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="indicator" data-description="버튼의 펼침 표시와 목록의 화살표를 설정합니다.">Indicator / Arrow</h2>
+  <h3 class="docs-heading" id="indicator" data-description="버튼의 펼침 표시와 목록의 화살표를 설정합니다.">Indicator / Arrow</h3>
   <p class="docs-desc">버튼의 펼침 표시와 목록의 화살표는 독립적으로 설정할 수 있습니다.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-dropdown" data-indicator&gt;
   &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;표시&lt;/span&gt;&lt;/button&gt;
@@ -449,7 +452,7 @@
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="item" data-description="목록에 이동 링크와 실행 버튼을 구성합니다.">Item</h2>
+  <h3 class="docs-heading" id="item" data-description="목록에 이동 링크와 실행 버튼을 구성합니다.">Item</h3>
   <ul class="docs-content-list">
     <li>동작은 버튼, 이동은 링크를 사용합니다.</li>
     <li>단축키는 실행 기능을 직접 연결한 경우에만 표시하세요.</li>
@@ -470,7 +473,7 @@
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="states" data-description="사용 불가, 처리 중, 현재 선택 상태를 구분합니다.">Disabled / Loading / Current</h2>
+  <h3 class="docs-heading" id="states" data-description="사용 불가, 처리 중, 현재 선택 상태를 구분합니다.">Disabled / Loading / Current</h3>
   <ul class="docs-content-list">
     <li>버튼은 <code class="docs-code">disabled</code>, 링크는 <code class="docs-code">aria-disabled="true"</code>로 표시합니다.</li>
     <li>실행할 수 없는 링크는 주소도 제거하세요.</li>
@@ -489,7 +492,7 @@
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="close" data-description="항목 선택이나 바깥 클릭 시 목록을 닫는 조건입니다.">Close Behavior</h2>
+  <h3 class="docs-heading" id="close" data-description="항목 선택이나 바깥 클릭 시 목록을 닫는 조건입니다.">Close Behavior</h3>
   <ul class="docs-content-list">
     <li><code class="docs-code">auto</code>는 항목 실행 시 닫고 <code class="docs-code">outside</code>는 바깥 클릭으로 닫습니다.</li>
     <li><code class="docs-code">manual</code>은 트리거 또는 <code class="docs-code">Escape</code>로 닫으세요.</li>
@@ -521,7 +524,7 @@
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="split" data-description="기본 동작과 추가 메뉴를 두 버튼으로 나눕니다.">Split Button</h2>
+  <h3 class="docs-heading" id="split" data-description="기본 동작과 추가 메뉴를 두 버튼으로 나눕니다.">Split Button</h3>
   <p class="docs-desc">기본 동작과 추가 옵션을 분리합니다. 그룹을 감싸고 추가 옵션 버튼만 트리거로 지정합니다.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-dropdown" data-align="end"&gt;
   &lt;div class="uix-button-group" role="group" aria-label="저장 작업"&gt;
@@ -538,7 +541,7 @@
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="menu" data-description="방향키로 명령을 탐색하고 선택해 실행합니다.">Action Menu</h2>
+  <h3 class="docs-heading" id="menu" data-description="방향키로 명령을 탐색하고 선택해 실행합니다.">Action Menu</h3>
   <p class="docs-desc">명령 목록에서 방향키로 탐색하고 항목 이름의 첫 글자를 입력해 이동합니다. 일반 링크 목록은 기본 방식을 사용하세요.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-dropdown" data-type="menu" data-indicator&gt;
   &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;문서 명령&lt;/span&gt;&lt;/button&gt;
@@ -552,7 +555,7 @@
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="bold-hover" data-description="배경을 바꾸지 않고 글자 굵기로 강조합니다.">Bold Hover</h2>
+  <h3 class="docs-heading" id="bold-hover" data-description="배경을 바꾸지 않고 글자 굵기로 강조합니다.">Bold Hover</h3>
   <p class="docs-desc">마우스를 올리거나 키보드로 이동하면 글자가 굵어집니다. 항목을 선택하고 다시 열면 현재 항목 끝에 체크가 표시됩니다.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-dropdown" data-size="sm" data-type="menu" data-check="auto" data-hover="bold" data-indicator&gt;
   &lt;button type="button" class="uix-button" data-color="neutral" data-variant="text"&gt;&lt;span class="label"&gt;정렬 기준&lt;/span&gt;&lt;/button&gt;
@@ -565,7 +568,7 @@
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="menu-check" data-description="선택한 명령 옆에 체크 표시를 붙입니다.">Menu Check</h2>
+  <h3 class="docs-heading" id="menu-check" data-description="선택한 명령 옆에 체크 표시를 붙입니다.">Menu Check</h3>
   <ul class="docs-content-list">
     <li>명령 메뉴에서 현재 항목을 고를 때는 <code class="docs-code">data-check</code>를 함께 씁니다.</li>
     <li>선택한 항목에 <code class="docs-code">aria-checked="true"</code>를 지정하고, 선택이 바뀌면 함께 갱신하세요.</li>
@@ -581,7 +584,7 @@
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="rtl" data-description="오른쪽에서 왼쪽으로 읽는 언어에서의 배치와 동작입니다.">RTL</h2>
+  <h3 class="docs-heading" id="rtl" data-description="오른쪽에서 왼쪽으로 읽는 언어에서의 배치와 동작입니다.">RTL</h3>
   <p class="docs-desc"><code class="docs-code">start</code>와 <code class="docs-code">end</code>는 글 방향을 따릅니다. <code class="docs-code">left</code>와 <code class="docs-code">right</code>는 화면 좌우를 유지합니다.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-dropdown" dir="rtl" lang="ar" data-position="start" data-arrow&gt;
   &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;البداية&lt;/span&gt;&lt;/button&gt;
@@ -602,11 +605,13 @@
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="icons" data-description="열림과 선택 상태를 표시하는 아이콘을 바꿉니다.">State Icons</h2>
+  <h3 class="docs-heading" id="icons" data-description="열림과 선택 상태를 표시하는 아이콘을 바꿉니다.">State Icons</h3>
   <ul class="docs-content-list">
     <li>펼침 화살표는 <code class="docs-code">--uix-dropdown-indicator-icon</code>, 선택 표시는 <code class="docs-code">--uix-dropdown-selected-icon</code>에 SVG의 <code class="docs-code">url()</code>을 지정해 교체합니다.</li>
     <li>크기는 각각 <code class="docs-code">--uix-dropdown-indicator-size</code>, <code class="docs-code">--uix-dropdown-selected-size</code>로 조정합니다.</li>
   </ul>
+</div>
+
 </div>
 
 <section class="docs-block">

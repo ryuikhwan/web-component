@@ -47,27 +47,6 @@
 </section>
 
 <section class="docs-block">
-  <h2 class="docs-heading" id="basic-usage" data-description="버튼으로 패널을 열고 닫습니다.">Basic Usage</h2>
-  <p class="docs-desc">버튼을 다시 누르거나 바깥을 클릭하면 닫힙니다. 제목과 설명은 패널의 이름과 설명으로 자동 연결됩니다.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-popover" data-arrow&gt;
-  &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;배송 안내&lt;/span&gt;&lt;/button&gt;
-  &lt;div class="content" popover="auto"&gt;
-    &lt;header class="header"&gt;
-      &lt;h3 class="title"&gt;발송 시간&lt;/h3&gt;
-      &lt;p class="description"&gt;공휴일은 제외됩니다.&lt;/p&gt;
-      &lt;button type="button" class="uix-button close" data-color="neutral" data-icon-only data-variant="text" aria-label="닫기"&gt;
-        &lt;span class="uix-icon" data-icon-library="origin" data-name="close-line" aria-hidden="true"&gt;&lt;/span&gt;
-      &lt;/button&gt;
-    &lt;/header&gt;
-    &lt;div class="body"&gt;평일 오후 2시까지 결제하면 당일 발송합니다.&lt;/div&gt;
-    &lt;footer class="footer"&gt;
-      &lt;button type="button" class="uix-button" data-popover-close&gt;&lt;span class="label"&gt;확인&lt;/span&gt;&lt;/button&gt;
-    &lt;/footer&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</code></pre></article>
-</section>
-
-<section class="docs-block">
   <h2 class="docs-heading" id="usage-properties" data-description="위치와 모양을 설정합니다.">Usage &amp; Properties</h2>
   <dl class="docs-options">
     <dt class="docs-options__term"><code class="docs-code">data-position</code></dt>
@@ -89,8 +68,32 @@
   </dl>
 </section>
 
+<div class="docs-section">
+  <h2 class="docs-heading" id="examples" data-description="상황에 맞게 속성을 조합하는 예제입니다.">Examples</h2>
+
 <section class="docs-block">
-  <h2 class="docs-heading" id="position" data-description="공간이 부족하면 반대 방향으로 전환합니다.">Position</h2>
+  <h3 class="docs-heading" id="basic-usage" data-description="버튼으로 패널을 열고 닫습니다.">Basic Usage</h3>
+  <p class="docs-desc">버튼을 다시 누르거나 바깥을 클릭하면 닫힙니다. 제목과 설명은 패널의 이름과 설명으로 자동 연결됩니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-popover" data-arrow&gt;
+  &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;배송 안내&lt;/span&gt;&lt;/button&gt;
+  &lt;div class="content" popover="auto"&gt;
+    &lt;header class="header"&gt;
+      &lt;h3 class="title"&gt;발송 시간&lt;/h3&gt;
+      &lt;p class="description"&gt;공휴일은 제외됩니다.&lt;/p&gt;
+      &lt;button type="button" class="uix-button close" data-color="neutral" data-icon-only data-variant="text" aria-label="닫기"&gt;
+        &lt;span class="uix-icon" data-icon-library="origin" data-name="close-line" aria-hidden="true"&gt;&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/header&gt;
+    &lt;div class="body"&gt;평일 오후 2시까지 결제하면 당일 발송합니다.&lt;/div&gt;
+    &lt;footer class="footer"&gt;
+      &lt;button type="button" class="uix-button" data-popover-close&gt;&lt;span class="label"&gt;확인&lt;/span&gt;&lt;/button&gt;
+    &lt;/footer&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></article>
+</section>
+
+<section class="docs-block">
+  <h3 class="docs-heading" id="position" data-description="공간이 부족하면 반대 방향으로 전환합니다.">Position</h3>
   <p class="docs-desc">위치와 정렬은 루트에 지정합니다. start와 end는 쓰기 방향을 따릅니다. 좌우 공간이 모두 부족하면 위나 아래로 열립니다.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-popover" data-position="top" data-align="center" data-arrow style="--uix-popover-width: 12rem"&gt;
   &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;Top&lt;/span&gt;&lt;/button&gt;
@@ -119,7 +122,7 @@
 </section>
 
 <section class="docs-block">
-  <h2 class="docs-heading" id="alignment" data-description="버튼을 기준으로 패널을 정렬합니다.">Alignment</h2>
+  <h3 class="docs-heading" id="alignment" data-description="버튼을 기준으로 패널을 정렬합니다.">Alignment</h3>
   <p class="docs-desc">화살표를 생략해도 같은 기준으로 정렬됩니다.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-popover" data-align="start"&gt;
   &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;Start&lt;/span&gt;&lt;/button&gt;
@@ -142,7 +145,7 @@
 </section>
 
 <section class="docs-block">
-  <h2 class="docs-heading" id="form" data-description="여러 입력값을 한 패널에서 편집합니다.">Form</h2>
+  <h3 class="docs-heading" id="form" data-description="여러 입력값을 한 패널에서 편집합니다.">Form</h3>
   <p class="docs-desc">입력하거나 선택해도 패널은 열려 있습니다. 초기화는 폼의 기본값을 복원하고 닫기는 현재 입력을 유지합니다. 서버 저장은 서비스에서 연결하세요.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-popover" data-arrow data-align="end"&gt;
   &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;보고서 설정&lt;/span&gt;&lt;/button&gt;
@@ -171,7 +174,7 @@
 </section>
 
 <section class="docs-block">
-  <h2 class="docs-heading" id="chart" data-description="차트와 선택 요소를 함께 배치합니다.">Chart</h2>
+  <h3 class="docs-heading" id="chart" data-description="차트와 선택 요소를 함께 배치합니다.">Chart</h3>
   <p class="docs-desc">헤더의 닫기 버튼을 생략하고 하단에 확인 버튼을 둔 예제입니다.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-popover" data-arrow&gt;
   &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;조회 추이&lt;/span&gt;&lt;/button&gt;
@@ -197,7 +200,7 @@
 </section>
 
 <section class="docs-block">
-  <h2 class="docs-heading" id="rtl" data-description="오른쪽에서 왼쪽으로 읽는 화면에서 위치를 확인합니다.">RTL</h2>
+  <h3 class="docs-heading" id="rtl" data-description="오른쪽에서 왼쪽으로 읽는 화면에서 위치를 확인합니다.">RTL</h3>
   <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-popover" dir="rtl" lang="ar" data-position="end" data-arrow&gt;
   &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;تفاصيل الشحن&lt;/span&gt;&lt;/button&gt;
   &lt;div class="content" popover="auto"&gt;
@@ -211,6 +214,8 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre></article>
 </section>
+
+</div>
 
 <section class="docs-block">
   <h2 class="docs-heading" id="browser-support" data-description="브라우저별 표시와 닫기 동작을 설명합니다.">Browser Support</h2>
