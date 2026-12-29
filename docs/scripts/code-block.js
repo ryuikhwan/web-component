@@ -228,7 +228,7 @@ function setupOverflow(block) {
   })
 
   measure()
-  requestAnimationFrame(measure)
+  new ResizeObserver(measure).observe(pre)
   document.fonts?.ready.then(measure)
 }
 
@@ -274,7 +274,7 @@ function mountSnippet(pre, template, enableCopy) {
   renderCode(block.querySelector('code'), source, language)
   pre.replaceWith(block)
   enableCopy(block.querySelector('.docs-code-block__toolbar button'), source, '코드 복사')
-  if (source.split('\n').length > 8) setupOverflow(block)
+  setupOverflow(block)
 }
 
 export function mountExamples(content, enableCopy) {

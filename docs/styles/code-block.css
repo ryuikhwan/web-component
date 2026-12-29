@@ -157,7 +157,7 @@
   opacity: 1;
 }
 
-.docs-code-block__more {
+.docs-code-block__code > button.docs-code-block__more {
   position: absolute;
   inset-block-start: calc(var(--docs-code-block-collapsed-size) - var(--space-12));
   inset-inline-start: 50%;
