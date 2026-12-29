@@ -49,6 +49,7 @@
 | data-size | md | 2xs, xs, sm, md, lg, xl, 2xl, 3xl의 항목 최소 높이는 20, 24, 28, 32, 36, 40, 48, 56px입니다. |
 | data-width | auto | trigger는 버튼 너비, full은 루트 너비와 위치를 사용합니다. |
 | data-close | auto | outside는 항목 실행 후 유지하고 manual은 외부 클릭에도 유지합니다. 트리거 재클릭과 Escape로 닫습니다. |
+| data-hover | 배경 강조 | `bold`는 항목의 배경을 유지하고 글자 굵기를 600으로 바꿉니다. 텍스트 트리거에도 적용되며 `--uix-dropdown-hover-weight`로 조절합니다. |
 | data-check | 생략 | 현재 항목 끝에 체크 아이콘을 배치합니다. 일반 목록은 `aria-current`, 명령 메뉴는 `menuitemradio`와 `aria-checked`를 사용합니다. |
 | data-native | 생략 | 브라우저의 기본 팝오버로 제어합니다. |
 | data-indicator | 생략 | 단일 버튼 끝에 펼침 표시를 추가합니다. |
@@ -62,7 +63,7 @@
 - 항목은 `li > button.item` 또는 `li > a.item`을 사용합니다. `.label`, `.description`, `kbd.shortcut`, 아이콘, 배지, 로딩을 조합합니다. 제목은 `li.title`, 구분선은 `li.divider[role=separator]`입니다.
 - 항목의 `data-color`는 neutral 기본과 primary, brand, secondary, inverse, positive, negative, warning, informative를 지원합니다. 현재 링크에는 `aria-current="page"`를 사용합니다.
 
-명령 메뉴에서 현재 항목을 고를 때는 아래처럼 작성합니다. 선택한 항목에 `aria-checked="true"`를 지정하고, 선택이 바뀌면 서비스가 함께 갱신합니다. 모듈은 항목을 `menuitemradio`로 연결하고 `aria-checked`를 맞춥니다.
+명령 메뉴에서 현재 항목을 고를 때는 아래처럼 작성합니다. 선택한 항목에 `aria-checked="true"`를 지정하고, 기본은 서비스에서 선택 상태를 관리합니다. `data-check="auto"`는 명령 메뉴에서 클릭 또는 키보드로 항목을 선택할 때 체크를 자동으로 옮깁니다. 클릭의 기본 동작을 취소하면 기존 선택을 유지합니다. 모듈은 항목을 `menuitemradio`로 연결하고 `aria-checked`를 맞춥니다.
 
 ```html
 <div class="uix-dropdown" data-type="menu" data-check data-indicator>

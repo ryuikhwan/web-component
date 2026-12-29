@@ -244,6 +244,8 @@ button.docs-copy {
 
 .docs-content__group {
   display: flex;
+  justify-content: space-between;
+  gap: var(--space-8);
   align-items: center;
 
   .docs-label {

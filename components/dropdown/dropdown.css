@@ -3,6 +3,7 @@
   --_dropdown-indicator-size: var(--uix-dropdown-indicator-size, var(--_control-icon));
   --_dropdown-selected-icon: var(--uix-dropdown-selected-icon, url("../../assets/icons/library/origin/check-line.svg"));
   --_dropdown-selected-size: var(--uix-dropdown-selected-size, var(--_control-icon));
+  --_dropdown-hover-weight: var(--uix-dropdown-hover-weight, var(--font-weight-semibold));
   --_dropdown-arrow-size: var(--static-size-8);
   --_dropdown-panel-padding: var(--space-4);
   --_dropdown-item-gap: var(--uix-dropdown-item-gap, var(--space-2));
@@ -68,6 +69,17 @@
       block-size: var(--_dropdown-selected-size);
       background: currentColor;
       mask: var(--_dropdown-selected-icon) center / contain no-repeat;
+    }
+  }
+
+  &[data-hover="bold"] {
+    > .content .item:not(:disabled, [aria-disabled="true"], [data-loading]):is(:hover, :focus-visible, :active, [aria-current]:not([aria-current="false"]), [aria-checked="true"]) {
+      background-color: transparent;
+      font-weight: var(--_dropdown-hover-weight);
+    }
+
+    > .uix-button[data-variant="text"]:not(:disabled, [aria-disabled="true"], [data-loading]):is(:hover, :focus-visible, [aria-expanded="true"]) {
+      font-weight: var(--_dropdown-hover-weight);
     }
   }
 

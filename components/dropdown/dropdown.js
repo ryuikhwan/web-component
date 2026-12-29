@@ -75,6 +75,7 @@ function connect(root, trigger, panel) {
           const on = el.getAttribute('aria-checked') === 'true' || (el.hasAttribute('aria-current') && el.getAttribute('aria-current') !== 'false')
           if (el.getAttribute('role') !== 'menuitemradio') el.setAttribute('role', 'menuitemradio')
           if (el.getAttribute('aria-checked') !== String(on)) el.setAttribute('aria-checked', String(on))
+          if (root.dataset.check === 'auto') continue
           if (on && el.getAttribute('aria-current') !== 'true') el.setAttribute('aria-current', 'true')
           else if (!on && el.getAttribute('aria-current') === 'true') el.removeAttribute('aria-current')
         } else {
@@ -197,9 +198,17 @@ function connect(root, trigger, panel) {
       event.stopImmediatePropagation()
       return
     }
-    if (action.hasAttribute('data-keep-open') || ['outside', 'manual'].includes(root.dataset.close)) return
     queueMicrotask(() => {
-      if (!event.defaultPrevented) close(panel.contains(activeElement(root)) || activeElement(root) === root.getRootNode().body, event)
+      if (event.defaultPrevented || controller.signal.aborted) return
+      if (menu() && root.dataset.check === 'auto' && panel.contains(action)) {
+        for (const item of panel.querySelectorAll('.item')) {
+          if (!own(item)) continue
+          item.removeAttribute('aria-current')
+          item.setAttribute('aria-checked', String(item === action))
+        }
+      }
+      if (action.hasAttribute('data-keep-open') || ['outside', 'manual'].includes(root.dataset.close)) return
+      close(panel.contains(activeElement(root)) || activeElement(root) === root.getRootNode().body, event)
     })
   }, true)
   on(panel, 'keydown', event => {

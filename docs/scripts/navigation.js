@@ -1,4 +1,4 @@
-// [파일명 또는 폴더명, 표시 이름] 순서로 등록합니다.
+// [파일명 또는 폴더명, 표시 이름, Markdown 명세 제공 여부(선택)] 순서로 등록합니다.
 // 빈 그룹은 숨깁니다.
 export const navigation = {
   Foundation: [
@@ -9,17 +9,17 @@ export const navigation = {
     ['typography', 'Typography']
   ],
   Actions: [
-    ['button', 'Button'],
-    ['button-group', 'Button Group'],
-    ['dropdown', 'Dropdown'],
-    ['icon', 'Icon'],
-    ['modal', 'Modal'],
-    ['popover', 'Popover']
+    ['button', 'Button', true],
+    ['button-group', 'Button Group', true],
+    ['dropdown', 'Dropdown', true],
+    ['icon', 'Icon', true],
+    ['modal', 'Modal', true],
+    ['popover', 'Popover', true]
   ],
   'Data display': [
     ['accordion', 'Accordion'],
     ['avatar', 'Avatar'],
-    ['badge', 'Badge'],
+    ['badge', 'Badge', true],
     ['card', 'Card'],
     ['carousel', 'Carousel'],
     ['chip', 'Chip'],
@@ -31,14 +31,14 @@ export const navigation = {
     ['context-menu', 'Context Menu'],
     ['pagination', 'Pagination'],
     ['steps', 'Steps'],
-    ['tab', 'Tab']
+    ['tab', 'Tab', true]
   ],
   Feedback: [
     ['alert', 'Alert'],
-    ['loading', 'Loading'],
+    ['loading', 'Loading', true],
     ['progress', 'Progress'],
     ['skeleton', 'Skeleton'],
-    ['tooltip', 'Tooltip']
+    ['tooltip', 'Tooltip', true]
   ],
   'Data input': [
     ['calendar', 'Calendar'],

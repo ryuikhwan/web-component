@@ -80,6 +80,10 @@
   <dl class="docs-options">
     <dt class="docs-options__term"><code class="docs-code">data-check</code></dt>
     <dd class="docs-options__desc">현재 항목의 끝에 체크 표시를 붙입니다. 일반 목록은 <code class="docs-code">aria-current</code>, 명령 메뉴는 <code class="docs-code">aria-checked</code>로 선택을 전달합니다.</dd>
+    <dt class="docs-options__term"><code class="docs-code">data-check="auto"</code></dt>
+    <dd class="docs-options__desc">명령 메뉴에서 클릭이나 키보드로 선택한 항목으로 체크 표시를 옮깁니다.</dd>
+    <dt class="docs-options__term"><code class="docs-code">data-hover="bold"</code></dt>
+    <dd class="docs-options__desc">배경을 유지하며 글자 굵기를 600으로 변경합니다. <code class="docs-code">--uix-dropdown-hover-weight</code>로 조절합니다.</dd>
     <dt class="docs-options__term"><code class="docs-code">data-native</code></dt>
     <dd class="docs-options__desc">버튼과 목록을 직접 연결하고 브라우저의 Popover API로 열고 닫습니다. 위치와 닫기 동작은 브라우저가 관리하며 모듈의 메서드와 이벤트는 적용되지 않습니다.</dd>
     <dt class="docs-options__term"><code class="docs-code">data-position</code></dt>
@@ -543,6 +547,19 @@
     &lt;li&gt;&lt;button type="button" class="item" disabled&gt;&lt;span class="label"&gt;Edit&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
     &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;Paste&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
     &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;Save&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre></article>
+</div>
+
+<div class="docs-block">
+  <h2 class="docs-heading" id="bold-hover" data-description="배경을 바꾸지 않고 글자 굵기로 강조합니다.">Bold Hover</h2>
+  <p class="docs-desc">마우스를 올리거나 키보드로 이동하면 글자가 굵어집니다. 항목을 선택하고 다시 열면 현재 항목 끝에 체크가 표시됩니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-dropdown" data-size="sm" data-type="menu" data-check="auto" data-hover="bold" data-indicator&gt;
+  &lt;button type="button" class="uix-button" data-color="neutral" data-variant="text"&gt;&lt;span class="label"&gt;정렬 기준&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" popover="auto"&gt;
+    &lt;li&gt;&lt;button type="button" class="item" aria-checked="true"&gt;최신순&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;이름순&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="item"&gt;인기순&lt;/button&gt;&lt;/li&gt;
   &lt;/ul&gt;
 &lt;/div&gt;</code></pre></article>
 </div>

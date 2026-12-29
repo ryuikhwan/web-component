@@ -28,11 +28,11 @@ function createNavigation() {
     count.dataset.size = '2xs'
     count.dataset.shape = 'pill'
     count.dataset.color = 'neutral'
-    for (const [id, name] of entries) {
+    for (const [id, name, hasSpec] of entries) {
       const link = append(nav, 'a', 'docs-nav__item', name)
       link.href = '?page=' + encodeURIComponent(id)
       if (page === id) {
-        currentPage = { group, name }
+        currentPage = { group, name, hasSpec }
         link.setAttribute('aria-current', 'page')
       }
     }
@@ -501,6 +501,31 @@ async function renderIcons() {
   })
 }
 
+function addSpecMenu(group) {
+  const path = 'components/' + page + '/' + page + '.md'
+  const dropdown = append(group, 'div', 'uix-dropdown', '')
+  dropdown.dataset.size = 'sm'
+  dropdown.dataset.hover = 'bold'
+  dropdown.dataset.indicator = ''
+  const button = append(dropdown, 'button', 'uix-button', '')
+  button.type = 'button'
+  button.dataset.size = 'sm'
+  button.dataset.variant = 'text'
+  button.dataset.color = 'neutral'
+  append(button, 'span', 'label', 'llms.txt')
+  const panel = append(dropdown, 'ul', 'content', '')
+  panel.setAttribute('popover', 'auto')
+  panel.setAttribute('aria-label', currentPage.name + ' Markdown')
+  const download = append(append(panel, 'li', '', ''), 'a', 'item', 'Markdown 다운로드')
+  download.href = '../' + path
+  download.download = page + '.md'
+  const link = append(append(panel, 'li', '', ''), 'a', 'item', 'GitHub에서 열기')
+  link.href = 'https://github.com/ryuikhwan/web-component/blob/main/' + path
+  link.target = '_blank'
+  link.rel = 'noopener'
+  link.setAttribute('aria-label', 'GitHub에서 열기 (새 탭)')
+}
+
 async function loadPage() {
   if (!currentPage) {
     content.textContent = '등록되지 않은 문서입니다. 메뉴에서 다른 문서를 선택하세요.'
@@ -511,6 +536,7 @@ async function loadPage() {
   const html = await response.text()
   const group = append(content, 'div', 'docs-content__group', '')
   append(group, 'span', 'docs-label', currentPage.group)
+  if (currentPage.hasSpec) addSpecMenu(group)
   // 저장소에 등록한 정적 문서만 삽입합니다.
   if (html.trim()) {
     content.insertAdjacentHTML('beforeend', html)
