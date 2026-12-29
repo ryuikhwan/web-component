@@ -1,11 +1,11 @@
 @import "../core/dialog.css";
 
 [data-mode] {
-  --_modal-dim: 36%;
+  --_modal-tint: var(--color-static-white);
 }
 
 [data-mode="dark"] {
-  --_modal-dim: 52%;
+  --_modal-tint: var(--color-static-black);
 }
 
 dialog.uix-modal {
@@ -17,7 +17,7 @@ dialog.uix-modal {
   --_modal-inline: calc(100dvw - 2 * max(var(--_modal-margin), env(safe-area-inset-left), env(safe-area-inset-right)));
   --_modal-block: calc(100dvh - 2 * max(var(--_modal-margin), env(safe-area-inset-top), env(safe-area-inset-bottom)));
   --_modal-duration: var(--duration-fast);
-  --_modal-backdrop: var(--color-bg-overlay-muted);
+  --_modal-backdrop: var(--color-bg-overlay-adaptive);
 
   position: fixed;
   inset: 0;
@@ -116,6 +116,8 @@ dialog.uix-modal {
     }
 
     > .close {
+      --uix-button-height: var(--control-touch-target);
+      --uix-button-icon-size: var(--static-size-24);
       flex: none;
       margin-inline-start: auto;
     }
@@ -138,11 +140,6 @@ dialog.uix-modal {
       justify-content: space-between;
     }
 
-    &[data-equal] > .uix-button {
-      flex: 1 1 0;
-      min-inline-size: min(100%, 6rem);
-    }
-
     > .uix-button {
       max-inline-size: 100%;
       white-space: normal;
@@ -151,44 +148,16 @@ dialog.uix-modal {
     }
   }
 
-  @media (min-height: 24rem) {
-    &:has(> .header[data-sticky]) {
-      scroll-padding-block-start: var(--space-80);
-    }
-
-    &:has(> .footer[data-sticky]) {
-      scroll-padding-block-end: var(--space-80);
-    }
-
-    > .header[data-sticky], > .footer[data-sticky] {
-      position: sticky;
-      z-index: 1;
-    }
-
-    > .header[data-sticky] {
-      inset-block-start: 0;
-    }
-
-    > .footer[data-sticky] {
-      inset-block-end: 0;
-    }
-
-    &[open]:has(> .header[data-sticky]:not([hidden])):has(> .footer[data-sticky]:not([hidden])):has(> .body) {
-      > :is(.header, .footer) {
-        position: static;
-      }
-
-      > .body {
-        flex: 1 1 auto;
-        overflow: auto;
-        min-block-size: var(--space-80);
-        overscroll-behavior: contain;
-      }
-    }
+  /* 고정 영역은 스크롤 컨테이너 밖에 둡니다. */
+  &:has(> :is(.header, .footer)[data-sticky]:not([hidden])) > .body {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
   }
 
   @supports (background: color-mix(in srgb, black, transparent)) {
-    --_modal-backdrop: color-mix(in srgb, var(--color-static-black) var(--_modal-dim, 36%), transparent);
+    --_modal-backdrop: color-mix(in srgb, var(--_modal-tint, var(--color-static-white)) 52%, transparent);
   }
 
   &::backdrop {

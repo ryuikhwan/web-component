@@ -44,7 +44,7 @@
 </section>
 
 <section class="docs-block">
-  <h2 class="docs-heading" id="basic">Basic</h2>
+  <h2 class="docs-heading" id="basic">기본 사용</h2>
   <p class="docs-desc">열기 버튼의 <code class="docs-code">commandfor</code>와 대화상자의 <code class="docs-code">id</code>를 맞추세요. 제목은 <code class="docs-code">aria-labelledby</code>로 연결합니다. 헤더가 없으면 <code class="docs-code">aria-label</code>로 이름을 제공하세요.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" commandfor="info" command="show-modal"&gt;
   &lt;span class="label"&gt;안내 열기&lt;/span&gt;
@@ -78,11 +78,9 @@
     <dt class="docs-options__term"><code class="docs-code">closedby</code></dt>
     <dd class="docs-options__desc"><code class="docs-code">closerequest<span class="uix-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code> <code class="docs-code">any</code> <code class="docs-code">none</code></dd>
     <dt class="docs-options__term"><code class="docs-code">data-sticky</code></dt>
-    <dd class="docs-options__desc">헤더와 푸터에 각각 지정합니다.</dd>
+    <dd class="docs-options__desc">헤더나 푸터에 지정하면 본문 안에서만 스크롤됩니다.</dd>
     <dt class="docs-options__term"><code class="docs-code">data-align</code></dt>
     <dd class="docs-options__desc"><code class="docs-code">start</code> <code class="docs-code">center</code> <code class="docs-code">end<span class="uix-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code> <code class="docs-code">between</code></dd>
-    <dt class="docs-options__term"><code class="docs-code">data-equal</code></dt>
-    <dd class="docs-options__desc">푸터의 버튼 너비를 균등하게 배분합니다.</dd>
   </dl>
 </section>
 
@@ -239,7 +237,7 @@
 
 <section class="docs-block">
   <h2 class="docs-heading" id="sticky">Sticky</h2>
-  <p class="docs-desc">기본은 전체가 스크롤됩니다. 양쪽을 고정하면 본문만 스크롤됩니다. 높이가 24rem(384px)보다 작으면 고정을 풀어 모든 버튼에 접근할 수 있습니다.</p>
+  <p class="docs-desc">기본은 모달 전체가 스크롤됩니다. 헤더나 푸터 중 하나에 <code class="docs-code">data-sticky</code>를 지정하면 두 영역은 제자리에 남고 본문만 가로·세로로 스크롤됩니다. 양쪽 고정 예제에서 가로 스크롤도 확인하세요.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" commandfor="sticky-0" command="show-modal"&gt;
   &lt;span class="label"&gt;기본&lt;/span&gt;
 &lt;/button&gt;
@@ -455,7 +453,7 @@
     &lt;/button&gt;
   &lt;/header&gt;
   &lt;div class="body"&gt;
-    &lt;ol style="display:grid; gap:var(--space-32); list-style:decimal; padding-inline-start:var(--space-24)"&gt;
+    &lt;ol style="min-inline-size:32rem; display:grid; gap:var(--space-32); list-style:decimal; padding-inline-start:var(--space-24)"&gt;
       &lt;li&gt;
         &lt;strong&gt;서비스 소개&lt;/strong&gt;
         &lt;p&gt;제공하는 기능과 이용 조건을 확인하세요.&lt;/p&gt;
@@ -516,7 +514,7 @@
 
 <section class="docs-block">
   <h2 class="docs-heading" id="footer">Footer</h2>
-  <p class="docs-desc">푸터에 정렬을 지정하세요. 시작과 끝은 문서의 글 방향을 따릅니다.</p>
+  <p class="docs-desc">기본은 끝 정렬입니다. <code class="docs-code">between</code>은 시작 쪽에 버튼 하나를, 끝 쪽에 <a href="?page=button-group">Button Group</a>을 배치할 때 사용합니다. 그룹 안의 간격과 너비는 그룹에서 지정하세요.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" commandfor="align-start" command="show-modal"&gt;
   &lt;span class="label"&gt;start&lt;/span&gt;
 &lt;/button&gt;
@@ -577,29 +575,17 @@
   &lt;/header&gt;
   &lt;div class="body"&gt;작업을 취소하거나 확인하세요.&lt;/div&gt;
   &lt;footer class="footer" data-align="between"&gt;
-    &lt;button type="button" class="uix-button" commandfor="align-between" command="request-close" data-color="neutral"&gt;
-      &lt;span class="label"&gt;취소&lt;/span&gt;
+    &lt;button type="button" class="uix-button" data-color="negative" data-variant="text" commandfor="align-between" command="request-close" value="delete"&gt;
+      &lt;span class="label"&gt;삭제&lt;/span&gt;
     &lt;/button&gt;
-    &lt;button type="button" class="uix-button" commandfor="align-between" command="request-close" value="ok"&gt;
-      &lt;span class="label"&gt;확인&lt;/span&gt;
-    &lt;/button&gt;
-  &lt;/footer&gt;
-&lt;/dialog&gt;
-&lt;button type="button" class="uix-button" commandfor="align-equal" command="show-modal"&gt;
-  &lt;span class="label"&gt;equal&lt;/span&gt;
-&lt;/button&gt;
-&lt;dialog class="uix-modal" id="align-equal" aria-labelledby="align-equal-title"&gt;
-  &lt;header class="header"&gt;
-    &lt;h2 class="title" id="align-equal-title"&gt;equal&lt;/h2&gt;
-  &lt;/header&gt;
-  &lt;div class="body"&gt;작업을 취소하거나 확인하세요.&lt;/div&gt;
-  &lt;footer class="footer" data-equal&gt;
-    &lt;button type="button" class="uix-button" commandfor="align-equal" command="request-close" data-color="neutral"&gt;
-      &lt;span class="label"&gt;취소&lt;/span&gt;
-    &lt;/button&gt;
-    &lt;button type="button" class="uix-button" commandfor="align-equal" command="request-close" value="ok"&gt;
-      &lt;span class="label"&gt;확인&lt;/span&gt;
-    &lt;/button&gt;
+    &lt;div class="uix-button-group" data-layout="separated" data-wrap role="group" aria-label="변경 사항"&gt;
+      &lt;button type="button" class="uix-button" commandfor="align-between" command="request-close" data-color="neutral"&gt;
+        &lt;span class="label"&gt;취소&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button type="button" class="uix-button" commandfor="align-between" command="request-close" value="save"&gt;
+        &lt;span class="label"&gt;저장&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
   &lt;/footer&gt;
 &lt;/dialog&gt;</code></pre></article>
 </section>
@@ -884,7 +870,7 @@
 
 <section class="docs-block">
   <h2 class="docs-heading" id="custom">Customization</h2>
-  <p class="docs-desc">배경, 너비, 여백, 모서리와 그림자는 모달별로 조절할 수 있습니다. 기본 배경은 라이트 36%, 다크 52% 검정이며 블러는 6px입니다.</p>
+  <p class="docs-desc">배경, 너비, 여백, 모서리와 그림자는 모달별로 조절할 수 있습니다. 기본 백드롭은 라이트 모드에서 흰색, 다크 모드에서 검은색이며 불투명도 52%와 6px 블러를 적용합니다.</p>
   <pre data-language="CSS"><code>#info {
   --uix-modal-width: 30rem;
   --uix-modal-padding: var(--space-24);

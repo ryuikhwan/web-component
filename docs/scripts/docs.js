@@ -46,6 +46,7 @@ setupDrawer(nav, toc)
 
 function buildToc() {
   const headings = [...content.querySelectorAll('h2, h3:not(.docs-icon-title)')]
+    .filter(heading => !heading.closest('.docs-code-block__demo'))
   const links = headings.map((heading, i) => {
     heading.id ||= 'section-' + i
     const link = append(list, 'a', 'docs-toc__link', heading.textContent)

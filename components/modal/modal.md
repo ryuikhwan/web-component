@@ -32,15 +32,17 @@
 | dialog | data-full-mobile | 화면 너비 40rem 이하에서 screen 적용 |
 | dialog | data-scroll | 기본 lock. allow는 배경 스크롤만 허용. 다른 잠금 모달이나 전체 화면 Loading이 우선 |
 | dialog | closedby | 기본 closerequest는 Escape 허용. any는 외부 클릭도 허용. none은 명시적인 닫기 필요 |
-| .header, .footer | data-sticky | 각각 고정. 양쪽을 지정하면 .body만 스크롤. 높이 24rem 미만에서는 고정 해제 |
+| .header, .footer | data-sticky | 한 곳 이상 지정하면 헤더와 푸터를 제외한 .body에서 가로·세로 스크롤 |
 | .footer | data-align | start, center, 기본 end, between. 글 방향을 상속 |
-| .footer | data-equal | 버튼을 균등 배분하고 좁은 영역에서 줄바꿈 |
 
-헤더와 푸터는 선택입니다. 본문, 헤더, 푸터는 직접 자식으로 둡니다. 헤더 닫기 버튼은 `.uix-button.close`에 접근 가능한 이름을 지정합니다. 푸터 밖 폼은 제출 버튼의 `form`으로 연결합니다. `method="dialog"` 제출은 검증 후 버튼의 value를 반환하며 서버로 전송하지 않습니다.
+
+푸터의 `data-align="between"`과 `.uix-button-group`을 함께 사용하면 버튼 하나와 그룹을 양 끝에 배치할 수 있습니다. 균등 배분은 그룹의 `data-equal`로 지정합니다.
+
+헤더와 푸터는 선택입니다. 본문, 헤더, 푸터는 직접 자식으로 둡니다. 헤더 닫기 버튼은 기본 44px 영역에 24px 아이콘을 사용합니다. `.uix-button.close`에 접근 가능한 이름을 지정합니다. 푸터 밖 폼은 제출 버튼의 `form`으로 연결합니다. `method="dialog"` 제출은 검증 후 버튼의 value를 반환하며 서버로 전송하지 않습니다.
 
 ## CSS 변수
 
-`--uix-modal-width`, `--uix-modal-margin`, `--uix-modal-padding`, `--uix-modal-background`, `--uix-modal-radius`, `--uix-modal-shadow`, `--uix-modal-backdrop`, `--uix-modal-backdrop-blur`를 모달에서 재정의합니다. 기본 외부 여백은 24px, 작은 화면은 16px입니다. 배경은 라이트 36%, 다크 52% 검정에 6px 블러를 적용합니다. color-mix 미지원 시 오버레이 토큰을 사용합니다.
+`--uix-modal-width`, `--uix-modal-margin`, `--uix-modal-padding`, `--uix-modal-background`, `--uix-modal-radius`, `--uix-modal-shadow`, `--uix-modal-backdrop`, `--uix-modal-backdrop-blur`를 모달에서 재정의합니다. 기본 외부 여백은 24px, 작은 화면은 16px입니다. 배경은 라이트에서 흰색, 다크에서 검은색에 불투명도 52%와 6px 블러를 적용합니다. color-mix 미지원 시 오버레이 토큰을 사용합니다.
 
 ## JavaScript
 
