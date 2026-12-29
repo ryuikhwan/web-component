@@ -331,7 +331,7 @@ h3.docs-heading {
   margin-block: var(--space-2);
   border-radius: var(--radius-xs);
   font: var(--font-weight-medium) var(--font-size-compact)/var(--line-height-normal) ui-monospace, monospace;
-  color: var(--color-neutral-fg);
+  color: var(--color-primary-fg);
 }
 
 #menu {
@@ -950,7 +950,7 @@ ol.docs-content-list {
     background: none;
     font: inherit;
     font-weight: var(--font-weight-medium);
-    color: var(--color-neutral-fg);
+    color: var(--color-primary-fg);
     overflow-wrap: anywhere;
   }
 }

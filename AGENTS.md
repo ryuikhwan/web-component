@@ -91,7 +91,7 @@
 - CSS 변수는 컴포넌트명과 역할을 풀어 쓴다. 의미를 추측해야 하는 약어는 피한다. 마크업으로 교체할 수 없는 화살표와 상태 아이콘은 컴포넌트 상단에 크기와 이미지 등 사용자 정의 변수를 선언하고 명세에 기록한다.
 - 문서 제목 아래에는 개념과 용도를 쓰고 설치와 사용 안내는 별도 .docs-note에 둔다. RTL 예제는 아랍어와 lang="ar"를 사용한다.
 
-- 짧은 소개는 .docs-desc 문단, 독립적인 설명은 ul.docs-content-list, 순서가 필요한 절차는 ol.docs-content-list로 작성한다. 설치 안내가 목록이면 .docs-note를 함께 쓴다. 복사 안내는 별도 p.docs-hint로 분리한다. 본문의 code.docs-code는 뉴트럴 색과 500 굵기를 사용한다.
+- 짧은 소개는 .docs-desc 문단, 독립적인 설명은 ul.docs-content-list, 순서가 필요한 절차는 ol.docs-content-list로 작성한다. 설치 안내가 목록이면 .docs-note를 함께 쓴다. 복사 안내는 별도 p.docs-hint로 분리한다. 본문의 code.docs-code는 primary 글자색과 500 굵기를 사용한다.
 
 ## 크기와 JavaScript 문서 계약
 

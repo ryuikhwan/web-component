@@ -510,7 +510,6 @@ function addSpecMenu(group) {
   const button = append(dropdown, 'button', 'uix-button', '')
   button.type = 'button'
   button.dataset.size = 'sm'
-  button.dataset.variant = 'text'
   button.dataset.color = 'neutral'
   append(button, 'span', 'label', 'llms.txt')
   const panel = append(dropdown, 'ul', 'content', '')
