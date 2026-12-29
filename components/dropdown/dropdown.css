@@ -397,6 +397,20 @@
   rotate: 180deg;
 }
 
+@supports not selector(:popover-open) {
+  .uix-dropdown[data-native] {
+    > button[popovertarget] {
+      display: none;
+    }
+
+    > .content[popover] {
+      position: static;
+      max-block-size: none;
+      opacity: 1;
+    }
+  }
+}
+
 details.uix-dropdown {
   position: relative;
   display: inline-block;

@@ -264,6 +264,53 @@ function resizeStage(stage, grip) {
 }
 
 // 설치 안내의 코드는 실행하거나 재정렬하지 않고 원문 그대로 표시합니다.
+// 연결선은 장식입니다. 줄 번호와 설명은 작은 화면과 보조 기술에서도 읽을 수 있습니다.
+function connectStructure(figure, block) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+  svg.setAttribute('aria-hidden', 'true')
+  figure.append(svg)
+  const rows = block.querySelectorAll('.docs-code-block__content')
+  const pairs = []
+  for (const item of figure.querySelectorAll('li[data-line]')) {
+    const row = rows[Number(item.dataset.line) - 1]
+    if (!row) continue
+    const number = document.createElement('span')
+    number.textContent = item.dataset.line + '행'
+    item.querySelector('strong').prepend(number)
+    const path = document.createElementNS(svg.namespaceURI, 'path')
+    svg.append(path)
+    pairs.push({ row, item, path })
+  }
+
+  function draw() {
+    const box = svg.getBoundingClientRect()
+    if (!box.width) return
+    const rtl = getComputedStyle(figure).direction === 'rtl'
+    const gap = rtl ? -8 : 8
+    for (const { row, item, path } of pairs) {
+      const from = row.getBoundingClientRect()
+      const to = item.getBoundingClientRect()
+      const x = (rtl ? row.parentElement.getBoundingClientRect().left : from.right) - box.left + gap
+      const y = from.top - box.top + from.height / 2
+      const end = (rtl ? to.right : to.left) - box.left - gap
+      const bottom = to.top - box.top + to.height / 2
+      const bend = (x + end) / 2
+      path.setAttribute('d', `M${x} ${y} C${bend} ${y} ${bend} ${bottom} ${end} ${bottom}`)
+    }
+  }
+
+  const observer = new ResizeObserver(draw)
+  observer.observe(figure)
+  observer.observe(svg)
+  for (const { row, item } of pairs) {
+    observer.observe(row)
+    observer.observe(item)
+  }
+  new MutationObserver(draw).observe(document.documentElement, {
+    attributeFilter: ['dir'], subtree: true
+  })
+}
+
 function mountSnippet(pre, template, enableCopy) {
   const source = pre.querySelector('code').textContent
   const language = pre.dataset.language || 'HTML'
@@ -274,12 +321,14 @@ function mountSnippet(pre, template, enableCopy) {
   renderCode(block.querySelector('code'), source, language)
   pre.replaceWith(block)
   enableCopy(block.querySelector('.docs-code-block__toolbar button'), source, '코드 복사')
-  setupOverflow(block)
+  const figure = block.closest('.docs-structure')
+  if (figure) connectStructure(figure, block)
+  else setupOverflow(block)
 }
 
 export function mountExamples(content, enableCopy) {
   const template = document.querySelector('#code-block')
-  for (const pre of content.querySelectorAll('.docs-block > pre:has(> code)')) {
+  for (const pre of content.querySelectorAll(':is(.docs-block, .docs-structure) > pre:has(> code)')) {
     mountSnippet(pre, template, enableCopy)
   }
   for (const block of content.querySelectorAll('.docs-code-block:not(.docs-snippet)')) {

@@ -6,7 +6,7 @@
 
 공통 디자인 토큰은 `styles/foundation.css`로 연결합니다. 전역 스타일도 사용하려면 대신 `styles/global.css`를 연결합니다. MPA와 SPA 모두 그다음 `components/component.css`와 `<script type="module" src="components/component.js"></script>`를 한 번 연결합니다. 개별 사용은 `components/button/button.css`, `components/dropdown/dropdown.css`, `components/dropdown/dropdown.js` 순입니다. 아이콘, 배지, 버튼 그룹을 쓰면 해당 스타일과 아이콘 매핑도 연결합니다.
 
-JS가 없는 페이지에는 아래 Native Popover 또는 Details를 사용합니다. Native Popover는 `data-native`와 `popovertarget`으로 브라우저에 열기·닫기를 맡깁니다. CSS 앵커 미지원 시 화면 중앙에 표시합니다. Popover API 자체가 없는 브라우저의 무스크립트 환경에는 details를 사용합니다.
+일반 링크 목록에는 Native Popover를 권장합니다. 버튼의 `popovertarget`과 패널의 고유 `id`를 일치시키면 버튼이 암시적 앵커가 됩니다. Native Popover는 `data-native`와 `popovertarget`으로 브라우저에 열기·닫기를 맡깁니다. CSS 앵커 미지원 시 화면 중앙에 표시합니다. Popover API가 없으면 네이티브 트리거를 숨기고 목록을 본문에 노출합니다. 이 환경에서 접고 펼쳐야 한다면 `details`를 사용합니다.
 
 ```html
 <div class="uix-dropdown" data-indicator>

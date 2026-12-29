@@ -14,6 +14,40 @@
   </div>
   <div class="content">
     <div role="tabpanel">
+<section class="docs-block">
+  <h2 class="docs-heading" id="structure">Structure</h2>
+  <figure class="docs-structure" aria-labelledby="structure">
+    <pre data-language="HTML"><code>&lt;div class="uix-tab"&gt;
+  &lt;div class="list" aria-label="주문"&gt;
+    &lt;button type="button"&gt;전체&lt;/button&gt;
+    &lt;button type="button"&gt;배송 중&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="content"&gt;
+    &lt;div&gt;전체 주문 내역&lt;/div&gt;
+    &lt;div&gt;배송 중인 주문&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    <figcaption>
+      <ol role="list">
+        <li data-line="1"><strong>Container</strong>하나의 탭 그룹을 감쌉니다.</li>
+        <li data-line="2"><strong>Tab list</strong><code class="docs-code">aria-label</code>로 목록의 용도를 알립니다.</li>
+        <li data-line="3"><strong>Tab</strong>버튼 하나가 패널 하나를 선택합니다.</li>
+        <li data-line="6"><strong>Content</strong>버튼 순서에 맞춰 패널을 배치합니다.</li>
+        <li data-line="7"><strong>Tab panel</strong>첫 버튼에 연결되는 콘텐츠입니다.</li>
+      </ol>
+    </figcaption>
+  </figure>
+</section>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="behavior">동작 방식</h2>
+  <ul class="docs-content-list">
+    <li>탭 모듈이 각 버튼과 패널에 역할과 ID를 부여하고 <code class="docs-code">aria-controls</code>와 <code class="docs-code">aria-labelledby</code>로 연결합니다.</li>
+    <li>방향키로 이동하면 기본적으로 선택도 바뀝니다. 내용을 불러오는 데 시간이 걸리면 <a href="#manual">수동 활성화</a>를 사용하세요.</li>
+    <li>스크립트 없이 페이지 안에서 이동할 때는 제목이 있는 섹션과 해당 ID로 연결되는 링크를 사용하세요.</li>
+  </ul>
+</section>
+
 <div class="docs-block">
   <h2 class="docs-heading" id="usage">사용법과 속성</h2>
   <dl class="docs-options">
@@ -710,6 +744,14 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre></article>
 </div>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="browser-support">Browser Support</h2>
+  <ul class="docs-content-list">
+    <li>목록은 CSS의 기본 스크롤을 사용합니다. 마스크를 지원하지 않아도 스크롤과 <a href="#scroll">이동 버튼</a>은 동작합니다.</li>
+    <li><code class="docs-code">ResizeObserver</code>가 크기 변화를 감지하고 모듈이 선택 표시와 스크롤 위치를 조정합니다. 동작 줄이기 설정에서는 이동 애니메이션을 줄입니다.</li>
+  </ul>
+</section>
 
     </div>
     <div role="tabpanel" hidden>

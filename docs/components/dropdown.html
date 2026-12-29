@@ -3,9 +3,9 @@
   <p class="docs-desc">버튼 근처에 관련 동작이나 이동 링크를 모아 표시합니다. 폼에서 값을 선택할 때는 선택 컨트롤을 사용하세요.</p>
 </hgroup>
 <ul class="docs-content-list docs-note">
-  <li>기본 동작은 Native Popover 또는 Details 예제를 사용하세요.</li>
-  <li>자동 위치 보정과 명령 메뉴를 사용하려면 <code class="docs-code">styles/foundation.css</code> 또는 <code class="docs-code">styles/global.css</code> 다음에 <code class="docs-code">components/component.css</code>와 모듈 <code class="docs-code">components/component.js</code>를 한 번 연결하세요.</li>
-  <li>트리거와 목록을 자동으로 연결합니다.</li>
+  <li>일반 링크 목록에는 Native Popover를 권장합니다.</li>
+  <li><code class="docs-code">styles/foundation.css</code> 또는 <code class="docs-code">styles/global.css</code> 다음에 <code class="docs-code">components/component.css</code>를 연결하세요.</li>
+  <li>명령 메뉴와 동적 상태 제어에는 <code class="docs-code">components/component.js</code>를 한 번 연결하세요. 개별 모듈은 <a href="#script">JavaScript 탭</a>을 참고하세요.</li>
 </ul>
 
 <div class="uix-tab docs-tabs" data-variant="line" data-border data-color="neutral" data-size="md">
@@ -15,13 +15,73 @@
   </div>
   <div class="content">
     <div role="tabpanel">
+<section class="docs-block">
+  <h2 class="docs-heading" id="structure">Structure</h2>
+  <figure class="docs-structure" aria-labelledby="structure">
+    <pre data-language="HTML"><code>&lt;div class="uix-dropdown" data-native&gt;
+  &lt;button type="button" class="uix-button"
+    popovertarget="pages"&gt;
+    &lt;span class="label"&gt;문서&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;ul class="content" id="pages" popover&gt;
+    &lt;li&gt;&lt;a class="item" href="/"&gt;홈&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre>
+    <figcaption>
+      <ol role="list">
+        <li data-line="1"><strong>Container</strong><code class="docs-code">data-native</code>로 브라우저에 열기와 닫기를 맡깁니다.</li>
+        <li data-line="3"><strong>Trigger</strong><code class="docs-code">popovertarget</code>에 목록의 ID를 지정합니다.</li>
+        <li data-line="6"><strong>Panel</strong><code class="docs-code">id</code>는 문서에서 고유해야 합니다.</li>
+        <li data-line="7"><strong>Item</strong>이동에는 링크, 실행에는 버튼을 씁니다.</li>
+      </ol>
+    </figcaption>
+  </figure>
+</section>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="behavior">동작 방식</h2>
+  <ul class="docs-content-list">
+    <li><a href="#native">Native Popover</a>는 스크립트 없이 목록을 최상위 레이어에 엽니다. 트리거가 암시적 앵커가 되므로 별도 앵커 이름이 필요 없습니다.</li>
+    <li><a href="#basic-usage">JavaScript 확장</a>은 <code class="docs-code">data-native</code>를 생략합니다. 모듈이 트리거와 패널을 연결하고 명령 메뉴의 키보드 이동과 위치 보정을 담당합니다.</li>
+    <li><a href="#implementation">Details / Summary</a>는 단순히 펼치고 접는 목록에 적합합니다. 상위 요소의 영역을 벗어나면 잘릴 수 있습니다.</li>
+  </ul>
+</section>
+
+<div class="docs-block">
+  <h2 class="docs-heading" id="native">Native Popover</h2>
+  <ul class="docs-content-list">
+    <li>브라우저가 열기, 외부 클릭 닫기와 Escape를 처리합니다.</li>
+    <li>CSS 앵커를 지원하면 버튼 쪽에, 미지원 시 화면 중앙에 표시합니다.</li>
+    <li><code class="docs-code">popovertarget</code>과 <code class="docs-code">id</code>를 고유한 값으로 맞추세요.</li>
+  </ul>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-dropdown" data-native data-indicator&gt;
+  &lt;button type="button" class="uix-button" popovertarget="related-pages"&gt;&lt;span class="label"&gt;관련 문서&lt;/span&gt;&lt;/button&gt;
+  &lt;ul class="content" id="related-pages" popover="auto"&gt;
+    &lt;li&gt;&lt;a class="item" href="?page=button"&gt;Button&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class="item" href="?page=button-group"&gt;Button Group&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre></article>
+</div>
+
+<div class="docs-block">
+  <h2 class="docs-heading" id="implementation">Details / Summary</h2>
+  <p class="docs-desc">HTML과 CSS로 버튼 아래에 목록을 펼칩니다. 바깥 클릭과 Escape로 닫으려면 네이티브 팝오버를 사용하세요. <code class="docs-code">details.open</code>으로도 열고 닫을 수 있습니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;details class="uix-dropdown" data-indicator&gt;
+  &lt;summary class="uix-button"&gt;&lt;span class="label"&gt;관련 문서&lt;/span&gt;&lt;/summary&gt;
+  &lt;ul class="content"&gt;
+    &lt;li&gt;&lt;a class="item" href="?page=button"&gt;Button&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class="item" href="?page=button-group"&gt;Button Group&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/details&gt;</code></pre></article>
+</div>
+
 <div class="docs-block">
   <h2 class="docs-heading" id="usage">사용법과 속성</h2>
   <dl class="docs-options">
     <dt class="docs-options__term"><code class="docs-code">data-check</code></dt>
     <dd class="docs-options__desc">현재 항목의 끝에 체크 표시를 붙입니다. 일반 목록은 <code class="docs-code">aria-current</code>, 명령 메뉴는 <code class="docs-code">aria-checked</code>로 선택을 전달합니다.</dd>
     <dt class="docs-options__term"><code class="docs-code">data-native</code></dt>
-    <dd class="docs-options__desc">버튼과 목록을 직접 연결하고 브라우저의 Popover API로 열고 닫습니다.</dd>
+    <dd class="docs-options__desc">버튼과 목록을 직접 연결하고 브라우저의 Popover API로 열고 닫습니다. 위치와 닫기 동작은 브라우저가 관리하며 모듈의 메서드와 이벤트는 적용되지 않습니다.</dd>
     <dt class="docs-options__term"><code class="docs-code">data-position</code></dt>
     <dd class="docs-options__desc">
       <code class="docs-code">bottom<span class="uix-badge" data-color="positive" data-size="2xs" data-shape="pill">base</span></code>
@@ -99,7 +159,7 @@
 </div>
 
 <div class="docs-block">
-  <h2 class="docs-heading" id="basic-usage">기본 사용</h2>
+  <h2 class="docs-heading" id="basic-usage">JavaScript 확장</h2>
   <p class="docs-desc">버튼과 <code class="docs-code">.content</code>를 직접 자식으로 둡니다. 버튼을 다시 누르거나 바깥을 클릭하면 닫힙니다.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-dropdown"&gt;
   &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;더보기&lt;/span&gt;&lt;/button&gt;
@@ -107,22 +167,6 @@
     &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;복사&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
     &lt;li&gt;&lt;button type="button" class="item"&gt;&lt;span class="label"&gt;수정&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
     &lt;li&gt;&lt;button type="button" class="item" data-color="negative"&gt;&lt;span class="label"&gt;삭제&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
-  &lt;/ul&gt;
-&lt;/div&gt;</code></pre></article>
-</div>
-
-<div class="docs-block">
-  <h2 class="docs-heading" id="native">Native Popover</h2>
-  <ul class="docs-content-list">
-    <li>브라우저가 열기, 외부 클릭 닫기와 Escape를 처리합니다.</li>
-    <li>CSS 앵커를 지원하면 버튼 쪽에, 미지원 시 화면 중앙에 표시합니다.</li>
-    <li><code class="docs-code">popovertarget</code>과 <code class="docs-code">id</code>를 고유한 값으로 맞추세요.</li>
-  </ul>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-dropdown" data-native data-indicator&gt;
-  &lt;button type="button" class="uix-button" popovertarget="related-pages"&gt;&lt;span class="label"&gt;관련 문서&lt;/span&gt;&lt;/button&gt;
-  &lt;ul class="content" id="related-pages" popover="auto"&gt;
-    &lt;li&gt;&lt;a class="item" href="?page=button"&gt;Button&lt;/a&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;a class="item" href="?page=button-group"&gt;Button Group&lt;/a&gt;&lt;/li&gt;
   &lt;/ul&gt;
 &lt;/div&gt;</code></pre></article>
 </div>
@@ -142,18 +186,6 @@
     &lt;li&gt;&lt;a class="item" href="?page=tab"&gt;Tab&lt;/a&gt;&lt;/li&gt;
   &lt;/ul&gt;
 &lt;/div&gt;</code></pre></article>
-</div>
-
-<div class="docs-block">
-  <h2 class="docs-heading" id="implementation">Details / Summary</h2>
-  <p class="docs-desc">HTML과 CSS로 버튼 아래에 목록을 펼칩니다. 바깥 클릭과 Escape로 닫으려면 위의 네이티브 팝오버를 사용하세요.</p>
-  <article class="docs-code-block"><pre><code class="language-html">&lt;details class="uix-dropdown" data-indicator&gt;
-  &lt;summary class="uix-button"&gt;&lt;span class="label"&gt;관련 문서&lt;/span&gt;&lt;/summary&gt;
-  &lt;ul class="content"&gt;
-    &lt;li&gt;&lt;a class="item" href="?page=button"&gt;Button&lt;/a&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;a class="item" href="?page=button-group"&gt;Button Group&lt;/a&gt;&lt;/li&gt;
-  &lt;/ul&gt;
-&lt;/details&gt;</code></pre></article>
 </div>
 
 <div class="docs-block">
@@ -559,6 +591,15 @@
     <li>크기는 각각 <code class="docs-code">--uix-dropdown-indicator-size</code>, <code class="docs-code">--uix-dropdown-selected-size</code>로 조정합니다.</li>
   </ul>
 </div>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="browser-support">Browser Support</h2>
+  <ul class="docs-content-list">
+    <li>네이티브 방식은 <code class="docs-code">position-area</code>가 지원되면 버튼 옆에 배치합니다. <code class="docs-code">position-try-fallbacks</code>를 지원하면 공간에 맞춰 방향을 바꿉니다.</li>
+    <li>앵커 위치 지정을 지원하지 않으면 네이티브 팝오버는 화면 가운데에 표시됩니다. Popover API가 없으면 링크 목록을 본문에서 바로 읽을 수 있습니다.</li>
+    <li>JavaScript 확장에서는 브라우저가 Popover API를 지원하지 않아도 고정 위치와 버튼 좌표로 목록을 표시합니다.</li>
+  </ul>
+</section>
 
     </div>
     <div role="tabpanel" hidden>

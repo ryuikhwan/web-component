@@ -199,3 +199,111 @@
     border-block-start: none;
   }
 }
+
+/* Structure */
+.docs-structure {
+  container-type: inline-size;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  border: var(--stroke-sm) solid var(--color-stroke-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  overflow: hidden;
+
+  .docs-snippet {
+    margin: 0;
+    border: none;
+    border-radius: 0;
+  }
+
+  .docs-code-block__code pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .docs-code-block__number {
+    user-select: none;
+  }
+
+  figcaption {
+    padding: var(--space-16);
+    border-block-start: var(--stroke-sm) solid var(--color-stroke-subtle);
+    font: var(--typo-body-compact);
+    color: var(--color-fg-subtle);
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+
+  ol {
+    list-style: none;
+    display: grid;
+    gap: var(--space-12);
+    padding: 0;
+    margin: 0;
+  }
+
+  strong {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    color: var(--color-fg-default);
+    font: var(--typo-label-md);
+
+    span {
+      color: var(--color-informative-fg);
+      font: var(--typo-label-xs);
+    }
+  }
+
+  > svg {
+    display: none;
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    pointer-events: none;
+    stroke: var(--color-neutral-stroke);
+    stroke-width: var(--stroke-sm);
+    fill: none;
+  }
+
+  @container (max-width: 30rem) {
+    .docs-code-block__code pre {
+      padding-inline: var(--space-8);
+      font-size: var(--font-size-xs);
+      word-break: keep-all;
+    }
+
+    .docs-code-block__line {
+      gap: var(--space-8);
+    }
+
+    .docs-code-block__number {
+      min-inline-size: 2ch;
+    }
+  }
+
+  @container (min-width: 42rem) {
+    .docs-snippet {
+      inline-size: 62%;
+      align-self: center;
+      grid-area: 1 / 1;
+      justify-self: start;
+    }
+
+    figcaption {
+      grid-area: 1 / 1;
+      justify-self: end;
+      align-self: center;
+      box-sizing: border-box;
+      inline-size: 34%;
+      border: none;
+    }
+
+    > svg {
+      display: block;
+    }
+  }
+}
