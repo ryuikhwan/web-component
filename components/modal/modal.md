@@ -32,6 +32,7 @@
 | dialog | data-full-mobile | 화면 너비 40rem 이하에서 screen 적용 |
 | dialog | data-scroll | 기본 lock. allow는 배경 스크롤만 허용. 다른 잠금 모달이나 전체 화면 Loading이 우선 |
 | dialog | closedby | 기본 closerequest는 Escape 허용. any는 외부 클릭도 허용. none은 명시적인 닫기 필요 |
+| .header, .footer | data-border | 기본 구분선을 숨기려면 해당 영역에 `data-border="none"`을 지정합니다. 두 영역에 각각 지정하면 양쪽 구분선이 사라집니다. |
 | .header, .footer | data-sticky | 한 곳 이상 지정하면 헤더와 푸터를 제외한 .body에서 가로·세로 스크롤 |
 | .footer | data-align | start, center, 기본 end, between. 글 방향을 상속 |
 

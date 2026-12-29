@@ -107,7 +107,9 @@ dialog.uix-modal {
   }
 
   > .header {
-    border-block-end: var(--stroke-sm) solid var(--color-stroke-subtle);
+    &:not([data-border="none"]) {
+      border-block-end: var(--stroke-sm) solid var(--color-stroke-subtle);
+    }
 
     > .title {
       margin: 0;
@@ -124,7 +126,9 @@ dialog.uix-modal {
   }
 
   > .footer {
-    border-block-start: var(--stroke-sm) solid var(--color-stroke-subtle);
+    &:not([data-border="none"]) {
+      border-block-start: var(--stroke-sm) solid var(--color-stroke-subtle);
+    }
     flex-wrap: wrap;
     justify-content: end;
 

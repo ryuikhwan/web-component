@@ -77,6 +77,8 @@
     <dd class="docs-options__desc"><code class="docs-code">lock<span class="uix-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code> <code class="docs-code">allow</code></dd>
     <dt class="docs-options__term"><code class="docs-code">closedby</code></dt>
     <dd class="docs-options__desc"><code class="docs-code">closerequest<span class="uix-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code> <code class="docs-code">any</code> <code class="docs-code">none</code></dd>
+    <dt class="docs-options__term"><code class="docs-code">data-border</code></dt>
+    <dd class="docs-options__desc">헤더와 푸터에 각각 <code class="docs-code">none</code>을 지정하면 해당 영역의 구분선만 숨깁니다.</dd>
     <dt class="docs-options__term"><code class="docs-code">data-sticky</code></dt>
     <dd class="docs-options__desc">헤더나 푸터에 지정하면 본문 안에서만 스크롤됩니다.</dd>
     <dt class="docs-options__term"><code class="docs-code">data-align</code></dt>
@@ -230,6 +232,53 @@
   &lt;footer class="footer"&gt;
     &lt;button type="button" class="uix-button" commandfor="full-screen" command="request-close" data-color="neutral"&gt;
       &lt;span class="label"&gt;닫기&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;</code></pre></article>
+</section>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="border" data-description="헤더와 푸터의 구분선을 각각 표시하거나 숨깁니다.">Borders</h2>
+  <p class="docs-desc">기본으로 두 구분선이 표시됩니다. 양쪽 모두 숨기려면 헤더와 푸터에 각각 <code class="docs-code">data-border="none"</code>을 추가하세요.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" commandfor="border-header" command="show-modal"&gt;
+  &lt;span class="label"&gt;헤더 선 숨기기&lt;/span&gt;
+&lt;/button&gt;
+&lt;dialog class="uix-modal" id="border-header" aria-labelledby="border-header-title"&gt;
+  &lt;header class="header" data-border="none"&gt;
+    &lt;h2 class="title" id="border-header-title"&gt;저장 완료&lt;/h2&gt;
+  &lt;/header&gt;
+  &lt;div class="body"&gt;변경 사항을 저장했습니다.&lt;/div&gt;
+  &lt;footer class="footer"&gt;
+    &lt;button type="button" class="uix-button" commandfor="border-header" command="request-close"&gt;
+      &lt;span class="label"&gt;확인&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;
+&lt;button type="button" class="uix-button" commandfor="border-footer" command="show-modal"&gt;
+  &lt;span class="label"&gt;푸터 선 숨기기&lt;/span&gt;
+&lt;/button&gt;
+&lt;dialog class="uix-modal" id="border-footer" aria-labelledby="border-footer-title"&gt;
+  &lt;header class="header"&gt;
+    &lt;h2 class="title" id="border-footer-title"&gt;저장 완료&lt;/h2&gt;
+  &lt;/header&gt;
+  &lt;div class="body"&gt;변경 사항을 저장했습니다.&lt;/div&gt;
+  &lt;footer class="footer" data-border="none"&gt;
+    &lt;button type="button" class="uix-button" commandfor="border-footer" command="request-close"&gt;
+      &lt;span class="label"&gt;확인&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;
+&lt;button type="button" class="uix-button" commandfor="border-both" command="show-modal"&gt;
+  &lt;span class="label"&gt;양쪽 선 숨기기&lt;/span&gt;
+&lt;/button&gt;
+&lt;dialog class="uix-modal" id="border-both" aria-labelledby="border-both-title"&gt;
+  &lt;header class="header" data-border="none"&gt;
+    &lt;h2 class="title" id="border-both-title"&gt;저장 완료&lt;/h2&gt;
+  &lt;/header&gt;
+  &lt;div class="body"&gt;변경 사항을 저장했습니다.&lt;/div&gt;
+  &lt;footer class="footer" data-border="none"&gt;
+    &lt;button type="button" class="uix-button" commandfor="border-both" command="request-close"&gt;
+      &lt;span class="label"&gt;확인&lt;/span&gt;
     &lt;/button&gt;
   &lt;/footer&gt;
 &lt;/dialog&gt;</code></pre></article>
