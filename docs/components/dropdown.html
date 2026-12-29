@@ -2,7 +2,11 @@
   <h1 class="docs-content__title">Dropdown</h1>
   <p class="docs-desc">버튼 근처에 관련 동작이나 이동 링크를 모아 표시합니다. 폼에서 값을 선택할 때는 선택 컨트롤을 사용하세요.</p>
 </hgroup>
-<p class="docs-note">기본 동작은 Native Popover 또는 Details 예제를 사용하세요. 자동 위치 보정과 명령 메뉴를 사용하려면 <code class="docs-code">styles/foundation.css</code> 또는 <code class="docs-code">styles/global.css</code> 다음에 <code class="docs-code">components/component.css</code>와 모듈 <code class="docs-code">components/component.js</code>를 한 번 연결하세요. 트리거와 목록을 자동으로 연결합니다.</p>
+<ul class="docs-content-list docs-note">
+  <li>기본 동작은 Native Popover 또는 Details 예제를 사용하세요.</li>
+  <li>자동 위치 보정과 명령 메뉴를 사용하려면 <code class="docs-code">styles/foundation.css</code> 또는 <code class="docs-code">styles/global.css</code> 다음에 <code class="docs-code">components/component.css</code>와 모듈 <code class="docs-code">components/component.js</code>를 한 번 연결하세요.</li>
+  <li>트리거와 목록을 자동으로 연결합니다.</li>
+</ul>
 
 <div class="uix-tab docs-tabs" data-variant="line" data-border data-color="neutral" data-size="md">
   <div class="list" role="tablist" aria-label="Dropdown">
@@ -109,7 +113,11 @@
 
 <div class="docs-block">
   <h2 class="docs-heading" id="native">Native Popover</h2>
-  <p class="docs-desc">브라우저가 열기, 외부 클릭 닫기와 Escape를 처리합니다. CSS 앵커를 지원하면 버튼 쪽에, 미지원 시 화면 중앙에 표시합니다. <code class="docs-code">popovertarget</code>과 <code class="docs-code">id</code>를 고유한 값으로 맞추세요.</p>
+  <ul class="docs-content-list">
+    <li>브라우저가 열기, 외부 클릭 닫기와 Escape를 처리합니다.</li>
+    <li>CSS 앵커를 지원하면 버튼 쪽에, 미지원 시 화면 중앙에 표시합니다.</li>
+    <li><code class="docs-code">popovertarget</code>과 <code class="docs-code">id</code>를 고유한 값으로 맞추세요.</li>
+  </ul>
   <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-dropdown" data-native data-indicator&gt;
   &lt;button type="button" class="uix-button" popovertarget="related-pages"&gt;&lt;span class="label"&gt;관련 문서&lt;/span&gt;&lt;/button&gt;
   &lt;ul class="content" id="related-pages" popover="auto"&gt;
@@ -121,7 +129,11 @@
 
 <div class="docs-block">
   <h2 class="docs-heading" id="panel-color">Panel Color & Current</h2>
-  <p class="docs-desc">목록의 <code class="docs-code">data-color</code>로 표면을 옅게 강조합니다. 기본은 중립 표면입니다. <code class="docs-code">aria-current</code>로 현재 항목을 지정하고 선택 변경 시 함께 갱신하세요.</p>
+  <ul class="docs-content-list">
+    <li>목록의 <code class="docs-code">data-color</code>로 표면을 옅게 강조합니다.</li>
+    <li>기본은 중립 표면입니다.</li>
+    <li><code class="docs-code">aria-current</code>로 현재 항목을 지정하고 선택 변경 시 함께 갱신하세요.</li>
+  </ul>
   <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-dropdown" data-indicator data-check&gt;
   &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;컴포넌트&lt;/span&gt;&lt;/button&gt;
   &lt;ul class="content" popover="auto" data-color="primary"&gt;
@@ -228,7 +240,11 @@
 
 <div class="docs-block">
   <h2 class="docs-heading" id="trigger">Trigger</h2>
-  <p class="docs-desc">마우스를 올리면 잠시 후 열립니다. 메뉴로 이동하는 중에는 닫힘을 늦춥니다. 터치와 키보드에서는 버튼을 눌러 여세요.</p>
+  <ul class="docs-content-list">
+    <li>마우스를 올리면 잠시 후 열립니다.</li>
+    <li>메뉴로 이동하는 중에는 닫힘을 늦춥니다.</li>
+    <li>터치와 키보드에서는 버튼을 눌러 여세요.</li>
+  </ul>
   <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-dropdown" data-trigger="click"&gt;
   &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;click&lt;/span&gt;&lt;/button&gt;
   &lt;ul class="content" popover="auto"&gt;
@@ -318,7 +334,10 @@
 
 <div class="docs-block">
   <h2 class="docs-heading" id="width">Width</h2>
-  <p class="docs-desc"><code class="docs-code">trigger</code>는 버튼 너비, <code class="docs-code">full</code>은 컨테이너 너비를 따릅니다. 자동 너비와 최대 높이는 <code class="docs-code">--uix-dropdown-width</code>, <code class="docs-code">--uix-dropdown-max-height</code>로 조절합니다.</p>
+  <ul class="docs-content-list">
+    <li><code class="docs-code">trigger</code>는 버튼 너비, <code class="docs-code">full</code>은 컨테이너 너비를 따릅니다.</li>
+    <li>자동 너비와 최대 높이는 <code class="docs-code">--uix-dropdown-width</code>, <code class="docs-code">--uix-dropdown-max-height</code>로 조절합니다.</li>
+  </ul>
   <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-dropdown"&gt;
   &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;자동 너비&lt;/span&gt;&lt;/button&gt;
   &lt;ul class="content" popover="auto"&gt;
@@ -395,7 +414,11 @@
 
 <div class="docs-block">
   <h2 class="docs-heading" id="item">Item</h2>
-  <p class="docs-desc">동작은 버튼, 이동은 링크를 사용합니다. 단축키는 실행 기능을 직접 연결한 경우에만 표시하세요. 아이콘은 매핑 CSS도 연결합니다.</p>
+  <ul class="docs-content-list">
+    <li>동작은 버튼, 이동은 링크를 사용합니다.</li>
+    <li>단축키는 실행 기능을 직접 연결한 경우에만 표시하세요.</li>
+    <li>아이콘은 매핑 CSS도 연결합니다.</li>
+  </ul>
   <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-dropdown" data-indicator&gt;
   &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;파일 관리&lt;/span&gt;&lt;/button&gt;
   &lt;ul class="content" popover="auto"&gt;
@@ -412,7 +435,11 @@
 
 <div class="docs-block">
   <h2 class="docs-heading" id="states">Disabled / Loading / Current</h2>
-  <p class="docs-desc">버튼은 <code class="docs-code">disabled</code>, 링크는 <code class="docs-code">aria-disabled="true"</code>로 표시합니다. 실행할 수 없는 링크는 주소도 제거하세요. 현재 페이지는 <code class="docs-code">aria-current="page"</code>로 표시합니다.</p>
+  <ul class="docs-content-list">
+    <li>버튼은 <code class="docs-code">disabled</code>, 링크는 <code class="docs-code">aria-disabled="true"</code>로 표시합니다.</li>
+    <li>실행할 수 없는 링크는 주소도 제거하세요.</li>
+    <li>현재 페이지는 <code class="docs-code">aria-current="page"</code>로 표시합니다.</li>
+  </ul>
   <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-dropdown"&gt;
   &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;작업 상태&lt;/span&gt;&lt;/button&gt;
   &lt;ul class="content" popover="auto"&gt;
@@ -427,7 +454,11 @@
 
 <div class="docs-block">
   <h2 class="docs-heading" id="close">Close Behavior</h2>
-  <p class="docs-desc"><code class="docs-code">auto</code>는 항목 실행 시 닫고 <code class="docs-code">outside</code>는 바깥 클릭으로 닫습니다. <code class="docs-code">manual</code>은 트리거 또는 <code class="docs-code">Escape</code>로 닫으세요. 일반 항목도 <code class="docs-code">data-keep-open</code>을 주면 열린 상태를 유지합니다.</p>
+  <ul class="docs-content-list">
+    <li><code class="docs-code">auto</code>는 항목 실행 시 닫고 <code class="docs-code">outside</code>는 바깥 클릭으로 닫습니다.</li>
+    <li><code class="docs-code">manual</code>은 트리거 또는 <code class="docs-code">Escape</code>로 닫으세요.</li>
+    <li>일반 항목도 <code class="docs-code">data-keep-open</code>을 주면 열린 상태를 유지합니다.</li>
+  </ul>
   <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-dropdown" data-close="auto"&gt;
   &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;auto&lt;/span&gt;&lt;/button&gt;
   &lt;ul class="content" popover="auto"&gt;
@@ -486,7 +517,11 @@
 
 <div class="docs-block">
   <h2 class="docs-heading" id="menu-check">Menu Check</h2>
-  <p class="docs-desc">명령 메뉴에서 현재 항목을 고를 때는 <code class="docs-code">data-check</code>를 함께 씁니다. 선택한 항목에 <code class="docs-code">aria-checked="true"</code>를 지정하고, 선택이 바뀌면 함께 갱신하세요. 모듈은 항목을 <code class="docs-code">menuitemradio</code>로 연결합니다.</p>
+  <ul class="docs-content-list">
+    <li>명령 메뉴에서 현재 항목을 고를 때는 <code class="docs-code">data-check</code>를 함께 씁니다.</li>
+    <li>선택한 항목에 <code class="docs-code">aria-checked="true"</code>를 지정하고, 선택이 바뀌면 함께 갱신하세요.</li>
+    <li>모듈은 항목을 <code class="docs-code">menuitemradio</code>로 연결합니다.</li>
+  </ul>
   <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-dropdown" data-type="menu" data-check data-indicator&gt;
   &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;보기&lt;/span&gt;&lt;/button&gt;
   &lt;ul class="content" popover="auto"&gt;
@@ -519,7 +554,10 @@
 
 <div class="docs-block">
   <h2 class="docs-heading" id="icons">상태 아이콘</h2>
-  <p class="docs-desc">펼침 화살표는 <code class="docs-code">--uix-dropdown-indicator-icon</code>, 선택 표시는 <code class="docs-code">--uix-dropdown-selected-icon</code>에 SVG의 <code class="docs-code">url()</code>을 지정해 교체합니다. 크기는 각각 <code class="docs-code">--uix-dropdown-indicator-size</code>, <code class="docs-code">--uix-dropdown-selected-size</code>로 조정합니다.</p>
+  <ul class="docs-content-list">
+    <li>펼침 화살표는 <code class="docs-code">--uix-dropdown-indicator-icon</code>, 선택 표시는 <code class="docs-code">--uix-dropdown-selected-icon</code>에 SVG의 <code class="docs-code">url()</code>을 지정해 교체합니다.</li>
+    <li>크기는 각각 <code class="docs-code">--uix-dropdown-indicator-size</code>, <code class="docs-code">--uix-dropdown-selected-size</code>로 조정합니다.</li>
+  </ul>
 </div>
 
     </div>
@@ -542,7 +580,11 @@
 
 <section class="docs-block">
   <h2 class="docs-heading" id="methods">Methods</h2>
-  <p class="docs-desc"><code class="docs-code">open()</code>, <code class="docs-code">close()</code>, <code class="docs-code">toggle()</code>로 열기, 닫기, 전환을 요청합니다. 동기 처리는 성공 여부를 boolean으로, 대기 작업이 있으면 Promise&lt;boolean&gt;으로 반환합니다. 취소되거나 실패하면 false입니다.</p><pre data-language="JavaScript"><code>import { getOrCreateInstance } from './components/component.js'
+  <ul class="docs-content-list">
+    <li><code class="docs-code">open()</code>, <code class="docs-code">close()</code>, <code class="docs-code">toggle()</code>로 열기, 닫기, 전환을 요청합니다.</li>
+    <li>동기 처리는 성공 여부를 boolean으로, 대기 작업이 있으면 Promise&lt;boolean&gt;으로 반환합니다.</li>
+    <li>취소되거나 실패하면 false입니다.</li>
+  </ul><pre data-language="JavaScript"><code>import { getOrCreateInstance } from './components/component.js'
 
 const root = document.querySelector('.uix-dropdown')
 const instance = getOrCreateInstance(root)
@@ -552,7 +594,12 @@ instance?.open()</code></pre>
 </section>
 <section class="docs-block">
   <h2 class="docs-heading" id="events">Events</h2>
-  <p class="docs-desc"><code class="docs-code">dropdown:beforeopen</code> → <code class="docs-code">dropdown:open</code>, <code class="docs-code">dropdown:beforeclose</code> → <code class="docs-code">dropdown:close</code>. trigger와 panel은 DOM 요소입니다. 브라우저가 직접 닫는 경로는 완료 이벤트만 받을 수 있습니다. detail에는 component(문자열), element(루트 요소), source(pointer, keyboard, api, attribute, system), originalEvent(Event 또는 null)가 포함됩니다. 이벤트는 상위 요소로 전파됩니다.</p><p class="docs-desc">전환 전 이벤트에서 preventDefault()로 취소하거나 동기적으로 waitUntil(promise)을 등록하세요. 모두 성공한 경우에만 적용합니다. 실패 시 <code class="docs-code">dropdown:error</code>의 detail.error와 action을 확인하고 재시도하세요. 중복 요청은 합치고 요청 교체나 연결 해제 시 signal로 취소를 알립니다.</p><pre data-language="JavaScript"><code>document.addEventListener('dropdown:beforeopen', event =&gt; {
+  <ul class="docs-content-list">
+    <li><code class="docs-code">dropdown:beforeopen</code> → <code class="docs-code">dropdown:open</code>, <code class="docs-code">dropdown:beforeclose</code> → <code class="docs-code">dropdown:close</code>. trigger와 panel은 DOM 요소입니다.</li>
+    <li>브라우저가 직접 닫는 경로는 완료 이벤트만 받을 수 있습니다.</li>
+    <li>detail에는 component(문자열), element(루트 요소), source(pointer, keyboard, api, attribute, system), originalEvent(Event 또는 null)가 포함됩니다.</li>
+    <li>이벤트는 상위 요소로 전파됩니다.</li>
+  </ul><p class="docs-desc">전환 전 이벤트에서 preventDefault()로 취소하거나 동기적으로 waitUntil(promise)을 등록하세요. 모두 성공한 경우에만 적용합니다. 실패 시 <code class="docs-code">dropdown:error</code>의 detail.error와 action을 확인하고 재시도하세요. 중복 요청은 합치고 요청 교체나 연결 해제 시 signal로 취소를 알립니다.</p><pre data-language="JavaScript"><code>document.addEventListener('dropdown:beforeopen', event =&gt; {
   const { element, signal, waitUntil } = event.detail
   if (!element.dataset.url) return
   waitUntil(fetch(element.dataset.url, { signal }).then(response =&gt; {
@@ -563,7 +610,14 @@ instance?.open()</code></pre>
 </section>
 <section class="docs-block">
   <h2 class="docs-heading" id="integration">Dynamic Content & Integration</h2>
-  <p class="docs-desc">동적으로 추가한 루트는 자동 연결됩니다. 바로 조작하려면 <code class="docs-code">getOrCreateInstance(target)</code>으로 연결하세요. <code class="docs-code">getInstance(target)</code>은 연결된 인스턴스만 조회합니다. 둘 다 사용할 수 없으면 null을 반환합니다. target은 CSS 선택자 또는 요소입니다. HTML 전용 details와 data-native 예제에는 인스턴스가 없습니다.</p><p class="docs-desc"><code class="docs-code">init(target)</code>은 연결, <code class="docs-code">refresh(target)</code>는 상태를 유지한 갱신, <code class="docs-code">destroy(target)</code>는 연결 해제, <code class="docs-code">reset(target)</code>은 해제 후 재연결입니다. 반환값은 없습니다. 대상을 생략하면 문서 전체에 적용합니다. 외부 Grid나 모달의 표시 완료 후 해당 영역에 refresh를 호출할 수 있습니다.</p>
+  <ul class="docs-content-list">
+    <li>동적으로 추가한 루트는 자동 연결됩니다.</li>
+    <li>바로 조작하려면 <code class="docs-code">getOrCreateInstance(target)</code>으로 연결하세요.</li>
+    <li><code class="docs-code">getInstance(target)</code>은 연결된 인스턴스만 조회합니다.</li>
+    <li>둘 다 사용할 수 없으면 null을 반환합니다.</li>
+    <li>target은 CSS 선택자 또는 요소입니다.</li>
+    <li>HTML 전용 details와 data-native 예제에는 인스턴스가 없습니다.</li>
+  </ul><p class="docs-desc"><code class="docs-code">init(target)</code>은 연결, <code class="docs-code">refresh(target)</code>는 상태를 유지한 갱신, <code class="docs-code">destroy(target)</code>는 연결 해제, <code class="docs-code">reset(target)</code>은 해제 후 재연결입니다. 반환값은 없습니다. 대상을 생략하면 문서 전체에 적용합니다. 외부 Grid나 모달의 표시 완료 후 해당 영역에 refresh를 호출할 수 있습니다.</p>
 </section>
     </div>
   </div>

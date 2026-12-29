@@ -9,7 +9,7 @@
   border-radius: var(--radius-lg);
   background: var(--color-surface-default);
 
-  & + .docs-desc {
+  & + :is(.docs-desc, .docs-content-list) {
     margin-block-start: var(--space-16);
   }
 }
@@ -84,7 +84,8 @@
   pre {
     overflow: auto;
     padding: var(--space-12) var(--space-18) var(--space-20);
-    font: var(--font-size-compact)/1.75 ui-monospace, monospace;
+    color: var(--color-neutral-fg);
+    font: var(--font-weight-medium) var(--font-size-compact)/1.75 ui-monospace, monospace;
     white-space: pre;
     transition: max-block-size var(--duration-slow) var(--ease-standard);
   }
@@ -96,7 +97,6 @@
 
   .tag {
     color: var(--color-primary-fg);
-    font-weight: var(--font-weight-semibold);
   }
 
   .attr {

@@ -130,7 +130,7 @@ const tokenSections = [
   ['static-size', 'Static Size', '다른 크기 토큰이 참조하는 rem 원본입니다. 컴포넌트에는 용도가 맞는 역할 변수를 우선합니다.'],
   ['layout', 'Layout', '페이지 여백과 섹션, 컴포넌트 사이의 간격입니다.'],
   ['control', 'Control Size', '버튼과 입력 요소의 높이 기준입니다. 기본 md는 --control-height-md를 사용합니다.'],
-  ['space', 'Spacing', '패딩과 요소 사이 간격에 씁니다. 숫자는 루트 16px 기준입니다. 공통 레이아웃은 용도별 변수부터 선택하세요.'],
+  ['space', 'Spacing', ['패딩과 요소 사이의 간격을 지정합니다.', '숫자는 루트 글자 크기 16px을 기준으로 합니다.', '공통 레이아웃에는 용도별 변수를 먼저 사용하세요.']],
   ['radius', 'Radius', '버튼과 카드의 border-radius에 적용합니다. full은 양 끝을 둥글게 만듭니다.'],
   ['stroke', 'Stroke', '테두리 두께입니다. 색상은 시맨틱 stroke 변수를 함께 사용합니다.'],
   ['focus', 'Focus', '키보드 포커스 윤곽선의 두께와 요소에서 떨어진 거리입니다.'],
@@ -304,8 +304,8 @@ function renderReference(container) {
     rule.type === CSSRule.IMPORT_RULE && rule.href.endsWith(name + '.css')
   ).styleSheet
   const sheet = name => imported(imported(globalSheet, 'foundation'), name)
-  function describe(parent, className, text) {
-    const paragraph = append(parent, 'p', className, '')
+  function describe(parent, className, text, tag = 'p') {
+    const paragraph = append(parent, tag, className, '')
     const parts = text.split(/(var\(--[^)]+\)|--[a-z0-9-]+|data-[a-z-]+|[0-9.]+(?:px|ms)|on-solid|solid|disabled|border-radius|box-shadow|z-index)/g)
     parts.forEach((part, index) => {
       if (index % 2) append(paragraph, 'code', 'docs-code', part)
@@ -316,7 +316,12 @@ function renderReference(container) {
   function group(id, title, desc, level = 'h2') {
     const block = append(container, 'section', 'docs-block', '')
     append(block, level, 'docs-heading', title).id = id
-    if (desc) describe(block, 'docs-desc', desc)
+    if (Array.isArray(desc)) {
+      const list = append(block, 'ul', 'docs-content-list', '')
+      for (const item of desc) describe(list, '', item, 'li')
+    } else if (desc) {
+      describe(block, 'docs-desc', desc)
+    }
     return block
   }
   if (section === 'color') {

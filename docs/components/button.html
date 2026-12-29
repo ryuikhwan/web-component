@@ -2,12 +2,19 @@
   <h1 class="docs-content__title">Button</h1>
   <p class="docs-desc">저장, 검색처럼 현재 화면에서 동작을 실행할 때 사용합니다. 페이지 이동에는 링크를 사용하세요.</p>
 </hgroup>
-<p class="docs-note"><code class="docs-code">styles/foundation.css</code> 또는 <code class="docs-code">styles/global.css</code> 다음에 <code class="docs-code">components/button/button.css</code> 또는 통합 스타일을 연결하세요. 별도 초기화가 필요 없습니다.</p>
+<ul class="docs-content-list docs-note">
+  <li><code class="docs-code">styles/foundation.css</code> 또는 <code class="docs-code">styles/global.css</code> 다음에 <code class="docs-code">components/button/button.css</code> 또는 통합 스타일을 연결하세요.</li>
+  <li>별도 초기화가 필요 없습니다.</li>
+</ul>
 
 <div class="docs-block">
   <h2 class="docs-heading" id="usage">사용법과 속성</h2>
 
-  <p class="docs-desc">일반 버튼은 누르면 배경과 테두리만 98%로 줄어듭니다. 라벨과 아이콘, 클릭 영역은 고정됩니다. 축소 효과를 끄려면 버튼에 <code class="docs-code">--uix-button-press-scale: 1</code>을 지정하세요.</p>
+  <ul class="docs-content-list">
+    <li>일반 버튼은 누르면 배경과 테두리만 98%로 줄어듭니다.</li>
+    <li>라벨과 아이콘, 클릭 영역은 고정됩니다.</li>
+    <li>축소 효과를 끄려면 버튼에 <code class="docs-code">--uix-button-press-scale: 1</code>을 지정하세요.</li>
+  </ul>
   <dl class="docs-options">
     <dt class="docs-options__term"><code class="docs-code">data-orientation</code></dt>
     <dd class="docs-options__desc"><code class="docs-code">horizontal</code> 기본 · <code class="docs-code">vertical</code> 아이콘과 라벨 또는 두 라벨을 위아래로 배치합니다.</dd>
@@ -122,7 +129,11 @@
 
   <div class="docs-block">
     <h3 class="docs-heading" id="color">Color</h3>
-    <p class="docs-desc"><code class="docs-code">primary</code>는 퍼플, <code class="docs-code">brand</code>는 찐한 주황입니다. <code class="docs-code">inverse</code>는 현재 테마와 반대되는 중립 채움입니다. 각 색은 <code class="docs-code">solid</code>, <code class="docs-code">outline</code>, <code class="docs-code">ghost</code>, <code class="docs-code">text</code>, <code class="docs-code">link</code>에 적용합니다.</p>
+    <ul class="docs-content-list">
+      <li><code class="docs-code">primary</code>는 보라색, <code class="docs-code">brand</code>는 진한 주황색입니다.</li>
+      <li><code class="docs-code">inverse</code>는 현재 테마와 반대되는 중립 채움입니다.</li>
+      <li>각 색은 <code class="docs-code">solid</code>, <code class="docs-code">outline</code>, <code class="docs-code">ghost</code>, <code class="docs-code">text</code>, <code class="docs-code">link</code>에 적용합니다.</li>
+    </ul>
 
     <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" data-color="primary"&gt;&lt;span class="label"&gt;primary&lt;/span&gt;&lt;/button&gt;
 &lt;button type="button" class="uix-button" data-color="brand"&gt;&lt;span class="label"&gt;brand&lt;/span&gt;&lt;/button&gt;
@@ -200,7 +211,11 @@
 &lt;button type="button" class="uix-button" data-icon-only data-shape="rounded" aria-label="검색"&gt;&lt;span class="uix-icon" data-icon-library="origin" data-name="search-line" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
 &lt;button type="button" class="uix-button" data-icon-only data-shape="circle" aria-label="검색"&gt;&lt;span class="uix-icon" data-icon-library="origin" data-name="search-line" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;</code></pre></article>
 
-    <p class="docs-desc">투명한 아이콘 버튼은 <code class="docs-code">data-icon-only</code>에 <code class="docs-code">text</code>를 조합합니다. 버튼 크기는 유지되고 누르면 아이콘만 살짝 작아집니다. 마우스를 올리거나 누를 때 배경을 표시하려면 <code class="docs-code">ghost</code>를 사용하세요.</p>
+    <ul class="docs-content-list">
+      <li>투명한 아이콘 버튼은 <code class="docs-code">data-icon-only</code>에 <code class="docs-code">text</code>를 조합합니다.</li>
+      <li>버튼 크기는 유지되고 누르면 아이콘만 살짝 작아집니다.</li>
+      <li>마우스를 올리거나 누를 때 배경을 표시하려면 <code class="docs-code">ghost</code>를 사용하세요.</li>
+    </ul>
     <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" data-variant="text" data-icon-only data-shape="circle" aria-label="검색"&gt;&lt;span class="uix-icon" data-icon-library="origin" data-name="search-line" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;</code></pre></article>
   </div>
 
@@ -220,7 +235,10 @@
 
   <div class="docs-block">
     <h3 class="docs-heading" id="loading">Loading</h3>
-    <p class="docs-desc">처리 시작 시 <code class="docs-code">data-loading</code>, <code class="docs-code">aria-busy</code>, <code class="docs-code">disabled</code>를 함께 추가하고 완료하거나 실패하면 로딩 표시를 제거하고 원래의 비활성 조건을 복원합니다. 기본 스피너 대신 <a href="?page=loading">Loading</a>을 직접 넣으면 처리 중에만 해당 모양을 표시합니다.</p>
+    <ul class="docs-content-list">
+      <li>처리 시작 시 <code class="docs-code">data-loading</code>, <code class="docs-code">aria-busy</code>, <code class="docs-code">disabled</code>를 함께 추가하고 완료하거나 실패하면 로딩 표시를 제거하고 원래의 비활성 조건을 복원합니다.</li>
+      <li>기본 스피너 대신 <a href="?page=loading">Loading</a>을 직접 넣으면 처리 중에만 해당 모양을 표시합니다.</li>
+    </ul>
 
     <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" data-loading aria-busy="true" disabled&gt;&lt;span class="uix-loading" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="label"&gt;저장 중&lt;/span&gt;&lt;/button&gt;
 &lt;button type="button" class="uix-button" data-variant="outline" data-loading aria-busy="true" disabled&gt;&lt;span class="uix-loading" data-variant="dots" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="label"&gt;전송 중&lt;/span&gt;&lt;/button&gt;</code></pre></article>
@@ -236,7 +254,12 @@
 
 <div class="docs-block">
   <h2 class="docs-heading" id="input-button">Input Button</h2>
-  <p class="docs-desc"><code class="docs-code">button</code>은 일반 동작, <code class="docs-code">submit</code>은 폼 제출, <code class="docs-code">reset</code>은 초기값 복원에 사용합니다. 예제는 폼 밖에 있습니다. 입력 버튼에는 아이콘과 로딩 요소를 넣을 수 없습니다. 여러 동작은 <a href="?page=button-group">Button Group</a>으로 묶으세요.</p>
+  <ul class="docs-content-list">
+    <li><code class="docs-code">button</code>은 일반 동작, <code class="docs-code">submit</code>은 폼 제출, <code class="docs-code">reset</code>은 초기값 복원에 사용합니다.</li>
+    <li>예제는 폼 밖에 있습니다.</li>
+    <li>입력 버튼에는 아이콘과 로딩 요소를 넣을 수 없습니다.</li>
+    <li>여러 동작은 <a href="?page=button-group">Button Group</a>으로 묶으세요.</li>
+  </ul>
   <article class="docs-code-block"><pre><code class="language-html">&lt;input type="button" class="uix-button" value="확인"&gt;
 &lt;input type="submit" class="uix-button" value="저장" data-color="positive"&gt;
 &lt;input type="reset" class="uix-button" value="초기화" data-variant="outline"&gt;

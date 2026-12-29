@@ -2,7 +2,10 @@
   <h1 class="docs-content__title">Icon</h1>
   <p class="docs-desc">등록한 라이브러리에서 아이콘을 골라 표시합니다. 라이브러리 등록과 이름 검색은 <a href="?page=iconography#library">Iconography</a>에서 확인하세요.</p>
 </hgroup>
-<p class="docs-note"><code class="docs-code">styles/foundation.css</code> 또는 <code class="docs-code">styles/global.css</code> 다음에 <code class="docs-code">components/icon/icon.css</code>와 사용하는 라이브러리의 매핑 CSS를 연결하세요. 별도 JS 없이 부모의 <code class="docs-code">currentColor</code>를 따릅니다.</p>
+<ul class="docs-content-list docs-note">
+  <li><code class="docs-code">styles/foundation.css</code> 또는 <code class="docs-code">styles/global.css</code> 다음에 <code class="docs-code">components/icon/icon.css</code>와 사용하는 라이브러리의 매핑 CSS를 연결하세요.</li>
+  <li>별도 JS 없이 부모의 <code class="docs-code">currentColor</code>를 따릅니다.</li>
+</ul>
 
 <div class="docs-block">
   <h2 class="docs-heading" id="usage">사용법과 속성</h2>
@@ -53,7 +56,11 @@
 
 <div class="docs-block">
   <h2 class="docs-heading" id="color">Color</h2>
-  <p class="docs-desc">기본은 부모의 글자색을 따릅니다. 독립적인 색상이 필요하면 <code class="docs-code">data-color</code>를 지정하세요. 인라인 SVG는 fill 또는 stroke에 currentColor를 사용하세요.</p>
+  <ul class="docs-content-list">
+    <li>기본은 부모의 글자색을 따릅니다.</li>
+    <li>독립적인 색상이 필요하면 <code class="docs-code">data-color</code>를 지정하세요.</li>
+    <li>인라인 SVG는 fill 또는 stroke에 currentColor를 사용하세요.</li>
+  </ul>
   <article class="docs-code-block"><pre><code class="language-html">&lt;span class="uix-icon" data-icon-library="origin" data-name="notification-3-line" data-color="primary" data-size="xl" aria-hidden="true"&gt;&lt;/span&gt;
 &lt;span class="uix-icon" data-icon-library="origin" data-name="notification-3-line" data-color="brand" data-size="xl" aria-hidden="true"&gt;&lt;/span&gt;
 &lt;span class="uix-icon" data-icon-library="origin" data-name="notification-3-line" data-color="secondary" data-size="xl" aria-hidden="true"&gt;&lt;/span&gt;
@@ -67,7 +74,10 @@
 
 <div class="docs-block">
   <h2 class="docs-heading" id="size">Size</h2>
-  <p class="docs-desc">크기를 생략하면 글자 크기에 따라 <code class="docs-code">1.15em</code>으로 표시됩니다. <code class="docs-code">data-size</code>를 지정하면 왼쪽부터 <code class="docs-code">12px</code>, <code class="docs-code">12px</code>, <code class="docs-code">14px</code>, <code class="docs-code">16px</code>, <code class="docs-code">20px</code>, <code class="docs-code">20px</code>입니다.</p>
+  <ul class="docs-content-list">
+    <li>크기를 생략하면 글자 크기에 따라 <code class="docs-code">1.15em</code>으로 표시됩니다.</li>
+    <li><code class="docs-code">data-size</code>를 지정하면 왼쪽부터 <code class="docs-code">12px</code>, <code class="docs-code">12px</code>, <code class="docs-code">14px</code>, <code class="docs-code">16px</code>, <code class="docs-code">20px</code>, <code class="docs-code">20px</code>입니다.</li>
+  </ul>
   <article class="docs-code-block"><pre><code class="language-html">&lt;span class="uix-icon" data-icon-library="origin" data-name="sun-line" data-size="2xs" aria-hidden="true"&gt;&lt;/span&gt;
 &lt;span class="uix-icon" data-icon-library="origin" data-name="sun-line" data-size="xs" aria-hidden="true"&gt;&lt;/span&gt;
 &lt;span class="uix-icon" data-icon-library="origin" data-name="sun-line" data-size="sm" aria-hidden="true"&gt;&lt;/span&gt;
@@ -86,12 +96,20 @@
 
 <div class="docs-block">
   <h2 class="docs-heading" id="forced-colors">강제 색상 모드</h2>
-  <p class="docs-desc">강제 색상 모드에서 마스크 아이콘은 시스템 글자색 <code class="docs-code">CanvasText</code>로 표시합니다. <code class="docs-code">@supports</code>로 <code class="docs-code">forced-color-adjust: preserve-parent-color</code> 지원을 확인하면 부모의 글자색을 따릅니다. 인라인 SVG에는 이 처리를 적용하지 않습니다.</p>
+  <ul class="docs-content-list">
+    <li>강제 색상 모드에서 마스크 아이콘은 시스템 글자색 <code class="docs-code">CanvasText</code>로 표시합니다.</li>
+    <li><code class="docs-code">@supports</code>로 <code class="docs-code">forced-color-adjust: preserve-parent-color</code> 지원을 확인하면 부모의 글자색을 따릅니다.</li>
+    <li>인라인 SVG에는 이 처리를 적용하지 않습니다.</li>
+  </ul>
 </div>
 
 <div class="docs-block">
   <h2 class="docs-heading" id="rtl">RTL</h2>
-  <p class="docs-desc">뒤로 가기처럼 방향에 따라 의미가 바뀌는 아이콘에만 <code class="docs-code">data-mirror</code>를 붙이세요. RTL에서 좌우를 반전합니다. 검색, 로고, 재생 아이콘은 기본 모양을 유지합니다.</p>
+  <ul class="docs-content-list">
+    <li>뒤로 가기처럼 방향에 따라 의미가 바뀌는 아이콘에만 <code class="docs-code">data-mirror</code>를 붙이세요.</li>
+    <li>RTL에서 좌우를 반전합니다.</li>
+    <li>검색, 로고, 재생 아이콘은 기본 모양을 유지합니다.</li>
+  </ul>
   <article class="docs-code-block"><pre><code class="language-html">&lt;span class="uix-icon" data-mirror dir="ltr" role="img" aria-label="다음"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/&gt;&lt;/svg&gt;&lt;/span&gt;
 &lt;span class="uix-icon" data-mirror dir="rtl" lang="ar" role="img" aria-label="التالي"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/&gt;&lt;/svg&gt;&lt;/span&gt;</code></pre></article>
 </div>

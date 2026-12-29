@@ -2,7 +2,10 @@
   <h1 class="docs-content__title">Loading</h1>
   <p class="docs-desc">완료 시점을 알 수 없는 작업이 진행 중임을 표시합니다.</p>
 </hgroup>
-<p class="docs-note"><code class="docs-code">styles/foundation.css</code> 또는 <code class="docs-code">styles/global.css</code> 다음에 <code class="docs-code">components/loading/loading.css</code> 또는 <code class="docs-code">components/component.css</code>를 연결합니다. 일반 표시는 CSS만으로 동작합니다.</p>
+<ul class="docs-content-list docs-note">
+  <li><code class="docs-code">styles/foundation.css</code> 또는 <code class="docs-code">styles/global.css</code> 다음에 <code class="docs-code">components/loading/loading.css</code> 또는 <code class="docs-code">components/component.css</code>를 연결합니다.</li>
+  <li>일반 표시는 CSS만으로 동작합니다.</li>
+</ul>
 
 <div class="uix-tab docs-tabs" data-variant="line" data-border data-color="neutral" data-size="md">
   <div class="list" role="tablist" aria-label="Loading">
@@ -53,7 +56,11 @@
 
 <div class="docs-block">
   <h2 class="docs-heading" id="variant">Variant</h2>
-  <p class="docs-desc">회전하는 스피너, 왼쪽부터 차례로 튀는 세 점, 중심에서 바깥으로 퍼지는 두 겹의 링입니다. 동작 줄이기 설정에서는 모두 정지합니다. 이미지나 SVG는 서비스에서 직접 구현하세요.</p>
+  <ul class="docs-content-list">
+    <li>회전하는 스피너, 왼쪽부터 차례로 튀는 세 점, 중심에서 바깥으로 퍼지는 두 겹의 링입니다.</li>
+    <li>동작 줄이기 설정에서는 모두 정지합니다.</li>
+    <li>이미지나 SVG는 서비스에서 직접 구현하세요.</li>
+  </ul>
   <article class="docs-code-block"><pre><code class="language-html">&lt;span class="uix-loading" data-variant="spinner" aria-hidden="true"&gt;&lt;/span&gt;
 &lt;span class="uix-loading" data-variant="dots" aria-hidden="true"&gt;&lt;/span&gt;
 &lt;span class="uix-loading" data-variant="ring" aria-hidden="true"&gt;&lt;/span&gt;</code></pre></article>
@@ -61,7 +68,12 @@
 
 <div class="docs-block">
   <h2 class="docs-heading" id="size">Size</h2>
-  <p class="docs-desc">작은 크기부터 순서대로 표시합니다. 크기는 왼쪽부터 <code class="docs-code">12px</code>, <code class="docs-code">14px</code>, <code class="docs-code">16px</code>, <code class="docs-code">20px</code>, <code class="docs-code">24px</code>, <code class="docs-code">32px</code>입니다. 버튼 안에서는 크기를 생략하면 글자 크기에 맞춰집니다. 한 변의 길이는 <code class="docs-code">--uix-loading-size</code>로 직접 지정할 수 있습니다.</p>
+  <ul class="docs-content-list">
+    <li>작은 크기부터 순서대로 표시합니다.</li>
+    <li>크기는 왼쪽부터 <code class="docs-code">12px</code>, <code class="docs-code">14px</code>, <code class="docs-code">16px</code>, <code class="docs-code">20px</code>, <code class="docs-code">24px</code>, <code class="docs-code">32px</code>입니다.</li>
+    <li>버튼 안에서는 크기를 생략하면 글자 크기에 맞춰집니다.</li>
+    <li>한 변의 길이는 <code class="docs-code">--uix-loading-size</code>로 직접 지정할 수 있습니다.</li>
+  </ul>
   <article class="docs-code-block"><pre><code class="language-html">&lt;span class="uix-loading" data-size="2xs" aria-hidden="true"&gt;&lt;/span&gt;
 &lt;span class="uix-loading" data-size="xs" aria-hidden="true"&gt;&lt;/span&gt;
 &lt;span class="uix-loading" data-size="sm" aria-hidden="true"&gt;&lt;/span&gt;
@@ -95,7 +107,11 @@
 
 <div class="docs-block">
   <h2 class="docs-heading" id="fullscreen">Full Screen</h2>
-  <p class="docs-desc">화면 전체의 조작을 잠시 막아야 할 때 사용합니다. 작업 완료와 실패 시 <code class="docs-code">close()</code>를 호출하고 취소 시 진행 중인 요청도 중단하세요. 아래 예제는 취소 버튼이나 Escape로 닫습니다.</p>
+  <ul class="docs-content-list">
+    <li>화면 전체의 조작을 잠시 막아야 할 때 사용합니다.</li>
+    <li>작업 완료와 실패 시 <code class="docs-code">close()</code>를 호출하고 취소 시 진행 중인 요청도 중단하세요.</li>
+    <li>아래 예제는 취소 버튼이나 Escape로 닫습니다.</li>
+  </ul>
   <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" commandfor="loading-preview" command="show-modal"&gt;&lt;span class="label"&gt;전체 화면 로딩&lt;/span&gt;&lt;/button&gt;
 &lt;dialog class="uix-loading-overlay" id="loading-preview" aria-labelledby="loading-message"&gt;
   &lt;span class="uix-loading" data-variant="ring" data-color="primary" data-size="xl" aria-hidden="true"&gt;&lt;/span&gt;
@@ -116,13 +132,23 @@
     <div role="tabpanel" hidden>
 <section class="docs-block docs-script">
   <h2 class="docs-heading" id="script"><span class="uix-icon" data-icon-library="origin" data-name="javascript-line" data-color="warning" data-size="xl" aria-hidden="true"></span>Script</h2>
-  <p class="docs-desc">일반 로딩은 CSS로 동작합니다. 전체 화면 예제는 네이티브 대화상자를 사용합니다. <code class="docs-code">commandfor</code> 미지원 환경에서는 통합 모듈 또는 아래 모듈이 <code class="docs-code">showModal()</code>로 엽니다. 여러 곳에서 사용하면 ID를 각각 다르게 지정하세요.</p>
+  <ul class="docs-content-list">
+    <li>일반 로딩은 CSS로 동작합니다.</li>
+    <li>전체 화면 예제는 네이티브 대화상자를 사용합니다.</li>
+    <li><code class="docs-code">commandfor</code> 미지원 환경에서는 통합 모듈 또는 아래 모듈이 <code class="docs-code">showModal()</code>로 엽니다.</li>
+    <li>여러 곳에서 사용하면 ID를 각각 다르게 지정하세요.</li>
+  </ul>
   <pre data-language="HTML"><code>&lt;script type="module" src="components/loading/loading.js"&gt;&lt;/script&gt;</code></pre>
 </section>
 
 <section class="docs-block">
   <h2 class="docs-heading" id="methods">Methods</h2>
-  <p class="docs-desc">일반 로딩은 CSS 전용입니다. 전체 화면은 네이티브 dialog의 <code class="docs-code">showModal()</code>과 <code class="docs-code">close()</code>를 사용합니다. 두 메서드는 값을 반환하지 않습니다. 별도 UIX 인스턴스가 없어 getInstance와 getOrCreateInstance는 null을 반환합니다.</p><pre data-language="JavaScript"><code>const dialog = document.querySelector('dialog.uix-loading-overlay')
+  <ul class="docs-content-list">
+    <li>일반 로딩은 CSS 전용입니다.</li>
+    <li>전체 화면은 네이티브 dialog의 <code class="docs-code">showModal()</code>과 <code class="docs-code">close()</code>를 사용합니다.</li>
+    <li>두 메서드는 값을 반환하지 않습니다.</li>
+    <li>별도 UIX 인스턴스가 없어 getInstance와 getOrCreateInstance는 null을 반환합니다.</li>
+  </ul><pre data-language="JavaScript"><code>const dialog = document.querySelector('dialog.uix-loading-overlay')
 const controller = new AbortController()
 dialog.addEventListener('cancel', () =&gt; controller.abort(), { once: true })
 dialog.showModal()
@@ -134,7 +160,10 @@ try {
 </section>
 <section class="docs-block">
   <h2 class="docs-heading" id="events">Events</h2>
-  <p class="docs-desc">네이티브 cancel 이벤트에서 취소 요청을 처리하고 close 이벤트에서 종료를 확인합니다. 취소된 작업에는 AbortController를 연결하세요.</p>
+  <ul class="docs-content-list">
+    <li>네이티브 cancel 이벤트에서 취소 요청을 처리하고 close 이벤트에서 종료를 확인합니다.</li>
+    <li>취소된 작업에는 AbortController를 연결하세요.</li>
+  </ul>
 </section>
 <section class="docs-block">
   <h2 class="docs-heading" id="integration">Dynamic Content & Integration</h2>

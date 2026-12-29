@@ -2,7 +2,10 @@
   <h1 class="docs-content__title">Theme</h1>
   <p class="docs-desc">Theme는 화면의 밝기와 색상 조합을 정합니다. 같은 컴포넌트에 서로 다른 색상 체계를 적용할 수 있습니다.</p>
 </hgroup>
-<p class="docs-note">헤더에서 색상 테마와 화면 모드를 각각 선택하세요. 현재 조합의 토큰 값은 <a href="?page=color">Color</a>에서 확인할 수 있습니다.</p>
+<ul class="docs-content-list docs-note">
+  <li>헤더에서 색상 테마와 화면 모드를 각각 선택하세요.</li>
+  <li>현재 조합의 토큰 값은 <a href="?page=color">Color</a>에서 확인할 수 있습니다.</li>
+</ul>
 
 <div class="docs-block">
   <h2 class="docs-heading" id="preview">테마 비교</h2>
@@ -45,7 +48,11 @@
 
 <div class="docs-block">
   <h2 class="docs-heading" id="setup">연결과 기본값</h2>
-  <p class="docs-desc">기본값은 Default와 Light입니다. 기존 <code class="docs-code">data-theme="dark"</code>는 <code class="docs-code">data-mode="dark"</code>로 옮기세요. 기본 테마는 color-semantic.css에 정의되어 있습니다.</p>
+  <ul class="docs-content-list">
+    <li>기본값은 Default와 Light입니다.</li>
+    <li>기존 <code class="docs-code">data-theme="dark"</code>는 <code class="docs-code">data-mode="dark"</code>로 옮기세요.</li>
+    <li>기본 테마는 color-semantic.css에 정의되어 있습니다.</li>
+  </ul>
   <pre data-language="HTML"><code>&lt;html lang="ko" data-theme="ocean" data-mode="light"&gt;
 &lt;head&gt;
   &lt;link rel="stylesheet" href="styles/global.css"&gt;
@@ -55,8 +62,12 @@
 
 <div class="docs-block">
   <h2 class="docs-heading" id="mode">화면 모드</h2>
-  <p class="docs-desc">라이트와 다크는 <code class="docs-code">data-mode</code>에 각각 <code class="docs-code">light</code>, <code class="docs-code">dark</code>를 지정합니다. 브라우저의 기본 폼과 스크롤바에도 color-scheme이 적용됩니다.</p>
-  <p class="docs-desc">시스템 설정은 운영체제가 선택한 밝기를 따릅니다. 문서에서는 선택값을 youi-mode에, 색상 테마를 youi-theme에 따로 저장합니다. 직접 구현할 때는 시스템 설정을 선택한 동안에만 아래처럼 변경을 구독하세요.</p>
+  <ul class="docs-content-list">
+    <li>라이트와 다크는 <code class="docs-code">data-mode</code>에 각각 <code class="docs-code">light</code>, <code class="docs-code">dark</code>를 지정합니다. 브라우저의 기본 폼과 스크롤바에도 color-scheme이 적용됩니다.</li>
+    <li>시스템 설정은 운영체제가 선택한 밝기를 따릅니다.</li>
+    <li>문서에서는 선택값을 youi-mode에, 색상 테마를 youi-theme에 따로 저장합니다.</li>
+    <li>직접 구현할 때는 시스템 설정을 선택한 동안에만 아래처럼 변경을 구독하세요.</li>
+  </ul>
   <pre data-language="JavaScript"><code>const system = matchMedia('(prefers-color-scheme: dark)')
 function syncMode() {
   document.documentElement.dataset.mode = system.matches ? 'dark' : 'light'
@@ -68,7 +79,11 @@ system.addEventListener('change', syncMode)
 
 <div class="docs-block">
   <h2 class="docs-heading" id="scope">영역별 테마</h2>
-  <p class="docs-desc">독립 영역에는 두 속성을 함께 지정하세요. 영역에서 팔레트, 역할 색상, 그림자가 다시 계산됩니다. 표면과 글자색에는 해당 영역의 토큰을 직접 연결하세요.</p>
+  <ul class="docs-content-list">
+    <li>독립 영역에는 두 속성을 함께 지정하세요.</li>
+    <li>영역에서 팔레트, 역할 색상, 그림자가 다시 계산됩니다.</li>
+    <li>표면과 글자색에는 해당 영역의 토큰을 직접 연결하세요.</li>
+  </ul>
   <pre data-language="HTML"><code>&lt;section data-theme="ocean" data-mode="dark"
   style="background:var(--color-bg-canvas); color:var(--color-fg-default)"&gt;
   &lt;button type="button" class="uix-button" data-color="primary"&gt;
@@ -79,7 +94,11 @@ system.addEventListener('change', syncMode)
 
 <div class="docs-block">
   <h2 class="docs-heading" id="custom">사용자 테마 만들기</h2>
-  <p class="docs-desc"><code class="docs-code">styles/themes/custom.css</code>에 변경할 역할만 작성하고 <code class="docs-code">data-theme="custom"</code>을 지정하세요. 비어 있는 템플릿은 Default와 같습니다. 새 파일을 만들면 styles/theme.css 상단의 import 목록에 추가하세요.</p>
+  <ul class="docs-content-list">
+    <li><code class="docs-code">styles/themes/custom.css</code>에 변경할 역할만 작성하고 <code class="docs-code">data-theme="custom"</code>을 지정하세요.</li>
+    <li>비어 있는 템플릿은 Default와 같습니다.</li>
+    <li>새 파일을 만들면 styles/theme.css 상단의 import 목록에 추가하세요.</li>
+  </ul>
   <pre data-language="CSS"><code>[data-theme="custom"] {
   --color-bg-canvas: var(--palette-cyan-200);
 }

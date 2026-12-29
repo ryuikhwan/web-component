@@ -2,7 +2,10 @@
   <h1 class="docs-content__title">Badge</h1>
   <p class="docs-desc">상태, 분류, 수량을 짧게 표시합니다. 배지 자체에는 클릭이나 선택 동작이 없습니다.</p>
 </hgroup>
-<p class="docs-note"><code class="docs-code">styles/foundation.css</code> 또는 <code class="docs-code">styles/global.css</code> 다음에 <code class="docs-code">components/badge/badge.css</code> 또는 통합 <code class="docs-code">components/component.css</code>를 연결합니다. 초기화와 별도 JS는 필요 없습니다.</p>
+<ul class="docs-content-list docs-note">
+  <li><code class="docs-code">styles/foundation.css</code> 또는 <code class="docs-code">styles/global.css</code> 다음에 <code class="docs-code">components/badge/badge.css</code> 또는 통합 <code class="docs-code">components/component.css</code>를 연결합니다.</li>
+  <li>초기화와 별도 JS는 필요 없습니다.</li>
+</ul>
 
 <div class="docs-block">
   <h2 class="docs-heading" id="usage">사용법과 속성</h2>
@@ -69,7 +72,10 @@
 
 <div class="docs-block">
   <h2 class="docs-heading" id="type">Type</h2>
-  <p class="docs-desc"><code class="docs-code">count</code>는 <code class="docs-code">solid</code>와 <code class="docs-code">pill</code>이 기본이며 자릿수에 따라 너비가 늘어납니다. <code class="docs-code">dot</code>은 빈 요소로 작성하고 점만 의미를 전달할 때는 접근 가능한 이름을 제공하세요.</p>
+  <ul class="docs-content-list">
+    <li><code class="docs-code">count</code>는 <code class="docs-code">solid</code>와 <code class="docs-code">pill</code>이 기본이며 자릿수에 따라 너비가 늘어납니다.</li>
+    <li><code class="docs-code">dot</code>은 빈 요소로 작성하고 점만 의미를 전달할 때는 접근 가능한 이름을 제공하세요.</li>
+  </ul>
   <article class="docs-code-block"><pre><code class="language-html">&lt;span class="uix-badge" data-color="primary"&gt;진행 중&lt;/span&gt;
 &lt;span class="uix-badge" data-type="count" data-color="negative"&gt;12&lt;/span&gt;
 &lt;span class="uix-badge" data-type="count" data-color="negative"&gt;99+&lt;/span&gt;
@@ -151,7 +157,11 @@
 
 <div class="docs-block">
   <h2 class="docs-heading" id="anchor">겹침 배치</h2>
-  <p class="docs-desc"><code class="docs-code">uix-badge-anchor</code> 안에 버튼과 배지를 형제로 둡니다. 수량이 바뀌면 배지의 <code class="docs-code">textContent</code>와 버튼의 접근 가능한 이름을 함께 갱신하세요. 수량이 없을 때 숨기려면 <code class="docs-code">hidden</code>을 사용합니다.</p>
+  <ul class="docs-content-list">
+    <li><code class="docs-code">uix-badge-anchor</code> 안에 버튼과 배지를 형제로 둡니다.</li>
+    <li>수량이 바뀌면 배지의 <code class="docs-code">textContent</code>와 버튼의 접근 가능한 이름을 함께 갱신하세요.</li>
+    <li>수량이 없을 때 숨기려면 <code class="docs-code">hidden</code>을 사용합니다.</li>
+  </ul>
   <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-badge-anchor"&gt;
   &lt;button type="button" class="uix-button" data-color="neutral" aria-label="알림 3개"&gt;
     &lt;span class="uix-icon" data-icon-library="origin" data-name="notification-3-line" aria-hidden="true"&gt;&lt;/span&gt;
