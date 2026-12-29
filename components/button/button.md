@@ -25,7 +25,7 @@
 | --- | --- | --- |
 | data-variant | solid | solid, outline, ghost, text, link. link는 시각적 표현이며 요소의 의미를 바꾸지 않습니다. |
 | data-color | primary | primary, brand, secondary, neutral, inverse, positive, negative, warning, informative |
-| data-size | md | 2xs, xs, sm, md, lg, xl 순서로 20, 24, 28, 32, 40, 48px |
+| data-size | md | 2xs, xs, sm, md, lg, xl, 2xl, 3xl 순서로 20, 24, 28, 32, 36, 40, 48, 56px |
 | data-orientation | horizontal | vertical은 일반 버튼의 아이콘과 라벨 또는 두 라벨을 세로로 쌓고 내용에 맞춰 높이를 늘립니다. |
 | data-shape | rounded | rounded, square, pill, circle(아이콘 전용) |
 | data-icon-only | 생략 | 아이콘 전용 버튼의 폭을 높이에 맞춥니다. aria-label로 동작을 설명하세요. |
@@ -53,15 +53,15 @@
 
 | 변수 | 용도 |
 | --- | --- |
-| `--uix-button-size` | 높이 |
+| `--uix-button-height` | 높이 |
 | `--uix-button-padding-inline` | 가로 여백 |
 | `--uix-button-gap` | 아이콘과 라벨 간격 |
 | `--uix-button-radius` | 모서리 |
 | `--uix-button-font-size` | 글자 크기 |
-| `--uix-button-fg` | 글자색 |
-| `--uix-button-bg` | 배경 |
-| `--uix-button-bg-hover` | 호버 배경 |
-| `--uix-button-bg-active` | 누름 배경 |
+| `--uix-button-foreground` | 글자색 |
+| `--uix-button-background` | 배경 |
+| `--uix-button-background-hover` | 호버 배경 |
+| `--uix-button-background-active` | 누름 배경 |
 | `--uix-button-press-scale` | 누름 축소 비율. 기본은 `0.98`입니다. |
 
 ## 외부 상태와 접근성
@@ -90,6 +90,12 @@ function updateSaveButton(button, busy, canSave) {
 ## RTL
 
 아이콘과 문구는 상위 요소의 `dir`에 따라 배치됩니다. 입력 버튼은 `value`에 문구를 지정하세요.
+
+## 공통 규격
+
+기본 밀도의 2xs부터 3xl까지 높이는 루트 16px에서 20, 24, 28, 32, 36, 40, 48, 56px입니다. `data-touch`는 최소 44px의 타깃 공간을 확보합니다. `--control-touch-target`으로 조정합니다. 2xs는 인접 타깃 간격을 확인하세요.
+
+공개 변수 `--uix-button-height`, `--uix-button-padding-inline`, `--uix-button-gap`, `--uix-button-radius`, `--uix-button-font-size`, `--uix-button-font-weight`, `--uix-button-icon-size`는 공통 규격보다 우선합니다. 아이콘 방향의 여백은 2xl 이상에서 기본 4px, 그 외 2px을 줄입니다. `--uix-button-icon-offset: 0px`로 해제합니다. 직접 지정한 아이콘 크기를 우선합니다.
 
 ## 접근성 지침
 

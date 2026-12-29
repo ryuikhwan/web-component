@@ -10,9 +10,12 @@
   :where(html, body) {
     margin: 0;
     background-color: var(--color-bg-canvas);
-    font: var(--typo-body-sm);
     color: var(--color-fg-default);
     -webkit-font-smoothing: antialiased;
+  }
+
+  :where(body) {
+    font: var(--typo-body-sm);
   }
 
   :where(:focus-visible) {

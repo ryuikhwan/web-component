@@ -1,7 +1,9 @@
-import { activeElement, elementById, register, treeOf } from '../registry.js'
+import { activeElement, elementById, treeOf } from '../core/dom.js'
+import { register } from '../core/registry.js'
+import { emit, transitions } from '../core/events.js'
 
 let sequence = 0
-const instances = new Map()
+const instances = new WeakMap()
 const owners = new WeakSet()
 const available = tab => tab && !tab.matches(':disabled, [hidden], [aria-disabled="true"]')
 
@@ -33,7 +35,7 @@ function connect(root, list, content) {
   const rtl = () => list.matches(':dir(rtl)')
   let tabs = [], panels = [], links = new Map(), selected, frame, indicatorReady = false
   let controls = []
-  const enabled = tab => available(tab) && links.has(tab)
+  const enabled = tab => !controller.signal.aborted && available(tab) && links.has(tab)
 
   function schedule() {
     if (!frame) frame = requestAnimationFrame(layout)
@@ -127,7 +129,7 @@ function connect(root, list, content) {
     const y = item.top - box.top + list.scrollTop
     list.toggleAttribute('data-slide', indicatorReady)
     indicatorReady = true
-    const stroke = parseFloat(getComputedStyle(list).getPropertyValue('--stroke-width-md')) || 2
+    const stroke = parseFloat(getComputedStyle(list).getPropertyValue('--stroke-md')) || 2
     list.style.setProperty('--tab-x', (v && root.dataset.position !== 'end' ? x + item.width - stroke : x) + 'px')
     list.style.setProperty('--tab-y', (v ? y : y + item.height - stroke) + 'px')
     list.style.setProperty('--tab-width', item.width + 'px')
@@ -148,18 +150,26 @@ function connect(root, list, content) {
     schedule()
   }
 
-  function select(tab) {
-    if (!enabled(tab)) return
+  const changes = transitions(root, 'tab')
+  function select(tab, event, source) {
+    if (!enabled(tab)) return false
     if (selected === tab) {
+      changes.cancel()
       render(tab)
       reveal(tab)
-      return
+      return true
     }
-    const detail = { previousTab: selected, tab, panel: links.get(tab) }
-    if (!root.dispatchEvent(new CustomEvent('tab-beforechange', { bubbles: true, cancelable: true, detail }))) return
-    render(tab)
-    reveal(tab)
-    root.dispatchEvent(new CustomEvent('tab-change', { bubbles: true, detail }))
+    const detail = { previousTab: selected, previousIndex: tabs.indexOf(selected), index: tabs.indexOf(tab), tab, panel: links.get(tab) }
+    return changes.run('change', tab, detail, () => {
+      if (!enabled(tab) || tab.parentElement !== list || links.get(tab) !== detail.panel || detail.panel.parentElement !== content) return false
+      render(tab)
+      reveal(tab)
+    }, event, source)
+  }
+
+  function move(step) {
+    const choices = tabs.filter(enabled)
+    return select(choices[(choices.indexOf(selected) + step + choices.length) % choices.length])
   }
 
   function update() {
@@ -209,7 +219,8 @@ function connect(root, list, content) {
       reveal(active)
       if (old && active) {
         if (activeElement(root) === old || (focused === old && activeElement(root) === treeOf(root).body)) active.focus({ preventScroll: true })
-        root.dispatchEvent(new CustomEvent('tab-change', { bubbles: true, detail: { previousTab: old, tab: active, panel: links.get(active) } }))
+        changes.cancel()
+        emit(root, 'tab:change', { previousTab: old, previousIndex: oldIndex, index: tabs.indexOf(active), tab: active, panel: links.get(active) })
       }
     }
   }
@@ -224,7 +235,7 @@ function connect(root, list, content) {
       }
     })
   })
-  on(list, 'click', event => select(event.target.closest('button')))
+  on(list, 'click', event => select(event.target.closest('button'), event))
   on(list, 'keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey) return
     const choices = tabs.filter(enabled)
@@ -236,7 +247,7 @@ function connect(root, list, content) {
     if (index === undefined) return
     event.preventDefault()
     const target = choices[index]
-    if (root.dataset.activation !== 'manual') select(target)
+    if (root.dataset.activation !== 'manual') select(target, event)
     tabs.forEach(tab => { tab.tabIndex = tab === target ? 0 : -1 })
     target.focus({ preventScroll: true })
     reveal(target)
@@ -244,16 +255,23 @@ function connect(root, list, content) {
   on(list, 'scroll', schedule)
   update()
   function request(tab) {
-    select(tab)
+    select(tab, null, 'attribute')
     if (tab !== selected) render(selected)
   }
   function destroy() {
+    changes.dispose()
     controller.abort()
     resize.disconnect()
     cancelAnimationFrame(frame)
     controls.forEach(b => b.remove())
   }
-  return { list, content, update, request, isSelected: tab => tab === selected, destroy }
+  const api = Object.freeze({
+    select: index => select(tabs[index]),
+    next: () => move(1),
+    previous: () => move(-1),
+    get index() { return tabs.indexOf(selected) }
+  })
+  return { api, refresh: update, list, content, update, request, isSelected: tab => tab === selected, destroy }
 }
 
 function registerRoot(root) {
@@ -266,7 +284,7 @@ function registerRoot(root) {
   if (root.isConnected && list && content) instances.set(root, connect(root, list, content))
 }
 
-function records(records) {
+function records(records, syncRoot) {
   const roots = new Set()
   for (const record of records) {
     const node = record.target.nodeType === Node.TEXT_NODE ? record.target.parentElement : record.target
@@ -290,7 +308,7 @@ function records(records) {
       child.querySelectorAll?.('.uix-tab').forEach(el => roots.add(el))
     }
   }
-  roots.forEach(registerRoot)
+  roots.forEach(syncRoot)
 }
 
 register({
@@ -298,5 +316,5 @@ register({
   characterData: true,
   attributes: ['aria-selected', 'dir', 'lang', 'disabled', 'aria-disabled', 'hidden', 'data-controls', 'data-orientation', 'data-position', 'data-overflow', 'data-variant', 'data-align', 'data-equal', 'data-label-previous', 'data-label-next'],
   records,
-  start() { document.querySelectorAll('.uix-tab').forEach(registerRoot) }
+  instances, connect: registerRoot
 })

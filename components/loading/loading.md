@@ -16,7 +16,7 @@
 | data-size | md | 2xs, xs, sm, md, lg, xl 순으로 12, 14, 16, 20, 24, 32px |
 | data-color | 부모 글자색 상속 | primary, brand, secondary, neutral, inverse, positive, negative, warning, informative |
 
-버튼 안에서 크기를 생략하면 1em입니다. `--loading-size`로 한 변의 길이를 직접 지정할 수 있습니다. 버튼의 `data-loading`이 있을 때만 버튼 안 로딩이 보입니다. 별도 이미지나 SVG가 필요하면 서비스에서 자체 마크업으로 구현합니다.
+버튼 안에서 크기를 생략하면 1em입니다. `--uix-loading-size`로 한 변의 길이를 직접 지정할 수 있습니다. 버튼의 `data-loading`이 있을 때만 버튼 안 로딩이 보입니다. 별도 이미지나 SVG가 필요하면 서비스에서 자체 마크업으로 구현합니다.
 
 비동기 요청을 시작할 때 갱신 영역에 aria-busy="true"를 설정하고 영역 밖의 status에 진행 문구를 넣습니다. 완료와 실패 모두 표시를 제거하고 aria-busy를 해제합니다. 실패하면 원인과 재시도 방법을 안내합니다. 동작 줄이기를 켜면 세 모양 모두 정지합니다.
 
@@ -25,6 +25,30 @@
 ## RTL
 
 RTL에서는 `dots`가 오른쪽부터 순서대로 움직입니다. 스피너와 링의 회전 방향은 같습니다.
+
+## JavaScript API
+
+일반 로딩은 CSS 전용입니다. 전체 화면은 네이티브 dialog의 `showModal()`과 `close()`를 사용합니다. 두 메서드는 값을 반환하지 않습니다. 별도 UIX 인스턴스가 없어 getInstance와 getOrCreateInstance는 null을 반환합니다.
+
+AJAX로 추가한 dialog에도 고유한 id를 지정하세요. 명령을 지원하지 않는 브라우저에서는 loading.js의 위임 리스너가 처리합니다.
+
+외부 작업의 성공·실패와 관계없이 finally에서 열린 대화상자를 닫으세요. 화면 이탈 시에는 요청을 중단하고 대화상자를 정리하세요.
+
+네이티브 cancel 이벤트에서 취소 요청을 처리하고 close 이벤트에서 종료를 확인합니다. 취소된 작업에는 AbortController를 연결하세요.
+
+
+
+```js
+const dialog = document.querySelector('dialog.uix-loading-overlay')
+const controller = new AbortController()
+dialog.addEventListener('cancel', () => controller.abort(), { once: true })
+dialog.showModal()
+try {
+  await fetch('/api/status', { signal: controller.signal })
+} finally {
+  if (dialog.open) dialog.close()
+}
+```
 
 ## 접근성 지침
 

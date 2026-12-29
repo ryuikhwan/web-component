@@ -109,7 +109,7 @@ function buildToc() {
       tabs.querySelector(':scope > .list > [aria-controls="' + CSS.escape(panel.id) + '"]')?.click()
       return !panel.hidden
     }
-    tabs.addEventListener('tab-change', update)
+    tabs.addEventListener('tab:change', update)
     // 같은 해시를 다시 눌러도 숨겨진 패널을 엽니다.
     content.addEventListener('click', event => {
       const link = event.target.closest('a[href^="#"]')
@@ -127,9 +127,10 @@ function buildToc() {
 
 // CSSOM에서 실제 선언을 읽고 활성 테마의 계산값을 함께 표시합니다.
 const tokenSections = [
-  ['static-size', 'Static Size', '다른 크기 토큰이 참조하는 픽셀 원본입니다. 컴포넌트에는 용도가 맞는 역할 변수를 우선합니다.'],
-  ['el-size', 'Element Size', '버튼과 입력 요소의 높이 기준입니다. 기본 md는 --el-size-m을 사용합니다.'],
-  ['space', 'Spacing', '패딩과 요소 사이 간격에 씁니다. 숫자 100은 4px입니다. 공통 레이아웃은 용도별 변수부터 선택하세요.'],
+  ['static-size', 'Static Size', '다른 크기 토큰이 참조하는 rem 원본입니다. 컴포넌트에는 용도가 맞는 역할 변수를 우선합니다.'],
+  ['layout', 'Layout', '페이지 여백과 섹션, 컴포넌트 사이의 간격입니다.'],
+  ['control', 'Control Size', '버튼과 입력 요소의 높이 기준입니다. 기본 md는 --control-height-md를 사용합니다.'],
+  ['space', 'Spacing', '패딩과 요소 사이 간격에 씁니다. 숫자는 루트 16px 기준입니다. 공통 레이아웃은 용도별 변수부터 선택하세요.'],
   ['radius', 'Radius', '버튼과 카드의 border-radius에 적용합니다. full은 양 끝을 둥글게 만듭니다.'],
   ['stroke', 'Stroke', '테두리 두께입니다. 색상은 시맨틱 stroke 변수를 함께 사용합니다.'],
   ['focus', 'Focus', '키보드 포커스 윤곽선의 두께와 요소에서 떨어진 거리입니다.'],
@@ -339,7 +340,7 @@ function renderReference(container) {
       }
     }
   } else {
-    const keys = variables(sheet('token'))
+    const keys = section === 'token' ? [...variables(sheet('token')), ...variables(sheet('control'))] : variables(sheet('typography'))
     for (const [kind, title, desc] of section === 'token' ? tokenSections : typeSections) {
       const matches = keys.filter(key => key.startsWith('--' + kind + '-'))
       if (matches.length) referenceTable(group(kind === 'static-size' || kind === 'font-size' ? 'size' : kind, title, desc), matches, kind, title)
@@ -483,7 +484,7 @@ async function loadPage() {
   for (const button of content.querySelectorAll('.docs-code-block__demo .uix-button[aria-label]')) {
     if (!button.closest('.uix-tooltip, .uix-dropdown, .uix-button-group')) addHint(button, button.getAttribute('aria-label'))
   }
-  buildToc()
+  queueMicrotask(buildToc)
 }
 
 loadPage().catch(error => {

@@ -19,7 +19,7 @@
 ## 현재 구성과 문서 계약
 
 - 개편 전 구현은 설계 참고용이다. 현재 배포 경로와 동작은 루트 README, components/<name>/<name>.md, 실제 CSS와 JS를 함께 확인한다. 구현이 끝난 항목은 Button, Button Group, Dropdown, Tab, Icon, Tooltip, Badge, Loading이다.
-- styles/foundation.css(토큰·색상·테마) 또는 styles/global.css(Foundation과 reset, base, elements, prose, utility)를 연결하고 component.css를 연결한다. 레이어는 uix.reset과 uix.base만 사용한다. 컴포넌트는 레이어 밖에서 전역 초기화 없이 동작하도록 작성한다. HTML 기본 디자인은 elements.css, 문서 간격은 .uix-prose로 한정하고 .uix-not-prose와 컴포넌트 내부를 제외한다. 공통 --el-size-* 토큰은 유지한다. 공개 변수는 요소에 선언하지 않고 기본값으로만 읽으며, 내부 변수는 `--_` 접두사를 쓴다. 파일 아이콘의 매핑은 별도로 연결한다. 통합 component.js에는 실제 동작이 필요한 모듈만 등록한다. Button, Button Group, Icon, Badge, Loading의 일반 표시에는 실행 JS를 추가하지 않는다. 전체 화면 Loading만 선언형 대화상자 명령의 대체 모듈을 사용한다.
+- styles/foundation.css(토큰·색상·테마) 또는 styles/global.css(Foundation과 reset, base, elements, prose, utility)를 연결하고 component.css를 연결한다. 레이어는 uix.reset과 uix.base만 사용한다. 컴포넌트는 레이어 밖에서 전역 초기화 없이 동작하도록 작성한다. HTML 기본 디자인은 elements.css, 문서 간격은 .uix-prose로 한정하고 .uix-not-prose와 컴포넌트 내부를 제외한다. 공통 크기는 control.css의 규격을 사용한다. 공개 변수는 요소에 선언하지 않고 기본값으로만 읽으며, 내부 변수는 `--_` 접두사를 쓴다. 파일 아이콘의 매핑은 별도로 연결한다. 통합 component.js에는 실제 동작이 필요한 모듈만 등록한다. Button, Button Group, Icon, Badge, Loading의 일반 표시에는 실행 JS를 추가하지 않는다. 전체 화면 Loading만 선언형 대화상자 명령의 대체 모듈을 사용한다.
 - Button의 보이는 문구는 button의 span.label 또는 input의 value에 두고 아이콘 전용 버튼에는 aria-label을 제공한다. 기본 본문은 14px이며 브랜드와 주요 동작의 색상은 별도로 관리한다.
 - Button은 네이티브 폼과 disabled를 보존한다. data-loading은 표시만 담당한다. 향후 토글을 구현할 때 aria-pressed="mixed"는 외부 지정값으로만 받고 선택 상태와 같은 모양을 유지한다. 클릭 후 true로 전환하며 추가 속성이나 아이콘을 만들지 않는다.
 - 설명의 속성, 값, 단위와 파일 경로는 code.docs-code로 표시한다. 실행하지 않는 설치 예제는 pre[data-language] > code로 작성한다.
@@ -90,3 +90,10 @@
 
 - CSS 변수는 컴포넌트명과 역할을 풀어 쓴다. 의미를 추측해야 하는 약어는 피한다. 마크업으로 교체할 수 없는 화살표와 상태 아이콘은 컴포넌트 상단에 크기와 이미지 등 사용자 정의 변수를 선언하고 명세에 기록한다.
 - 문서 제목 아래에는 개념과 용도를 쓰고 설치와 사용 안내는 별도 .docs-note에 둔다. RTL 예제는 아랍어와 lang="ar"를 사용한다.
+
+## 크기와 JavaScript 문서 계약
+
+- md 32px은 루트 16px 기준이다. 크기는 rem 기반 공통 토큰으로 연결하고 선 및 포커스 두께는 px을 유지한다. 공통 컨트롤은 styles/control.css의 높이, 글자, 아이콘, 간격을 사용한다. 공개 변수는 --uix-컴포넌트-역할, 내부 변수는 --_컴포넌트-역할로 작성한다.
+- JavaScript가 필요한 문서는 Iconography와 같은 중립색 md 탭으로 Guide와 JavaScript를 구분한다. 접근성 지침은 두 패널 밖의 맨 아래에 둔다. 직접 링크와 키보드 전환도 검증한다.
+- Guide에는 마크업과 속성을, JavaScript 탭과 컴포넌트 Markdown에는 모듈 및 전역 연결, 동적 DOM, 초기화와 해제, 메서드와 반환값, 이벤트와 detail, 취소·비동기 처리 및 오류 사례를 기록한다. 네이티브 API만 사용하는 경우 차이와 제약을 명시한다.
+- 공통 수명 주기는 components/core에서 관리한다. 중복 초기화, 동적 삽입과 제거, 대기 중 취소, 오류 후 재시도를 확인한다. 이벤트는 컴포넌트명:동작 형식으로 작성한다.

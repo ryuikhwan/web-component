@@ -8,8 +8,8 @@
 
 - 리셋과 기본 스타일에만 캐스케이드 레이어를 사용합니다. 문서 전용 변수는 `docs/styles/docs.css`로 옮겼습니다.
 - 컴포넌트 CSS는 전역 리셋 없이도 같은 모양을 유지합니다. 숨김 요소는 컴포넌트에서 `display: none`을 지정합니다.
-- 공개 변수는 기본값으로만 읽고, 내부 변수는 `--_` 접두사를 사용합니다. 조상 요소의 `--uix-button-size` 재정의는 유지됩니다.
-- Tab, Dropdown, Tooltip은 `components/registry.js`의 공통 관찰을 사용합니다. 조회는 `getRootNode()`를 기준으로 합니다. Tooltip도 연결과 해제 단위로 맞췄습니다.
+- 공개 변수는 기본값으로만 읽고, 내부 변수는 `--_` 접두사를 사용합니다. 조상 요소의 `--uix-button-height` 재정의는 유지됩니다.
+- Tab, Dropdown, Tooltip은 `components/core/registry.js`의 공통 관찰을 사용합니다. 조회는 `getRootNode()`를 기준으로 합니다. Tooltip도 연결과 해제 단위로 맞췄습니다.
 
 ## 접근성 수정
 

@@ -19,7 +19,7 @@
 | --- | --- | --- |
 | data-orientation | horizontal | vertical은 위에서 아래로 배치하고 너비를 통일합니다. |
 | data-layout | attached | separated는 모양을 유지하고 크기별 간격을 둡니다. |
-| data-size | 생략 시 개별 Button 기본 md | 명시하면 자식보다 우선합니다. 2xs, xs, sm, md, lg, xl의 높이는 각각 20, 24, 28, 32, 40, 48px이고 분리 간격은 2, 4, 4, 8, 8, 12px입니다. |
+| data-size | 생략 시 개별 Button 기본 md | 명시하면 자식보다 우선합니다. 2xs, xs, sm, md, lg, xl, 2xl, 3xl의 높이는 각각 20, 24, 28, 32, 36, 40, 48, 56px이고 분리 간격은 2, 4, 4, 8, 8, 12, 12, 12px입니다. |
 | data-shape | 개별 Button 값 | rounded, square, pill로 묶음의 모서리를 지정합니다. |
 | data-full-size | 없음 | 부모 너비를 채웁니다. |
 | data-equal | 없음 | 가로에서 너비를 균등하게 나눕니다. |
@@ -33,6 +33,12 @@
 - 개별 click과 폼의 submit, reset은 네이티브 동작을 따릅니다. 비동기 처리 시 해당 button에 `data-loading`, `aria-busy`, `disabled`를 적용하고 성공·실패 시 모두 복원합니다. input에는 `value`로 문구를 표시합니다.
 - 상위 `dir`을 상속합니다. RTL에서 가로 첫 항목은 오른쪽에 놓이고 세로 순서는 같습니다. DOM 순서를 바꾸지 않습니다.
 - 그룹은 선택 상태를 관리하지 않습니다. 토글이 필요하면 서비스가 해당 버튼의 `aria-pressed`와 표시를 함께 갱신합니다.
+
+## 공통 규격
+
+기본 밀도의 2xs부터 3xl까지 높이는 루트 16px에서 20, 24, 28, 32, 36, 40, 48, 56px입니다. `data-touch`는 최소 44px의 타깃 공간을 확보합니다. `--control-touch-target`으로 조정합니다. 2xs는 인접 타깃 간격을 확인하세요.
+
+공개 변수 `--uix-button-height`, `--uix-button-padding-inline`, `--uix-button-gap`, `--uix-button-radius`, `--uix-button-font-size`, `--uix-button-font-weight`, `--uix-button-icon-size`는 공통 규격보다 우선합니다. 아이콘 방향의 여백은 2xl 이상에서 기본 4px, 그 외 2px을 줄입니다. `--uix-button-icon-offset: 0px`로 해제합니다. 직접 지정한 아이콘 크기를 우선합니다.
 
 ## 접근성 지침
 

@@ -1,8 +1,9 @@
-// Tooltip과 별개로 Dropdown의 배치, 포커스와 수명 주기를 관리합니다.
-import { activeElement, elementById, register } from '../registry.js'
+import { activeElement, elementById, pixels } from '../core/dom.js'
+import { register } from '../core/registry.js'
+import { emit, transitions } from '../core/events.js'
 
-const native = typeof HTMLElement.prototype.showPopover === 'function'
-const instances = new Map()
+const native = typeof globalThis.HTMLElement?.prototype.showPopover === 'function'
+const instances = new WeakMap()
 const opened = new Set()
 let sequence = 0
 
@@ -14,6 +15,7 @@ function identify(element) {
   return element.id
 }
 
+const pending = new Map()
 const disabled = element => element.matches(':disabled, [aria-disabled="true"], [data-loading], [hidden]')
 const isOpen = panel => native ? panel.matches(':popover-open') : panel.hasAttribute('data-expanded')
 const clamp = (value, low, high) => Math.max(low, Math.min(value, high))
@@ -26,8 +28,8 @@ function position({ root, trigger, panel }) {
   const width = document.documentElement.clientWidth
   const height = document.documentElement.clientHeight
   const style = getComputedStyle(panel)
-  const gap = parseFloat(style.getPropertyValue('--_dropdown-gap'))
-  const edge = parseFloat(style.getPropertyValue('--_dropdown-edge'))
+  const gap = pixels(style, '--_dropdown-gap')
+  const edge = pixels(style, '--_dropdown-edge')
   const rtl = style.direction === 'rtl'
   const px = (key, n) => panel.style.setProperty('--dropdown-' + key, n + 'px')
   px('trigger-width', rect.width)
@@ -47,7 +49,7 @@ function position({ root, trigger, panel }) {
   if (room[side] < required + gap + edge && room[opposite[side]] > room[side]) side = opposite[side]
   const limit = height - 2 * edge
   const space = room[side] - edge - gap
-  px('room', lateral || space < parseFloat(style.getPropertyValue('--_dropdown-height')) ? limit : Math.min(limit, space))
+  px('room', lateral || space < pixels(style, '--_dropdown-height') ? limit : Math.min(limit, space))
   const w = panel.offsetWidth
   const h = panel.offsetHeight
   const align = root.dataset.align
@@ -77,11 +79,20 @@ function connect(root, trigger, panel) {
   const controller = new AbortController()
   const on = (node, event, handler, capture = false) =>
     node.addEventListener(event, handler, { signal: controller.signal, capture })
-  const entry = { root, trigger, panel, update, destroy, close }
+  const changes = transitions(root, 'dropdown')
+  let internal = false
+  const entry = { root, trigger, panel, update, refresh: update, destroy, close,
+    api: Object.freeze({
+      open: () => open(),
+      close: () => close(),
+      toggle: () => isOpen(panel) ? close() : open()
+    })
+  }
   const resize = new ResizeObserver(() => position(entry))
   const menu = () => root.dataset.type === 'menu'
   const manual = () => root.dataset.close === 'manual'
-  const items = () => [...panel.querySelectorAll('.item')].filter(el => !disabled(el) && el.getClientRects().length)
+  const own = el => el.closest('.uix-dropdown') === root
+  const items = () => [...panel.querySelectorAll('.item')].filter(el => own(el) && !disabled(el) && el.getClientRects().length)
   let timer, searchTimer, search = '', preview = false
   const anchor = '--uix-dropdown-' + ++sequence
   const oldPosition = panel.style.positionAnchor
@@ -109,6 +120,7 @@ function connect(root, trigger, panel) {
     }
     const check = root.hasAttribute('data-check')
     for (const el of panel.querySelectorAll(':scope > li:not(.divider), .item')) {
+      if (!own(el)) continue
       if (menu()) {
         const action = el.classList.contains('item')
         if (action && check) {
@@ -129,11 +141,13 @@ function connect(root, trigger, panel) {
         el.removeAttribute('tabindex')
       }
     }
-    if (disabled(trigger) || root.hidden || panel.hidden) close()
+    if (disabled(trigger) || root.hidden || panel.hidden) forceClose()
     sync()
   }
 
   function sync() {
+    if (controller.signal.aborted) return
+    const wasOpen = opened.has(entry)
     const open = isOpen(panel)
     trigger.setAttribute('aria-expanded', String(open))
     panel.toggleAttribute('data-expanded', open)
@@ -149,27 +163,66 @@ function connect(root, trigger, panel) {
       preview = false
       search = ''
     }
-  }
-
-  function open(index = 0, hover = false) {
-    if (disabled(trigger) || root.hidden || panel.hidden) return
-    clearTimeout(timer)
-    preview = hover
-    if (!isOpen(panel)) {
-      if (native) panel.showPopover()
-      else panel.setAttribute('data-expanded', '')
+    if (!internal && wasOpen !== open) {
+      changes.cancel()
+      emit(root, open ? 'dropdown:open' : 'dropdown:close', { trigger, panel })
     }
-    sync()
-    if (menu() && !hover && isOpen(panel)) items().at(index)?.focus()
   }
 
-  function close(restore = false) {
+  function open(index = 0, hover = false, event = null) {
+    if (controller.signal.aborted || disabled(trigger) || root.hidden || panel.hidden) return false
     clearTimeout(timer)
-    if (!isOpen(panel)) return
+    if (isOpen(panel)) {
+      changes.cancel()
+      preview = hover
+      if (menu() && !hover) items().at(index)?.focus()
+      return true
+    }
+    const result = changes.run('open', 'open', { trigger, panel }, () => {
+      if (!panel.isConnected || !trigger.isConnected || disabled(trigger) || root.hidden || panel.hidden) return false
+      preview = hover
+      internal = true
+      try {
+        if (native) panel.showPopover()
+        else panel.setAttribute('data-expanded', '')
+        sync()
+      } finally { internal = false }
+      if (menu() && !hover && isOpen(panel)) items().at(index)?.focus()
+      return isOpen(panel)
+    }, event)
+    if (result instanceof Promise && pending.get(entry) !== result) {
+      pending.set(entry, result)
+      result.then(() => {
+        if (pending.get(entry) === result) pending.delete(entry)
+      })
+    }
+    return result
+  }
+
+  function hide(restore) {
     if (native) panel.hidePopover()
     else panel.removeAttribute('data-expanded')
     sync()
     if (restore && trigger.isConnected && !disabled(trigger)) trigger.focus({ preventScroll: true })
+    return !isOpen(panel)
+  }
+
+  function forceClose() {
+    changes.cancel()
+    clearTimeout(timer)
+    if (isOpen(panel)) hide(false)
+  }
+
+  function close(restore = false, event = null, source) {
+    clearTimeout(timer)
+    if (!isOpen(panel)) {
+      changes.cancel()
+      return true
+    }
+    return changes.run('close', 'close', { trigger, panel }, () => {
+      internal = true
+      try { return hide(restore) } finally { internal = false }
+    }, event, source)
   }
 
   on(panel, 'beforetoggle', event => {
@@ -179,18 +232,18 @@ function connect(root, trigger, panel) {
   on(panel, 'toggle', sync)
   on(trigger, 'click', event => {
     event.preventDefault()
-    if (isOpen(panel) && !preview) close(true)
-    else open()
+    if (isOpen(panel) && !preview) close(true, event)
+    else open(0, false, event)
   })
   on(trigger, 'keydown', event => {
     if (menu() && ['ArrowDown', 'ArrowUp'].includes(event.key)) {
       event.preventDefault()
-      open(event.key === 'ArrowDown' ? 0 : -1)
+      open(event.key === 'ArrowDown' ? 0 : -1, false, event)
     }
   })
   on(panel, 'click', event => {
     const action = event.target.closest('.item')
-    if (!action) return
+    if (!action || !own(action)) return
     if (disabled(action)) {
       event.preventDefault()
       event.stopImmediatePropagation()
@@ -198,13 +251,13 @@ function connect(root, trigger, panel) {
     }
     if (action.hasAttribute('data-keep-open') || ['outside', 'manual'].includes(root.dataset.close)) return
     queueMicrotask(() => {
-      if (!event.defaultPrevented) close(panel.contains(activeElement(root)) || activeElement(root) === root.getRootNode().body)
+      if (!event.defaultPrevented) close(panel.contains(activeElement(root)) || activeElement(root) === root.getRootNode().body, event)
     })
   }, true)
   on(panel, 'keydown', event => {
     if (!menu() || event.altKey || event.ctrlKey || event.metaKey) return
     if (event.key === 'Tab') {
-      close(true)
+      close(true, event)
       return
     }
     const list = items()
@@ -228,13 +281,13 @@ function connect(root, trigger, panel) {
   on(trigger, 'pointerenter', event => {
     if (root.dataset.trigger !== 'hover' || event.pointerType !== 'mouse') return
     clearTimeout(timer)
-    if (!isOpen(panel)) timer = setTimeout(() => open(0, true), 150)
+    if (!isOpen(panel)) timer = setTimeout(() => open(0, true, event), 150)
   })
   on(panel, 'pointerenter', () => clearTimeout(timer))
   for (const node of [trigger, panel]) {
     on(node, 'pointerleave', () => {
       clearTimeout(timer)
-      if (preview && !manual()) timer = setTimeout(() => {
+      if ((preview || pending.has(entry)) && !manual()) timer = setTimeout(() => {
         if (!root.matches(':focus-within')) close()
       }, 300)
     })
@@ -247,7 +300,10 @@ function connect(root, trigger, panel) {
   })
 
   function destroy() {
-    close()
+    pending.delete(entry)
+    changes.dispose()
+    internal = true
+    forceClose()
     clearTimeout(searchTimer)
     controller.abort()
     resize.disconnect()
@@ -270,7 +326,7 @@ function registerRoot(root) {
   if (root.isConnected && trigger && panel) instances.set(root, connect(root, trigger, panel))
 }
 
-function records(records) {
+function records(records, syncRoot) {
   const roots = new Set()
   for (const record of records) {
     if (record.attributeName === 'dir') schedule()
@@ -281,7 +337,7 @@ function records(records) {
       node.querySelectorAll?.('.uix-dropdown').forEach(el => roots.add(el))
     }
   }
-  roots.forEach(registerRoot)
+  roots.forEach(syncRoot)
 }
 
 register({
@@ -289,20 +345,24 @@ register({
   attributes: ['data-position', 'data-align', 'data-width', 'data-size', 'data-type', 'data-close',
     'data-native', 'data-full-size', 'data-dropdown-trigger', 'data-arrow', 'data-check', 'aria-current', 'aria-checked', 'disabled', 'aria-disabled', 'data-loading', 'hidden', 'dir'],
   records,
-  start() { document.querySelectorAll('.uix-dropdown').forEach(registerRoot) }
+  instances, connect: registerRoot
 })
 
-document.addEventListener('pointerdown', event => {
+globalThis.document?.addEventListener('pointerdown', event => {
+  for (const entry of pending.keys()) {
+    if (!event.composedPath().includes(entry.root)) entry.close(false, event)
+  }
   for (const entry of opened) {
-    if (entry.root.dataset.close !== 'manual' && !entry.root.contains(event.target)) entry.close()
+    if (entry.root.dataset.close !== 'manual' && !event.composedPath().includes(entry.root)) entry.close(false, event)
   }
 }, true)
-document.addEventListener('keydown', event => {
+globalThis.document?.addEventListener('keydown', event => {
   if (event.key !== 'Escape' || event.defaultPrevented) return
+  for (const entry of pending.keys()) entry.close(false, event)
   const last = [...opened].at(-1)
   if (!last) return
   event.preventDefault()
-  last.close(last.root.contains(activeElement(last.root)))
+  last.close(last.root.contains(activeElement(last.root)), event)
 })
 let frame
 function schedule() {
@@ -312,5 +372,5 @@ function schedule() {
     opened.forEach(position)
   })
 }
-window.addEventListener('resize', schedule)
-window.addEventListener('scroll', schedule, true)
+globalThis.window?.addEventListener('resize', schedule)
+globalThis.window?.addEventListener('scroll', schedule, true)

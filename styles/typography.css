@@ -1,0 +1,71 @@
+@import url("../assets/fonts/pretendard/variable/pretendardvariable.css");
+@import url("../assets/fonts/pretendard/static/pretendard.css");
+
+:root {
+  --font-family-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-size-11: 0.6875rem;
+  --font-size-12: 0.75rem;
+  --font-size-13: 0.8125rem;
+  --font-size-14: 0.875rem;
+  --font-size-16: 1rem;
+  --font-size-18: 1.125rem;
+  --font-size-20: 1.25rem;
+  --font-size-22: 1.375rem;
+  --font-size-24: 1.5rem;
+  --font-size-26: 1.625rem;
+  --font-size-28: 1.75rem;
+  --font-size-32: 2rem;
+  --font-size-40: 2.5rem;
+  --font-size-48: 3rem;
+
+  --font-size-2xs: var(--font-size-11);
+  --font-size-xs: var(--font-size-12);
+  --font-size-compact: var(--font-size-13);
+  --font-size-sm: var(--font-size-14);
+  --font-size-md: var(--font-size-16);
+  --font-size-lg: var(--font-size-18);
+  --font-size-xl: var(--font-size-20);
+  --font-size-2xl: var(--font-size-24);
+  --font-size-3xl: var(--font-size-32);
+  --font-size-4xl: var(--font-size-40);
+  --font-size-5xl: var(--font-size-48);
+
+  --font-weight-100: 100;
+  --font-weight-200: 200;
+  --font-weight-300: 300;
+  --font-weight-400: 400;
+  --font-weight-500: 500;
+  --font-weight-600: 600;
+  --font-weight-700: 700;
+  --font-weight-800: 800;
+  --font-weight-900: 900;
+  --font-weight-regular: var(--font-weight-400);
+  --font-weight-medium: var(--font-weight-500);
+  --font-weight-semibold: var(--font-weight-600);
+  --font-weight-bold: var(--font-weight-700);
+
+  /* 행간은 단위 없는 비율로 지정합니다. */
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.65;
+
+  /* 06 · font 단축 속성에 사용하는 조합입니다. */
+  --typo-body-compact: var(--font-weight-regular) var(--font-size-compact)/var(--line-height-normal) var(--font-family-sans);
+  --typo-display-lg: var(--font-weight-bold) var(--font-size-4xl)/var(--line-height-tight) var(--font-family-sans);
+  --typo-display-md: var(--font-weight-bold) var(--font-size-3xl)/var(--line-height-tight) var(--font-family-sans);
+
+  --typo-heading-lg: var(--font-weight-bold) var(--font-size-2xl)/var(--line-height-tight) var(--font-family-sans);
+  --typo-heading-md: var(--font-weight-semibold) var(--font-size-xl)/var(--line-height-tight) var(--font-family-sans);
+  --typo-heading-sm: var(--font-weight-semibold) var(--font-size-lg)/var(--line-height-tight) var(--font-family-sans);
+
+  --typo-body-lg:    var(--font-weight-regular) var(--font-size-lg)/var(--line-height-normal) var(--font-family-sans);
+  --typo-body-md:    var(--font-weight-regular) var(--font-size-md)/var(--line-height-normal) var(--font-family-sans);
+  --typo-body-sm:    var(--font-weight-regular) var(--font-size-sm)/var(--line-height-normal) var(--font-family-sans);
+
+  --typo-label-md:   var(--font-weight-medium) var(--font-size-md)/var(--line-height-tight) var(--font-family-sans);
+  --typo-label-sm:   var(--font-weight-medium) var(--font-size-sm)/var(--line-height-tight) var(--font-family-sans);
+  --typo-label-xs:   var(--font-weight-medium) var(--font-size-xs)/var(--line-height-tight) var(--font-family-sans);
+
+  --typo-caption-md: var(--font-weight-regular) var(--font-size-xs)/var(--line-height-normal) var(--font-family-sans);
+  --typo-caption-sm: var(--font-weight-regular) var(--font-size-2xs)/var(--line-height-normal) var(--font-family-sans);
+}

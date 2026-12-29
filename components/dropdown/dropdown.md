@@ -46,7 +46,7 @@ JS가 없는 페이지에는 아래 Native Popover 또는 Details를 사용합�
 | data-align | start | start, center, end. 좌우로 열면 위, 가운데, 아래에 맞춥니다. |
 | data-trigger | click | hover는 마우스 진입으로도 미리 엽니다. 터치와 키보드 조작을 유지합니다. |
 | data-type | 생략 | menu만 명령 메뉴 탐색을 적용합니다. |
-| data-size | md | xs, sm, md, lg, xl의 항목 최소 높이는 24, 28, 32, 40, 48px입니다. |
+| data-size | md | 2xs, xs, sm, md, lg, xl, 2xl, 3xl의 항목 최소 높이는 20, 24, 28, 32, 36, 40, 48, 56px입니다. |
 | data-width | auto | trigger는 버튼 너비, full은 루트 너비와 위치를 사용합니다. |
 | data-close | auto | outside는 항목 실행 후 유지하고 manual은 외부 클릭에도 유지합니다. 트리거 재클릭과 Escape로 닫습니다. |
 | data-check | 생략 | 현재 항목 끝에 체크 아이콘을 배치합니다. 일반 목록은 `aria-current`, 명령 메뉴는 `menuitemradio`와 `aria-checked`를 사용합니다. |
@@ -56,7 +56,7 @@ JS가 없는 페이지에는 아래 Native Popover 또는 Details를 사용합�
 | data-full-size | 생략 | 루트와 트리거 영역이 가용 너비를 채웁니다. |
 
 - `.content`의 `data-color`로 역할별 soft 배경을 적용합니다. `role="separator"` 구분선은 패널 너비를 채웁니다.
-- `--dropdown-indicator-icon`, `--dropdown-selected-icon`은 mask용 이미지 URL입니다. 각각 `--dropdown-indicator-size`, `--dropdown-selected-size`로 크기를 조절합니다. 기본 이미지는 Origin의 `arrow-down-s-line.svg`와 `check-line.svg`입니다. 항목 간격은 `--dropdown-item-gap`입니다.
+- `--uix-dropdown-indicator-icon`, `--uix-dropdown-selected-icon`은 mask용 이미지 URL입니다. 각각 `--uix-dropdown-indicator-size`, `--uix-dropdown-selected-size`로 크기를 조절합니다. 기본 이미지는 Origin의 `arrow-down-s-line.svg`와 `check-line.svg`입니다. 항목 간격은 `--uix-dropdown-item-gap`입니다.
 - `--uix-dropdown-width`는 자동 너비를, `--uix-dropdown-max-height`는 최대 높이를 조정합니다. 화면에 남은 공간이 더 작으면 내부 스크롤을 사용합니다.
 - 직접 자식인 트리거 버튼과 `.content`를 하나씩 둡니다. Split Button은 루트 안에 `.uix-button-group`을 두고 옵션 버튼에만 `data-dropdown-trigger`를 붙입니다. 그 버튼에 장식용 `span.indicator`를 넣고 접근 가능한 이름을 제공합니다.
 - 항목은 `li > button.item` 또는 `li > a.item`을 사용합니다. `.label`, `.description`, `kbd.shortcut`, 아이콘, 배지, 로딩을 조합합니다. 제목은 `li.title`, 구분선은 `li.divider[role=separator]`입니다.
@@ -87,6 +87,49 @@ JS가 없는 페이지에는 아래 Native Popover 또는 Details를 사용합�
 - 위치 계산은 `dropdown.js` 안에 둡니다. CSS Anchor Positioning과 `anchor-size()`를 조건부로 사용하고 미지원 환경에서는 뷰포트 좌표와 실측 너비를 사용합니다. Popover API가 없으면 JS로 표시와 닫기를 관리합니다. 이때 최상위 레이어가 없어 상위 요소의 transform과 overflow에 영향을 받을 수 있습니다.
 - overlay 전환은 지원할 때만 적용하며 동작 줄이기에서는 전환을 생략합니다. `dir`을 상속하고 `start`와 `end`만 글 방향에 따라 반전합니다. `left`와 `right`는 화면 기준입니다.
 - 두 테마, 강제 색상, 긴 문구, 스크롤, 화면 모서리, RTL, 동적 추가·삭제와 입력 방식 전환을 검증합니다.
+
+## 공통 규격
+
+기본 밀도의 2xs부터 3xl까지 높이는 루트 16px에서 20, 24, 28, 32, 36, 40, 48, 56px입니다. `data-touch`는 최소 44px의 타깃 공간을 확보합니다. `--control-touch-target`으로 조정합니다. 2xs는 인접 타깃 간격을 확인하세요.
+
+공개 변수 `--uix-dropdown-height`, `--uix-dropdown-padding-inline`, `--uix-dropdown-gap`, `--uix-dropdown-radius`, `--uix-dropdown-font-size`, `--uix-dropdown-font-weight`, `--uix-dropdown-icon-size`는 공통 규격보다 우선합니다. 아이콘 방향의 여백은 2xl 이상에서 기본 4px, 그 외 2px을 줄입니다. `--uix-dropdown-icon-offset: 0px`로 해제합니다. 직접 지정한 아이콘 크기를 우선합니다.
+
+## JavaScript API
+
+`open()`, `close()`, `toggle()`로 열기, 닫기, 전환을 요청합니다. 동기 처리는 성공 여부를 boolean으로, 대기 작업이 있으면 Promise<boolean>으로 반환합니다. 취소되거나 실패하면 false입니다.
+
+동적으로 추가한 루트는 자동 연결됩니다. 바로 조작하려면 `getOrCreateInstance(target)`으로 연결하세요. `getInstance(target)`은 연결된 인스턴스만 조회합니다. 둘 다 사용할 수 없으면 null을 반환합니다. target은 CSS 선택자 또는 요소입니다. HTML 전용 details와 data-native 예제에는 인스턴스가 없습니다.
+
+`init(target)`은 연결, `refresh(target)`는 상태를 유지한 갱신, `destroy(target)`는 연결 해제, `reset(target)`은 해제 후 재연결입니다. 반환값은 없습니다. 대상을 생략하면 문서 전체에 적용합니다. 외부 Grid나 모달의 표시 완료 후 해당 영역에 refresh를 호출할 수 있습니다.
+
+`dropdown:beforeopen` → `dropdown:open`, `dropdown:beforeclose` → `dropdown:close`. trigger와 panel은 DOM 요소입니다. 브라우저가 직접 닫는 경로는 완료 이벤트만 받을 수 있습니다. detail에는 component(문자열), element(루트 요소), source(pointer, keyboard, api, attribute, system), originalEvent(Event 또는 null)가 포함됩니다. 이벤트는 상위 요소로 전파됩니다.
+
+전환 전 이벤트에서 preventDefault()로 취소하거나 동기적으로 waitUntil(promise)을 등록하세요. 모두 성공한 경우에만 적용합니다. 실패 시 `dropdown:error`의 detail.error와 action을 확인하고 재시도하세요. 중복 요청은 합치고 요청 교체나 연결 해제 시 signal로 취소를 알립니다.
+
+```js
+import { getOrCreateInstance } from './components/component.js'
+
+const root = document.querySelector('.uix-dropdown')
+const instance = getOrCreateInstance(root)
+await instance?.open()
+```
+
+```js
+// components/component.global.js를 모듈로 연결한 후 실행합니다.
+const instance = window.UIX.getOrCreateInstance('.uix-dropdown')
+instance?.open()
+```
+
+```js
+document.addEventListener('dropdown:beforeopen', event => {
+  const { element, signal, waitUntil } = event.detail
+  if (!element.dataset.url) return
+  waitUntil(fetch(element.dataset.url, { signal }).then(response => {
+    if (!response.ok) throw new Error(String(response.status))
+    return response.json()
+  }))
+})
+```
 
 ## 접근성 지침
 

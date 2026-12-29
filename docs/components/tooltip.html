@@ -4,6 +4,13 @@
 </hgroup>
 <p class="docs-note"><code class="docs-code">styles/foundation.css</code> 또는 <code class="docs-code">styles/global.css</code> 다음에 <code class="docs-code">components/component.css</code>와 <code class="docs-code">components/component.js</code>를 한 번 연결합니다. 닫기 아이콘은 라이브러리의 선택 CSS를 연결하세요. 트리거와 설명은 <code class="docs-code">.uix-tooltip</code>의 바로 아래에 둡니다. Dropdown 버튼에 설명을 붙일 때는 <code class="docs-code">.uix-dropdown</code>을 바로 아래에 둡니다.</p>
 
+<div class="uix-tab docs-tabs" data-variant="line" data-border data-color="neutral" data-size="md">
+  <div class="list" role="tablist" aria-label="Tooltip">
+    <button type="button" role="tab" aria-selected="true"><span class="label">Guide</span></button>
+    <button type="button" role="tab" aria-selected="false"><span class="label">JavaScript</span></button>
+  </div>
+  <div class="content">
+    <div role="tabpanel">
 <div class="docs-block">
   <h2 class="docs-heading" id="usage">사용법과 속성</h2>
   <dl class="docs-options">
@@ -128,6 +135,8 @@
 &lt;/div&gt;</code></pre></article>
 </div>
 
+    </div>
+    <div role="tabpanel" hidden>
 <section class="docs-block docs-script">
   <h2 class="docs-heading" id="script"><span class="uix-icon" data-icon-library="origin" data-name="javascript-line" data-color="warning" data-size="xl" aria-hidden="true"></span>Script</h2>
   <p class="docs-desc">문서마다 한 번만 연결합니다. 통합 <code class="docs-code">components/component.js</code>를 쓰고 있다면 아래 개별 파일은 생략하세요.</p>
@@ -143,6 +152,35 @@
     <dd>열기와 닫기는 Popover API를 사용합니다. 지원하지 않으면 설명을 본문에 표시하고, CSS 앵커 위치 지정을 지원하지 않으면 화면 가운데에 표시합니다. 클릭형은 바깥 클릭, <code class="docs-code">Escape</code>, 닫기 버튼으로 닫습니다.</dd>
   </dl>
 </section>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="methods">Methods</h2>
+  <p class="docs-desc"><code class="docs-code">open()</code>, <code class="docs-code">close()</code>, <code class="docs-code">toggle()</code>로 열기, 닫기, 전환을 요청합니다. 동기 처리는 성공 여부를 boolean으로, 대기 작업이 있으면 Promise&lt;boolean&gt;으로 반환합니다. 취소되거나 실패하면 false입니다.</p><pre data-language="JavaScript"><code>import { getOrCreateInstance } from './components/component.js'
+
+const root = document.querySelector('.uix-tooltip')
+const instance = getOrCreateInstance(root)
+await instance?.open()</code></pre><pre data-language="JavaScript"><code>// components/component.global.js를 모듈로 연결한 후 실행합니다.
+const instance = window.UIX.getOrCreateInstance('.uix-tooltip')
+instance?.open()</code></pre>
+</section>
+<section class="docs-block">
+  <h2 class="docs-heading" id="events">Events</h2>
+  <p class="docs-desc"><code class="docs-code">tooltip:beforeopen</code> → <code class="docs-code">tooltip:open</code>, <code class="docs-code">tooltip:beforeclose</code> → <code class="docs-code">tooltip:close</code>. trigger와 panel은 DOM 요소입니다. 브라우저가 직접 닫는 경로는 완료 이벤트만 받을 수 있습니다. detail에는 component(문자열), element(루트 요소), source(pointer, keyboard, api, attribute, system), originalEvent(Event 또는 null)가 포함됩니다. 이벤트는 상위 요소로 전파됩니다.</p><p class="docs-desc">전환 전 이벤트에서 preventDefault()로 취소하거나 동기적으로 waitUntil(promise)을 등록하세요. 모두 성공한 경우에만 적용합니다. 실패 시 <code class="docs-code">tooltip:error</code>의 detail.error와 action을 확인하고 재시도하세요. 중복 요청은 합치고 요청 교체나 연결 해제 시 signal로 취소를 알립니다.</p><pre data-language="JavaScript"><code>document.addEventListener('tooltip:beforeopen', event =&gt; {
+  const { element, signal, waitUntil } = event.detail
+  if (!element.dataset.url) return
+  waitUntil(fetch(element.dataset.url, { signal }).then(response =&gt; {
+    if (!response.ok) throw new Error(String(response.status))
+    return response.json()
+  }))
+})</code></pre>
+</section>
+<section class="docs-block">
+  <h2 class="docs-heading" id="integration">Dynamic Content & Integration</h2>
+  <p class="docs-desc">동적으로 추가한 루트는 자동 연결됩니다. 바로 조작하려면 <code class="docs-code">getOrCreateInstance(target)</code>으로 연결하세요. <code class="docs-code">getInstance(target)</code>은 연결된 인스턴스만 조회합니다. 둘 다 사용할 수 없으면 null을 반환합니다. target은 CSS 선택자 또는 요소입니다.</p><p class="docs-desc"><code class="docs-code">init(target)</code>은 연결, <code class="docs-code">refresh(target)</code>는 상태를 유지한 갱신, <code class="docs-code">destroy(target)</code>는 연결 해제, <code class="docs-code">reset(target)</code>은 해제 후 재연결입니다. 반환값은 없습니다. 대상을 생략하면 문서 전체에 적용합니다. 외부 Grid나 모달의 표시 완료 후 해당 영역에 refresh를 호출할 수 있습니다.</p>
+</section>
+    </div>
+  </div>
+</div>
 
 <section class="docs-block docs-accessibility">
   <h2 class="docs-heading" id="accessibility"><span class="uix-icon" data-icon-library="origin" data-name="accessibility-line" data-color="informative" data-size="xl" aria-hidden="true"></span>접근성 지침</h2>

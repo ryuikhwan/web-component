@@ -14,29 +14,29 @@
 
 .uix-loading {
   box-sizing: border-box;
-  --_loading-size: var(--loading-size, var(--static-size-20));
+  --_loading-size: var(--uix-loading-size, var(--static-size-20));
 
   &[hidden] {
     display: none;
   }
 
   &[data-size="2xs"] {
-    --_loading-size: var(--loading-size, var(--static-size-12));
+    --_loading-size: var(--uix-loading-size, var(--static-size-12));
   }
   &[data-size="xs"] {
-    --_loading-size: var(--loading-size, var(--static-size-14));
+    --_loading-size: var(--uix-loading-size, var(--static-size-14));
   }
   &[data-size="sm"] {
-    --_loading-size: var(--loading-size, var(--static-size-16));
+    --_loading-size: var(--uix-loading-size, var(--static-size-16));
   }
   &[data-size="md"] {
-    --_loading-size: var(--loading-size, var(--static-size-20));
+    --_loading-size: var(--uix-loading-size, var(--static-size-20));
   }
   &[data-size="lg"] {
-    --_loading-size: var(--loading-size, var(--static-size-24));
+    --_loading-size: var(--uix-loading-size, var(--static-size-24));
   }
   &[data-size="xl"] {
-    --_loading-size: var(--loading-size, var(--static-size-32));
+    --_loading-size: var(--uix-loading-size, var(--static-size-32));
   }
 
   &[data-color="primary"] {
@@ -150,8 +150,8 @@ dialog.uix-loading-overlay {
   position: fixed;
   inset: 0;
   margin: auto;
-  padding: var(--space-section-gap);
-  max-inline-size: calc(100% - 2 * var(--space-page-inline));
+  padding: var(--layout-section-gap);
+  max-inline-size: calc(100% - 2 * var(--layout-page-padding));
   max-block-size: 90dvh;
   border: 0;
   border-radius: var(--radius-lg);
@@ -164,7 +164,7 @@ dialog.uix-loading-overlay {
   &[open] {
     display: grid;
     justify-items: center;
-    gap: var(--space-component-gap);
+    gap: var(--layout-component-gap);
   }
 
   *,

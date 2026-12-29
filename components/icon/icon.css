@@ -93,23 +93,23 @@
 
   &[data-size="2xs"],
   &[data-size="xs"] {
-    inline-size: var(--el-size-t4);
-    block-size: var(--el-size-t4);
+    inline-size: var(--static-size-12);
+    block-size: var(--static-size-12);
   }
 
   &[data-size="sm"] {
-    inline-size: calc(var(--el-size-t4) + var(--space-50));
-    block-size: calc(var(--el-size-t4) + var(--space-50));
+    inline-size: calc(var(--static-size-12) + var(--space-2));
+    block-size: calc(var(--static-size-12) + var(--space-2));
   }
 
   &[data-size="md"] {
-    inline-size: var(--el-size-s1);
-    block-size: var(--el-size-s1);
+    inline-size: var(--static-size-16);
+    block-size: var(--static-size-16);
   }
 
   &[data-size="lg"],
   &[data-size="xl"] {
-    inline-size: var(--el-size-s2);
-    block-size: var(--el-size-s2);
+    inline-size: var(--static-size-20);
+    block-size: var(--static-size-20);
   }
 }

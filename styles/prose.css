@@ -5,16 +5,16 @@
       margin-block: 0;
 
       &:not(:first-child) {
-        margin-block-start: var(--space-400);
+        margin-block-start: var(--space-16);
       }
     }
 
     > :where(h1, h2, h3, h4, h5, h6):not(:first-child, .uix-not-prose) {
-      margin-block-start: var(--space-800);
+      margin-block-start: var(--space-32);
     }
 
     > :where(h1, h2, h3, h4, h5, h6) + :where(p, ul, ol, pre, blockquote, table, figure):not(.uix-not-prose) {
-      margin-block-start: var(--space-300);
+      margin-block-start: var(--space-12);
     }
 
     > :where(p, ul, ol, blockquote):not(.uix-not-prose) {
@@ -23,11 +23,11 @@
     }
 
     > :where(ul, ol):not(.uix-not-prose) > li + li:not(.uix-not-prose) {
-      margin-block-start: var(--space-200);
+      margin-block-start: var(--space-8);
     }
 
     > :where(pre, blockquote):not(.uix-not-prose) {
-      padding: var(--space-400);
+      padding: var(--space-16);
       background-color: var(--color-surface-recessed);
       border-radius: var(--radius-md);
       overflow: auto;

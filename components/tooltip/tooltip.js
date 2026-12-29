@@ -1,7 +1,9 @@
-import { elementById, register } from "../registry.js";
+import { elementById, pixels } from '../core/dom.js'
+import { register } from '../core/registry.js'
+import { emit, transitions } from '../core/events.js'
 
 (() => {
-  if (!HTMLElement.prototype.showPopover) return;
+  if (!globalThis.HTMLElement?.prototype.showPopover) return;
   // 같은 문서에서 서로 다른 번들이 다시 실행되어도 이벤트를 한 번만 연결합니다.
   const installed = Symbol.for("uix-tooltip");
   if (document[installed]) return;
@@ -12,7 +14,7 @@ import { elementById, register } from "../registry.js";
   const VIEWPORT_PADDING = 8;
 
   let serial = 0;
-  const instances = new Map();
+  const instances = new WeakMap();
 
   const normalize = (text) => (text ?? "").replace(/\s+/g, " ").trim();
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
@@ -80,7 +82,7 @@ import { elementById, register } from "../registry.js";
     const shiftY = overflowShift(rect.top, rect.bottom, window.innerHeight);
     if (shiftX || shiftY) content.style.setProperty("translate", `${shiftX}px ${shiftY}px`);
 
-    const arrow = parseFloat(getComputedStyle(content).getPropertyValue("--_uix-tooltip-arrow"));
+    const arrow = pixels(getComputedStyle(content), "--_tooltip-arrow");
     const centerX = triggerRect.left + triggerRect.width / 2 - rect.left - shiftX;
     const centerY = triggerRect.top + triggerRect.height / 2 - rect.top - shiftY;
     content.dataset.side = sideOf(rect, triggerRect);
@@ -128,7 +130,8 @@ import { elementById, register } from "../registry.js";
       item.pending = false;
       active = null;
     }
-    if (item.content.matches(":popover-open")) item.content.hidePopover();
+    item.changes.cancel();
+    if (item.content.matches(":popover-open")) item.setOpen(false, null, 'system');
   };
 
   const hasMessage = (content) =>
@@ -137,7 +140,7 @@ import { elementById, register } from "../registry.js";
   const available = ({ trigger, content }) =>
     trigger.isConnected && content.isConnected && !disabled(trigger) && hasMessage(content);
 
-  const show = (item) => {
+  const show = (item, event = null) => {
     if (active === item && item.pending) return;
     if (active && active !== item) dismiss(active);
     active = item;
@@ -146,7 +149,7 @@ import { elementById, register } from "../registry.js";
     item.pending = true;
     timer = setTimeout(() => {
       item.pending = false;
-      if (available(item) && item.trigger.matches(":focus, :hover")) item.content.showPopover();
+      if (available(item) && item.trigger.matches(":focus, :hover")) item.setOpen(true, event, event ? undefined : "system");
     }, SHOW_DELAY);
   };
 
@@ -158,7 +161,7 @@ import { elementById, register } from "../registry.js";
     const target = trigger.contains(event.target) ? trigger : content;
     if (!target.contains(event.target) || target.contains(event.relatedTarget)) return;
     if (event.type === "focusin" || event.type === "pointerover") {
-      if (target === trigger && !disabled(trigger)) show(item);
+      if (target === trigger && !disabled(trigger)) show(item, event);
       else if (active === item) clearTimeout(timer);
     } else if (active === item) {
       clearTimeout(timer);
@@ -201,7 +204,42 @@ import { elementById, register } from "../registry.js";
   };
 
   function connect(root, trigger, content, click) {
-    const item = { root, trigger, content, click };
+    const controller = new AbortController();
+    const changes = transitions(root, 'tooltip');
+    const item = { root, trigger, content, click, changes };
+    function setOpen(open, event = null, source) {
+      if (controller.signal.aborted || (open && !available(item))) return false;
+      if (content.matches(':popover-open') === open) {
+        changes.cancel();
+        return true;
+      }
+      const action = open ? 'open' : 'close';
+      return changes.run(action, action, { trigger, panel: content }, () => {
+        if (open && !available(item)) return false;
+        if (open) content.showPopover();
+        else content.hidePopover();
+        item.reported = content.matches(':popover-open');
+        if (click) trigger.setAttribute('aria-expanded', String(item.reported));
+        return item.reported === open;
+      }, event, source);
+    }
+    item.setOpen = setOpen;
+    item.api = Object.freeze({
+      open: () => setOpen(true),
+      close: () => setOpen(false),
+      toggle: () => setOpen(!content.matches(':popover-open'))
+    });
+    if (click) {
+      trigger.addEventListener('click', event => {
+        event.preventDefault();
+        setOpen(!content.matches(':popover-open'), event);
+      }, { signal: controller.signal });
+      content.addEventListener('click', event => {
+        if (!event.target.closest('.close')) return;
+        event.preventDefault();
+        setOpen(false, event);
+      }, { signal: controller.signal });
+    }
     if (!content.id || elementById(content, content.id) !== content) {
       let id;
       do id = `uix-tooltip-${++serial}`;
@@ -251,7 +289,10 @@ import { elementById, register } from "../registry.js";
     }
 
     function destroy() {
+      controller.abort();
+      changes.dispose();
       dismiss(item);
+      if (content.matches(':popover-open')) content.hidePopover();
       track(content);
       describe(item, false);
       if (click) {
@@ -267,6 +308,7 @@ import { elementById, register } from "../registry.js";
       content.style.removeProperty("position-anchor");
     }
 
+    item.refresh = update;
     item.update = update;
     item.destroy = destroy;
     update();
@@ -295,6 +337,11 @@ import { elementById, register } from "../registry.js";
     const item = instances.get(event.target.parentElement);
     if (item?.content === event.target) {
       const open = event.newState === "open";
+      if (item.reported !== open) {
+        item.reported = open;
+        item.changes.cancel();
+        emit(item.root, open ? 'tooltip:open' : 'tooltip:close', { trigger: item.trigger, panel: item.content });
+      }
       if (!open && active === item && hasMessage(item.content)) {
         clearTimeout(timer);
         item.pending = false;
@@ -317,8 +364,8 @@ import { elementById, register } from "../registry.js";
     selector: ".uix-tooltip",
     characterData: true,
     attributes: ["disabled", "aria-disabled", "data-loading", "data-trigger", "aria-label", "aria-labelledby", "data-position", "data-arrow", "data-size"],
-    start() { document.querySelectorAll(".uix-tooltip").forEach(registerRoot); },
-    records(records) {
+    instances, connect: registerRoot,
+    records(records, syncRoot) {
       const roots = new Set();
       for (const record of records) {
         const target = record.target.nodeType === 1 ? record.target : record.target.parentElement;
@@ -330,7 +377,7 @@ import { elementById, register } from "../registry.js";
           node.querySelectorAll(".uix-tooltip").forEach((child) => roots.add(child));
         }
       }
-      roots.forEach(registerRoot);
+      roots.forEach(syncRoot);
     },
   });
 })();

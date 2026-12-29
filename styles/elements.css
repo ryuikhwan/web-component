@@ -34,12 +34,12 @@
   }
 
   :where(ul, ol) {
-    padding-inline-start: var(--space-600);
+    padding-inline-start: var(--space-24);
   }
 
   :where(blockquote) {
-    padding-inline-start: var(--space-400);
-    border-inline-start: var(--stroke-width-md) solid var(--color-stroke-subtle);
+    padding-inline-start: var(--space-16);
+    border-inline-start: var(--stroke-md) solid var(--color-stroke-subtle);
   }
 
   :where(code, pre) {
@@ -53,7 +53,7 @@
 
   :where(hr) {
     border: 0;
-    border-block-start: var(--stroke-width-sm) solid var(--color-stroke-subtle);
+    border-block-start: var(--stroke-sm) solid var(--color-stroke-subtle);
   }
 
   :where(table) {
@@ -61,7 +61,7 @@
   }
   :where(th, td) {
     text-align: start;
-    padding: var(--space-200);
-    border-block-end: var(--stroke-width-sm) solid var(--color-stroke-subtle);
+    padding: var(--space-8);
+    border-block-end: var(--stroke-sm) solid var(--color-stroke-subtle);
   }
 }

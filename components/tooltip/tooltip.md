@@ -28,7 +28,7 @@
 | data-arrow | 없음 | 있으면 화살표가 표시됩니다. 끌 때 속성을 제거합니다. |
 | data-size | 생략 | sm은 짧은 설명에 맞춰 여백과 글자를 줄입니다. |
 
-말풍선 색은 `--uix-tooltip-bg`, 글자색은 `--uix-tooltip-fg`로 바꿉니다. 생략하면 `data-color`의 기본 색을 사용합니다.
+말풍선 색은 `--uix-tooltip-background`, 글자색은 `--uix-tooltip-foreground`로 바꿉니다. 생략하면 `data-color`의 기본 색을 사용합니다.
 
 ## 클릭형
 
@@ -72,6 +72,43 @@ Popover API가 없으면 설명을 일반 내용으로 표시합니다. CSS Anch
 ## RTL
 
 화면 기준 좌우는 `left`, `right`로 지정합니다. 글 방향을 따르는 `start`와 `end`는 RTL에서 각각 오른쪽과 왼쪽을 우선합니다. 공간이 부족하면 실제 표시 위치가 바뀔 수 있습니다.
+
+## JavaScript API
+
+`open()`, `close()`, `toggle()`로 열기, 닫기, 전환을 요청합니다. 동기 처리는 성공 여부를 boolean으로, 대기 작업이 있으면 Promise<boolean>으로 반환합니다. 취소되거나 실패하면 false입니다.
+
+동적으로 추가한 루트는 자동 연결됩니다. 바로 조작하려면 `getOrCreateInstance(target)`으로 연결하세요. `getInstance(target)`은 연결된 인스턴스만 조회합니다. 둘 다 사용할 수 없으면 null을 반환합니다. target은 CSS 선택자 또는 요소입니다.
+
+`init(target)`은 연결, `refresh(target)`는 상태를 유지한 갱신, `destroy(target)`는 연결 해제, `reset(target)`은 해제 후 재연결입니다. 반환값은 없습니다. 대상을 생략하면 문서 전체에 적용합니다. 외부 Grid나 모달의 표시 완료 후 해당 영역에 refresh를 호출할 수 있습니다.
+
+`tooltip:beforeopen` → `tooltip:open`, `tooltip:beforeclose` → `tooltip:close`. trigger와 panel은 DOM 요소입니다. 브라우저가 직접 닫는 경로는 완료 이벤트만 받을 수 있습니다. detail에는 component(문자열), element(루트 요소), source(pointer, keyboard, api, attribute, system), originalEvent(Event 또는 null)가 포함됩니다. 이벤트는 상위 요소로 전파됩니다.
+
+전환 전 이벤트에서 preventDefault()로 취소하거나 동기적으로 waitUntil(promise)을 등록하세요. 모두 성공한 경우에만 적용합니다. 실패 시 `tooltip:error`의 detail.error와 action을 확인하고 재시도하세요. 중복 요청은 합치고 요청 교체나 연결 해제 시 signal로 취소를 알립니다.
+
+```js
+import { getOrCreateInstance } from './components/component.js'
+
+const root = document.querySelector('.uix-tooltip')
+const instance = getOrCreateInstance(root)
+await instance?.open()
+```
+
+```js
+// components/component.global.js를 모듈로 연결한 후 실행합니다.
+const instance = window.UIX.getOrCreateInstance('.uix-tooltip')
+instance?.open()
+```
+
+```js
+document.addEventListener('tooltip:beforeopen', event => {
+  const { element, signal, waitUntil } = event.detail
+  if (!element.dataset.url) return
+  waitUntil(fetch(element.dataset.url, { signal }).then(response => {
+    if (!response.ok) throw new Error(String(response.status))
+    return response.json()
+  }))
+})
+```
 
 ## 접근성 지침
 

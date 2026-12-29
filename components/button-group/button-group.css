@@ -1,6 +1,6 @@
 .uix-button-group {
-  --_group-gap: var(--space-200);
-  --_group-line: var(--stroke-width-sm);
+  --_group-gap: var(--space-8);
+  --_group-line: var(--stroke-sm);
   box-sizing: border-box;
   display: inline-flex;
   vertical-align: middle;
@@ -11,15 +11,15 @@
   }
 
   &[data-size="2xs"] {
-    --_group-gap: var(--space-50);
+    --_group-gap: var(--space-2);
   }
 
   &:is([data-size="xs"], [data-size="sm"]) {
-    --_group-gap: var(--space-100);
+    --_group-gap: var(--space-4);
   }
 
-  &[data-size="xl"] {
-    --_group-gap: var(--space-300);
+  &:is([data-size="xl"], [data-size="2xl"], [data-size="3xl"]) {
+    --_group-gap: var(--space-12);
   }
 
   > .uix-button {
@@ -40,7 +40,7 @@
   }
 
   &[data-shape="rounded"] > .uix-button {
-    border-radius: var(--_uix-button-radius);
+    border-radius: var(--_button-radius);
   }
 
   &[data-full-size] {
@@ -88,7 +88,7 @@
 
   &:not([data-layout="separated"]) {
     > .uix-button:is([data-variant="text"], [data-variant="link"]):not([data-icon-only]) {
-      padding-inline: var(--_uix-button-padding-inline);
+      padding-inline: var(--_button-padding-inline);
     }
 
     /* 뒤에 오는 버튼이 경계선을 하나만 그립니다. */

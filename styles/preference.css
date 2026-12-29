@@ -1,0 +1,147 @@
+[data-density="compact"] {
+  --control-height-2xs: var(--static-size-20);
+  --control-font-2xs: var(--font-size-2xs);
+  --control-padding-2xs: var(--space-xs);
+  --control-icon-2xs: var(--static-size-12);
+  --control-icon-offset-2xs: var(--space-2);
+  --control-gap-2xs: var(--space-2xs);
+  --control-radius-2xs: var(--radius-xs);
+
+  --control-height-xs: var(--static-size-20);
+  --control-font-xs: var(--font-size-2xs);
+  --control-padding-xs: var(--space-xs);
+  --control-icon-xs: var(--static-size-12);
+  --control-icon-offset-xs: var(--space-2);
+  --control-gap-xs: var(--space-2xs);
+  --control-radius-xs: var(--radius-xs);
+
+  --control-height-sm: var(--static-size-24);
+  --control-font-sm: var(--font-size-xs);
+  --control-padding-sm: var(--space-sm);
+  --control-icon-sm: var(--static-size-14);
+  --control-icon-offset-sm: var(--space-2);
+  --control-gap-sm: var(--space-2xs);
+  --control-radius-sm: var(--radius-xs);
+
+  --control-height-md: var(--static-size-28);
+  --control-font-md: var(--font-size-compact);
+  --control-padding-md: var(--space-10);
+  --control-icon-md: var(--static-size-16);
+  --control-icon-offset-md: var(--space-2);
+  --control-gap-md: var(--space-2xs);
+  --control-radius-md: var(--radius-sm);
+
+  --control-height-lg: var(--static-size-32);
+  --control-font-lg: var(--font-size-sm);
+  --control-padding-lg: var(--space-md);
+  --control-icon-lg: var(--static-size-16);
+  --control-icon-offset-lg: var(--space-2);
+  --control-gap-lg: var(--space-xs);
+  --control-radius-lg: var(--radius-sm);
+
+  --control-height-xl: var(--static-size-36);
+  --control-font-xl: var(--font-size-sm);
+  --control-padding-xl: var(--space-14);
+  --control-icon-xl: var(--static-size-18);
+  --control-icon-offset-xl: var(--space-2);
+  --control-gap-xl: var(--space-xs);
+  --control-radius-xl: var(--radius-md);
+
+  --control-height-2xl: var(--static-size-40);
+  --control-font-2xl: var(--font-size-md);
+  --control-padding-2xl: var(--space-lg);
+  --control-icon-2xl: var(--static-size-20);
+  --control-icon-offset-2xl: var(--space-2);
+  --control-gap-2xl: var(--space-sm);
+  --control-radius-2xl: var(--radius-md);
+
+  --control-height-3xl: var(--static-size-48);
+  --control-font-3xl: var(--font-size-md);
+  --control-padding-3xl: var(--space-xl);
+  --control-icon-3xl: var(--static-size-20);
+  --control-icon-offset-3xl: var(--space-4);
+  --control-gap-3xl: var(--space-sm);
+  --control-radius-3xl: var(--radius-lg);
+}
+
+[data-density="spacious"] {
+  --control-height-2xs: var(--static-size-28);
+  --control-font-2xs: var(--font-size-compact);
+  --control-padding-2xs: var(--space-10);
+  --control-icon-2xs: var(--static-size-16);
+  --control-icon-offset-2xs: var(--space-2);
+  --control-gap-2xs: var(--space-2xs);
+  --control-radius-2xs: var(--radius-sm);
+
+  --control-height-xs: var(--static-size-32);
+  --control-font-xs: var(--font-size-sm);
+  --control-padding-xs: var(--space-md);
+  --control-icon-xs: var(--static-size-16);
+  --control-icon-offset-xs: var(--space-2);
+  --control-gap-xs: var(--space-xs);
+  --control-radius-xs: var(--radius-sm);
+
+  --control-height-sm: var(--static-size-36);
+  --control-font-sm: var(--font-size-sm);
+  --control-padding-sm: var(--space-14);
+  --control-icon-sm: var(--static-size-18);
+  --control-icon-offset-sm: var(--space-2);
+  --control-gap-sm: var(--space-xs);
+  --control-radius-sm: var(--radius-md);
+
+  --control-height-md: var(--static-size-40);
+  --control-font-md: var(--font-size-md);
+  --control-padding-md: var(--space-lg);
+  --control-icon-md: var(--static-size-20);
+  --control-icon-offset-md: var(--space-2);
+  --control-gap-md: var(--space-sm);
+  --control-radius-md: var(--radius-md);
+
+  --control-height-lg: var(--static-size-48);
+  --control-font-lg: var(--font-size-md);
+  --control-padding-lg: var(--space-xl);
+  --control-icon-lg: var(--static-size-20);
+  --control-icon-offset-lg: var(--space-4);
+  --control-gap-lg: var(--space-sm);
+  --control-radius-lg: var(--radius-lg);
+
+  --control-height-xl: var(--static-size-56);
+  --control-font-xl: var(--font-size-lg);
+  --control-padding-xl: var(--space-2xl);
+  --control-icon-xl: var(--static-size-24);
+  --control-icon-offset-xl: var(--space-4);
+  --control-gap-xl: var(--space-10);
+  --control-radius-xl: var(--radius-lg);
+
+  --control-height-2xl: var(--static-size-56);
+  --control-font-2xl: var(--font-size-lg);
+  --control-padding-2xl: var(--space-2xl);
+  --control-icon-2xl: var(--static-size-24);
+  --control-icon-offset-2xl: var(--space-4);
+  --control-gap-2xl: var(--space-10);
+  --control-radius-2xl: var(--radius-lg);
+
+  --control-height-3xl: var(--static-size-56);
+  --control-font-3xl: var(--font-size-lg);
+  --control-padding-3xl: var(--space-2xl);
+  --control-icon-3xl: var(--static-size-24);
+  --control-icon-offset-3xl: var(--space-4);
+  --control-gap-3xl: var(--space-10);
+  --control-radius-3xl: var(--radius-lg);
+}
+
+:root[data-scale="90"] {
+  font-size: 90%;
+}
+:root[data-scale="100"] {
+  font-size: 100%;
+}
+:root[data-scale="110"] {
+  font-size: 110%;
+}
+:root[data-scale="125"] {
+  font-size: 125%;
+}
+:root[data-scale="150"] {
+  font-size: 150%;
+}

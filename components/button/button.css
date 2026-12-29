@@ -1,22 +1,22 @@
 @import "../loading/loading.css";
 
 .uix-button {
-  --_button-surface: var(--_uix-button-bg);
-  --_uix-button-size: var(--uix-button-size, var(--el-size-m));
-  --_uix-button-padding-inline: var(--uix-button-padding-inline, var(--space-300));
-  --_uix-button-gap: var(--uix-button-gap, var(--space-icon-gap));
-  --_uix-button-radius: var(--uix-button-radius, var(--radius-sm));
-  --_uix-button-font-size: var(--uix-button-font-size, var(--font-size-sm));
-  --_uix-button-fg: var(--uix-button-fg, var(--_button-on));
-  --_uix-button-bg: var(--uix-button-bg, var(--_button-solid));
-  --_uix-button-bg-hover: var(--uix-button-bg-hover, var(--_button-hover));
-  --_uix-button-bg-active: var(--uix-button-bg-active, var(--_button-active));
+  --_button-surface: var(--_button-background);
+  --_button-height: var(--uix-button-height, var(--_control-height));
+  --_button-padding-inline: var(--uix-button-padding-inline, var(--_control-padding));
+  --_button-gap: var(--uix-button-gap, var(--_control-gap));
+  --_button-radius: var(--uix-button-radius, var(--_control-radius));
+  --_button-font-size: var(--uix-button-font-size, var(--_control-font));
+  --_button-foreground: var(--uix-button-foreground, var(--_button-on));
+  --_button-background: var(--uix-button-background, var(--_button-solid));
+  --_button-background-hover: var(--uix-button-background-hover, var(--_button-hover));
+  --_button-background-active: var(--uix-button-background-active, var(--_button-active));
 
   --_button-solid: var(--color-primary-solid);
   --_button-hover: var(--color-primary-solid-hover);
   --_button-active: var(--color-primary-solid-active);
   --_button-on: var(--color-primary-on-solid);
-  --_button-fg: var(--color-primary-fg);
+  --_button-accent: var(--color-primary-fg);
   --_button-soft-hover: var(--color-primary-ghost-hover);
   --_button-soft-active: var(--color-primary-ghost-active);
 
@@ -24,23 +24,23 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--_uix-button-gap);
+  gap: var(--_button-gap);
   margin: 0;
   appearance: none;
   cursor: pointer;
   text-align: center;
 
   padding-block: var(--space-0);
-  padding-inline: var(--_uix-button-padding-inline);
-  min-inline-size: var(--_uix-button-size);
-  block-size: var(--_uix-button-size);
+  padding-inline: var(--_button-padding-inline);
+  min-inline-size: var(--_button-height);
+  block-size: var(--_button-height);
   border: none;
-  border-radius: var(--_uix-button-radius);
+  border-radius: var(--_button-radius);
   background-color: var(--_button-surface);
-  color: var(--_uix-button-fg);
+  color: var(--_button-foreground);
   font-family: var(--font-family-sans);
-  font-size: var(--_uix-button-font-size);
-  font-weight: var(--font-weight-medium);
+  font-size: var(--_button-font-size);
+  font-weight: var(--uix-button-font-weight, var(--font-weight-medium));
   line-height: var(--line-height-tight);
   white-space: nowrap;
   text-decoration: none;
@@ -50,10 +50,10 @@
 
   &[data-orientation="vertical"]:not(input, [data-icon-only]) {
     flex-direction: column;
-    min-block-size: var(--_uix-button-size);
+    min-block-size: var(--_button-height);
     block-size: auto;
-    padding-block: var(--space-200);
-    gap: var(--space-text-gap);
+    padding-block: var(--space-8);
+    gap: var(--space-2xs);
     text-align: center;
   }
 
@@ -82,8 +82,8 @@
       }
 
       &[data-variant="outline"]::before {
-        inset: calc(-1 * var(--stroke-width-sm));
-        border: var(--stroke-width-sm) solid currentColor;
+        inset: calc(-1 * var(--stroke-sm));
+        border: var(--stroke-sm) solid var(--uix-button-border-color, currentColor);
       }
 
       &:enabled:active::before {
@@ -109,11 +109,11 @@
   }
 
   &:not(:disabled):hover {
-    --_button-surface: var(--_uix-button-bg-hover);
+    --_button-surface: var(--_button-background-hover);
   }
 
   &:not(:disabled):active {
-    --_button-surface: var(--_uix-button-bg-active);
+    --_button-surface: var(--_button-background-active);
   }
 
   &:disabled {
@@ -132,21 +132,21 @@
 
   /* VARIANT */
   &:is([data-variant="outline"], [data-variant="ghost"], [data-variant="text"], [data-variant="link"]) {
-    --_uix-button-fg: var(--uix-button-fg, var(--_button-fg));
-    --_uix-button-bg: var(--uix-button-bg, transparent);
-    --_uix-button-bg-hover: var(--uix-button-bg-hover, var(--_button-soft-hover));
-    --_uix-button-bg-active: var(--uix-button-bg-active, var(--_button-soft-active));
+    --_button-foreground: var(--uix-button-foreground, var(--_button-accent));
+    --_button-background: var(--uix-button-background, transparent);
+    --_button-background-hover: var(--uix-button-background-hover, var(--_button-soft-hover));
+    --_button-background-active: var(--uix-button-background-active, var(--_button-soft-active));
   }
 
   &[data-variant="outline"] {
-    border: var(--stroke-width-sm) solid currentColor;
+    border: var(--stroke-sm) solid var(--uix-button-border-color, currentColor);
   }
 
   &:is([data-variant="text"], [data-variant="link"]) {
     padding-inline: 0;
     min-inline-size: auto;
-    --_uix-button-bg-hover: var(--uix-button-bg-hover, transparent);
-    --_uix-button-bg-active: var(--uix-button-bg-active, transparent);
+    --_button-background-hover: var(--uix-button-background-hover, transparent);
+    --_button-background-active: var(--uix-button-background-active, transparent);
   }
 
   &[data-variant="link"] {
@@ -169,7 +169,7 @@
     --_button-hover: var(--color-brand-solid-hover);
     --_button-active: var(--color-brand-solid-active);
     --_button-on: var(--color-brand-on-solid);
-    --_button-fg: var(--color-brand-fg);
+    --_button-accent: var(--color-brand-fg);
     --_button-soft-hover: var(--color-brand-ghost-hover);
     --_button-soft-active: var(--color-brand-ghost-active);
   }
@@ -179,7 +179,7 @@
     --_button-hover: var(--color-secondary-solid-hover);
     --_button-active: var(--color-secondary-solid-active);
     --_button-on: var(--color-secondary-on-solid);
-    --_button-fg: var(--color-secondary-fg);
+    --_button-accent: var(--color-secondary-fg);
     --_button-soft-hover: var(--color-secondary-ghost-hover);
     --_button-soft-active: var(--color-secondary-ghost-active);
   }
@@ -189,7 +189,7 @@
     --_button-hover: var(--color-neutral-solid-hover);
     --_button-active: var(--color-neutral-solid-active);
     --_button-on: var(--color-neutral-on-solid);
-    --_button-fg: var(--color-neutral-fg);
+    --_button-accent: var(--color-neutral-fg);
     --_button-soft-hover: var(--color-neutral-ghost-hover);
     --_button-soft-active: var(--color-neutral-ghost-active);
   }
@@ -199,7 +199,7 @@
     --_button-hover: var(--color-inverse-solid-hover);
     --_button-active: var(--color-inverse-solid-active);
     --_button-on: var(--color-inverse-on-solid);
-    --_button-fg: var(--color-inverse-fg);
+    --_button-accent: var(--color-inverse-fg);
     --_button-soft-hover: var(--color-inverse-ghost-hover);
     --_button-soft-active: var(--color-inverse-ghost-active);
   }
@@ -209,7 +209,7 @@
     --_button-hover: var(--color-negative-solid-hover);
     --_button-active: var(--color-negative-solid-active);
     --_button-on: var(--color-negative-on-solid);
-    --_button-fg: var(--color-negative-fg);
+    --_button-accent: var(--color-negative-fg);
     --_button-soft-hover: var(--color-negative-ghost-hover);
     --_button-soft-active: var(--color-negative-ghost-active);
   }
@@ -219,7 +219,7 @@
     --_button-hover: var(--color-positive-solid-hover);
     --_button-active: var(--color-positive-solid-active);
     --_button-on: var(--color-positive-on-solid);
-    --_button-fg: var(--color-positive-fg);
+    --_button-accent: var(--color-positive-fg);
     --_button-soft-hover: var(--color-positive-ghost-hover);
     --_button-soft-active: var(--color-positive-ghost-active);
   }
@@ -229,7 +229,7 @@
     --_button-hover: var(--color-warning-solid-hover);
     --_button-active: var(--color-warning-solid-active);
     --_button-on: var(--color-warning-on-solid);
-    --_button-fg: var(--color-warning-fg);
+    --_button-accent: var(--color-warning-fg);
     --_button-soft-hover: var(--color-warning-ghost-hover);
     --_button-soft-active: var(--color-warning-ghost-active);
   }
@@ -239,64 +239,9 @@
     --_button-hover: var(--color-informative-solid-hover);
     --_button-active: var(--color-informative-solid-active);
     --_button-on: var(--color-informative-on-solid);
-    --_button-fg: var(--color-informative-fg);
+    --_button-accent: var(--color-informative-fg);
     --_button-soft-hover: var(--color-informative-ghost-hover);
     --_button-soft-active: var(--color-informative-ghost-active);
-  }
-
-  /* SIZE */
-  &[data-size="2xs"],
-  .uix-button-group[data-size="2xs"] > & {
-    --_uix-button-size: var(--uix-button-size, var(--el-size-s2));
-    --_uix-button-padding-inline: var(--uix-button-padding-inline, var(--space-150));
-    --_uix-button-gap: var(--uix-button-gap, var(--space-100));
-    --_uix-button-radius: var(--uix-button-radius, var(--radius-2xs));
-    --_uix-button-font-size: var(--uix-button-font-size, var(--font-size-2xs));
-  }
-
-  &[data-size="xs"],
-  .uix-button-group[data-size="xs"] > & {
-    --_uix-button-size: var(--uix-button-size, var(--el-size-s3));
-    --_uix-button-padding-inline: var(--uix-button-padding-inline, var(--space-200));
-    --_uix-button-gap: var(--uix-button-gap, var(--space-100));
-    --_uix-button-radius: var(--uix-button-radius, var(--radius-xs));
-    --_uix-button-font-size: var(--uix-button-font-size, var(--font-size-xs));
-  }
-
-  &[data-size="sm"],
-  .uix-button-group[data-size="sm"] > & {
-    --_uix-button-size: var(--uix-button-size, var(--el-size-s4));
-    --_uix-button-padding-inline: var(--uix-button-padding-inline, var(--space-250));
-    --_uix-button-gap: var(--uix-button-gap, var(--space-150));
-    --_uix-button-radius: var(--uix-button-radius, var(--radius-sm));
-    --_uix-button-font-size: var(--uix-button-font-size, var(--font-size-sm));
-  }
-
-  &[data-size="md"],
-  .uix-button-group[data-size="md"] > & {
-    --_uix-button-size: var(--uix-button-size, var(--el-size-m));
-    --_uix-button-padding-inline: var(--uix-button-padding-inline, var(--space-300));
-    --_uix-button-gap: var(--uix-button-gap, var(--space-icon-gap));
-    --_uix-button-radius: var(--uix-button-radius, var(--radius-sm));
-    --_uix-button-font-size: var(--uix-button-font-size, var(--font-size-sm));
-  }
-
-  &[data-size="lg"],
-  .uix-button-group[data-size="lg"] > & {
-    --_uix-button-size: var(--uix-button-size, var(--el-size-l2));
-    --_uix-button-padding-inline: var(--uix-button-padding-inline, var(--space-400));
-    --_uix-button-gap: var(--uix-button-gap, var(--space-200));
-    --_uix-button-radius: var(--uix-button-radius, var(--radius-md));
-    --_uix-button-font-size: var(--uix-button-font-size, var(--font-size-md));
-  }
-
-  &[data-size="xl"],
-  .uix-button-group[data-size="xl"] > & {
-    --_uix-button-size: var(--uix-button-size, var(--el-size-l3));
-    --_uix-button-padding-inline: var(--uix-button-padding-inline, var(--space-500));
-    --_uix-button-gap: var(--uix-button-gap, var(--space-200));
-    --_uix-button-radius: var(--uix-button-radius, var(--radius-md));
-    --_uix-button-font-size: var(--uix-button-font-size, var(--font-size-lg));
   }
 
   /* SHAPE */
@@ -310,7 +255,7 @@
 
   &[data-icon-only] {
     padding: 0;
-    inline-size: var(--_uix-button-size);
+    inline-size: var(--_button-height);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -325,14 +270,48 @@
 
   &:not(input)[data-loading]:not(:has(> .uix-loading))::before {
     content: "";
+    --_loading-size: var(--_button-icon-size);
   }
 
   > .uix-loading:not([data-size]) {
-    --_loading-size: var(--loading-size, 1em);
+    --_loading-size: var(--uix-loading-size, 1em);
   }
 
   &:not([data-loading]) > .uix-loading,
   &[data-loading][data-icon-only] > .uix-icon {
     display: none;
+  }
+}
+
+.uix-button {
+  --_button-icon-size: var(--uix-button-icon-size, var(--_control-icon));
+  --_button-icon-padding: max(0px, calc(var(--_button-padding-inline) - var(--uix-button-icon-offset, var(--_control-icon-offset))));
+
+  > :is(.uix-icon, svg, .uix-loading):not([data-size], [hidden]) {
+    flex: none;
+    inline-size: var(--_button-icon-size);
+    block-size: var(--_button-icon-size);
+  }
+
+  &:not([data-icon-only], [data-orientation="vertical"], [data-variant="text"], [data-variant="link"]) {
+    &:has(> :is(.uix-icon, svg, .indicator):not([hidden]):nth-child(1 of :not([hidden], .uix-loading))) {
+      padding-inline-start: var(--_button-icon-padding);
+    }
+
+    &:has(> :is(.uix-icon, svg, .indicator):not([hidden]):nth-last-child(1 of :not([hidden], .uix-loading))) {
+      padding-inline-end: var(--_button-icon-padding);
+    }
+  }
+}
+
+/* 터치 공간은 레이아웃에서 확보합니다. 인접 타깃을 덮지 않습니다. */
+.uix-button[data-touch],
+:is(.uix-button-group, .uix-dropdown)[data-touch] > .uix-button {
+  --_button-target: var(--uix-button-touch-target, var(--control-touch-target));
+  min-inline-size: var(--_button-target);
+  min-block-size: var(--_button-target);
+
+  &:not(input, .uix-button-group > *, [data-icon-only], [data-loading], [data-orientation="vertical"], [data-variant="text"], [data-variant="link"])::before {
+    inset-block: max(0px, calc((var(--_button-target) - var(--_button-height)) / 2));
   }
 }

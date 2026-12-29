@@ -1,16 +1,16 @@
 .docs-code-block {
-  --docs-code-block-rule: var(--stroke-width-sm) solid var(--color-stroke-subtle);
+  --docs-code-block-rule: var(--stroke-sm) solid var(--color-stroke-subtle);
   --docs-code-block-collapsed-size: 150px;
   --docs-code-block-source-bg: var(--color-surface-raised);
   min-inline-size: 0;
-  margin-block-start: var(--space-400);
+  margin-block-start: var(--space-16);
   overflow: hidden;
   border: var(--docs-code-block-rule);
   border-radius: var(--radius-lg);
   background: var(--color-surface-default);
 
   & + .docs-desc {
-    margin-block-start: var(--space-400);
+    margin-block-start: var(--space-16);
   }
 }
 
@@ -20,12 +20,12 @@
 
 .docs-code-block__stage {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--space-700);
+  grid-template-columns: minmax(0, 1fr) var(--space-28);
   min-height: 240px;
   max-width: 100%;
   border-radius: inherit;
-  background: radial-gradient(var(--color-stroke-subtle) var(--stroke-width-sm), transparent var(--static-size-1))
-    center / var(--space-400) var(--space-400) var(--color-surface-default);
+  background: radial-gradient(var(--color-stroke-subtle) var(--stroke-sm), transparent var(--static-size-1))
+    center / var(--space-16) var(--space-16) var(--color-surface-default);
 }
 
 .docs-code-block__demo {
@@ -34,8 +34,8 @@
   align-items: center;
   align-content: center;
   justify-content: center;
-  gap: var(--space-300);
-  padding: var(--space-600) var(--space-400);
+  gap: var(--space-12);
+  padding: var(--space-24) var(--space-16);
   overflow-x: auto;
 
   .docs-code-block__break {
@@ -70,7 +70,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: var(--space-200) var(--space-300) var(--space-200) var(--space-450);
+  padding: var(--space-8) var(--space-12) var(--space-8) var(--space-18);
   font: var(--typo-label-sm);
 }
 
@@ -83,7 +83,7 @@
 
   pre {
     overflow: auto;
-    padding: var(--space-300) var(--space-450) var(--space-500);
+    padding: var(--space-12) var(--space-18) var(--space-20);
     font: var(--font-size-compact)/1.75 ui-monospace, monospace;
     white-space: pre;
     transition: max-block-size var(--duration-slow) var(--ease-standard);
@@ -114,7 +114,7 @@
 
   &.is-expanded pre {
     max-block-size: none;
-    padding-block-end: calc(var(--space-800) + var(--el-size-s4));
+    padding-block-end: calc(var(--space-32) + var(--static-size-28));
   }
 
   &.is-animating pre {
@@ -125,7 +125,7 @@
 .docs-code-block__line {
   display: flex;
   align-items: flex-start;
-  gap: var(--space-400);
+  gap: var(--space-16);
 }
 
 .docs-code-block__number {
@@ -144,7 +144,7 @@
   position: absolute;
   inset-inline: 0;
   inset-block-end: 0;
-  block-size: var(--space-2000);
+  block-size: var(--space-80);
   border-end-start-radius: var(--radius-lg);
   border-end-end-radius: var(--radius-lg);
   background: linear-gradient(transparent, var(--docs-code-block-source-bg));
@@ -159,7 +159,7 @@
 
 .docs-code-block__more {
   position: absolute;
-  inset-block-start: calc(var(--docs-code-block-collapsed-size) - var(--space-300));
+  inset-block-start: calc(var(--docs-code-block-collapsed-size) - var(--space-12));
   inset-inline-start: 50%;
   translate: -50% -100%;
   z-index: 1;
@@ -169,7 +169,7 @@
 }
 
 .docs-code-block__code.is-expanded .docs-code-block__more {
-  inset-inline-start: calc(100% - var(--space-300));
+  inset-inline-start: calc(100% - var(--space-12));
   translate: -100% -100%;
 }
 

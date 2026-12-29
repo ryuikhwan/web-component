@@ -27,7 +27,7 @@
 - `data-shape` 버튼 모양은 `rounded` 기본 · `pill` · `square`
 - `data-tone` 버튼 선택 배경은 `solid` 기본 · `soft`
 - `data-color` `primary` 기본 · `brand` · `secondary` · `neutral` · `inverse` · `positive` · `negative` · `warning` · `informative`
-- `data-size` `2xs` · `xs` · `sm` · `md` 기본 · `lg` · `xl` 순으로 최소 높이는 20, 24, 28, 32, 40, 48px입니다.
+- `data-size` `2xs` · `xs` · `sm` · `md` 기본 · `lg` · `xl` · `2xl` · `3xl` 순으로 최소 높이는 20, 24, 28, 32, 36, 40, 48, 56px입니다.
 - `data-orientation` `horizontal` 기본 · `vertical`
 - `data-overflow` `scroll` 기본 · `wrap`
 - `data-controls` 넘치면 원형 이전·다음 버튼을 표시합니다. 양 끝에서 다시 누르면 반대쪽 끝으로 이동합니다. 가로와 세로 모두 이동 버튼이 표시되는 동안만 스크롤바를 숨깁니다. 터치와 키보드 이동은 유지합니다.
@@ -45,9 +45,52 @@
 
 ## 이벤트와 갱신
 
-프로그램에서 전환할 때는 대상 버튼의 `click()`을 호출하세요. 초기화 시 이벤트가 발생하지 않습니다. 선택 항목 제거 시에는 대체 선택 후 `tab-change`만 발생합니다. 전환 전에 `tab-beforechange`에서 `preventDefault()`를 호출하면 선택을 취소합니다. 전환 후 `tab-change`가 발생합니다. 두 이벤트는 상위 요소로 전파되며 `detail.previousTab`, `detail.tab`, `detail.panel`을 제공합니다. 중첩 탭은 `event.target`으로 구분하세요.
+프로그램에서 전환할 때는 대상 버튼의 `click()`을 호출하세요. 초기화 시 이벤트가 발생하지 않습니다. 선택 항목 제거 시에는 대체 선택 후 `tab:change`만 발생합니다. 전환 전에 `tab:beforechange`에서 `preventDefault()`를 호출하면 선택을 취소합니다. 전환 후 `tab:change`가 발생합니다. 두 이벤트는 상위 요소로 전파되며 `detail.previousTab`, `detail.tab`, `detail.panel`을 제공합니다. 중첩 탭은 `event.target`으로 구분하세요.
 
 버튼과 패널을 한 쌍으로 추가하거나 제거하세요. 선택 항목이 사라지면 다음 활성 탭, 없으면 이전 탭으로 이동합니다. API 요청 중에는 패널에 `aria-busy`를 설정하고 실패하면 해제한 뒤 오류와 재시도 방법을 안내하세요.
+
+## 공통 규격
+
+기본 밀도의 2xs부터 3xl까지 높이는 루트 16px에서 20, 24, 28, 32, 36, 40, 48, 56px입니다. `data-touch`는 최소 44px의 타깃 공간을 확보합니다. `--control-touch-target`으로 조정합니다. 2xs는 인접 타깃 간격을 확인하세요.
+
+공개 변수 `--uix-tab-height`, `--uix-tab-padding-inline`, `--uix-tab-gap`, `--uix-tab-radius`, `--uix-tab-font-size`, `--uix-tab-font-weight`, `--uix-tab-icon-size`는 공통 규격보다 우선합니다. 아이콘 방향의 여백은 2xl 이상에서 기본 4px, 그 외 2px을 줄입니다. `--uix-tab-icon-offset: 0px`로 해제합니다. 직접 지정한 아이콘 크기를 우선합니다.
+
+## JavaScript API
+
+`select(index)`는 0부터 시작하는 번호로 이동합니다. `next()`와 `previous()`는 비활성 탭을 건너뛰고 양 끝에서 순환합니다. `index`는 현재 선택 번호입니다. 동기 처리는 성공 여부를 boolean으로, 대기 작업이 있으면 Promise<boolean>으로 반환합니다. 취소되거나 실패하면 false입니다.
+
+동적으로 추가한 루트는 자동 연결됩니다. 바로 조작하려면 `getOrCreateInstance(target)`으로 연결하세요. `getInstance(target)`은 연결된 인스턴스만 조회합니다. 둘 다 사용할 수 없으면 null을 반환합니다. target은 CSS 선택자 또는 요소입니다.
+
+`init(target)`은 연결, `refresh(target)`는 상태를 유지한 갱신, `destroy(target)`는 연결 해제, `reset(target)`은 해제 후 재연결입니다. 반환값은 없습니다. 대상을 생략하면 문서 전체에 적용합니다. 외부 Grid나 모달의 표시 완료 후 해당 영역에 refresh를 호출할 수 있습니다.
+
+`tab:beforechange` → `tab:change`. 추가 데이터는 index, previousIndex(숫자), tab, previousTab, panel(요소)입니다. detail에는 component(문자열), element(루트 요소), source(pointer, keyboard, api, attribute, system), originalEvent(Event 또는 null)가 포함됩니다. 이벤트는 상위 요소로 전파됩니다.
+
+전환 전 이벤트에서 preventDefault()로 취소하거나 동기적으로 waitUntil(promise)을 등록하세요. 모두 성공한 경우에만 적용합니다. 실패 시 `tab:error`의 detail.error와 action을 확인하고 재시도하세요. 중복 요청은 합치고 요청 교체나 연결 해제 시 signal로 취소를 알립니다.
+
+```js
+import { getOrCreateInstance } from './components/component.js'
+
+const root = document.querySelector('.uix-tab')
+const instance = getOrCreateInstance(root)
+await instance?.select(1)
+```
+
+```js
+// components/component.global.js를 모듈로 연결한 후 실행합니다.
+const instance = window.UIX.getOrCreateInstance('.uix-tab')
+instance?.select(1)
+```
+
+```js
+document.addEventListener('tab:beforechange', event => {
+  const { element, signal, waitUntil } = event.detail
+  if (!element.dataset.url) return
+  waitUntil(fetch(element.dataset.url, { signal }).then(response => {
+    if (!response.ok) throw new Error(String(response.status))
+    return response.json()
+  }))
+})
+```
 
 ## 접근성 지침
 

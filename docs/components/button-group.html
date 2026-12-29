@@ -26,9 +26,11 @@
       <code class="docs-code">sm</code>
       <code class="docs-code">md<span class="uix-badge" data-size="2xs" data-shape="pill" data-color="positive">base</span></code>
       <code class="docs-code">lg</code>
-      <code class="docs-code">xl</code>
+      <code class="docs-code">xl</code> · <code class="docs-code">2xl</code> · <code class="docs-code">3xl</code>
       자식 버튼의 크기와 분리 간격
     </dd>
+    <dt class="docs-options__term"><code class="docs-code">data-touch</code></dt>
+    <dd class="docs-options__desc">인접한 조작 영역이 겹치지 않도록 최소 <code class="docs-code">44px</code>의 공간을 확보합니다. <code class="docs-code">--control-touch-target</code>으로 조절합니다.</dd>
     <dt class="docs-options__term"><code class="docs-code">data-shape</code></dt>
     <dd class="docs-options__desc">
       <code class="docs-code">rounded</code>
@@ -178,7 +180,7 @@
 
 <div class="docs-block">
   <h2 class="docs-heading" id="size">Size</h2>
-  <p class="docs-desc">그룹 크기를 지정하면 버튼별 크기보다 우선합니다. 분리 간격은 작은 순서대로 <code class="docs-code">2px</code>, <code class="docs-code">4px</code>, <code class="docs-code">4px</code>, <code class="docs-code">8px</code>, <code class="docs-code">8px</code>, <code class="docs-code">12px</code>입니다.</p>
+  <p class="docs-desc">그룹 크기를 지정하면 버튼별 크기보다 우선합니다. 분리 간격은 기본 배율에서 2, 4, 4, 8, 8, 12, 12, 12px입니다.</p>
   <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-button-group" data-size="2xs" data-layout="separated" role="group" aria-label="2xs 크기"&gt;
   &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;2xs&lt;/span&gt;&lt;/button&gt;
   &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;확인&lt;/span&gt;&lt;/button&gt;
@@ -201,6 +203,14 @@
 &lt;/div&gt;
 &lt;div class="uix-button-group" data-size="xl" data-layout="separated" role="group" aria-label="xl 크기"&gt;
   &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;xl&lt;/span&gt;&lt;/button&gt;
+  &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;확인&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class="uix-button-group" data-size="2xl" data-layout="separated" role="group" aria-label="2xl 크기"&gt;
+  &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;2xl&lt;/span&gt;&lt;/button&gt;
+  &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;확인&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class="uix-button-group" data-size="3xl" data-layout="separated" role="group" aria-label="3xl 크기"&gt;
+  &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;3xl&lt;/span&gt;&lt;/button&gt;
   &lt;button type="button" class="uix-button"&gt;&lt;span class="label"&gt;확인&lt;/span&gt;&lt;/button&gt;
 &lt;/div&gt;</code></pre></article>
 </div>
