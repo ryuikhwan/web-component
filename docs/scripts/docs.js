@@ -492,7 +492,7 @@ async function loadPage() {
   }
   mountExamples(content, enableCopy)
   for (const button of content.querySelectorAll('.docs-code-block__demo .uix-button[aria-label]')) {
-    if (!button.closest('.uix-tooltip, .uix-dropdown, .uix-button-group')) addHint(button, button.getAttribute('aria-label'))
+    if (!button.closest('.uix-tooltip, .uix-dropdown, .uix-button-group, .uix-modal')) addHint(button, button.getAttribute('aria-label'))
   }
   queueMicrotask(buildToc)
 }

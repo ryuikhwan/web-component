@@ -1,3 +1,5 @@
+@import "../core/dialog.css";
+
 .uix-loading,
 .uix-button[data-loading]:not(:has(> .uix-loading))::before {
   box-sizing: border-box;
@@ -186,12 +188,6 @@ dialog.uix-loading-overlay {
     backdrop-filter: blur(var(--_loading-blur, var(--static-size-6)));
     touch-action: none;
   }
-}
-
-html:has(dialog.uix-loading-overlay[open]),
-html:has(dialog.uix-loading-overlay[open]) body {
-  overflow: hidden;
-  overscroll-behavior: none;
 }
 
 @media (forced-colors: active) {

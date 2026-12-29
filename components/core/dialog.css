@@ -1,0 +1,9 @@
+/* 마지막 잠금 대상이 닫히면 페이지 스크롤을 복원합니다. */
+html:has(dialog.uix-loading-overlay[open], dialog.uix-modal:modal:not([data-scroll="allow"])) {
+  scrollbar-gutter: stable;
+
+  &, body {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+}

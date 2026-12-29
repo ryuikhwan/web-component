@@ -1,0 +1,233 @@
+@import "../core/dialog.css";
+
+[data-mode] {
+  --_modal-dim: 36%;
+}
+
+[data-mode="dark"] {
+  --_modal-dim: 52%;
+}
+
+dialog.uix-modal {
+  --_modal-size: 35rem;
+  --_modal-gap: var(--space-24);
+  --_modal-margin: var(--uix-modal-margin, var(--_modal-gap));
+  --_modal-padding: var(--uix-modal-padding, var(--_modal-gap));
+  --_modal-surface: var(--uix-modal-background, var(--color-surface-elevated));
+  --_modal-inline: calc(100dvw - 2 * max(var(--_modal-margin), env(safe-area-inset-left), env(safe-area-inset-right)));
+  --_modal-block: calc(100dvh - 2 * max(var(--_modal-margin), env(safe-area-inset-top), env(safe-area-inset-bottom)));
+  --_modal-duration: var(--duration-fast);
+  --_modal-backdrop: var(--color-bg-overlay-muted);
+
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--uix-modal-radius, var(--radius-xl));
+  inline-size: var(--uix-modal-width, var(--_modal-size));
+  min-inline-size: 0;
+  max-inline-size: min(100%, var(--_modal-inline));
+  max-block-size: var(--_modal-block);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--_modal-surface);
+  color: var(--color-fg-default);
+  font: var(--typo-body-md);
+  text-align: start;
+  overflow-wrap: anywhere;
+  box-shadow: var(--uix-modal-shadow, var(--shadow-xl));
+
+  &:not([open]) {
+    display: none;
+  }
+
+  &[open] {
+    --_modal-duration: var(--duration-normal);
+    display: flex;
+    flex-direction: column;
+  }
+
+  &[data-size="sm"] {
+    --_modal-size: 25rem;
+  }
+
+  &[data-size="lg"] {
+    --_modal-size: 50rem;
+  }
+
+  &[data-full="width"], &[data-full="both"] {
+    inline-size: var(--_modal-inline);
+  }
+
+  &[data-full="height"], &[data-full="both"] {
+    block-size: var(--_modal-block);
+  }
+
+  @media (max-width: 40rem) {
+    --_modal-gap: var(--space-16);
+
+    &[data-full-mobile] {
+      inline-size: 100dvw;
+      max-inline-size: 100dvw;
+      block-size: 100dvh;
+      max-block-size: 100dvh;
+      border-radius: 0;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+  }
+
+  &[data-full="screen"] {
+    inline-size: 100dvw;
+    max-inline-size: 100dvw;
+    block-size: 100dvh;
+    max-block-size: 100dvh;
+    border-radius: 0;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+
+  > :is(.header, .body, .footer) {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    flex: none;
+    padding: var(--_modal-padding);
+  }
+
+  > .body {
+    flex-grow: 1;
+  }
+
+  > :is(.header, .footer):not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    padding-block: var(--space-16);
+    background: var(--_modal-surface);
+  }
+
+  > .header {
+    border-block-end: var(--stroke-sm) solid var(--color-stroke-subtle);
+
+    > .title {
+      margin: 0;
+      min-inline-size: 0;
+      font: var(--typo-heading-md);
+    }
+
+    > .close {
+      flex: none;
+      margin-inline-start: auto;
+    }
+  }
+
+  > .footer {
+    border-block-start: var(--stroke-sm) solid var(--color-stroke-subtle);
+    flex-wrap: wrap;
+    justify-content: end;
+
+    &[data-align="start"] {
+      justify-content: start;
+    }
+
+    &[data-align="center"] {
+      justify-content: center;
+    }
+
+    &[data-align="between"] {
+      justify-content: space-between;
+    }
+
+    &[data-equal] > .uix-button {
+      flex: 1 1 0;
+      min-inline-size: min(100%, 6rem);
+    }
+
+    > .uix-button {
+      max-inline-size: 100%;
+      white-space: normal;
+      block-size: auto;
+      min-block-size: var(--uix-button-height, var(--_control-height));
+    }
+  }
+
+  @media (min-height: 24rem) {
+    &:has(> .header[data-sticky]) {
+      scroll-padding-block-start: var(--space-80);
+    }
+
+    &:has(> .footer[data-sticky]) {
+      scroll-padding-block-end: var(--space-80);
+    }
+
+    > .header[data-sticky], > .footer[data-sticky] {
+      position: sticky;
+      z-index: 1;
+    }
+
+    > .header[data-sticky] {
+      inset-block-start: 0;
+    }
+
+    > .footer[data-sticky] {
+      inset-block-end: 0;
+    }
+
+    &[open]:has(> .header[data-sticky]:not([hidden])):has(> .footer[data-sticky]:not([hidden])):has(> .body) {
+      > :is(.header, .footer) {
+        position: static;
+      }
+
+      > .body {
+        flex: 1 1 auto;
+        overflow: auto;
+        min-block-size: var(--space-80);
+        overscroll-behavior: contain;
+      }
+    }
+  }
+
+  @supports (background: color-mix(in srgb, black, transparent)) {
+    --_modal-backdrop: color-mix(in srgb, var(--color-static-black) var(--_modal-dim, 36%), transparent);
+  }
+
+  &::backdrop {
+    background: var(--uix-modal-backdrop, var(--_modal-backdrop));
+    backdrop-filter: blur(var(--uix-modal-backdrop-blur, var(--static-size-6)));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &, &::backdrop {
+      transition: opacity var(--_modal-duration) var(--ease-standard), translate var(--_modal-duration) var(--ease-standard);
+    }
+
+    @supports (transition-behavior: allow-discrete) and (overlay: auto) {
+      &:not([open]), &:not([open])::backdrop {
+        transition-property: opacity, translate, display, overlay;
+        transition-behavior: allow-discrete;
+      }
+    }
+
+    &:not([open]), &:not([open])::backdrop {
+      opacity: 0;
+    }
+
+    &:not([open]) {
+      translate: 0 var(--space-8);
+    }
+
+    @starting-style {
+      &[open], &[open]::backdrop {
+        opacity: 0;
+      }
+
+      &[open] {
+        translate: 0 var(--space-12);
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    border: var(--stroke-sm) solid CanvasText;
+  }
+}

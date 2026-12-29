@@ -1,0 +1,993 @@
+<hgroup class="docs-content__header">
+  <h1 class="docs-content__title">Modal</h1>
+  <p class="docs-desc">현재 화면 위에서 한 가지 작업에 집중할 수 있도록 대화상자를 엽니다. 닫을 때까지 배경의 클릭과 키보드 접근을 차단합니다.</p>
+</hgroup>
+<ul class="docs-content-list docs-note">
+  <li><code class="docs-code">styles/foundation.css</code> 또는 <code class="docs-code">styles/global.css</code> 다음에 <code class="docs-code">components/component.css</code>를 연결하세요.</li>
+  <li>명령을 지원하는 브라우저는 HTML만으로 열고 닫습니다. 미지원 환경과 이벤트 연동에는 <code class="docs-code">components/component.js</code>를 모듈로 한 번 연결하세요.</li>
+  <li>닫기 아이콘에는 Origin 선택 매핑이 필요합니다.</li>
+</ul>
+
+<div class="uix-tab docs-tabs" data-variant="line" data-border data-color="neutral" data-size="md">
+  <div class="list" role="tablist" aria-label="Modal">
+    <button type="button" role="tab" aria-selected="true"><span class="label">Guide</span></button>
+    <button type="button" role="tab" aria-selected="false"><span class="label">JavaScript</span></button>
+  </div>
+  <div class="content">
+    <div role="tabpanel">
+<section class="docs-block">
+  <h2 class="docs-heading" id="structure">Structure</h2>
+  <figure class="docs-structure" aria-labelledby="structure">
+    <pre data-language="HTML"><code>&lt;dialog class="uix-modal" id="info"
+  aria-labelledby="info-title"&gt;
+  &lt;header class="header"&gt;
+    &lt;h2 class="title" id="info-title"&gt;안내&lt;/h2&gt;
+  &lt;/header&gt;
+  &lt;div class="body"&gt;저장했습니다.&lt;/div&gt;
+  &lt;footer class="footer"&gt;
+    &lt;button type="button" class="uix-button"
+      commandfor="info" command="request-close"&gt;
+      &lt;span class="label"&gt;확인&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;</code></pre>
+    <figcaption>
+      <ol role="list">
+        <li data-line="1"><strong>Dialog</strong>네이티브 대화상자가 전체 영역을 감쌉니다.</li>
+        <li data-line="3"><strong>Header</strong>제목과 닫기 버튼을 배치합니다.</li>
+        <li data-line="6"><strong>Body</strong>본문이나 입력 폼을 넣습니다.</li>
+        <li data-line="7"><strong>Footer</strong>작업을 마치는 버튼을 배치합니다.</li>
+        <li data-line="9"><strong>Command</strong>닫을 대화상자의 ID를 지정합니다.</li>
+      </ol>
+    </figcaption>
+  </figure>
+</section>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="basic">Basic</h2>
+  <p class="docs-desc">열기 버튼의 <code class="docs-code">commandfor</code>와 대화상자의 <code class="docs-code">id</code>를 맞추세요. 제목은 <code class="docs-code">aria-labelledby</code>로 연결합니다. 헤더가 없으면 <code class="docs-code">aria-label</code>로 이름을 제공하세요.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" commandfor="info" command="show-modal"&gt;
+  &lt;span class="label"&gt;안내 열기&lt;/span&gt;
+&lt;/button&gt;
+&lt;dialog class="uix-modal" id="info" aria-labelledby="info-title"&gt;
+  &lt;header class="header"&gt;
+    &lt;h2 class="title" id="info-title"&gt;저장 완료&lt;/h2&gt;
+    &lt;button type="button" class="uix-button close" data-color="neutral" data-icon-only data-variant="text" aria-label="닫기" commandfor="info" command="request-close"&gt;
+      &lt;span class="uix-icon" data-icon-library="origin" data-name="close-line" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/header&gt;
+  &lt;div class="body"&gt;변경 사항을 저장했습니다. 다음 로그인부터 새 설정이 적용됩니다.&lt;/div&gt;
+  &lt;footer class="footer"&gt;
+    &lt;button type="button" class="uix-button" commandfor="info" command="request-close" data-color="neutral"&gt;
+      &lt;span class="label"&gt;닫기&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;</code></pre></article>
+</section>
+<section class="docs-block">
+  <h2 class="docs-heading" id="usage">사용법과 속성</h2>
+  <dl class="docs-options">
+    <dt class="docs-options__term"><code class="docs-code">data-size</code></dt>
+    <dd class="docs-options__desc"><code class="docs-code">sm (400px)</code> <code class="docs-code">md (560px)<span class="uix-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code> <code class="docs-code">lg (800px)</code></dd>
+    <dt class="docs-options__term"><code class="docs-code">data-full</code></dt>
+    <dd class="docs-options__desc"><code class="docs-code">width</code> <code class="docs-code">height</code> <code class="docs-code">both</code> <code class="docs-code">screen</code></dd>
+    <dt class="docs-options__term"><code class="docs-code">data-full-mobile</code></dt>
+    <dd class="docs-options__desc">40rem(640px) 이하에서 전체 화면으로 전환합니다.</dd>
+    <dt class="docs-options__term"><code class="docs-code">data-scroll</code></dt>
+    <dd class="docs-options__desc"><code class="docs-code">lock<span class="uix-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code> <code class="docs-code">allow</code></dd>
+    <dt class="docs-options__term"><code class="docs-code">closedby</code></dt>
+    <dd class="docs-options__desc"><code class="docs-code">closerequest<span class="uix-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code> <code class="docs-code">any</code> <code class="docs-code">none</code></dd>
+    <dt class="docs-options__term"><code class="docs-code">data-sticky</code></dt>
+    <dd class="docs-options__desc">헤더와 푸터에 각각 지정합니다.</dd>
+    <dt class="docs-options__term"><code class="docs-code">data-align</code></dt>
+    <dd class="docs-options__desc"><code class="docs-code">start</code> <code class="docs-code">center</code> <code class="docs-code">end<span class="uix-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code> <code class="docs-code">between</code></dd>
+    <dt class="docs-options__term"><code class="docs-code">data-equal</code></dt>
+    <dd class="docs-options__desc">푸터의 버튼 너비를 균등하게 배분합니다.</dd>
+  </dl>
+</section>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="size">Size</h2>
+  <p class="docs-desc">기본 너비는 루트 16px 기준입니다. 화면이 좁아지면 좌우 여백을 남기고 줄어듭니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" commandfor="size-sm" command="show-modal"&gt;
+  &lt;span class="label"&gt;sm&lt;/span&gt;
+&lt;/button&gt;
+&lt;dialog class="uix-modal" id="size-sm" aria-labelledby="size-sm-title" data-size="sm"&gt;
+  &lt;header class="header"&gt;
+    &lt;h2 class="title" id="size-sm-title"&gt;sm&lt;/h2&gt;
+    &lt;button type="button" class="uix-button close" data-color="neutral" data-icon-only data-variant="text" aria-label="닫기" commandfor="size-sm" command="request-close"&gt;
+      &lt;span class="uix-icon" data-icon-library="origin" data-name="close-line" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/header&gt;
+  &lt;div class="body"&gt;대화상자의 너비는 25rem (400px)입니다.&lt;/div&gt;
+  &lt;footer class="footer"&gt;
+    &lt;button type="button" class="uix-button" commandfor="size-sm" command="request-close" data-color="neutral"&gt;
+      &lt;span class="label"&gt;닫기&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;
+&lt;button type="button" class="uix-button" commandfor="size-md" command="show-modal"&gt;
+  &lt;span class="label"&gt;md&lt;/span&gt;
+&lt;/button&gt;
+&lt;dialog class="uix-modal" id="size-md" aria-labelledby="size-md-title" data-size="md"&gt;
+  &lt;header class="header"&gt;
+    &lt;h2 class="title" id="size-md-title"&gt;md&lt;/h2&gt;
+    &lt;button type="button" class="uix-button close" data-color="neutral" data-icon-only data-variant="text" aria-label="닫기" commandfor="size-md" command="request-close"&gt;
+      &lt;span class="uix-icon" data-icon-library="origin" data-name="close-line" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/header&gt;
+  &lt;div class="body"&gt;대화상자의 너비는 35rem (560px)입니다.&lt;/div&gt;
+  &lt;footer class="footer"&gt;
+    &lt;button type="button" class="uix-button" commandfor="size-md" command="request-close" data-color="neutral"&gt;
+      &lt;span class="label"&gt;닫기&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;
+&lt;button type="button" class="uix-button" commandfor="size-lg" command="show-modal"&gt;
+  &lt;span class="label"&gt;lg&lt;/span&gt;
+&lt;/button&gt;
+&lt;dialog class="uix-modal" id="size-lg" aria-labelledby="size-lg-title" data-size="lg"&gt;
+  &lt;header class="header"&gt;
+    &lt;h2 class="title" id="size-lg-title"&gt;lg&lt;/h2&gt;
+    &lt;button type="button" class="uix-button close" data-color="neutral" data-icon-only data-variant="text" aria-label="닫기" commandfor="size-lg" command="request-close"&gt;
+      &lt;span class="uix-icon" data-icon-library="origin" data-name="close-line" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/header&gt;
+  &lt;div class="body"&gt;대화상자의 너비는 50rem (800px)입니다.&lt;/div&gt;
+  &lt;footer class="footer"&gt;
+    &lt;button type="button" class="uix-button" commandfor="size-lg" command="request-close" data-color="neutral"&gt;
+      &lt;span class="label"&gt;닫기&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;</code></pre></article>
+</section>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="responsive">Responsive</h2>
+  <p class="docs-desc">실제 브라우저 너비가 40rem(640px) 이하일 때만 여백과 모서리를 제거합니다. 화면의 안전 영역은 유지합니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" commandfor="mobile" command="show-modal"&gt;
+  &lt;span class="label"&gt;모바일 전체 화면&lt;/span&gt;
+&lt;/button&gt;
+&lt;dialog class="uix-modal" id="mobile" aria-labelledby="mobile-title" data-full-mobile data-size="lg"&gt;
+  &lt;header class="header"&gt;
+    &lt;h2 class="title" id="mobile-title"&gt;모바일 전체 화면&lt;/h2&gt;
+    &lt;button type="button" class="uix-button close" data-color="neutral" data-icon-only data-variant="text" aria-label="닫기" commandfor="mobile" command="request-close"&gt;
+      &lt;span class="uix-icon" data-icon-library="origin" data-name="close-line" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/header&gt;
+  &lt;div class="body"&gt;화면 너비에 따라 일반 크기와 전체 화면을 전환합니다.&lt;/div&gt;
+  &lt;footer class="footer"&gt;
+    &lt;button type="button" class="uix-button" commandfor="mobile" command="request-close" data-color="neutral"&gt;
+      &lt;span class="label"&gt;닫기&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;</code></pre></article>
+</section>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="full">Full Size</h2>
+  <p class="docs-desc">가로와 세로를 각각 확장할 수 있습니다. <code class="docs-code">both</code>는 바깥 여백을 유지하고 <code class="docs-code">screen</code>은 화면 전체를 채웁니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" commandfor="full-width" command="show-modal"&gt;
+  &lt;span class="label"&gt;width&lt;/span&gt;
+&lt;/button&gt;
+&lt;dialog class="uix-modal" id="full-width" aria-labelledby="full-width-title" data-full="width"&gt;
+  &lt;header class="header"&gt;
+    &lt;h2 class="title" id="full-width-title"&gt;width&lt;/h2&gt;
+    &lt;button type="button" class="uix-button close" data-color="neutral" data-icon-only data-variant="text" aria-label="닫기" commandfor="full-width" command="request-close"&gt;
+      &lt;span class="uix-icon" data-icon-library="origin" data-name="close-line" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/header&gt;
+  &lt;div class="body"&gt;키보드의 Escape 키나 닫기 버튼으로 돌아가세요.&lt;/div&gt;
+  &lt;footer class="footer"&gt;
+    &lt;button type="button" class="uix-button" commandfor="full-width" command="request-close" data-color="neutral"&gt;
+      &lt;span class="label"&gt;닫기&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;
+&lt;button type="button" class="uix-button" commandfor="full-height" command="show-modal"&gt;
+  &lt;span class="label"&gt;height&lt;/span&gt;
+&lt;/button&gt;
+&lt;dialog class="uix-modal" id="full-height" aria-labelledby="full-height-title" data-full="height"&gt;
+  &lt;header class="header"&gt;
+    &lt;h2 class="title" id="full-height-title"&gt;height&lt;/h2&gt;
+    &lt;button type="button" class="uix-button close" data-color="neutral" data-icon-only data-variant="text" aria-label="닫기" commandfor="full-height" command="request-close"&gt;
+      &lt;span class="uix-icon" data-icon-library="origin" data-name="close-line" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/header&gt;
+  &lt;div class="body"&gt;키보드의 Escape 키나 닫기 버튼으로 돌아가세요.&lt;/div&gt;
+  &lt;footer class="footer"&gt;
+    &lt;button type="button" class="uix-button" commandfor="full-height" command="request-close" data-color="neutral"&gt;
+      &lt;span class="label"&gt;닫기&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;
+&lt;button type="button" class="uix-button" commandfor="full-both" command="show-modal"&gt;
+  &lt;span class="label"&gt;both&lt;/span&gt;
+&lt;/button&gt;
+&lt;dialog class="uix-modal" id="full-both" aria-labelledby="full-both-title" data-full="both"&gt;
+  &lt;header class="header"&gt;
+    &lt;h2 class="title" id="full-both-title"&gt;both&lt;/h2&gt;
+    &lt;button type="button" class="uix-button close" data-color="neutral" data-icon-only data-variant="text" aria-label="닫기" commandfor="full-both" command="request-close"&gt;
+      &lt;span class="uix-icon" data-icon-library="origin" data-name="close-line" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/header&gt;
+  &lt;div class="body"&gt;키보드의 Escape 키나 닫기 버튼으로 돌아가세요.&lt;/div&gt;
+  &lt;footer class="footer"&gt;
+    &lt;button type="button" class="uix-button" commandfor="full-both" command="request-close" data-color="neutral"&gt;
+      &lt;span class="label"&gt;닫기&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;
+&lt;button type="button" class="uix-button" commandfor="full-screen" command="show-modal"&gt;
+  &lt;span class="label"&gt;screen&lt;/span&gt;
+&lt;/button&gt;
+&lt;dialog class="uix-modal" id="full-screen" aria-labelledby="full-screen-title" data-full="screen"&gt;
+  &lt;header class="header"&gt;
+    &lt;h2 class="title" id="full-screen-title"&gt;screen&lt;/h2&gt;
+    &lt;button type="button" class="uix-button close" data-color="neutral" data-icon-only data-variant="text" aria-label="닫기" commandfor="full-screen" command="request-close"&gt;
+      &lt;span class="uix-icon" data-icon-library="origin" data-name="close-line" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/header&gt;
+  &lt;div class="body"&gt;키보드의 Escape 키나 닫기 버튼으로 돌아가세요.&lt;/div&gt;
+  &lt;footer class="footer"&gt;
+    &lt;button type="button" class="uix-button" commandfor="full-screen" command="request-close" data-color="neutral"&gt;
+      &lt;span class="label"&gt;닫기&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;</code></pre></article>
+</section>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="sticky">Sticky</h2>
+  <p class="docs-desc">기본은 전체가 스크롤됩니다. 양쪽을 고정하면 본문만 스크롤됩니다. 높이가 24rem(384px)보다 작으면 고정을 풀어 모든 버튼에 접근할 수 있습니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" commandfor="sticky-0" command="show-modal"&gt;
+  &lt;span class="label"&gt;기본&lt;/span&gt;
+&lt;/button&gt;
+&lt;dialog class="uix-modal" id="sticky-0" aria-labelledby="sticky-0-title" data-size="sm"&gt;
+  &lt;header class="header"&gt;
+    &lt;h2 class="title" id="sticky-0-title"&gt;기본&lt;/h2&gt;
+    &lt;button type="button" class="uix-button close" data-color="neutral" data-icon-only data-variant="text" aria-label="닫기" commandfor="sticky-0" command="request-close"&gt;
+      &lt;span class="uix-icon" data-icon-library="origin" data-name="close-line" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/header&gt;
+  &lt;div class="body"&gt;
+    &lt;ol style="display:grid; gap:var(--space-32); list-style:decimal; padding-inline-start:var(--space-24)"&gt;
+      &lt;li&gt;
+        &lt;strong&gt;서비스 소개&lt;/strong&gt;
+        &lt;p&gt;제공하는 기능과 이용 조건을 확인하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;계정 관리&lt;/strong&gt;
+        &lt;p&gt;기기별 로그인 기록과 연결 상태를 확인하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;개인정보 보호&lt;/strong&gt;
+        &lt;p&gt;저장할 정보와 사용 범위를 선택하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;알림&lt;/strong&gt;
+        &lt;p&gt;항목별 수신 여부와 시간을 설정하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;보안&lt;/strong&gt;
+        &lt;p&gt;계정 보호를 위해 인증 방법을 등록하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;공유&lt;/strong&gt;
+        &lt;p&gt;링크를 사용할 수 있는 사람을 확인하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;저장 공간&lt;/strong&gt;
+        &lt;p&gt;필요한 파일을 내려받고 저장 공간을 관리하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;백업&lt;/strong&gt;
+        &lt;p&gt;백업할 항목과 주기를 확인하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;데이터 내보내기&lt;/strong&gt;
+        &lt;p&gt;원하는 파일 형식을 선택하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;연결 해제&lt;/strong&gt;
+        &lt;p&gt;사용하지 않는 기기의 연결을 해제하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;문의&lt;/strong&gt;
+        &lt;p&gt;도움이 필요하면 고객 지원팀에 문의하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;변경 이력&lt;/strong&gt;
+        &lt;p&gt;마지막 업데이트 날짜와 변경 사항을 확인하세요.&lt;/p&gt;
+      &lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/div&gt;
+  &lt;footer class="footer"&gt;
+    &lt;button type="button" class="uix-button" commandfor="sticky-0" command="request-close" data-color="neutral"&gt;
+      &lt;span class="label"&gt;닫기&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;
+&lt;button type="button" class="uix-button" commandfor="sticky-1" command="show-modal"&gt;
+  &lt;span class="label"&gt;헤더 고정&lt;/span&gt;
+&lt;/button&gt;
+&lt;dialog class="uix-modal" id="sticky-1" aria-labelledby="sticky-1-title" data-size="sm"&gt;
+  &lt;header class="header" data-sticky&gt;
+    &lt;h2 class="title" id="sticky-1-title"&gt;헤더 고정&lt;/h2&gt;
+    &lt;button type="button" class="uix-button close" data-color="neutral" data-icon-only data-variant="text" aria-label="닫기" commandfor="sticky-1" command="request-close"&gt;
+      &lt;span class="uix-icon" data-icon-library="origin" data-name="close-line" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/header&gt;
+  &lt;div class="body"&gt;
+    &lt;ol style="display:grid; gap:var(--space-32); list-style:decimal; padding-inline-start:var(--space-24)"&gt;
+      &lt;li&gt;
+        &lt;strong&gt;서비스 소개&lt;/strong&gt;
+        &lt;p&gt;제공하는 기능과 이용 조건을 확인하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;계정 관리&lt;/strong&gt;
+        &lt;p&gt;기기별 로그인 기록과 연결 상태를 확인하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;개인정보 보호&lt;/strong&gt;
+        &lt;p&gt;저장할 정보와 사용 범위를 선택하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;알림&lt;/strong&gt;
+        &lt;p&gt;항목별 수신 여부와 시간을 설정하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;보안&lt;/strong&gt;
+        &lt;p&gt;계정 보호를 위해 인증 방법을 등록하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;공유&lt;/strong&gt;
+        &lt;p&gt;링크를 사용할 수 있는 사람을 확인하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;저장 공간&lt;/strong&gt;
+        &lt;p&gt;필요한 파일을 내려받고 저장 공간을 관리하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;백업&lt;/strong&gt;
+        &lt;p&gt;백업할 항목과 주기를 확인하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;데이터 내보내기&lt;/strong&gt;
+        &lt;p&gt;원하는 파일 형식을 선택하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;연결 해제&lt;/strong&gt;
+        &lt;p&gt;사용하지 않는 기기의 연결을 해제하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;문의&lt;/strong&gt;
+        &lt;p&gt;도움이 필요하면 고객 지원팀에 문의하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;변경 이력&lt;/strong&gt;
+        &lt;p&gt;마지막 업데이트 날짜와 변경 사항을 확인하세요.&lt;/p&gt;
+      &lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/div&gt;
+  &lt;footer class="footer"&gt;
+    &lt;button type="button" class="uix-button" commandfor="sticky-1" command="request-close" data-color="neutral"&gt;
+      &lt;span class="label"&gt;닫기&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;
+&lt;button type="button" class="uix-button" commandfor="sticky-2" command="show-modal"&gt;
+  &lt;span class="label"&gt;푸터 고정&lt;/span&gt;
+&lt;/button&gt;
+&lt;dialog class="uix-modal" id="sticky-2" aria-labelledby="sticky-2-title" data-size="sm"&gt;
+  &lt;header class="header"&gt;
+    &lt;h2 class="title" id="sticky-2-title"&gt;푸터 고정&lt;/h2&gt;
+    &lt;button type="button" class="uix-button close" data-color="neutral" data-icon-only data-variant="text" aria-label="닫기" commandfor="sticky-2" command="request-close"&gt;
+      &lt;span class="uix-icon" data-icon-library="origin" data-name="close-line" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/header&gt;
+  &lt;div class="body"&gt;
+    &lt;ol style="display:grid; gap:var(--space-32); list-style:decimal; padding-inline-start:var(--space-24)"&gt;
+      &lt;li&gt;
+        &lt;strong&gt;서비스 소개&lt;/strong&gt;
+        &lt;p&gt;제공하는 기능과 이용 조건을 확인하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;계정 관리&lt;/strong&gt;
+        &lt;p&gt;기기별 로그인 기록과 연결 상태를 확인하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;개인정보 보호&lt;/strong&gt;
+        &lt;p&gt;저장할 정보와 사용 범위를 선택하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;알림&lt;/strong&gt;
+        &lt;p&gt;항목별 수신 여부와 시간을 설정하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;보안&lt;/strong&gt;
+        &lt;p&gt;계정 보호를 위해 인증 방법을 등록하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;공유&lt;/strong&gt;
+        &lt;p&gt;링크를 사용할 수 있는 사람을 확인하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;저장 공간&lt;/strong&gt;
+        &lt;p&gt;필요한 파일을 내려받고 저장 공간을 관리하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;백업&lt;/strong&gt;
+        &lt;p&gt;백업할 항목과 주기를 확인하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;데이터 내보내기&lt;/strong&gt;
+        &lt;p&gt;원하는 파일 형식을 선택하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;연결 해제&lt;/strong&gt;
+        &lt;p&gt;사용하지 않는 기기의 연결을 해제하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;문의&lt;/strong&gt;
+        &lt;p&gt;도움이 필요하면 고객 지원팀에 문의하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;변경 이력&lt;/strong&gt;
+        &lt;p&gt;마지막 업데이트 날짜와 변경 사항을 확인하세요.&lt;/p&gt;
+      &lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/div&gt;
+  &lt;footer class="footer" data-sticky&gt;
+    &lt;button type="button" class="uix-button" commandfor="sticky-2" command="request-close" data-color="neutral"&gt;
+      &lt;span class="label"&gt;닫기&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;
+&lt;button type="button" class="uix-button" commandfor="sticky-3" command="show-modal"&gt;
+  &lt;span class="label"&gt;양쪽 고정&lt;/span&gt;
+&lt;/button&gt;
+&lt;dialog class="uix-modal" id="sticky-3" aria-labelledby="sticky-3-title" data-size="sm"&gt;
+  &lt;header class="header" data-sticky&gt;
+    &lt;h2 class="title" id="sticky-3-title"&gt;양쪽 고정&lt;/h2&gt;
+    &lt;button type="button" class="uix-button close" data-color="neutral" data-icon-only data-variant="text" aria-label="닫기" commandfor="sticky-3" command="request-close"&gt;
+      &lt;span class="uix-icon" data-icon-library="origin" data-name="close-line" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/header&gt;
+  &lt;div class="body"&gt;
+    &lt;ol style="display:grid; gap:var(--space-32); list-style:decimal; padding-inline-start:var(--space-24)"&gt;
+      &lt;li&gt;
+        &lt;strong&gt;서비스 소개&lt;/strong&gt;
+        &lt;p&gt;제공하는 기능과 이용 조건을 확인하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;계정 관리&lt;/strong&gt;
+        &lt;p&gt;기기별 로그인 기록과 연결 상태를 확인하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;개인정보 보호&lt;/strong&gt;
+        &lt;p&gt;저장할 정보와 사용 범위를 선택하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;알림&lt;/strong&gt;
+        &lt;p&gt;항목별 수신 여부와 시간을 설정하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;보안&lt;/strong&gt;
+        &lt;p&gt;계정 보호를 위해 인증 방법을 등록하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;공유&lt;/strong&gt;
+        &lt;p&gt;링크를 사용할 수 있는 사람을 확인하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;저장 공간&lt;/strong&gt;
+        &lt;p&gt;필요한 파일을 내려받고 저장 공간을 관리하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;백업&lt;/strong&gt;
+        &lt;p&gt;백업할 항목과 주기를 확인하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;데이터 내보내기&lt;/strong&gt;
+        &lt;p&gt;원하는 파일 형식을 선택하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;연결 해제&lt;/strong&gt;
+        &lt;p&gt;사용하지 않는 기기의 연결을 해제하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;문의&lt;/strong&gt;
+        &lt;p&gt;도움이 필요하면 고객 지원팀에 문의하세요.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;strong&gt;변경 이력&lt;/strong&gt;
+        &lt;p&gt;마지막 업데이트 날짜와 변경 사항을 확인하세요.&lt;/p&gt;
+      &lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/div&gt;
+  &lt;footer class="footer" data-sticky&gt;
+    &lt;button type="button" class="uix-button" commandfor="sticky-3" command="request-close" data-color="neutral"&gt;
+      &lt;span class="label"&gt;닫기&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;</code></pre></article>
+</section>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="footer">Footer</h2>
+  <p class="docs-desc">푸터에 정렬을 지정하세요. 시작과 끝은 문서의 글 방향을 따릅니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" commandfor="align-start" command="show-modal"&gt;
+  &lt;span class="label"&gt;start&lt;/span&gt;
+&lt;/button&gt;
+&lt;dialog class="uix-modal" id="align-start" aria-labelledby="align-start-title"&gt;
+  &lt;header class="header"&gt;
+    &lt;h2 class="title" id="align-start-title"&gt;start&lt;/h2&gt;
+  &lt;/header&gt;
+  &lt;div class="body"&gt;작업을 취소하거나 확인하세요.&lt;/div&gt;
+  &lt;footer class="footer" data-align="start"&gt;
+    &lt;button type="button" class="uix-button" commandfor="align-start" command="request-close" data-color="neutral"&gt;
+      &lt;span class="label"&gt;취소&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button type="button" class="uix-button" commandfor="align-start" command="request-close" value="ok"&gt;
+      &lt;span class="label"&gt;확인&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;
+&lt;button type="button" class="uix-button" commandfor="align-center" command="show-modal"&gt;
+  &lt;span class="label"&gt;center&lt;/span&gt;
+&lt;/button&gt;
+&lt;dialog class="uix-modal" id="align-center" aria-labelledby="align-center-title"&gt;
+  &lt;header class="header"&gt;
+    &lt;h2 class="title" id="align-center-title"&gt;center&lt;/h2&gt;
+  &lt;/header&gt;
+  &lt;div class="body"&gt;작업을 취소하거나 확인하세요.&lt;/div&gt;
+  &lt;footer class="footer" data-align="center"&gt;
+    &lt;button type="button" class="uix-button" commandfor="align-center" command="request-close" data-color="neutral"&gt;
+      &lt;span class="label"&gt;취소&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button type="button" class="uix-button" commandfor="align-center" command="request-close" value="ok"&gt;
+      &lt;span class="label"&gt;확인&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;
+&lt;button type="button" class="uix-button" commandfor="align-end" command="show-modal"&gt;
+  &lt;span class="label"&gt;end&lt;/span&gt;
+&lt;/button&gt;
+&lt;dialog class="uix-modal" id="align-end" aria-labelledby="align-end-title"&gt;
+  &lt;header class="header"&gt;
+    &lt;h2 class="title" id="align-end-title"&gt;end&lt;/h2&gt;
+  &lt;/header&gt;
+  &lt;div class="body"&gt;작업을 취소하거나 확인하세요.&lt;/div&gt;
+  &lt;footer class="footer" data-align="end"&gt;
+    &lt;button type="button" class="uix-button" commandfor="align-end" command="request-close" data-color="neutral"&gt;
+      &lt;span class="label"&gt;취소&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button type="button" class="uix-button" commandfor="align-end" command="request-close" value="ok"&gt;
+      &lt;span class="label"&gt;확인&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;
+&lt;button type="button" class="uix-button" commandfor="align-between" command="show-modal"&gt;
+  &lt;span class="label"&gt;between&lt;/span&gt;
+&lt;/button&gt;
+&lt;dialog class="uix-modal" id="align-between" aria-labelledby="align-between-title"&gt;
+  &lt;header class="header"&gt;
+    &lt;h2 class="title" id="align-between-title"&gt;between&lt;/h2&gt;
+  &lt;/header&gt;
+  &lt;div class="body"&gt;작업을 취소하거나 확인하세요.&lt;/div&gt;
+  &lt;footer class="footer" data-align="between"&gt;
+    &lt;button type="button" class="uix-button" commandfor="align-between" command="request-close" data-color="neutral"&gt;
+      &lt;span class="label"&gt;취소&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button type="button" class="uix-button" commandfor="align-between" command="request-close" value="ok"&gt;
+      &lt;span class="label"&gt;확인&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;
+&lt;button type="button" class="uix-button" commandfor="align-equal" command="show-modal"&gt;
+  &lt;span class="label"&gt;equal&lt;/span&gt;
+&lt;/button&gt;
+&lt;dialog class="uix-modal" id="align-equal" aria-labelledby="align-equal-title"&gt;
+  &lt;header class="header"&gt;
+    &lt;h2 class="title" id="align-equal-title"&gt;equal&lt;/h2&gt;
+  &lt;/header&gt;
+  &lt;div class="body"&gt;작업을 취소하거나 확인하세요.&lt;/div&gt;
+  &lt;footer class="footer" data-equal&gt;
+    &lt;button type="button" class="uix-button" commandfor="align-equal" command="request-close" data-color="neutral"&gt;
+      &lt;span class="label"&gt;취소&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button type="button" class="uix-button" commandfor="align-equal" command="request-close" value="ok"&gt;
+      &lt;span class="label"&gt;확인&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;</code></pre></article>
+</section>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="closing">Close Behavior</h2>
+  <p class="docs-desc">기본은 Escape와 명시적 닫기를 허용합니다. <code class="docs-code">any</code>는 바깥 클릭도 허용합니다. <code class="docs-code">none</code>에는 반드시 닫기 버튼을 제공하세요.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" commandfor="policy-closerequest" command="show-modal"&gt;
+  &lt;span class="label"&gt;closerequest&lt;/span&gt;
+&lt;/button&gt;
+&lt;dialog class="uix-modal" id="policy-closerequest" aria-labelledby="policy-closerequest-title" closedby="closerequest"&gt;
+  &lt;header class="header"&gt;
+    &lt;h2 class="title" id="policy-closerequest-title"&gt;closerequest&lt;/h2&gt;
+    &lt;button type="button" class="uix-button close" data-color="neutral" data-icon-only data-variant="text" aria-label="닫기" commandfor="policy-closerequest" command="request-close"&gt;
+      &lt;span class="uix-icon" data-icon-library="origin" data-name="close-line" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/header&gt;
+  &lt;div class="body"&gt;배경을 클릭하거나 Escape를 눌러 보세요.&lt;/div&gt;
+  &lt;footer class="footer"&gt;
+    &lt;button type="button" class="uix-button" commandfor="policy-closerequest" command="request-close" data-color="neutral"&gt;
+      &lt;span class="label"&gt;닫기&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;
+&lt;button type="button" class="uix-button" commandfor="policy-any" command="show-modal"&gt;
+  &lt;span class="label"&gt;any&lt;/span&gt;
+&lt;/button&gt;
+&lt;dialog class="uix-modal" id="policy-any" aria-labelledby="policy-any-title" closedby="any"&gt;
+  &lt;header class="header"&gt;
+    &lt;h2 class="title" id="policy-any-title"&gt;any&lt;/h2&gt;
+    &lt;button type="button" class="uix-button close" data-color="neutral" data-icon-only data-variant="text" aria-label="닫기" commandfor="policy-any" command="request-close"&gt;
+      &lt;span class="uix-icon" data-icon-library="origin" data-name="close-line" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/header&gt;
+  &lt;div class="body"&gt;배경을 클릭하거나 Escape를 눌러 보세요.&lt;/div&gt;
+  &lt;footer class="footer"&gt;
+    &lt;button type="button" class="uix-button" commandfor="policy-any" command="request-close" data-color="neutral"&gt;
+      &lt;span class="label"&gt;닫기&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;
+&lt;button type="button" class="uix-button" commandfor="policy-none" command="show-modal"&gt;
+  &lt;span class="label"&gt;none&lt;/span&gt;
+&lt;/button&gt;
+&lt;dialog class="uix-modal" id="policy-none" aria-labelledby="policy-none-title" closedby="none"&gt;
+  &lt;header class="header"&gt;
+    &lt;h2 class="title" id="policy-none-title"&gt;none&lt;/h2&gt;
+    &lt;button type="button" class="uix-button close" data-color="neutral" data-icon-only data-variant="text" aria-label="닫기" commandfor="policy-none" command="request-close"&gt;
+      &lt;span class="uix-icon" data-icon-library="origin" data-name="close-line" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/header&gt;
+  &lt;div class="body"&gt;배경을 클릭하거나 Escape를 눌러 보세요.&lt;/div&gt;
+  &lt;footer class="footer"&gt;
+    &lt;button type="button" class="uix-button" commandfor="policy-none" command="request-close" data-color="neutral"&gt;
+      &lt;span class="label"&gt;닫기&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;</code></pre></article>
+</section>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="scroll">Background Scroll</h2>
+  <p class="docs-desc"><code class="docs-code">allow</code>는 배경 스크롤만 허용합니다. 다른 모달이나 전체 화면 Loading이 잠금을 유지하는 동안에는 페이지가 움직이지 않습니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" commandfor="scroll-lock" command="show-modal"&gt;
+  &lt;span class="label"&gt;lock&lt;/span&gt;
+&lt;/button&gt;
+&lt;dialog class="uix-modal" id="scroll-lock" aria-labelledby="scroll-lock-title" data-scroll="lock"&gt;
+  &lt;header class="header"&gt;
+    &lt;h2 class="title" id="scroll-lock-title"&gt;lock&lt;/h2&gt;
+    &lt;button type="button" class="uix-button close" data-color="neutral" data-icon-only data-variant="text" aria-label="닫기" commandfor="scroll-lock" command="request-close"&gt;
+      &lt;span class="uix-icon" data-icon-library="origin" data-name="close-line" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/header&gt;
+  &lt;div class="body"&gt;배경에서 스크롤해 보세요.&lt;/div&gt;
+  &lt;footer class="footer"&gt;
+    &lt;button type="button" class="uix-button" commandfor="scroll-lock" command="request-close" data-color="neutral"&gt;
+      &lt;span class="label"&gt;닫기&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;
+&lt;button type="button" class="uix-button" commandfor="scroll-allow" command="show-modal"&gt;
+  &lt;span class="label"&gt;allow&lt;/span&gt;
+&lt;/button&gt;
+&lt;dialog class="uix-modal" id="scroll-allow" aria-labelledby="scroll-allow-title" data-scroll="allow"&gt;
+  &lt;header class="header"&gt;
+    &lt;h2 class="title" id="scroll-allow-title"&gt;allow&lt;/h2&gt;
+    &lt;button type="button" class="uix-button close" data-color="neutral" data-icon-only data-variant="text" aria-label="닫기" commandfor="scroll-allow" command="request-close"&gt;
+      &lt;span class="uix-icon" data-icon-library="origin" data-name="close-line" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/header&gt;
+  &lt;div class="body"&gt;배경에서 스크롤해 보세요.&lt;/div&gt;
+  &lt;footer class="footer"&gt;
+    &lt;button type="button" class="uix-button" commandfor="scroll-allow" command="request-close" data-color="neutral"&gt;
+      &lt;span class="label"&gt;닫기&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;</code></pre></article>
+</section>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="alert">Alert Dialog</h2>
+  <p class="docs-desc">즉각적인 판단이 필요한 경우에만 <code class="docs-code">role="alertdialog"</code>를 사용하세요. 취소에 먼저 포커스를 두고 결과는 <code class="docs-code">returnValue</code>로 확인합니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" commandfor="remove" command="show-modal"&gt;
+  &lt;span class="label"&gt;삭제 확인&lt;/span&gt;
+&lt;/button&gt;
+&lt;dialog class="uix-modal" id="remove" aria-labelledby="remove-title" role="alertdialog" data-size="sm" aria-describedby="remove-description"&gt;
+  &lt;header class="header"&gt;
+    &lt;h2 class="title" id="remove-title"&gt;파일을 삭제할까요?&lt;/h2&gt;
+  &lt;/header&gt;
+  &lt;div class="body"&gt;
+    &lt;p id="remove-description"&gt;삭제한 파일은 복구할 수 없습니다.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;footer class="footer"&gt;
+    &lt;button type="button" class="uix-button" commandfor="remove" command="request-close" data-color="neutral" autofocus value="cancel"&gt;
+      &lt;span class="label"&gt;취소&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button type="button" class="uix-button" commandfor="remove" command="request-close" data-color="negative" value="delete"&gt;
+      &lt;span class="label"&gt;삭제&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;</code></pre></article>
+</section>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="form">Form</h2>
+  <p class="docs-desc">푸터의 제출 버튼은 <code class="docs-code">form</code>으로 본문의 폼에 연결합니다. <code class="docs-code">method="dialog"</code>는 유효성 검사 후 대화상자를 닫고 버튼 값을 반환합니다. 서버 전송은 별도로 처리하세요.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" commandfor="profile" command="show-modal"&gt;
+  &lt;span class="label"&gt;프로필 수정&lt;/span&gt;
+&lt;/button&gt;
+&lt;dialog class="uix-modal" id="profile" aria-labelledby="profile-title"&gt;
+  &lt;header class="header"&gt;
+    &lt;h2 class="title" id="profile-title"&gt;프로필 수정&lt;/h2&gt;
+    &lt;button type="button" class="uix-button close" data-color="neutral" data-icon-only data-variant="text" aria-label="닫기" commandfor="profile" command="request-close"&gt;
+      &lt;span class="uix-icon" data-icon-library="origin" data-name="close-line" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/header&gt;
+  &lt;div class="body"&gt;
+    &lt;form id="profile-form" method="dialog"&gt;
+      &lt;label&gt;
+        표시 이름
+        &lt;input name="name" required autofocus&gt;
+      &lt;/label&gt;
+    &lt;/form&gt;
+  &lt;/div&gt;
+  &lt;footer class="footer"&gt;
+    &lt;button type="button" class="uix-button" commandfor="profile" command="request-close" data-color="neutral"&gt;
+      &lt;span class="label"&gt;취소&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button type="submit" class="uix-button" form="profile-form" value="save"&gt;
+      &lt;span class="label"&gt;확인&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;</code></pre></article>
+</section>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="nested">Nested Components</h2>
+  <p class="docs-desc">모달 안의 탭, 드롭다운, 툴팁은 같은 모듈로 연결됩니다. Escape는 열린 상위 레이어부터 닫습니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" commandfor="settings" command="show-modal"&gt;
+  &lt;span class="label"&gt;계정 설정&lt;/span&gt;
+&lt;/button&gt;
+&lt;dialog class="uix-modal" id="settings" aria-labelledby="settings-title"&gt;
+  &lt;header class="header"&gt;
+    &lt;h2 class="title" id="settings-title"&gt;계정 설정&lt;/h2&gt;
+    &lt;button type="button" class="uix-button close" data-color="neutral" data-icon-only data-variant="text" aria-label="닫기" commandfor="settings" command="request-close"&gt;
+      &lt;span class="uix-icon" data-icon-library="origin" data-name="close-line" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/header&gt;
+  &lt;div class="body"&gt;
+    &lt;div class="uix-tab" data-variant="line"&gt;
+      &lt;div class="list" aria-label="계정 설정"&gt;
+        &lt;button type="button"&gt;공유&lt;/button&gt;
+        &lt;button type="button"&gt;보안&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div class="content"&gt;
+        &lt;div&gt;
+          &lt;div class="uix-dropdown"&gt;
+            &lt;button type="button" class="uix-button"&gt;
+              &lt;span class="label"&gt;공유 범위&lt;/span&gt;
+            &lt;/button&gt;
+            &lt;ul class="content" popover&gt;
+              &lt;li&gt;
+                &lt;button type="button" class="item"&gt;나만 보기&lt;/button&gt;
+              &lt;/li&gt;
+              &lt;li&gt;
+                &lt;button type="button" class="item"&gt;팀과 공유&lt;/button&gt;
+              &lt;/li&gt;
+            &lt;/ul&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+          &lt;div class="uix-tooltip"&gt;
+            &lt;button type="button" class="uix-button"&gt;인증&lt;/button&gt;
+            &lt;div class="content" role="tooltip" popover="hint"&gt;등록한 기기로 인증합니다.&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;footer class="footer"&gt;
+    &lt;button type="button" class="uix-button" commandfor="settings" command="request-close" data-color="neutral"&gt;
+      &lt;span class="label"&gt;닫기&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;</code></pre></article>
+</section>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="nested-modal">Nested Modal</h2>
+  <p class="docs-desc">두 번째 확인이 꼭 필요한 경우에만 사용하세요. 안쪽 창을 닫으면 첫 번째 창으로 돌아옵니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" commandfor="outer" command="show-modal"&gt;
+  &lt;span class="label"&gt;문서 검토&lt;/span&gt;
+&lt;/button&gt;
+&lt;dialog class="uix-modal" id="outer" aria-labelledby="outer-title"&gt;
+  &lt;header class="header"&gt;
+    &lt;h2 class="title" id="outer-title"&gt;문서 검토&lt;/h2&gt;
+    &lt;button type="button" class="uix-button close" data-color="neutral" data-icon-only data-variant="text" aria-label="닫기" commandfor="outer" command="request-close"&gt;
+      &lt;span class="uix-icon" data-icon-library="origin" data-name="close-line" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/header&gt;
+  &lt;div class="body"&gt;
+    &lt;button type="button" class="uix-button" commandfor="inner" command="show-modal"&gt;
+      &lt;span class="label"&gt;검토 결과&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;dialog class="uix-modal" id="inner" aria-labelledby="inner-title" data-size="sm"&gt;
+      &lt;header class="header"&gt;
+        &lt;h2 class="title" id="inner-title"&gt;검토 완료&lt;/h2&gt;
+        &lt;button type="button" class="uix-button close" data-color="neutral" data-icon-only data-variant="text" aria-label="닫기" commandfor="inner" command="request-close"&gt;
+          &lt;span class="uix-icon" data-icon-library="origin" data-name="close-line" aria-hidden="true"&gt;&lt;/span&gt;
+        &lt;/button&gt;
+      &lt;/header&gt;
+      &lt;div class="body"&gt;다음 단계로 진행할 수 있습니다.&lt;/div&gt;
+      &lt;footer class="footer"&gt;
+        &lt;button type="button" class="uix-button" commandfor="inner" command="request-close" data-color="neutral"&gt;
+          &lt;span class="label"&gt;닫기&lt;/span&gt;
+        &lt;/button&gt;
+      &lt;/footer&gt;
+    &lt;/dialog&gt;
+  &lt;/div&gt;
+  &lt;footer class="footer"&gt;
+    &lt;button type="button" class="uix-button" commandfor="outer" command="request-close" data-color="neutral"&gt;
+      &lt;span class="label"&gt;닫기&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;</code></pre></article>
+</section>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="loading">Loading</h2>
+  <p class="docs-desc">로딩을 닫으면 작업하던 모달로 돌아갑니다. 실제 저장을 중단하려면 서비스에서 요청 취소도 연결하세요.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;button type="button" class="uix-button" commandfor="document-save" command="show-modal"&gt;
+  &lt;span class="label"&gt;문서 저장&lt;/span&gt;
+&lt;/button&gt;
+&lt;dialog class="uix-modal" id="document-save" aria-labelledby="document-save-title"&gt;
+  &lt;header class="header"&gt;
+    &lt;h2 class="title" id="document-save-title"&gt;문서 저장&lt;/h2&gt;
+    &lt;button type="button" class="uix-button close" data-color="neutral" data-icon-only data-variant="text" aria-label="닫기" commandfor="document-save" command="request-close"&gt;
+      &lt;span class="uix-icon" data-icon-library="origin" data-name="close-line" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/header&gt;
+  &lt;div class="body"&gt;
+    &lt;button type="button" class="uix-button" commandfor="saving" command="show-modal"&gt;
+      &lt;span class="label"&gt;로딩 열기&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;dialog class="uix-loading-overlay" id="saving" aria-labelledby="saving-text"&gt;
+      &lt;span class="uix-loading" aria-hidden="true"&gt;&lt;/span&gt;
+      &lt;p id="saving-text" role="status"&gt;문서를 저장하는 중입니다.&lt;/p&gt;
+      &lt;form method="dialog"&gt;
+        &lt;button type="submit" class="uix-button" autofocus&gt;
+          &lt;span class="label"&gt;취소&lt;/span&gt;
+        &lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/dialog&gt;
+  &lt;/div&gt;
+  &lt;footer class="footer"&gt;
+    &lt;button type="button" class="uix-button" commandfor="document-save" command="request-close" data-color="neutral"&gt;
+      &lt;span class="label"&gt;닫기&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;</code></pre></article>
+</section>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="custom">Customization</h2>
+  <p class="docs-desc">배경, 너비, 여백, 모서리와 그림자는 모달별로 조절할 수 있습니다. 기본 배경은 라이트 36%, 다크 52% 검정이며 블러는 6px입니다.</p>
+  <pre data-language="CSS"><code>#info {
+  --uix-modal-width: 30rem;
+  --uix-modal-padding: var(--space-24);
+  --uix-modal-radius: var(--radius-lg);
+  --uix-modal-backdrop: var(--color-bg-overlay-muted);
+  --uix-modal-backdrop-blur: var(--static-size-6);
+}</code></pre>
+</section>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="rtl">RTL</h2>
+  <p class="docs-desc">닫기 버튼과 푸터 정렬은 <code class="docs-code">dir</code>을 상속합니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div dir="rtl" lang="ar"&gt;
+  &lt;button type="button" class="uix-button" commandfor="arabic" command="show-modal"&gt;
+    &lt;span class="label"&gt;الإعدادات&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;dialog class="uix-modal" id="arabic" aria-labelledby="arabic-title"&gt;
+    &lt;header class="header"&gt;
+      &lt;h2 class="title" id="arabic-title"&gt;الإعدادات&lt;/h2&gt;
+      &lt;button type="button" class="uix-button close" data-color="neutral" data-icon-only data-variant="text" aria-label="إغلاق" commandfor="arabic" command="request-close"&gt;
+        &lt;span class="uix-icon" data-icon-library="origin" data-name="close-line" aria-hidden="true"&gt;&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/header&gt;
+    &lt;div class="body"&gt;تم حفظ التغييرات.&lt;/div&gt;
+    &lt;footer class="footer"&gt;
+      &lt;button type="button" class="uix-button" commandfor="arabic" command="request-close" data-color="neutral"&gt;
+        &lt;span class="label"&gt;إغلاق&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/footer&gt;
+  &lt;/dialog&gt;
+&lt;/div&gt;</code></pre></article>
+</section>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="browser-support">Browser Support</h2>
+  <p class="docs-desc">네이티브 <code class="docs-code">showModal()</code>이 필요합니다. 모듈은 <code class="docs-code">commandfor</code> 및 <code class="docs-code">closedby</code> 미지원 환경을 보완합니다. 블러와 종료 전환을 지원하지 않아도 배경색과 기본 열기·닫기는 유지됩니다.</p>
+</section>
+    </div>
+    <div role="tabpanel" hidden>
+<div class="docs-block" id="script">
+  <p class="docs-desc">통합 모듈을 사용하지 않는 페이지에서는 아래 모듈을 한 번 연결하세요.</p>
+  <pre data-language="HTML"><code>&lt;script type="module" src="components/modal/modal.js"&gt;&lt;/script&gt;</code></pre>
+</div>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="methods">Methods</h2>
+  <p class="docs-desc">열기와 닫기는 성공 여부를 반환합니다. 비동기 작업을 등록하면 <code class="docs-code">Promise<boolean></code>을 반환합니다. <code class="docs-code">isOpen</code>과 <code class="docs-code">returnValue</code>로 상태와 결과를 읽습니다.</p>
+  <pre data-language="JavaScript"><code>import { getOrCreateInstance } from './components/component.js'
+
+const dialog = document.getElementById('info')
+const modal = getOrCreateInstance(dialog)
+await modal.open()
+// await modal.close('ok')
+// await modal.toggle()</code></pre>
+</section>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="events">Events</h2>
+  <p class="docs-desc"><code class="docs-code">modal:beforeopen</code>, <code class="docs-code">modal:beforeclose</code>에서 취소하거나 비동기 작업을 등록할 수 있습니다. 성공 시 <code class="docs-code">modal:open</code>, <code class="docs-code">modal:close</code>를 보냅니다. 네이티브 <code class="docs-code">showModal()</code>, <code class="docs-code">close()</code> 직접 호출은 공통 전환 이벤트를 거치지 않습니다.</p>
+  <pre data-language="JavaScript"><code>const dialog = document.getElementById('profile')
+dialog.addEventListener('modal:beforeclose', event =&gt; {
+  const { reason, returnValue, signal, waitUntil } = event.detail
+  if (reason === 'submit' &amp;&amp; returnValue === 'save') {
+    const data = new FormData(dialog.querySelector('form'))
+    waitUntil(saveProfile(data, { signal }))
+  }
+})
+dialog.addEventListener('modal:error', event =&gt; {
+  console.error(event.detail.error)
+})</code></pre>
+</section>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="result">Return Value</h2>
+  <p class="docs-desc"><code class="docs-code">saveProfile</code>은 서비스에서 제공하는 저장 함수입니다. 실패하면 창이 유지됩니다. 닫기를 차단하려면 전환 전 이벤트에서 <code class="docs-code">preventDefault()</code>를 호출하세요.</p>
+  <pre data-language="JavaScript"><code>const dialog = document.getElementById('remove')
+dialog.addEventListener('close', () =&gt; {
+  if (dialog.returnValue === 'delete') console.log('삭제 선택')
+})</code></pre>
+</section>
+
+<section class="docs-block">
+  <h2 class="docs-heading" id="integration">Dynamic Content & Integration</h2>
+  <p class="docs-desc">동적 삽입은 자동 연결됩니다. 삽입 직후 제어하려면 <code class="docs-code">getOrCreateInstance</code>를 사용하세요. MPA에서는 <code class="docs-code">components/component.global.js</code>를 모듈로 로드한 뒤 <code class="docs-code">window.UIX</code>로 접근할 수 있습니다.</p>
+  <pre data-language="JavaScript"><code>const dialog = document.getElementById('info')
+const modal = window.UIX.getOrCreateInstance(dialog)
+dialog.querySelector('.body').textContent = '저장이 완료되었습니다.'
+modal.refresh()
+await modal.open()
+// 화면을 해제할 때 window.UIX.destroy(dialog) 호출</code></pre>
+</section>
+    </div>
+  </div>
+</div>
+
+<section class="docs-block docs-accessibility">
+  <h2 class="docs-heading" id="accessibility"><span class="uix-icon" data-icon-library="origin" data-name="accessibility-line" data-color="informative" data-size="xl" aria-hidden="true"></span>접근성 지침</h2>
+  <dl>
+    <dt>제목과 설명</dt>
+    <dd>제목을 <code class="docs-code">aria-labelledby</code>로 연결합니다. 짧은 경고는 <code class="docs-code">aria-describedby</code>로 설명을 연결하고 긴 문서 전체를 설명으로 지정하지 마세요.</dd>
+    <dt>포커스와 닫기</dt>
+    <dd>첫 입력이나 안전한 동작에 <code class="docs-code">autofocus</code>를 지정합니다. 긴 내용은 제목에 <code class="docs-code">tabindex="-1"</code>과 <code class="docs-code">autofocus</code>를 함께 사용할 수 있습니다. Tab 이동이 모달 안에 머물고 닫은 뒤 호출 위치로 돌아가는지 확인하세요.</dd>
+    <dt>사용자 제어</dt>
+    <dd>항상 접근 가능한 닫기 동작을 제공하세요. 아이콘 버튼에는 이름을 지정하고, 저장 실패 시 오류와 재시도 방법을 본문에 표시하세요.</dd>
+  </dl>
+</section>
