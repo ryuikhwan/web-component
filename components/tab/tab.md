@@ -94,4 +94,4 @@ document.addEventListener('tab:beforechange', event => {
 
 ## 접근성 지침
 
-목록에 `aria-label` 또는 `aria-labelledby`를 지정하세요. Tab으로 진입하고 가로는 좌우, 세로는 상하 방향키로 이동합니다. Home과 End로 처음과 끝에 이동하세요. 패널 첫 요소가 포커스를 받는다면 패널에 `tabindex="-1"`을 지정해 중복 정지를 줄이세요. RTL에서는 가로 방향키를 반전합니다. 이동 버튼 이름은 페이지 언어와 맞추고, 기본 이름과 다르면 `data-label-previous`와 `data-label-next`로 지정하세요. 두 테마에서 초점, 선택, 동작 줄이기와 스크롤 경계를 확인하세요.
+목록에 `aria-label` 또는 `aria-labelledby`를 지정하세요. Tab으로 진입하고 가로는 좌우, 세로는 상하 방향키로 이동합니다. Home과 End로 처음과 끝에 이동하세요. 패널 안에 Tab으로 이동할 요소가 있으면 패널은 탭 순서에 넣지 않습니다. 이동할 요소가 없을 때만 패널을 `tabindex="0"`으로 둡니다. 직접 지정한 `tabindex`는 유지합니다. RTL에서는 가로 방향키를 반전합니다. 이동 버튼 이름은 페이지 언어와 맞추고, 기본 이름과 다르면 `data-label-previous`와 `data-label-next`로 지정하세요. 두 테마에서 초점, 선택, 동작 줄이기와 스크롤 경계를 확인하세요.

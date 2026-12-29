@@ -5,7 +5,28 @@ import { emit, transitions } from '../core/events.js'
 let sequence = 0
 const instances = new WeakMap()
 const owners = new WeakSet()
+const authoredPanelTab = new WeakMap()
 const available = tab => tab && !tab.matches(':disabled, [hidden], [aria-disabled="true"]')
+const tabStopSelector = 'a[href], button, input, select, textarea, summary, iframe, audio[controls], video[controls], [contenteditable]:not([contenteditable="false"]), [tabindex]'
+
+function panelHasTabStop(panel) {
+  for (const el of panel.querySelectorAll(tabStopSelector)) {
+    if (el.matches(':disabled, [aria-disabled="true"]')) continue
+    const tabindex = el.getAttribute('tabindex')
+    if (tabindex !== null && Number(tabindex) < 0) continue
+    const hidden = el.closest('[hidden], [inert]')
+    if (hidden && hidden !== panel && panel.contains(hidden)) continue
+    return true
+  }
+  return false
+}
+
+function syncPanelTab(panel) {
+  if (!authoredPanelTab.has(panel)) authoredPanelTab.set(panel, panel.hasAttribute('tabindex'))
+  if (authoredPanelTab.get(panel)) return
+  if (panelHasTabStop(panel)) panel.removeAttribute('tabindex')
+  else panel.tabIndex = 0
+}
 
 function scrollLabel(root, step) {
   const custom = root.getAttribute(step < 0 ? 'data-label-previous' : 'data-label-next')
@@ -187,7 +208,7 @@ function connect(root, list, content) {
     const unused = new Set(panels)
     for (const panel of panels) {
       panel.setAttribute('role', 'tabpanel')
-      if (!panel.hasAttribute('tabindex')) panel.tabIndex = 0
+      syncPanelTab(panel)
     }
     for (const tab of tabs) {
       tab.type = 'button'

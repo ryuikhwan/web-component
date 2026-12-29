@@ -828,7 +828,7 @@ instance?.select(1)</code></pre>
     <li>목록에 <code class="docs-code">aria-label</code> 또는 <code class="docs-code">aria-labelledby</code>를 지정하세요.</li>
     <li>Tab으로 진입하고 가로는 좌우, 세로는 상하 방향키로 이동합니다.</li>
     <li>Home과 End로 처음과 끝에 이동하세요.</li>
-    <li>패널 첫 요소가 포커스를 받는다면 패널에 <code class="docs-code">tabindex="-1"</code>을 지정해 중복 정지를 줄이세요.</li>
+    <li>패널 안에 Tab으로 이동할 요소가 있으면 패널은 탭 순서에 넣지 않습니다. 이동할 요소가 없을 때만 패널을 <code class="docs-code">tabindex="0"</code>으로 둡니다. 직접 지정한 <code class="docs-code">tabindex</code>는 유지합니다.</li>
     <li>이동 버튼 이름은 페이지 언어에 맞추고, 기본 이름과 다르면 <code class="docs-code">data-label-previous</code>와 <code class="docs-code">data-label-next</code>를 지정하세요.</li>
     <li>포커스와 선택을 구분하고, 두 테마와 강제 색상 모드에서 상태를 확인하세요. 동작 줄이기 설정에서는 선택선을 즉시 이동합니다.</li>
   </ul>
