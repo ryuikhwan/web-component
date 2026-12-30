@@ -1,0 +1,37 @@
+fieldset.uix-fieldset {
+  --_fieldset-gap: var(--uix-fieldset-gap, var(--_form-padding));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--_fieldset-gap);
+  padding: 0;
+  border: 0;
+  > .legend {
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    padding: 0;
+    margin-block-end: var(--_fieldset-gap);
+  }
+  > :not(.uix-field, .uix-fieldset) { grid-column: 1 / -1; }
+  &[data-variant="outline"] {
+    border: var(--stroke-sm) solid var(--color-stroke-default);
+    border-radius: var(--_form-radius);
+    padding: var(--_fieldset-gap);
+    > .legend { padding-inline: var(--space-6); margin: 0; }
+  }
+  &[aria-invalid="true"] {
+    border-color: var(--color-negative-fg);
+    > .legend { color: var(--color-negative-fg); }
+  }
+  &:disabled > .legend { color: var(--color-fg-subtle); }
+  &:is([data-orientation="horizontal"], [data-columns]) {
+    --_fieldset-min: var(--uix-fieldset-min-width, 12rem);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--_fieldset-min)), 1fr));
+  }
+  &[data-columns="2"] { --_fieldset-count: 2; }
+  &[data-columns="3"] { --_fieldset-count: 3; }
+  &[data-columns="4"] { --_fieldset-count: 4; }
+  &:is([data-columns="2"], [data-columns="3"], [data-columns="4"]) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(var(--_fieldset-min), (100% + var(--_fieldset-gap)) / var(--_fieldset-count) - var(--_fieldset-gap))), 1fr));
+  }
+}

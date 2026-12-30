@@ -1,0 +1,77 @@
+<hgroup class="docs-content__header">
+  <h1 class="docs-content__title">Input Field</h1>
+  <p class="docs-desc">한 줄의 텍스트나 이메일, 전화번호, 숫자를 입력합니다.</p>
+</hgroup>
+<ul class="docs-content-list docs-note">
+  <li>styles/foundation.css 또는 styles/global.css 다음에 components/component.css를 연결하세요.</li>
+  <li>별도 스크립트와 초기화는 필요 없습니다.</li>
+</ul>
+
+<div class="docs-block">
+  <h2 class="docs-heading" id="usage" data-description="사용할 속성과 기본값을 확인합니다.">Usage &amp; Properties</h2>
+  <dl class="docs-options">
+    <dt class="docs-options__term"><code class="docs-code">data-size</code></dt>
+    <dd class="docs-options__desc"><code class="docs-code">sm (28px)</code> <code class="docs-code">md (32px)<span class="uix-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code> <code class="docs-code">lg (36px)</code></dd>
+    <dt class="docs-options__term"><code class="docs-code">type</code></dt>
+    <dd class="docs-options__desc"><code class="docs-code">text<span class="uix-badge" data-shape="pill" data-color="positive" data-size="2xs">base</span></code> <code class="docs-code">email</code> <code class="docs-code">search</code> <code class="docs-code">tel</code> <code class="docs-code">url</code> <code class="docs-code">password</code> <code class="docs-code">number</code></dd>
+    <dt class="docs-options__term"><code class="docs-code">readonly</code></dt>
+    <dd class="docs-options__desc">값을 유지하고 편집만 제한합니다.</dd>
+    <dt class="docs-options__term"><code class="docs-code">aria-invalid</code></dt>
+    <dd class="docs-options__desc">검증 실패 시 true로 지정하고 설명을 연결하세요.</dd>
+    <dt class="docs-options__term"><code class="docs-code">data-state</code></dt>
+    <dd class="docs-options__desc"><code class="docs-code">success</code> <code class="docs-code">warning</code></dd>
+    <dt class="docs-options__term"><code class="docs-code">disabled</code></dt>
+    <dd class="docs-options__desc">컨트롤의 조작과 제출을 막습니다.</dd>
+  </dl>
+</div>
+
+<div class="docs-section">
+  <h2 class="docs-heading" id="examples" data-description="상황별 사용 방법을 확인합니다.">Examples</h2>
+
+<div class="docs-block">
+  <h3 class="docs-heading" id="basic-usage" data-description="기본 마크업과 동작을 확인합니다.">Basic Usage</h3>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-field"&gt;
+  &lt;label class="label" for="email"&gt;이메일&lt;/label&gt;
+  &lt;input class="uix-input" id="email" type="email" name="email" autocomplete="email" required placeholder="name@example.com"&gt;
+&lt;/div&gt;</code></pre></article>
+</div>
+
+<div class="docs-block">
+  <h3 class="docs-heading" id="sizes" data-description="공통 컨트롤의 세 크기를 비교합니다.">Sizes</h3>
+  <p class="docs-desc">공통 컨트롤의 세 크기를 비교합니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-field"&gt;
+  &lt;label class="label" for="size-sm"&gt;sm&lt;/label&gt;
+  &lt;input class="uix-input" id="size-sm" data-size="sm" placeholder="텍스트 입력"&gt;
+&lt;/div&gt;
+&lt;div class="uix-field"&gt;
+  &lt;label class="label" for="size-md"&gt;md&lt;/label&gt;
+  &lt;input class="uix-input" id="size-md" data-size="md" placeholder="텍스트 입력"&gt;
+&lt;/div&gt;
+&lt;div class="uix-field"&gt;
+  &lt;label class="label" for="size-lg"&gt;lg&lt;/label&gt;
+  &lt;input class="uix-input" id="size-lg" data-size="lg" placeholder="텍스트 입력"&gt;
+&lt;/div&gt;</code></pre></article>
+</div>
+
+<div class="docs-block">
+  <h3 class="docs-heading" id="states" data-description="읽기 전용과 비활성 상태를 비교합니다.">States</h3>
+  <p class="docs-desc">읽기 전용과 비활성 상태를 비교합니다.</p>
+  <article class="docs-code-block"><pre><code class="language-html">&lt;div class="uix-field"&gt;
+  &lt;label class="label" for="read"&gt;회원 번호&lt;/label&gt;
+  &lt;input class="uix-input" id="read" readonly value="A-014"&gt;
+&lt;/div&gt;
+&lt;div class="uix-field"&gt;
+  &lt;label class="label" for="locked"&gt;관리자 코드&lt;/label&gt;
+  &lt;input class="uix-input" id="locked" disabled value="사용 불가"&gt;
+&lt;/div&gt;</code></pre></article>
+</div>
+</div>
+<section class="docs-block docs-accessibility">
+  <h2 class="docs-heading" id="accessibility"><span class="uix-icon" data-icon-library="origin" data-name="accessibility-line" data-color="informative" data-size="xl" aria-hidden="true"></span>접근성 지침</h2>
+  <dl>
+    <dt>사용과 검증</dt>
+    <dd>목적에 맞는 type과 autocomplete을 지정하세요. placeholder는 입력 예시이며 라벨을 항상 제공합니다. readonly 값은 전송되며 disabled 값은 제외됩니다.</dd>
+    <dt>이름과 도움말</dt>
+    <dd>입력마다 고유한 이름을 지정하고 설명과 오류는 aria-describedby로 연결하세요. 오류는 색과 함께 문구로 알려 주세요.</dd>
+  </dl>
+</section>

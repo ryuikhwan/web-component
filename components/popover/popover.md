@@ -14,7 +14,12 @@ styles/foundation.css 또는 styles/global.css 뒤에 components/component.css�
       <h3 class="title">보고서 옵션</h3>
       <p class="description">포함할 내용을 선택하세요.</p>
     </header>
-    <div class="body"><label><input type="checkbox"> 차트</label></div>
+    <div class="body">
+      <div class="uix-field" data-orientation="horizontal" data-control="start">
+        <label class="label" for="report-chart">차트</label>
+        <input class="uix-checkbox" id="report-chart" type="checkbox">
+      </div>
+    </div>
     <footer class="footer">
       <button class="uix-button" type="button" data-popover-close><span class="label">닫기</span></button>
     </footer>

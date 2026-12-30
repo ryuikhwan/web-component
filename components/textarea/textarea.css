@@ -1,0 +1,11 @@
+.uix-textarea {
+  resize: vertical;
+  padding-block: var(--_form-gap);
+  @supports (field-sizing: content) {
+    &[data-auto] {
+      field-sizing: content;
+      min-block-size: 4lh;
+      max-block-size: var(--uix-textarea-max-height, 12lh);
+    }
+  }
+}

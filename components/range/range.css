@@ -1,0 +1,5 @@
+.uix-range {
+  inline-size: 100%;
+  min-block-size: var(--_form-height);
+  &:enabled { cursor: pointer; }
+}

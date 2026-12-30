@@ -1,0 +1,20 @@
+.uix-rating {
+  display: inline-flex;
+  flex-wrap: wrap;
+  > label {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-block-size: var(--_form-height);
+    inline-size: var(--_form-height);
+    font-size: calc(var(--_form-height) * .8);
+    line-height: 1;
+    color: var(--color-fg-subtle);
+    cursor: pointer;
+    &::before { content: "☆"; content: "☆" / ""; }
+    &:has(:checked), &:has(~ label :checked) {
+      color: var(--color-primary-fg);
+      &::before { content: "★"; content: "★" / ""; }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+.uix-calendar {
+  display: grid;
+  gap: var(--_form-gap);
+  inline-size: min(100%, 22rem);
+  color: var(--color-fg-default);
+  font: var(--typo-body-sm);
+  > .month {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-4);
+    > .days {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      > span { font-size: var(--_form-help); color: var(--color-fg-muted); }
+    }
+    button {
+      background: transparent;
+      border: var(--stroke-sm) solid transparent;
+      border-radius: var(--_form-radius);
+      font: inherit;
+      font-size: var(--_form-font);
+      color: inherit;
+      padding: 0;
+      min-inline-size: 0;
+      min-block-size: var(--_form-height);
+      cursor: pointer;
+      &:enabled:hover { background: var(--color-primary-soft); }
+      &[aria-current="date"] { border-color: var(--color-primary-fg); }
+      &[aria-pressed="true"] {
+        background: var(--color-primary-solid);
+        color: var(--color-primary-on-solid);
+        @media (forced-colors: active) { border-color: Highlight; }
+      }
+      &:disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }
+      &:focus-visible { outline: var(--focus-ring-width) solid var(--color-stroke-focus); outline-offset: calc(-1 * var(--focus-ring-width)); }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+.uix-input-file {
+  padding: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  &::file-selector-button {
+    font: inherit;
+    font-weight: var(--font-weight-medium);
+    border: 0;
+    border-inline-end: var(--stroke-sm) solid var(--color-stroke-muted);
+    padding-inline: var(--_form-padding);
+    margin-inline-end: var(--_form-gap);
+    min-block-size: calc(var(--_form-height) - 2 * var(--stroke-sm));
+    background: var(--color-neutral-soft);
+    color: inherit;
+    cursor: pointer;
+  }
+  &:enabled:hover::file-selector-button { background: var(--color-neutral-soft-hover); }
+  &:disabled::file-selector-button { cursor: not-allowed; }
+}
