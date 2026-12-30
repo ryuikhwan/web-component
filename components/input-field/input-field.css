@@ -1,4 +1,0 @@
-.uix-input {
-  text-overflow: ellipsis;
-  &[type="number"] { font-variant-numeric: tabular-nums; }
-}

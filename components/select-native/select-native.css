@@ -1,8 +1,0 @@
-.uix-select {
-  text-overflow: ellipsis;
-  &:enabled { cursor: pointer; }
-  &[multiple], &[size]:not([size="1"]) {
-    padding: var(--space-4);
-    option { padding: var(--space-4) var(--_form-gap); }
-  }
-}

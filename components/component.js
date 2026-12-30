@@ -4,7 +4,5 @@ import './tab/tab.js'
 import './loading/loading.js'
 import './modal/modal.js'
 import './popover/popover.js'
-import './calendar/calendar.js'
-import './combobox/combobox.js'
 
 export { init, refresh, destroy, reset, getInstance, getOrCreateInstance } from './core/lifecycle.js'

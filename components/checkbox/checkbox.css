@@ -1,6 +1,0 @@
-.uix-checkbox {
-  inline-size: calc(var(--_form-height) * .55);
-  block-size: calc(var(--_form-height) * .55);
-  vertical-align: middle;
-  &:enabled { cursor: pointer; }
-}

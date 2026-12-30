@@ -135,18 +135,9 @@
         </ol>
         <p class="docs-hint">아이콘을 누르면 <code class="docs-code">data-name</code> 값만 복사됩니다.</p>
         <div class="docs-filters" role="search" aria-label="아이콘 검색">
-          <div class="uix-field" data-size="lg">
-            <label class="label" for="icon-library">Library</label>
-            <select class="uix-select" id="icon-library"></select>
-          </div>
-          <div class="uix-field" data-size="lg">
-            <label class="label" for="icon-style">스타일</label>
-            <select class="uix-select" id="icon-style"><option value="">전체</option><option value="line">Line</option><option value="fill">Solid (Fill)</option></select>
-          </div>
-          <div class="uix-field" data-size="lg">
-            <label class="label" for="icon-query">이름 또는 카테고리</label>
-            <input class="uix-input" type="search" id="icon-query" placeholder="예: home, arrow, user">
-          </div>
+          <label>Library<select id="icon-library"></select></label>
+          <label>스타일<select id="icon-style"><option value="">전체</option><option value="line">Line</option><option value="fill">Solid (Fill)</option></select></label>
+          <label>이름 또는 카테고리<input type="search" id="icon-query" placeholder="예: home, arrow, user"></label>
           <button type="button" class="uix-button" id="icon-search" data-size="lg" aria-controls="icon-results" disabled>
             <span class="uix-icon" data-icon-library="remix" data-name="search-line" aria-hidden="true"></span>
             <span class="label">검색</span>
